@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Reflection;
 using GDH;
+using KYM.CombatSystem;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -44,7 +45,7 @@ namespace KYM.Enemies.Bosses.Editor
                 burstObject.transform.SetParent(root.transform, false);
                 var burst = burstObject.AddComponent<BossSpikeBurstSkill>();
                 var template = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(BossSpikePrefabSetup.PrefabPath))
-                    .GetComponent<BossSpikeProjectile>();
+                    .GetComponent<Projectile>();
                 template.gameObject.SetActive(false);
                 Set(template, "_wallLayers", (LayerMask)(1 << 8));
                 Set(template, "_damageLayers", (LayerMask)(1 << 9));
@@ -125,7 +126,7 @@ namespace KYM.Enemies.Bosses.Editor
                 machine.Tick(0.05f);
                 Require(Flying(fixture).Length == 0, "Spikes must not appear during windup.");
                 machine.Tick(0.06f);
-                BossSpikeProjectile[] spikes = Flying(fixture);
+                Projectile[] spikes = Flying(fixture);
                 Require(spikes.Length == 12, "A burst must create exactly twelve projectiles.");
                 float[] angles = spikes.Select(spike => Mathf.Repeat(
                     Mathf.Atan2(spike.Direction.y, spike.Direction.x) * Mathf.Rad2Deg, 360f)).OrderBy(angle => angle).ToArray();
@@ -141,7 +142,7 @@ namespace KYM.Enemies.Bosses.Editor
                 machine.Tick(0.02f);
                 Require(boss.CurrentState == BossStateType.Move && movement.Direction == savedDirection &&
                     boss.Body.linearVelocity.sqrMagnitude > 0f, "Flight must resume in its saved direction.");
-                foreach (BossSpikeProjectile spike in spikes)
+                foreach (Projectile spike in spikes)
                     Object.DestroyImmediate(spike.gameObject);
 
                 skills.TickCooldowns(100f);
@@ -156,7 +157,7 @@ namespace KYM.Enemies.Bosses.Editor
                 target.AddComponent<CircleCollider2D>().radius = 0.1f;
                 root.layer = 9;
                 Physics2D.SyncTransforms();
-                BossSpikeProjectile projectile = Spawn(template, boss, origin);
+                Projectile projectile = Spawn(template, boss, origin);
                 Invoke(projectile, "OnTriggerEnter2D", root.GetComponent<Collider2D>());
                 Require(projectile.IsFlying && health.CurrentHealth == 0f, "Projectiles must ignore their owner.");
                 Invoke(projectile, "Tick", 0.04f);
@@ -174,6 +175,34 @@ namespace KYM.Enemies.Bosses.Editor
                 projectile = Spawn(template, boss, origin + Vector2.down * 10f);
                 Invoke(projectile, "Tick", 10f);
                 Require(projectile == null, "Expired projectiles must be removed.");
+
+                var shooter = new GameObject("Generic shooter");
+                var shooterCollider = new GameObject("Shooter hitbox", typeof(BoxCollider2D));
+                shooterCollider.transform.SetParent(shooter.transform, false);
+                shooterCollider.layer = 9;
+                shooter.transform.position = origin + Vector2.down * 20f;
+                var genericRoot = new GameObject("Box projectile", typeof(Rigidbody2D));
+                genericRoot.transform.position = shooter.transform.position;
+                var projectileCollider = new GameObject("Projectile hitbox", typeof(BoxCollider2D));
+                projectileCollider.transform.SetParent(genericRoot.transform, false);
+                projectileCollider.GetComponent<BoxCollider2D>().size = Vector2.one * 0.1f;
+                projectile = genericRoot.AddComponent<Projectile>();
+                Set(projectile, "_damageLayers", (LayerMask)(1 << 9));
+                projectile.Launch(shooter.transform, Vector2.right);
+                Invoke(projectile, "OnTriggerEnter2D", shooterCollider.GetComponent<Collider2D>());
+                Require(projectile.IsFlying && projectileCollider.GetComponent<Collider2D>().isTrigger,
+                    "An ordinary Transform owner and child box hitbox must be supported and self-ignored.");
+                target.transform.position = shooter.transform.position + Vector3.right * 0.3f;
+                Physics2D.SyncTransforms();
+                Invoke(projectile, "Tick", 0.1f);
+                Require(projectile == null && targetHealth.CurrentHealth == 80f,
+                    "A generic shooter must damage targets using a non-circular projectile.");
+                projectile = Object.Instantiate(template, origin + Vector2.down * 30f, Quaternion.identity);
+                projectile.gameObject.SetActive(true);
+                projectile.Launch(null, Vector2.up);
+                Require(projectile.IsFlying && projectile.Direction == Vector2.up,
+                    "Ownerless projectiles must also launch with the supplied direction.");
+                Invoke(projectile, "Tick", 10f);
                 Debug.Log($"Reflect spike boss verification passed: {_checks} checks.");
             }
             finally
@@ -186,15 +215,15 @@ namespace KYM.Enemies.Bosses.Editor
             }
         }
 
-        private static BossSpikeProjectile[] Flying(Scene scene) =>
-            Object.FindObjectsByType<BossSpikeProjectile>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+        private static Projectile[] Flying(Scene scene) =>
+            Object.FindObjectsByType<Projectile>(FindObjectsInactive.Include, FindObjectsSortMode.None)
                 .Where(spike => spike.gameObject.scene == scene && spike.IsFlying).ToArray();
 
-        private static BossSpikeProjectile Spawn(BossSpikeProjectile template, Boss owner, Vector2 position)
+        private static Projectile Spawn(Projectile template, Boss owner, Vector2 position)
         {
-            BossSpikeProjectile projectile = Object.Instantiate(template, position, Quaternion.identity);
+            Projectile projectile = Object.Instantiate(template, position, Quaternion.identity);
             projectile.gameObject.SetActive(true);
-            projectile.Launch(owner, Vector2.right);
+            projectile.Launch(owner.transform, Vector2.right);
             return projectile;
         }
 

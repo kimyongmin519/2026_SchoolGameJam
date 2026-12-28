@@ -2,12 +2,14 @@ using System.Collections.Generic;
 using GDH;
 using GGMLib.ModuleSystems;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
-namespace KYM.Enemies.Bosses
+namespace KYM.CombatSystem
 {
+    [MovedFrom(true, "Member.Member.KYM.Scripts.Enemies.Boss", "Assembly-CSharp", "BossSpikeProjectile")]
     [DisallowMultipleComponent]
-    [RequireComponent(typeof(Rigidbody2D), typeof(CircleCollider2D))]
-    public class BossSpikeProjectile : MonoBehaviour
+    [RequireComponent(typeof(Rigidbody2D))]
+    public class Projectile : MonoBehaviour
     {
         [SerializeField, Min(0f)] private float _speed = 8f;
         [SerializeField, Min(0f)] private float _damage = 10f;
@@ -31,14 +33,29 @@ namespace KYM.Enemies.Bosses
             _body.bodyType = RigidbodyType2D.Kinematic;
             _body.gravityScale = 0f;
             _body.freezeRotation = true;
-            GetComponent<CircleCollider2D>().isTrigger = true;
+            bool hasCollider = false;
+            foreach (Collider2D collider in GetComponentsInChildren<Collider2D>(true))
+            {
+                if (collider.attachedRigidbody != _body)
+                    continue;
+                collider.isTrigger = true;
+                hasCollider = true;
+            }
+            if (!hasCollider)
+            {
+                Debug.LogError($"{name}: Projectile requires a Collider2D attached to its Rigidbody2D.", this);
+                enabled = false;
+            }
         }
 
-        public void Launch(Boss owner, Vector2 direction)
+        /// <summary>Owner is the firing entity root, so its child colliders are ignored.</summary>
+        public void Launch(Transform owner, Vector2 direction)
         {
             if (_body == null)
                 Awake();
-            _owner = owner != null ? owner.transform : null;
+            if (!isActiveAndEnabled)
+                return;
+            _owner = owner;
             Direction = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector2.right;
             _body.rotation = Mathf.Atan2(Direction.y, Direction.x) * Mathf.Rad2Deg;
             _remaining = _lifetime;
@@ -86,7 +103,7 @@ namespace KYM.Enemies.Bosses
             if (collider == null || !collider.gameObject.activeInHierarchy ||
                 collider.transform.IsChildOf(transform) ||
                 (_owner != null && collider.transform.IsChildOf(_owner)) ||
-                collider.GetComponentInParent<BossSpikeProjectile>() != null)
+                collider.GetComponentInParent<Projectile>() != null)
                 return false;
             int layer = 1 << collider.gameObject.layer;
             return (_wallLayers.value & layer) != 0 ||
