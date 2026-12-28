@@ -102,6 +102,17 @@ public class VoiceWeapon : MonoBehaviour {
         if(!mic)return;
         int pos=Microphone.GetPosition(device);
         if(pos<0)return;
+        // Discard input during pause so menu sounds cannot queue attacks.
+        if(Time.timeScale==0){
+            last=pos;
+            if(total>0){
+                End();
+                total=0;pending=-m.pre-1;quiet=m.restHops;
+                phase=level1=level2=hopEnergy=0;previous=0;
+                Array.Clear(ring,0,ring.Length);
+            }
+            return;
+        }
         while(mic && (pos-last+mic.samples)%mic.samples>=Block){
             if(!mic.GetData(block,last))return;
             last=(last+Block)%mic.samples;

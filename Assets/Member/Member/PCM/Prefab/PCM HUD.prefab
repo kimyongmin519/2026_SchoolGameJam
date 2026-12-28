@@ -307,6 +307,7 @@ MonoBehaviour:
   level: {fileID: 8954754435172061596}
   radar: {fileID: 6504760433464954093}
   pauseIcon: {fileID: 5036055179349702485}
+  menuView: {fileID: 0}
 --- !u!1 &1019364736765354875
 GameObject:
   m_ObjectHideFlags: 0

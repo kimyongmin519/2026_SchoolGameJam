@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using PCM.UI.Components;
 using PCM.UI.Containers;
 using UnityEngine.InputSystem;
+using DG.Tweening;
 
 namespace PCM.UI
 {
@@ -14,11 +15,22 @@ namespace PCM.UI
         public HudInk radar, pauseIcon;
         public ProgressBarUI health, stamina, experience;
         public Text timer, level;
+        public PauseMenu menuView;
+        public LevelDraft draft;
+        public UnityEngine.Events.UnityEvent<int> cardSelected = new UnityEngine.Events.UnityEvent<int>();
         double elapsed;
         float previousScale;
         int shown=-1;
+        Tween levelTween;
+        Vector3 levelScale;
         void Awake()
         {
+            if (!menuView) menuView = FindAnyObjectByType<PauseMenu>(FindObjectsInactive.Include);
+            if (menuView) menuView.Bind(this);
+            if (!draft) draft = FindAnyObjectByType<LevelDraft>(FindObjectsInactive.Include);
+            if (draft && menuView) draft.Bind(this,menuView);
+            health.EnableDamageTrail();
+            levelScale = level.transform.localScale;
             elapsed=0;
             radar.contacts=System.Array.Empty<Vector2>();
             radar.SetVerticesDirty();
@@ -30,12 +42,22 @@ namespace PCM.UI
         }
         void OnDisable()
         {
+            levelTween?.Kill();
+            if (draft) draft.Cancel();
             voice.Unbind();
             if(pauseIcon.paused)TogglePause();
         }
+        public void SetObtained(int index, bool obtained = true)
+        {
+            if (menuView) menuView.SetObtained(index, obtained);
+        }
         void Update()
         {
-            if(Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)TogglePause();
+            var keyboard = Keyboard.current;
+            if(Debug.isDebugBuild && keyboard!=null && keyboard.f8Key.wasPressedThisFrame &&
+                int.TryParse(level.text.Replace("LV.", ""),out int current))
+                SetExperience(current+1,experience.progress);
+            if(keyboard != null && (keyboard.escapeKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame))TogglePause();
             if (!pauseIcon.paused) elapsed += Time.deltaTime;
             RefreshClock();
         }
@@ -47,7 +69,20 @@ namespace PCM.UI
         }
         public void SetExperience(int value,float fraction)
         {
-            level.text="LV."+value;
+            string label = "LV." + value;
+            if (Application.isPlaying && isActiveAndEnabled && level.text != label)
+            {
+                levelTween?.Kill();
+                level.transform.localScale = levelScale;
+                levelTween = DOTween.Sequence()
+                    .Append(level.transform.DOScale(levelScale * 1.10f, .085f).SetEase(Ease.OutSine))
+                    .Append(level.transform.DOScale(levelScale, .15f).SetEase(Ease.InOutSine))
+                    .OnKill(() => { level.transform.localScale = levelScale; levelTween = null; });
+                bool gained = int.TryParse(level.text.Replace("LV.", ""), out int oldLevel) && value > oldLevel;
+                experience.SetProgress(gained ? 0 : 1, true);
+                if(gained && draft)draft.QueueLevels(oldLevel,value);
+            }
+            level.text=label;
             experience.SetProgress(fraction);
         }
 #if UNITY_EDITOR
@@ -120,6 +155,8 @@ namespace PCM.UI
             if(!pauseIcon.paused)previousScale=Time.timeScale;
             pauseIcon.paused=!pauseIcon.paused;
             Time.timeScale=pauseIcon.paused?0:previousScale;
+            if (menuView) menuView.SetOpen(pauseIcon.paused);
+            if (!pauseIcon.paused && draft)draft.TryOpen();
             pauseIcon.SetVerticesDirty();
         }
     }
