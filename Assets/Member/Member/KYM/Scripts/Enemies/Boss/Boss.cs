@@ -1,0 +1,116 @@
+using System;
+using GDH;
+using GGMLib.EventSystem;
+using Member.Member.KYM.Scripts.Agents;
+using UnityEngine;
+
+namespace KYM.Enemies.Bosses
+{
+    [DisallowMultipleComponent]
+    [RequireComponent(typeof(Rigidbody2D))]
+    public class Boss : Agent
+    {
+        [SerializeField] private Transform _target;
+        [SerializeField] private bool _findPlayerAutomatically = true;
+        [SerializeField, Min(0.1f)] private float _targetSearchInterval = 0.5f;
+        [SerializeField] private GameEventChannelSO _eventChannel;
+
+        private BossStateMachine _stateMachine;
+        private IDamagable _targetHealth;
+        private float _nextTargetSearchTime;
+
+        public event Action<BossStateType> StateChanged;
+        public Rigidbody2D Body { get; private set; }
+        public HealthModule Health => _healthModule;
+        public BossMovementModule Movement { get; private set; }
+        public BossSkillModule Skills { get; private set; }
+        public Transform Target => _target;
+        public BossStateType CurrentState => _stateMachine?.CurrentState ?? BossStateType.Idle;
+        public bool HasTarget => _target != null && _target.gameObject.activeInHierarchy &&
+            (!(_targetHealth is UnityEngine.Object healthObject) || healthObject != null) &&
+            (_targetHealth == null || !_targetHealth.IsDead);
+        public float TargetDistance => HasTarget
+            ? Vector2.Distance(Body.position, _target.position) : float.PositiveInfinity;
+
+        protected override void Awake()
+        {
+            base.Awake();
+            Body = GetComponent<Rigidbody2D>();
+            Body.gravityScale = 0f;
+            Body.freezeRotation = true;
+            Movement = GetModule<BossMovementModule>();
+            Skills = GetModule<BossSkillModule>();
+            _stateMachine = new BossStateMachine(this);
+            SetTarget(_target);
+
+            if (Health == null || Movement == null || Skills == null)
+            {
+                Debug.LogError($"{name}: Boss requires HealthModule, one BossMovementModule and BossSkillModule in its children.", this);
+                enabled = false;
+            }
+        }
+
+        private void OnEnable()
+        {
+            if (_stateMachine == null || Health == null || Movement == null || Skills == null)
+                return;
+            Health.OnDeath += OnDeath;
+            _nextTargetSearchTime = 0f;
+            _stateMachine.Start(Health.IsDead ? BossStateType.Death : BossStateType.Idle);
+        }
+
+        private void OnDisable()
+        {
+            if (Health != null)
+                Health.OnDeath -= OnDeath;
+            _stateMachine?.Stop();
+            Skills?.CancelCurrent();
+            Movement?.Stop();
+        }
+
+        private void FixedUpdate()
+        {
+            if (Health.IsDead)
+            {
+                OnDeath();
+                return;
+            }
+            if (!HasTarget && _findPlayerAutomatically && Time.time >= _nextTargetSearchTime)
+            {
+                _nextTargetSearchTime = Time.time + _targetSearchInterval;
+                GameObject player = GameObject.FindGameObjectWithTag("Player");
+                SetTarget(player != null ? player.transform : null);
+            }
+            Skills.TickCooldowns(Time.fixedDeltaTime);
+            _stateMachine.Tick(Time.fixedDeltaTime);
+        }
+
+        public void SetTarget(Transform target)
+        {
+            _target = target;
+            _targetHealth = target != null ? target.GetComponentInChildren<IDamagable>() : null;
+        }
+
+        /// <summary>Call after resetting Health when reusing a defeated boss.</summary>
+        public void RestartBattle()
+        {
+            if (!isActiveAndEnabled || Health == null || Health.IsDead)
+                return;
+            Skills.CancelCurrent();
+            Skills.ResetCooldowns();
+            _stateMachine.Start(BossStateType.Idle);
+        }
+
+        private void OnDeath()
+        {
+            _stateMachine.Change(BossStateType.Death);
+        }
+
+        internal void NotifyStateChanged(BossStateType state)
+        {
+            StateChanged?.Invoke(state);
+            if (_eventChannel != null && isActiveAndEnabled && CurrentState == state)
+                _eventChannel.RaiseEvent(new BossStateChangedEvent(this, state));
+        }
+    }
+}

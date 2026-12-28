@@ -1,0 +1,103 @@
+using UnityEngine;
+
+namespace KYM.Enemies.Bosses
+{
+    /// <summary>Skills are components, not IModules: multiple skills of the same type are allowed.</summary>
+    public abstract class BossSkill : MonoBehaviour
+    {
+        [SerializeField, Min(0f)] private float _minimumRange;
+        [SerializeField, Min(0f)] private float _maximumRange = 2f;
+        [SerializeField, Min(0f)] private float _windup = 0.4f;
+        [SerializeField, Min(0f)] private float _duration = 0.2f;
+        [SerializeField, Min(0f)] private float _cooldown = 3f;
+        [SerializeField, Min(0f)] private float _recovery = 0.5f;
+
+        private float _elapsed;
+        private bool _executed;
+
+        protected Boss Owner { get; private set; }
+        public bool IsRunning { get; private set; }
+        public float CooldownRemaining { get; private set; }
+        public float Recovery => _recovery;
+
+        public bool CanUse(Boss boss)
+        {
+            return isActiveAndEnabled && !IsRunning && CooldownRemaining <= 0f &&
+                boss != null && boss.isActiveAndEnabled && boss.Health != null && !boss.Health.IsDead && boss.HasTarget &&
+                boss.TargetDistance >= _minimumRange && boss.TargetDistance <= _maximumRange &&
+                CanExecute(boss);
+        }
+
+        protected virtual bool CanExecute(Boss boss) => true;
+
+        internal bool Begin(Boss boss)
+        {
+            if (!CanUse(boss))
+                return false;
+            Owner = boss;
+            _elapsed = 0f;
+            _executed = false;
+            CooldownRemaining = _cooldown;
+            IsRunning = true;
+            OnStarted();
+            return true;
+        }
+
+        internal void Tick(float deltaTime)
+        {
+            if (!IsRunning)
+                return;
+            if (!isActiveAndEnabled || Owner == null || !Owner.isActiveAndEnabled ||
+                Owner.Health.IsDead || !Owner.HasTarget)
+            {
+                Cancel();
+                return;
+            }
+            float previous = _elapsed;
+            _elapsed += Mathf.Max(0f, deltaTime);
+            if (!_executed && _elapsed >= _windup)
+            {
+                _executed = true;
+                OnExecute();
+            }
+            if (!IsRunning)
+                return;
+            if (_executed)
+            {
+                float activeDelta = Mathf.Max(0f,
+                    Mathf.Min(_elapsed, _windup + _duration) - Mathf.Max(previous, _windup));
+                OnActiveTick(activeDelta);
+            }
+            if (IsRunning && _elapsed >= _windup + _duration)
+                Finish(false);
+        }
+
+        internal void TickCooldown(float deltaTime)
+        {
+            CooldownRemaining = Mathf.Max(0f, CooldownRemaining - deltaTime);
+        }
+
+        internal void ResetCooldown() => CooldownRemaining = 0f;
+        public void Cancel()
+        {
+            if (IsRunning)
+                Finish(true);
+        }
+
+        private void Finish(bool cancelled)
+        {
+            IsRunning = false;
+            OnStopped(cancelled);
+        }
+
+        protected virtual void OnStarted() { }
+        protected abstract void OnExecute();
+        protected virtual void OnActiveTick(float deltaTime) { }
+        protected virtual void OnStopped(bool cancelled) { }
+
+        protected virtual void OnDisable()
+        {
+            Cancel();
+        }
+    }
+}

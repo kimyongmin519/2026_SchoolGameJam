@@ -11,6 +11,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 263aa13fae6d4329b015e11b0192130e, type: 3}
   m_Name: GunFire
-  m_EditorClassIdentifier:
-  <ParamName>k__BackingField: Base Layer.GunFire
-  <ParamHash>k__BackingField: 0
+  m_EditorClassIdentifier: 
+  <ParamName>k__BackingField: GunFire
+  <ParamHash>k__BackingField: -1199196102

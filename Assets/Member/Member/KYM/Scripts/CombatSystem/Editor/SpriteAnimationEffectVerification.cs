@@ -1,5 +1,5 @@
 using System;
-using Member.Member.KYM.Scripts.CoreSystem.Animator;
+using Member.Member.KYM.Scripts.Agents;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEditor.SceneManagement;

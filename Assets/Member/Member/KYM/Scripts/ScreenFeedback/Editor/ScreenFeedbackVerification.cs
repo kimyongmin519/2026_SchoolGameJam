@@ -1,8 +1,10 @@
 using System;
 using System.IO;
 using System.Reflection;
+using GDH;
 using GGMLib.CoreLibrary;
 using GGMLib.EventSystem;
+using KYM.CombatSystem;
 using Unity.Cinemachine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -12,9 +14,32 @@ using Object = UnityEngine.Object;
 
 namespace KYM.ScreenFeedbackSystem.Editor
 {
+    [InitializeOnLoad]
     public static class ScreenFeedbackVerification
     {
+        private const string RequestPath = "Temp/ScreenFeedbackVerification/request";
         private static int _checks;
+
+        static ScreenFeedbackVerification()
+        {
+            EditorApplication.delayCall += RunIfRequested;
+            EditorApplication.playModeStateChanged += HandlePlayModeStateChanged;
+        }
+
+        private static void HandlePlayModeStateChanged(PlayModeStateChange state)
+        {
+            if (state == PlayModeStateChange.EnteredEditMode)
+                EditorApplication.delayCall += RunIfRequested;
+        }
+
+        private static void RunIfRequested()
+        {
+            if (!File.Exists(RequestPath) || EditorApplication.isPlaying || EditorApplication.isCompiling)
+                return;
+
+            File.Delete(RequestPath);
+            Run();
+        }
 
         [MenuItem("Tools/KYM/Verify Screen Feedback")]
         public static void Run()
@@ -128,6 +153,8 @@ namespace KYM.ScreenFeedbackSystem.Editor
                 player.PlayAllFeedbacks();
                 Require(manager.ActiveShakeCount == 0, "Disabled effect components must not play.");
 
+                VerifyManagedHitFeedback(scene, manager, channel);
+                VerifyTestSceneConnection();
                 WriteResult($"PASS: {_checks} screen feedback checks.");
             }
             catch (Exception exception)
@@ -139,6 +166,120 @@ namespace KYM.ScreenFeedbackSystem.Editor
             {
                 EditorSceneManager.ClosePreviewScene(scene);
                 Object.DestroyImmediate(channel);
+            }
+        }
+
+        private static void VerifyManagedHitFeedback(Scene scene, CameraShakeManager cameraManager, GameEventChannelSO channel)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/Member/Member/KYM/03.GameAssets/ScreenFeedback/ScreenFeedbackManager.prefab");
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
+            var manager = instance.GetComponent<ScreenFeedbackManager>();
+            var feedback = instance.GetComponent<ScreenFeedback>();
+            var effect = instance.GetComponent<CameraShakeFeedbackEffect>();
+            Require(new SerializedObject(manager).FindProperty("_hitFeedback").objectReferenceValue == feedback,
+                "Screen manager must own the hit feedback.");
+            Set(manager, "_screenFeedbackChannel", channel);
+            Set(effect, "_screenFeedbackChannel", channel);
+            Invoke(manager, "OnEnable");
+            try
+            {
+                channel.RaiseEvent(new HitScreenFeedbackRequestedEvent());
+                Require(cameraManager.ActiveShakeCount == 1, "A hit request must play the manager's feedback.");
+                manager.StopHitFeedback();
+                Require(cameraManager.ActiveShakeCount == 0, "The screen manager must stop its own feedback.");
+                manager.PlayHitFeedback();
+                Require(cameraManager.ActiveShakeCount == 1, "Hit feedback must also be directly callable.");
+                Invoke(manager, "OnDisable");
+                channel.RaiseEvent(new HitScreenFeedbackRequestedEvent());
+                Require(cameraManager.ActiveShakeCount == 0, "Disabled manager must unsubscribe and stop its feedback.");
+                Invoke(manager, "OnEnable");
+                VerifyAttackRequests(cameraManager, channel);
+            }
+            finally
+            {
+                Invoke(manager, "OnDisable");
+                Object.DestroyImmediate(instance);
+            }
+        }
+
+        private static void VerifyAttackRequests(CameraShakeManager cameraManager, GameEventChannelSO channel)
+        {
+            Scene previous = SceneManager.GetActiveScene();
+            Scene fixture = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+            try
+            {
+                SceneManager.SetActiveScene(fixture);
+                var attacker = new GameObject("Text feedback attacker", typeof(TextWeaponDamageModule));
+                attacker.transform.position = new Vector3(30000f, 30000f, 0f);
+                var caster = attacker.GetComponent<TextWeaponDamageModule>();
+                caster.Initialize(null);
+                Set(caster, "_screenFeedbackChannel", channel);
+                var visual = new GameObject("Text bounds", typeof(MeshRenderer));
+                visual.transform.SetParent(attacker.transform, false);
+                visual.transform.localPosition = Vector3.up;
+                var renderer = visual.GetComponent<MeshRenderer>();
+                renderer.localBounds = new Bounds(Vector3.zero, Vector3.one);
+                var target = new GameObject("Damage receiver", typeof(BoxCollider2D), typeof(HealthModule));
+                target.transform.position = attacker.transform.position + Vector3.up;
+                var health = target.GetComponent<HealthModule>();
+                health.ResetHealth(10f);
+                Physics2D.SyncTransforms();
+                caster.BeginAttack();
+                Require(caster.Cast(renderer) == 1 && health.CurrentHealth == 5f && cameraManager.ActiveShakeCount == 1,
+                    "A text hit must request screen feedback.");
+                cameraManager.StopAllShakes();
+                Require(caster.Cast(renderer) == 0 && cameraManager.ActiveShakeCount == 0,
+                    "A target can only take one hit per swing.");
+                caster.BeginAttack();
+                Require(caster.Cast(renderer) == 1 && health.IsDead && cameraManager.ActiveShakeCount == 1,
+                    "A lethal text hit must request screen feedback.");
+                cameraManager.StopAllShakes();
+                caster.BeginAttack();
+                Require(caster.Cast(renderer) == 0 && cameraManager.ActiveShakeCount == 0,
+                    "Dead targets must not request feedback.");
+                target.SetActive(false);
+                caster.BeginAttack();
+                Require(caster.Cast(renderer) == 0 && cameraManager.ActiveShakeCount == 0,
+                    "An empty swing must not request feedback.");
+            }
+            finally
+            {
+                EditorSceneManager.CloseScene(fixture, true);
+                if (previous.IsValid() && previous.isLoaded)
+                    SceneManager.SetActiveScene(previous);
+            }
+        }
+
+        private static void VerifyTestSceneConnection()
+        {
+            Scene scene = EditorSceneManager.OpenPreviewScene("Assets/Member/Member/KYM/00.Scenes/TestScene.unity");
+            try
+            {
+                CameraShakeManager manager = null;
+                foreach (GameObject root in scene.GetRootGameObjects())
+                {
+                    if (root.name == "FollowCam")
+                        manager = root.GetComponent<CameraShakeManager>();
+                }
+                Require(manager != null && manager.GetComponent<CinemachineCamera>() != null,
+                    "TestScene FollowCam must have a CameraShakeManager.");
+                Require(new SerializedObject(manager).FindProperty("_screenFeedbackChannel").objectReferenceValue ==
+                    AssetDatabase.LoadAssetAtPath<GameEventChannelSO>(ScreenFeedbackSetup.ChannelPath),
+                    "TestScene camera must use the default channel.");
+                ScreenFeedbackManager screenManager = null;
+                foreach (GameObject root in scene.GetRootGameObjects())
+                {
+                    if (root.TryGetComponent(out ScreenFeedbackManager found))
+                        screenManager = found;
+                }
+                Require(screenManager != null && new SerializedObject(screenManager)
+                    .FindProperty("_hitFeedback").objectReferenceValue != null,
+                    "TestScene must contain the central screen manager and its hit feedback.");
+            }
+            finally
+            {
+                EditorSceneManager.ClosePreviewScene(scene);
             }
         }
 
