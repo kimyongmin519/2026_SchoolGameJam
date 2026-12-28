@@ -244,8 +244,7 @@ GameObject:
   - component: {fileID: 8641809151176700270}
   - component: {fileID: 8171613817651358272}
   - component: {fileID: 4846337732387716986}
-  - component: {fileID: 5916700444471569885}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: SwarmEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -361,16 +360,3 @@ MonoBehaviour:
   enemyChannel: {fileID: 0}
   hitFeedback: {fileID: 6330430311385564621}
   deathFeedback: {fileID: 6330430311385564621}
---- !u!114 &5916700444471569885
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6181674959774497025}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: adebe60aea7b6fe448573e7370dddb4a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GDH.HealthTester
-  health: {fileID: 8552977870834435066}
