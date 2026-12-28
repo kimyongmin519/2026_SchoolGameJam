@@ -6,6 +6,7 @@ namespace GDH
         Move,
         Attack,
         Hit,
+        Charge,
         Death
     }
 }

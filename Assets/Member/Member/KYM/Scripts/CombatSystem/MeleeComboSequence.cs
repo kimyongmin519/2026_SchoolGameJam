@@ -7,7 +7,6 @@ namespace KYM.CombatSystem
     {
         private int _count;
         private int _nextStep;
-        private bool _queued;
         private double _deadline = double.NegativeInfinity;
 
         public int CurrentStep { get; private set; } = -1;
@@ -22,29 +21,15 @@ namespace KYM.CombatSystem
             Reset();
         }
 
-        // A negative step means the request was buffered behind the active attack.
+        // Every attack needs a fresh input while idle; active attacks never buffer another input.
         public bool TryRequest(double now, out int step)
         {
             step = -1;
-            if (_count == 0)
+            if (_count == 0 || IsAttacking)
                 return false;
-            if (IsAttacking)
-            {
-                _queued = true;
-                return true;
-            }
 
-            if (!_queued && now > _deadline)
+            if (now > _deadline)
                 _nextStep = 0;
-            step = BeginAttack();
-            return true;
-        }
-
-        public bool TryConsumeBuffered(out int step)
-        {
-            step = -1;
-            if (IsAttacking || !_queued || _count == 0)
-                return false;
             step = BeginAttack();
             return true;
         }
@@ -68,13 +53,11 @@ namespace KYM.CombatSystem
         {
             CurrentStep = -1;
             _nextStep = 0;
-            _queued = false;
             _deadline = double.NegativeInfinity;
         }
 
         private int BeginAttack()
         {
-            _queued = false;
             CurrentStep = _nextStep;
             return CurrentStep;
         }

@@ -4,7 +4,7 @@
 
 실제 피해는 무기에 붙은 OverlapDamageCaster가 담당합니다. 각 WeaponDataSO의 Damage / Damage Overlap에서 피해량, 넉백, 범위 모양·크기·위치, 레이어를 지정합니다. 타격 한 번에 범위를 검사해 팀 HealthModule의 체력을 감소시키며, 같은 대상의 여러 콜라이더는 중복 처리하지 않습니다. Scene에서 무기를 선택하면 범위를 볼 수 있습니다. 상세 설정과 검증 메뉴는 OverlapDamageCaster.md를 참고하세요.
 
-빠른 확인: `03.GameAssets/Prefabs/WeaponExample.prefab`을 씬에 넣고 Play를 누른 뒤 Inspector에서 `Change Weapon (Play Mode)` 버튼을 누릅니다. Preview Target 기본값은 `03.GameAssets/Weapons/Hammer.asset`이고 초기 무기는 Sword입니다. 두 데이터는 프로젝트에 있던 JSE 무기 스프라이트를 참조합니다.
+빠른 확인: `03.GameAssets/Prefabs/WeaponExample.prefab`을 씬에 넣고 Edit Mode에서 `Initial Weapon`을 변경하면 외형을 바로 확인할 수 있습니다. Play에서는 `Change Target (Play Mode)`에 데이터를 넣고 `Change Weapon (Play Mode)` 버튼을 누르면 변환 연출을 확인할 수 있습니다. 변경 대상 기본값은 Hammer이며 초기 무기는 Sword입니다.
 
 1. `Create > KYM > Combat > Weapon Data`로 무기별 데이터를 만들고 Sprite, Color, Combo Attacks, Equipped Local Euler Angles를 지정합니다.
 2. Hierarchy에서 `GameObject > KYM > Weapon`을 선택합니다. 플레이어의 손 Transform 아래에 배치하면 이동과 회전을 그대로 따라갑니다.
@@ -25,7 +25,24 @@ channel.RaiseEvent(new WeaponChangeRequestedEvent(weapon, nextWeaponData));
 
 ## 연출 조정
 
+### Edit Mode 미리보기
+
+씬 또는 Prefab Mode에서 Weapon/MeleeWeapon의 `Initial Weapon`을 변경하면 SpriteRenderer의 스프라이트·색상과 무기의 로컬 장착 회전이 바로 반영됩니다. 참조 중인 WeaponDataSO의 Sprite, Color, Equipped Local Euler Angles를 수정해도 해당 SO를 쓰는 열린 씬의 무기가 함께 갱신됩니다. 선택한 무기의 데미지 범위 Gizmo도 Initial Weapon을 기준으로 표시합니다.
+
+Undo/Redo, 프리팹 열기, Play 종료 후에도 SO 값으로 다시 동기화합니다. Inspector에서 SO를 바꾸면 즉시 적용하고, 0.2초마다 다시 확인해 에디터 변경 이벤트가 누락되어도 갱신합니다. 파생된 외형 값은 씬/프리팹 인스턴스에 기록되며 원본 Prefab asset을 직접 수정하지는 않습니다. Initial Weapon을 비우면 스프라이트를 지우고 색상·회전을 기본값으로 되돌립니다. Animation 창의 미리보기가 제어 중인 개별 프로퍼티만 보호하며, 다른 오브젝트의 모션 미리보기는 이 무기의 갱신을 막지 않습니다. 이 기능은 정적인 외형 미리보기이며 Idle 애니메이션은 Play에서 재생합니다. Play 전용 Change Target은 Edit Mode에서는 표시하지 않습니다.
+
+### 무기별 Idle
+
+각 WeaponDataSO의 `Idle Animation`에 AnimParamSO를 지정합니다. 해당 AnimParamSO의 `Param Name`에는 Animator **0번 레이어의 상태 이름 또는 전체 경로**를 넣습니다(예: `Base Layer.SwordIdle`). 클립 파일명이나 트리거 이름이 아니라 상태 이름입니다. 상태에 원하는 기존 Idle 클립을 연결하고 반복할 모션은 Loop Time을 켜세요. 이 기능은 클립을 자동 생성하지 않습니다.
+
+초기 장착과 무기 교체 시 Idle이 바뀌며, 공격 종료·취소 후에도 현재 무기의 Idle로 복귀합니다. 변환 도중 공격 중이면 Idle 변경이 공격을 끊지 않습니다. Idle은 공격 재생 잠금을 사용하지 않으므로 계속 반복되어도 새 공격을 바로 시작할 수 있습니다. 같은 Idle을 매 프레임 처음부터 다시 재생하지 않습니다.
+
+`Idle Animation`이 비어 있으면 PlayerRenderer의 `Idle State Name`을 사용합니다. 지정한 상태가 없으면 경고 후 기본 Idle을 사용합니다. 유효한 무기별 Idle이 있으면 무기의 고정 장착 회전을 매 프레임 덮어쓰지 않아 Idle 클립에서 무기 회전까지 움직일 수 있습니다. 이 경우 Idle 클립에서 원하는 대기 회전도 지정하세요.
+
+### 변환 설정
+
 - Change Duration: 전체 전환 시간, 기본 0.55초. Time.timeScale을 따릅니다.
+- Attack Ready Progress: 기본 0.7. 전환 후반부터 새 무기로 공격하며 남은 조립 연출을 이어갑니다. 0은 전환 시작, 1은 완료 후 공격입니다. CurrentWeapon은 조립 완료 시 바뀌며, 공격에는 AttackWeapon의 애니메이션·데미지·범위를 사용합니다.
 - Columns / Rows: 조각 격자 수, 기본 8 × 8. 불투명 영역이 없는 셀은 눈에 보이지 않습니다.
 - Scatter Distance: 조각이 모이는 구름의 추가 반경, 로컬 단위입니다.
 - Rotation: 조각별 최대 회전각입니다.

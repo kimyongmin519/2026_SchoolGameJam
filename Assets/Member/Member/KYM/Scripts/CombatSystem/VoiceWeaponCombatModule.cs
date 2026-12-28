@@ -21,14 +21,12 @@ namespace KYM.CombatSystem
         [SerializeField] private VoiceWeapon _voiceSource;
         [SerializeField] private Weapon _weapon;
         [SerializeField] private PlayerRenderer _renderer;
-        [Tooltip("Exact model labels, for example: 칼, 망치, 창. Each recognition requests one primary attack.")]
+        [Tooltip("Exact model labels, for example: 칼, 망치, 창, 퍽, 주먹. Aliases can share one weapon. Each recognition requests one melee attack.")]
         [SerializeField] private Binding[] _bindings = Array.Empty<Binding>();
 
         private VoiceWeapon _subscribedVoice;
-        private Weapon _subscribedWeapon;
         private WeaponDataSO _requestedWeapon;
         private int _pendingAttackCount;
-        private bool _equipped;
         private bool _initialized;
 
         public int PendingAttackCount => _pendingAttackCount;
@@ -79,19 +77,14 @@ namespace KYM.CombatSystem
             if (_voiceSource == null || _weapon == null)
                 return;
             _subscribedVoice = _voiceSource;
-            _subscribedWeapon = _weapon;
             _subscribedVoice.onStartSound.AddListener(HandleVoiceDetected);
-            _subscribedWeapon.Changed += HandleWeaponChanged;
         }
 
         private void Unsubscribe()
         {
             if (_subscribedVoice != null)
                 _subscribedVoice.onStartSound.RemoveListener(HandleVoiceDetected);
-            if (_subscribedWeapon != null)
-                _subscribedWeapon.Changed -= HandleWeaponChanged;
             _subscribedVoice = null;
-            _subscribedWeapon = null;
         }
 
         private void HandleVoiceDetected(string label)
@@ -109,13 +102,15 @@ namespace KYM.CombatSystem
                 return;
             }
 
-            if (_requestedWeapon != data)
-                _pendingAttackCount = 0;
+            // Recognitions during the same attack are not future combo inputs.
+            if (_weapon.AttackWeapon == data && IsAttackPlaying())
+                return;
+            if (_requestedWeapon == data && _pendingAttackCount > 0)
+                return;
             _requestedWeapon = data;
-            if (_pendingAttackCount < int.MaxValue)
-                _pendingAttackCount++;
-            _equipped = !_weapon.IsChanging && _weapon.CurrentWeapon == data;
+            _pendingAttackCount = 1;
             _weapon.ChangeWeapon(data);
+            TryExecutePendingAttack();
         }
 
         private WeaponDataSO FindWeapon(string label)
@@ -128,14 +123,18 @@ namespace KYM.CombatSystem
             return null;
         }
 
-        private void HandleWeaponChanged(WeaponDataSO previous, WeaponDataSO current)
+        private bool IsAttackPlaying()
         {
-            _equipped = current == _requestedWeapon;
-            // Weapon.Update may immediately start a later queued transition after this event.
-            // Attack only from Update, once the final equipped weapon is stable.
+            return (_renderer != null && _renderer.IsPlayingAnimation) ||
+                (_weapon is MeleeWeapon melee && melee.IsAttacking);
         }
 
         private void Update()
+        {
+            TryExecutePendingAttack();
+        }
+
+        private void TryExecutePendingAttack()
         {
             if (_pendingAttackCount <= 0 || Time.timeScale <= 0f)
                 return;
@@ -144,17 +143,20 @@ namespace KYM.CombatSystem
                 ClearRequests();
                 return;
             }
-            if (_weapon.IsChanging)
-                return;
-            if (!_equipped || _weapon.CurrentWeapon != _requestedWeapon)
+            if (_weapon.AttackWeapon != _requestedWeapon)
             {
+                if (_weapon.IsChanging)
+                    return;
                 // A manual or external equip request superseded the pending voice command.
                 ClearRequests();
                 return;
             }
-            if (_renderer != null && _renderer.IsPlayingAnimation ||
-                _weapon is MeleeWeapon melee && melee.IsAttacking)
+            if (IsAttackPlaying())
+            {
+                // A mouse attack or another module consumed the available attack opportunity.
+                ClearRequests();
                 return;
+            }
             if (!_weapon.SupportsPrimaryAttack || _requestedWeapon.SkillType == WeaponSkillType.PunchBarrage)
             {
                 Debug.LogWarning("Voice attack bindings require a weapon with a primary melee attack.", this);
@@ -176,7 +178,6 @@ namespace KYM.CombatSystem
         {
             _pendingAttackCount = 0;
             _requestedWeapon = null;
-            _equipped = false;
         }
     }
 }

@@ -15,6 +15,8 @@ namespace KYM.CombatSystem
         [SerializeField] private WeaponDataSO[] _preloadWeapons = Array.Empty<WeaponDataSO>();
         [SerializeField] private GameEventChannelSO _eventChannel;
         [SerializeField, Min(0.01f)] private float _changeDuration = 0.55f;
+        [Tooltip("Allow primary attacks once this fraction of the weapon transformation is complete.")]
+        [SerializeField, Range(0f, 1f)] private float _attackReadyProgress = 0.7f;
 
         private WeaponFragmentModule _visual;
         private PunchBarrageModule _punchBarrage;
@@ -27,6 +29,10 @@ namespace KYM.CombatSystem
         public WeaponDataSO CurrentWeapon { get; private set; }
         public WeaponDataSO InitialWeapon => _initialWeapon;
         public bool IsChanging => _target != null;
+        public float ChangeProgress => IsChanging ? Mathf.Clamp01(_elapsed / Mathf.Max(0.01f, _changeDuration)) : 1f;
+        // The displayed weapon remains in transition; attacks already use the incoming weapon's data.
+        public WeaponDataSO AttackWeapon => !IsChanging ? CurrentWeapon :
+            _pending == null && ChangeProgress >= _attackReadyProgress ? _target : null;
         public virtual bool SupportsPrimaryAttack => false;
         public event Action<WeaponDataSO, WeaponDataSO> Changed;
 
@@ -38,6 +44,7 @@ namespace KYM.CombatSystem
             _wielderRenderer = GetComponentInParent<PlayerRenderer>();
             DamageCaster = GetModule<OverlapDamageCaster>();
             CurrentWeapon = _initialWeapon;
+            _wielderRenderer?.SetIdleAnimation(CurrentWeapon != null ? CurrentWeapon.IdleAnimation : null);
             if (CurrentWeapon != null)
             {
                 _visual.Show(CurrentWeapon);
@@ -56,6 +63,7 @@ namespace KYM.CombatSystem
 
         protected virtual void OnEnable()
         {
+            _wielderRenderer?.SetIdleAnimation(CurrentWeapon != null ? CurrentWeapon.IdleAnimation : null);
             if (_eventChannel != null)
                 _eventChannel.AddListener<WeaponChangeRequestedEvent>(HandleRequest);
         }
@@ -70,6 +78,7 @@ namespace KYM.CombatSystem
             _pending = null;
             if (IsChanging)
                 CompleteChange();
+            _wielderRenderer?.SetIdleAnimation(null);
         }
 
         private void HandleRequest(WeaponChangeRequestedEvent evt)
@@ -87,6 +96,8 @@ namespace KYM.CombatSystem
             if (IsChanging)
             {
                 _pending = data == _target ? null : data;
+                if (_pending != null)
+                    OnWeaponChangeStarted();
                 return;
             }
 
@@ -97,6 +108,7 @@ namespace KYM.CombatSystem
             SetSkillHeld(false);
             _target = data;
             _elapsed = 0f;
+            _wielderRenderer?.SetIdleAnimation(data.IdleAnimation);
             if (!_visual.BeginTransition(data))
                 CompleteChange();
         }
@@ -142,7 +154,8 @@ namespace KYM.CombatSystem
         {
             // Animator idle/default values may write this transform every frame.
             // Attack clips keep control while the wielder's animation lock is active.
-            if (!IsChanging && (_wielderRenderer == null || !_wielderRenderer.IsPlayingAnimation))
+            if (!IsChanging && (_wielderRenderer == null ||
+                (!_wielderRenderer.IsPlayingAnimation && !_wielderRenderer.HasWeaponIdleAnimation)))
                 ApplyEquippedRotation();
         }
 
@@ -152,6 +165,12 @@ namespace KYM.CombatSystem
                 transform.localRotation = CurrentWeapon.EquippedLocalRotation;
         }
 
+        protected void ApplyAttackRotation()
+        {
+            if (IsChanging && AttackWeapon != null)
+                transform.localRotation = AttackWeapon.EquippedLocalRotation;
+        }
+
         private void CompleteChange()
         {
             WeaponDataSO previous = CurrentWeapon;
@@ -159,7 +178,9 @@ namespace KYM.CombatSystem
             CurrentWeapon = current;
             _target = null;
             _visual.Show(current);
-            ApplyEquippedRotation();
+            _wielderRenderer?.SetIdleAnimation(current != null ? current.IdleAnimation : null);
+            if (_wielderRenderer == null || !_wielderRenderer.IsPlayingAnimation)
+                ApplyEquippedRotation();
             Changed?.Invoke(previous, current);
             if (_eventChannel != null)
                 _eventChannel.RaiseEvent(new WeaponChangedEvent(this, previous, current));

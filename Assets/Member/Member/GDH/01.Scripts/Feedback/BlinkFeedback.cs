@@ -37,8 +37,8 @@ namespace GDH
             if (remaining <= 0f) return;
 
             remaining = Mathf.Max(0f, remaining - Time.deltaTime);
-            material.SetFloat(BloomValueHash, remaining / duration);
-            material.SetFloat(IntensityHash, Mathf.Max(1f, remaining / duration * 5));
+            material.SetFloat(BloomValueHash, remaining / duration > 0 ? 1 : 0);
+            material.SetFloat(IntensityHash, Mathf.Max(1f, remaining / duration * 3));
         }
         private void OnDisable()
         {
