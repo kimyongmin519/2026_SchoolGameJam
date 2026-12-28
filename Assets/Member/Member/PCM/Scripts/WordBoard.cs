@@ -45,6 +45,7 @@ namespace PCM
         [SerializeField] private UnityEvent<string, float> wordSelected = new();
 
         private string[,] board = new string[0, 0];
+        private string _conditionString;
         private readonly Dictionary<string, Word> playable = new(StringComparer.Ordinal);
         private readonly HashSet<string> previousWords = new(StringComparer.Ordinal);
         [SerializeField, Min(0f)] private float unlistedBasePower = 10f;
@@ -55,6 +56,7 @@ namespace PCM
         public Rule ActiveRule => rule;
         public int RequiredLength => requiredLength;
         public string RequiredText => requiredText;
+        public string ConditionString => _conditionString;
         public Operation ActiveOperation { get; private set; }
         public float Operand => bonusMultiplier;
         public float BonusMultiplier => ActiveOperation == Operation.Multiply ? Operand : 1f;
@@ -226,6 +228,7 @@ namespace PCM
                 Operation.Divide => "÷",
                 _ => "×"
             };
+            _conditionString = condition + ": " + $"{symbol}{Operand}";
             Debug.Log($"[WordBoard] {chosen.name} | {condition} | 위력 {symbol}{Operand}", this);
         }
 

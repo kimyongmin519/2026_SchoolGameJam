@@ -26,6 +26,7 @@ namespace PCM
         private Vector2Int startCell;
         private SquareMaker _squareMaker;
         private Vector2 cellSpacing;
+        private TextMesh conditionText;
 
         private void Awake()
         {
@@ -96,10 +97,22 @@ namespace PCM
                         (column - (board.Columns - 1) * 0.5f) * cellSpacing.x,
                         ((board.Rows - 1) * 0.5f - row) * cellSpacing.y,
                         0f);
-                    item.gameObject.GetComponent<MeshRenderer>().sortingOrder = 100;
                 }
             }
-
+            if(conditionText == null)
+                conditionText = CreateText();
+            conditionText.anchor = TextAnchor.MiddleCenter;
+            conditionText.alignment = TextAlignment.Center;
+            conditionText.characterSize = characterSize;
+            conditionText.fontSize = fontSize;
+            conditionText.color = board.BoardData.LetterColor;
+            conditionText.text = board.ConditionString;
+            conditionText.transform.localPosition = new Vector3(
+                0f,
+                board.Rows * 0.5f + board.BoardData.BorderWidth * 2f,
+                0f
+                );
+            conditionText.gameObject.SetActive(true);
             for (int i = used; i < pool.Count; i++)
                 pool[i].gameObject.SetActive(false);
         }
@@ -169,7 +182,7 @@ namespace PCM
                 resultLabel.color = Color.white;
             }
             resultLabel.transform.localPosition =
-                new Vector3(0f, -(board.Rows + 1) * 0.5f * cellSpacing.y, 0f);
+                new Vector3(0f, -(board.Rows * 0.5f + board.BoardData.BorderWidth * 2f), 0f);
             resultLabel.text = message;
             resultLabel.gameObject.SetActive(true);
         }

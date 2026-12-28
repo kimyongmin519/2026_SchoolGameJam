@@ -15,10 +15,10 @@ MonoBehaviour:
   cellSize: {x: 0.99, y: 0.9}
   lineWidth: 0.02
   borderWidth: 0.06
-  font: {fileID: 0}
+  font: {fileID: 12800000, guid: 387b37599b8dac04c941e3de5c2eb395, type: 3}
   letterScale: 0.5
-  cellColor: {r: 1, g: 1, b: 0.88, a: 1}
-  lineColor: {r: 0, g: 0, b: 0, a: 1}
-  letterColor: {r: 0, g: 0, b: 0, a: 1}
+  cellColor: {r: 0, g: 0, b: 0, a: 1}
+  lineColor: {r: 1, g: 1, b: 1, a: 1}
+  letterColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.61713356, b: 0.015686274, a: 1}
   sortingOrder: -10

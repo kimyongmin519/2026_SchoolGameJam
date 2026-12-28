@@ -408,7 +408,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PCM.WordBoardTextView
   textPrefab: {fileID: 0}
-  font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  font: {fileID: 12800000, guid: 6a5b632f945e60e4ea7ce37c52fb5044, type: 3}
   characterSize: 0.15
   fontSize: 48
 --- !u!114 &1896775794
@@ -424,10 +424,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PCM.WordBoard
   <BoardData>k__BackingField: {fileID: 11400000, guid: 9045828887f15134bb9264d732d23429, type: 2}
-  rows: 5
-  columns: 3
+  rows: 7
+  columns: 7
   words: []
-  rulePool: []
+  rulePool:
+  - {fileID: 11400000, guid: 6e9affe7e89c552429ca563fe0b804d7, type: 2}
+  - {fileID: 11400000, guid: 440caf922e8e806499ba13e52c701f49, type: 2}
+  - {fileID: 11400000, guid: e7a6b6b532d49f0409c4a3173e17cff7, type: 2}
+  - {fileID: 11400000, guid: 36a0f46b9010ef44aa31f7f8da5d16f7, type: 2}
+  - {fileID: 11400000, guid: fc912366d4350174ea63150abc727073, type: 2}
+  - {fileID: 11400000, guid: f5c16888bee944c4bbb039afe92b0909, type: 2}
   rule: 0
   requiredLength: 2
   requiredText: "\u3145"
