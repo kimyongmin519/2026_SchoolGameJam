@@ -32,5 +32,10 @@ namespace GDH
         {
             spriteRenderer.flipX = isFlipped;
         }
+
+        public void SetColor(Color color)
+        {
+            spriteRenderer.color = color;
+        }
     }
 }
