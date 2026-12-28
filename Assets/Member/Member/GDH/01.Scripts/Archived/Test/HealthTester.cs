@@ -36,7 +36,6 @@ namespace GDH
         }
         private void HandleDeath()
         {
-            Destroy(gameObject);
         }
     }
 }

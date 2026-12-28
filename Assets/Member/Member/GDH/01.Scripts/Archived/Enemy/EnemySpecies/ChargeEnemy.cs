@@ -29,6 +29,8 @@ namespace GDH
             if (_currentTime > 0)
                 _currentTime -= Time.deltaTime;
             base.FixedUpdate();
+            // 죽은 적이 돌진 상태로 바뀌면 사망 처리가 끝나지 않는다.
+            if (Health.IsDead) return;
             if (Vector2.Distance(target.position, transform.position) < chargeDistance && _currentTime <= 0)
             {
                 _currentTime = chargeCooldown;
