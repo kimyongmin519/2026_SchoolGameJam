@@ -500,7 +500,7 @@ namespace KYM.CombatSystem.Editor
                 Require(settings.FindProperty("_voiceSource").objectReferenceValue == manager.GetComponent<VoiceWeapon>(),
                     "The bridge must use the existing team voice source.");
                 SerializedProperty bindings = settings.FindProperty("_bindings");
-                Require(bindings.arraySize == 5, "Voice weapon mappings, including fist aliases, are missing.");
+                Require(bindings.arraySize >= 5, "Voice weapon mappings, including fist aliases, are missing.");
                 WeaponDataSO fist = AssetDatabase.LoadAssetAtPath<WeaponDataSO>(Root + "03.GameAssets/Weapons/Fist.asset");
                 foreach (string label in new[] { "퍽", "주먹" })
                 {

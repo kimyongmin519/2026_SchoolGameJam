@@ -180,6 +180,9 @@ AnimatorStateMachine:
   - serializedVersion: 1
     m_State: {fileID: 1693874877298259141}
     m_Position: {x: 565, y: 185, z: 0}
+  - serializedVersion: 1
+    m_State: {fileID: 8041264905305181001}
+    m_Position: {x: 700, y: 180, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions: []
   m_EntryTransitions: []
@@ -190,6 +193,22 @@ AnimatorStateMachine:
   m_ExitPosition: {x: 800, y: 120, z: 0}
   m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
   m_DefaultState: {fileID: -4191220741586390841}
+--- !u!1102 &8041264905305181001
+AnimatorState:
+  serializedVersion: 6
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: GunFire
+  m_Speed: 1
+  m_CycleOffset: 0
+  m_Transitions: []
+  m_StateMachineBehaviours: []
+  m_IKOnFeet: 0
+  m_WriteDefaultValues: 1
+  m_Motion: {fileID: 0}
+  m_Tag:
 --- !u!1102 &4837086238050621592
 AnimatorState:
   serializedVersion: 6

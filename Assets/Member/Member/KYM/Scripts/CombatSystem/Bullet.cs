@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using GDH;
+using GGMLib.ModuleSystems;
 using UnityEngine;
 
 namespace KYM.CombatSystem
@@ -11,6 +13,11 @@ namespace KYM.CombatSystem
         [SerializeField, Min(0f)] private float _speed = 15f;
         [SerializeField, Min(0.01f)] private float _lifetime = 3f;
         [SerializeField] private LayerMask _hitLayers = Physics2D.DefaultRaycastLayers;
+        [SerializeField] private bool _hitTriggers = true;
+        [SerializeField, Min(0f)] private float _damage = 5f;
+        [SerializeField, Min(0f)] private float _knockbackForce = 1.5f;
+        [Tooltip("Optional simple bullet visual. An artist's SpriteRenderer can be used instead.")]
+        [SerializeField] private LineRenderer _visualLine;
 
         private readonly List<RaycastHit2D> _castResults = new List<RaycastHit2D>();
         private Rigidbody2D _body;
@@ -22,12 +29,20 @@ namespace KYM.CombatSystem
 
         public Transform Owner { get; private set; }
         public bool IsFlying => _isFlying;
+        public Vector2 Direction => _direction;
 
         /// <summary>Raised once on impact, before this bullet is destroyed.</summary>
         public event Action<Bullet, Collider2D> Hit;
 
         private void Awake()
         {
+            InitializeBody();
+        }
+
+        private void InitializeBody()
+        {
+            if (_body != null)
+                return;
             _body = GetComponent<Rigidbody2D>();
             _collider = GetComponent<CircleCollider2D>();
             _body.bodyType = RigidbodyType2D.Kinematic;
@@ -35,6 +50,31 @@ namespace KYM.CombatSystem
             _body.linearVelocity = Vector2.zero;
             _body.angularVelocity = 0f;
             _collider.isTrigger = true;
+            if (_visualLine != null)
+            {
+                _visualLine.useWorldSpace = false;
+                _visualLine.positionCount = 2;
+                _visualLine.SetPosition(0, new Vector3(-0.12f, 0f, 0f));
+                _visualLine.SetPosition(1, new Vector3(0.12f, 0f, 0f));
+                _visualLine.startWidth = 0.06f;
+                _visualLine.endWidth = 0.06f;
+                _visualLine.startColor = new Color(1f, 0.9f, 0.3f, 1f);
+                _visualLine.endColor = new Color(1f, 0.9f, 0.3f, 1f);
+                _visualLine.sortingOrder = 5;
+            }
+        }
+
+        public bool Launch(Vector2 direction, Transform owner, WeaponDataSO data)
+        {
+            if (data == null || _isFlying || !isActiveAndEnabled || direction.sqrMagnitude < 0.0001f)
+                return false;
+            _speed = data.BulletSpeed;
+            _lifetime = data.BulletLifetime;
+            _damage = data.AttackDamage;
+            _knockbackForce = data.KnockbackForce;
+            _hitLayers = data.DamageLayers;
+            _hitTriggers = data.HitTriggers;
+            return Launch(direction, owner);
         }
 
         /// <summary>
@@ -46,12 +86,13 @@ namespace KYM.CombatSystem
             if (!isActiveAndEnabled || _isFlying || direction.sqrMagnitude < 0.0001f)
                 return false;
 
+            InitializeBody();
             Owner = owner;
             _direction = direction.normalized;
             _remainingLifetime = Mathf.Max(0.01f, _lifetime);
             _hitFilter = new ContactFilter2D();
             _hitFilter.SetLayerMask(_hitLayers);
-            _hitFilter.useTriggers = true;
+            _hitFilter.useTriggers = _hitTriggers;
             _body.rotation = Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg;
             _isFlying = true;
             return true;
@@ -102,7 +143,8 @@ namespace KYM.CombatSystem
 
         private bool CanHit(Collider2D other)
         {
-            if (other == null || other.attachedRigidbody == _body)
+            if (other == null || !other.enabled || !other.gameObject.activeInHierarchy ||
+                other.attachedRigidbody == _body || (!_hitTriggers && other.isTrigger))
                 return false;
 
             if ((_hitLayers.value & (1 << other.gameObject.layer)) == 0)
@@ -113,12 +155,24 @@ namespace KYM.CombatSystem
 
         private void HandleHit(Collider2D other)
         {
+            if (!_isFlying)
+                return;
             _isFlying = false;
             _collider.enabled = false;
             try
             {
-                // TODO: Connect the team's IDamageable here once its contract is available.
-                // Damage calculation is intentionally deferred; subscribers can observe hits.
+                IDamagable target = other.GetComponentInParent<IDamagable>();
+                if (target == null)
+                {
+                    ModuleOwner targetOwner = other.GetComponentInParent<ModuleOwner>();
+                    if (targetOwner != null)
+                        target = targetOwner.GetComponentInChildren<IDamagable>();
+                    else if (other.attachedRigidbody != null)
+                        target = other.attachedRigidbody.GetComponentInChildren<IDamagable>();
+                }
+                if (target != null && !(target is UnityEngine.Object unityObject && unityObject == null) &&
+                    !target.IsDead && _damage > 0f)
+                    target.TakeDamage(_damage, _direction * _knockbackForce);
                 Hit?.Invoke(this, other);
             }
             finally
@@ -131,7 +185,10 @@ namespace KYM.CombatSystem
         {
             _isFlying = false;
             _collider.enabled = false;
-            Destroy(gameObject);
+            if (Application.isPlaying)
+                Destroy(gameObject);
+            else
+                DestroyImmediate(gameObject);
         }
 
         private void OnDisable()

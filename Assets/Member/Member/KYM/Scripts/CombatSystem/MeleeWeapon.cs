@@ -23,12 +23,13 @@ namespace KYM.CombatSystem
         private bool _hitEventKnown;
         private bool _usesHitEvent;
 
-        public override bool SupportsPrimaryAttack => true;
+        public override bool SupportsPrimaryAttack => AttackWeapon != null &&
+            AttackWeapon.AttackType == WeaponAttackType.Projectile ? base.SupportsPrimaryAttack : true;
         private IReadOnlyList<AnimParamSO> ActiveComboAttacks => AttackWeapon != null && AttackWeapon.ComboAttacks.Count > 0
             ? AttackWeapon.ComboAttacks
             : _comboAttacks ?? Array.Empty<AnimParamSO>();
         public int ComboCount => ActiveComboAttacks.Count;
-        public bool IsAttacking => _combo.IsAttacking;
+        public override bool IsAttacking => _combo.IsAttacking || base.IsAttacking;
         public int CurrentComboStep => _combo.CurrentStep + 1;
         // Uses one-based attack numbers, matching CurrentComboStep. Zero means idle.
         public event Action<int> ComboAttackStarted;
@@ -64,6 +65,8 @@ namespace KYM.CombatSystem
 
         public override bool TryAttack()
         {
+            if (AttackWeapon != null && AttackWeapon.AttackType == WeaponAttackType.Projectile)
+                return base.TryAttack();
             if (!CanAttack() || (_renderer.IsPlayingAnimation && !_combo.IsAttacking))
                 return false;
             _combo.Configure(ComboCount);
@@ -112,6 +115,7 @@ namespace KYM.CombatSystem
         private bool CanAttack()
         {
             return isActiveAndEnabled && AttackWeapon != null &&
+                AttackWeapon.AttackType == WeaponAttackType.Melee &&
                 AttackWeapon.SkillType != WeaponSkillType.PunchBarrage &&
                 _renderer != null && _renderer.isActiveAndEnabled && ComboCount > 0;
         }

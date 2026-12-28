@@ -5,6 +5,12 @@ using UnityEngine;
 
 namespace KYM.CombatSystem
 {
+    public enum WeaponAttackType
+    {
+        Melee = 0,
+        Projectile = 1
+    }
+
     public enum WeaponSkillType
     {
         None = 0,
@@ -26,9 +32,10 @@ namespace KYM.CombatSystem
         [Tooltip("Resting weapon rotation relative to its parent hand, in Euler degrees. Use Z for 2D facing.")]
         [SerializeField] private Vector3 _equippedLocalEulerAngles;
         [SerializeField] private WeaponSkillType _skillType;
+        [SerializeField] private WeaponAttackType _attackType;
         [Tooltip("Idle Animator state name/path, played with Animator.Play without locking attacks. Empty uses the renderer's default Idle.")]
         [SerializeField] private AnimParamSO _idleAnimation;
-        [Tooltip("Animator state names/paths in combo order, played directly with Animator.Play. Empty uses the MeleeWeapon fallback array.")]
+        [Tooltip("Animator state paths played directly with Animator.Play. Melee uses combo order; guns use the first entry. Empty melee data uses the component fallback array.")]
         [SerializeField] private AnimParamSO[] _comboAttacks = Array.Empty<AnimParamSO>();
 
         [Header("Damage")]
@@ -38,6 +45,11 @@ namespace KYM.CombatSystem
         [SerializeField, Range(0f, 1f)] private float _attackHitNormalizedTime = 0.4f;
         [Tooltip("Rush damage cadence, independent of the number of visible fists.")]
         [SerializeField, Min(0.02f)] private float _rushDamageInterval = 0.1f;
+
+        [Header("Projectile")]
+        [SerializeField] private Bullet _bulletPrefab;
+        [SerializeField, Min(0.01f)] private float _bulletSpeed = 18f;
+        [SerializeField, Min(0.01f)] private float _bulletLifetime = 3f;
 
         [Header("Damage Overlap - world units, Visual +Y forward")]
         [SerializeField] private WeaponOverlapShape _overlapShape = WeaponOverlapShape.Box;
@@ -54,6 +66,10 @@ namespace KYM.CombatSystem
         public Vector3 EquippedLocalEulerAngles => _equippedLocalEulerAngles;
         public Quaternion EquippedLocalRotation => Quaternion.Euler(_equippedLocalEulerAngles);
         public WeaponSkillType SkillType => _skillType;
+        public WeaponAttackType AttackType => _attackType;
+        public Bullet BulletPrefab => _bulletPrefab;
+        public float BulletSpeed => Mathf.Max(0.01f, _bulletSpeed);
+        public float BulletLifetime => Mathf.Max(0.01f, _bulletLifetime);
         public AnimParamSO IdleAnimation => _idleAnimation;
         public IReadOnlyList<AnimParamSO> ComboAttacks => _comboAttacks ?? Array.Empty<AnimParamSO>();
         public float AttackDamage => Mathf.Max(0f, _attackDamage);

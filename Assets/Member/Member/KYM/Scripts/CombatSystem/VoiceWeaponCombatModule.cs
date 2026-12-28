@@ -126,7 +126,7 @@ namespace KYM.CombatSystem
         private bool IsAttackPlaying()
         {
             return (_renderer != null && _renderer.IsPlayingAnimation) ||
-                (_weapon is MeleeWeapon melee && melee.IsAttacking);
+                (_weapon != null && _weapon.IsAttacking);
         }
 
         private void Update()
@@ -159,7 +159,7 @@ namespace KYM.CombatSystem
             }
             if (!_weapon.SupportsPrimaryAttack || _requestedWeapon.SkillType == WeaponSkillType.PunchBarrage)
             {
-                Debug.LogWarning("Voice attack bindings require a weapon with a primary melee attack.", this);
+                Debug.LogWarning("Voice attack bindings require a weapon with a configured primary attack.", this);
                 ClearRequests();
                 return;
             }

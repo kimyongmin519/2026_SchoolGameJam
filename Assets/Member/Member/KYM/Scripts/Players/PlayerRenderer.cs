@@ -36,6 +36,14 @@ namespace KYM.Players
         private AnimParamSO _weaponIdleAnimation;
 
         public bool IsPlayingAnimation { get; private set; }
+        public Vector2 FacingDirection
+        {
+            get
+            {
+                float angle = (transform.eulerAngles.z - _angleOffset) * Mathf.Deg2Rad;
+                return new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+            }
+        }
         public bool HasWeaponIdleAnimation => _weaponIdleAnimation != null && _animator != null &&
             _animator.runtimeAnimatorController != null && !string.IsNullOrWhiteSpace(_weaponIdleAnimation.ParamName) &&
             _animator.HasState(0, Animator.StringToHash(_weaponIdleAnimation.ParamName));

@@ -59,5 +59,18 @@ namespace KYM.CombatSystem.Editor
             Undo.RegisterCreatedObjectUndo(weapon, "Create Melee Weapon");
             Selection.activeGameObject = weapon;
         }
+
+        [MenuItem("GameObject/KYM/Gun Weapon", false, 12)]
+        private static void CreateGunWeapon(MenuCommand command)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/Member/Member/KYM/03.GameAssets/Prefabs/GunExample.prefab");
+            if (prefab == null)
+                return;
+            var weapon = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+            GameObjectUtility.SetParentAndAlign(weapon, command.context as GameObject);
+            Undo.RegisterCreatedObjectUndo(weapon, "Create Gun Weapon");
+            Selection.activeGameObject = weapon;
+        }
     }
 }

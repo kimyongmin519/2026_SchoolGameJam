@@ -21,6 +21,7 @@ namespace KYM.CombatSystem
         private WeaponFragmentModule _visual;
         private PunchBarrageModule _punchBarrage;
         private PlayerRenderer _wielderRenderer;
+        private GunAttackModule _gunAttack;
         protected OverlapDamageCaster DamageCaster { get; private set; }
         private WeaponDataSO _target;
         private WeaponDataSO _pending;
@@ -33,7 +34,9 @@ namespace KYM.CombatSystem
         // The displayed weapon remains in transition; attacks already use the incoming weapon's data.
         public WeaponDataSO AttackWeapon => !IsChanging ? CurrentWeapon :
             _pending == null && ChangeProgress >= _attackReadyProgress ? _target : null;
-        public virtual bool SupportsPrimaryAttack => false;
+        public virtual bool SupportsPrimaryAttack => AttackWeapon != null &&
+            AttackWeapon.AttackType == WeaponAttackType.Projectile && _gunAttack != null;
+        public virtual bool IsAttacking => _gunAttack != null && _gunAttack.IsAttacking;
         public event Action<WeaponDataSO, WeaponDataSO> Changed;
 
         protected override void Awake()
@@ -41,6 +44,7 @@ namespace KYM.CombatSystem
             base.Awake();
             _visual = GetModule<WeaponFragmentModule>();
             _punchBarrage = GetModule<PunchBarrageModule>();
+            _gunAttack = GetModule<GunAttackModule>();
             _wielderRenderer = GetComponentInParent<PlayerRenderer>();
             DamageCaster = GetModule<OverlapDamageCaster>();
             CurrentWeapon = _initialWeapon;
@@ -70,6 +74,7 @@ namespace KYM.CombatSystem
 
         protected virtual void OnDisable()
         {
+            _gunAttack?.CancelAttack();
             DamageCaster?.CancelAttack();
             SetSkillHeld(false);
             if (_eventChannel != null)
@@ -115,11 +120,15 @@ namespace KYM.CombatSystem
 
         public virtual bool TryAttack()
         {
-            return false;
+            if (!SupportsPrimaryAttack || _gunAttack == null)
+                return false;
+            ApplyAttackRotation();
+            return _gunAttack.TryAttack();
         }
 
         protected virtual void OnWeaponChangeStarted()
         {
+            _gunAttack?.CancelAttack();
             DamageCaster?.CancelAttack();
         }
 
