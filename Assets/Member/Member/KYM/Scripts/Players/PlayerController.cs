@@ -13,12 +13,15 @@ namespace KYM.Players
         private PlayerMovementModule _movement;
         private PlayerRenderer _renderer;
 
+        public PlayerDashSkill DashSkill { get; private set; }
+
         protected override void Awake()
         {
             base.Awake();
             _input = GetComponent<PlayerInputReader>();
             _movement = GetModule<PlayerMovementModule>();
             _renderer = GetModule<PlayerRenderer>();
+            DashSkill = GetModule<PlayerDashSkill>();
             if (_weapon == null)
                 _weapon = GetComponentInChildren<TextWeaponModule>();
         }
@@ -28,6 +31,7 @@ namespace KYM.Players
             _input.MoveChanged += _movement.SetMoveInput;
             _input.PointerPositionChanged += _renderer.SetPointerScreenPosition;
             _input.AttackRequested += UseSkill;
+            _input.DashRequested += UseDash;
             _movement.SetMoveInput(_input.MoveInput);
             if (_input.HasPointerPosition)
                 _renderer.SetPointerScreenPosition(_input.PointerScreenPosition);
@@ -37,6 +41,8 @@ namespace KYM.Players
         {
             _input.MoveChanged -= _movement.SetMoveInput;
             _input.AttackRequested -= UseSkill;
+            _input.DashRequested -= UseDash;
+            DashSkill?.Cancel();
             _weapon?.CancelAttack();
             _input.PointerPositionChanged -= _renderer.SetPointerScreenPosition;
             _movement.SetMoveInput(Vector2.zero);
@@ -49,6 +55,12 @@ namespace KYM.Players
                 return;
 
             _weapon?.TryAttack();
+        }
+
+        public void UseDash()
+        {
+            if (isActiveAndEnabled)
+                DashSkill?.TryUse();
         }
     }
 }

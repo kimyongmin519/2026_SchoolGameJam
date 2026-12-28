@@ -24,11 +24,21 @@ namespace KYM.Enemies.Bosses
         {
             return isActiveAndEnabled && !IsRunning && CooldownRemaining <= 0f &&
                 boss != null && boss.isActiveAndEnabled && boss.Health != null && !boss.Health.IsDead && boss.HasTarget &&
-                boss.TargetDistance >= _minimumRange && boss.TargetDistance <= _maximumRange &&
+                IsTargetInRange(boss) &&
                 CanExecute(boss);
         }
 
         protected virtual bool CanExecute(Boss boss) => true;
+        protected virtual bool IsTargetInRange(Boss boss) =>
+            boss.TargetDistance >= _minimumRange && boss.TargetDistance <= _maximumRange;
+        protected virtual float InitialCooldown => 0f;
+        protected virtual bool ShouldTickCooldown => true;
+
+        internal void Initialize(Boss boss)
+        {
+            Owner = boss;
+            ResetCooldown();
+        }
 
         internal bool Begin(Boss boss)
         {
@@ -74,10 +84,11 @@ namespace KYM.Enemies.Bosses
 
         internal void TickCooldown(float deltaTime)
         {
-            CooldownRemaining = Mathf.Max(0f, CooldownRemaining - deltaTime);
+            if (ShouldTickCooldown)
+                CooldownRemaining = Mathf.Max(0f, CooldownRemaining - Mathf.Max(0f, deltaTime));
         }
 
-        internal void ResetCooldown() => CooldownRemaining = 0f;
+        internal void ResetCooldown() => CooldownRemaining = Mathf.Max(0f, InitialCooldown);
         public void Cancel()
         {
             if (IsRunning)

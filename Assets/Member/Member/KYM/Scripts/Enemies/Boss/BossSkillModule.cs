@@ -27,6 +27,8 @@ namespace KYM.Enemies.Bosses
                 _skills = owner.GetComponentsInChildren<BossSkill>(true);
             _skills = _skills.Where(skill => skill != null &&
                 skill.GetComponentInParent<Boss>() == _owner).Distinct().ToArray();
+            foreach (BossSkill skill in _skills)
+                skill.Initialize(_owner);
         }
 
         private bool IsReady(BossSkill skill)
