@@ -2,6 +2,8 @@
 
 근접 기본 공격은 `MeleeWeapon : Weapon`에서 처리합니다. 현재 `WeaponExample.prefab`과 `FistWeapon.prefab`은 MeleeWeapon을 사용합니다. 각 WeaponDataSO의 `Combo Attacks`에 무기별 AnimParamSO 배열을 지정하며, 배열 길이가 해당 무기의 콤보 타수입니다. AnimParamSO의 Param Name은 Animator 상태 이름/경로이며 `Animator.Play()`로 직접 재생합니다. Sword와 Hammer는 서로 다른 상태와 애니메이션을 사용합니다. 자세한 설정과 입력 규칙은 `MeleeWeapon.md`를 참고하세요. Weapon의 데이터 교체와 조각 전환 API는 그대로 사용합니다.
 
+실제 피해는 무기에 붙은 OverlapDamageCaster가 담당합니다. 각 WeaponDataSO의 Damage / Damage Overlap에서 피해량, 넉백, 범위 모양·크기·위치, 레이어를 지정합니다. 타격 한 번에 범위를 검사해 팀 HealthModule의 체력을 감소시키며, 같은 대상의 여러 콜라이더는 중복 처리하지 않습니다. Scene에서 무기를 선택하면 범위를 볼 수 있습니다. 상세 설정과 검증 메뉴는 OverlapDamageCaster.md를 참고하세요.
+
 빠른 확인: `03.GameAssets/Prefabs/WeaponExample.prefab`을 씬에 넣고 Play를 누른 뒤 Inspector에서 `Change Weapon (Play Mode)` 버튼을 누릅니다. Preview Target 기본값은 `03.GameAssets/Weapons/Hammer.asset`이고 초기 무기는 Sword입니다. 두 데이터는 프로젝트에 있던 JSE 무기 스프라이트를 참조합니다.
 
 1. `Create > KYM > Combat > Weapon Data`로 무기별 데이터를 만들고 Sprite, Color, Combo Attacks, Equipped Local Euler Angles를 지정합니다.

@@ -17,3 +17,17 @@ MonoBehaviour:
   _equippedLocalEulerAngles: {x: 0, y: 0, z: 0}
   _skillType: 1
   _comboAttacks: []
+  _attackDamage: 1
+  _knockbackForce: 0.3
+  _attackHitNormalizedTime: 0.4
+  _rushDamageInterval: 0.1
+  _overlapShape: 1
+  _overlapOffset: {x: 0, y: 1}
+  _overlapSize: {x: 1.5, y: 1.8}
+  _overlapRadius: 1
+  _overlapAngle: 0
+  _capsuleDirection: 0
+  _damageLayers:
+    serializedVersion: 2
+    m_Bits: 4294967291
+  _hitTriggers: 1

@@ -7,7 +7,7 @@ using UnityEngine;
 namespace KYM.CombatSystem
 {
     [DisallowMultipleComponent]
-    [RequireComponent(typeof(WeaponFragmentModule))]
+    [RequireComponent(typeof(WeaponFragmentModule), typeof(OverlapDamageCaster))]
     public class Weapon : ModuleOwner
     {
         [SerializeField] private WeaponDataSO _initialWeapon;
@@ -19,11 +19,13 @@ namespace KYM.CombatSystem
         private WeaponFragmentModule _visual;
         private PunchBarrageModule _punchBarrage;
         private PlayerRenderer _wielderRenderer;
+        protected OverlapDamageCaster DamageCaster { get; private set; }
         private WeaponDataSO _target;
         private WeaponDataSO _pending;
         private float _elapsed;
 
         public WeaponDataSO CurrentWeapon { get; private set; }
+        public WeaponDataSO InitialWeapon => _initialWeapon;
         public bool IsChanging => _target != null;
         public virtual bool SupportsPrimaryAttack => false;
         public event Action<WeaponDataSO, WeaponDataSO> Changed;
@@ -34,6 +36,7 @@ namespace KYM.CombatSystem
             _visual = GetModule<WeaponFragmentModule>();
             _punchBarrage = GetModule<PunchBarrageModule>();
             _wielderRenderer = GetComponentInParent<PlayerRenderer>();
+            DamageCaster = GetModule<OverlapDamageCaster>();
             CurrentWeapon = _initialWeapon;
             if (CurrentWeapon != null)
             {
@@ -59,6 +62,7 @@ namespace KYM.CombatSystem
 
         protected virtual void OnDisable()
         {
+            DamageCaster?.CancelAttack();
             SetSkillHeld(false);
             if (_eventChannel != null)
                 _eventChannel.RemoveListener<WeaponChangeRequestedEvent>(HandleRequest);
@@ -104,6 +108,7 @@ namespace KYM.CombatSystem
 
         protected virtual void OnWeaponChangeStarted()
         {
+            DamageCaster?.CancelAttack();
         }
 
         // Input is forwarded by the wielder; the equipped data decides which skill is available.

@@ -16,4 +16,19 @@ MonoBehaviour:
   _color: {r: 1, g: 1, b: 1, a: 1}
   _equippedLocalEulerAngles: {x: 0, y: 0, z: 90}
   _skillType: 0
-  _comboAttacks: []
+  _comboAttacks:
+  - {fileID: 11400000, guid: 41ef030fbd9440abb14c50b4ae4af7bf, type: 2}
+  _attackDamage: 6
+  _knockbackForce: 2.5
+  _attackHitNormalizedTime: 0.4
+  _rushDamageInterval: 0.1
+  _overlapShape: 2
+  _overlapOffset: {x: 0, y: 1.5}
+  _overlapSize: {x: 0.65, y: 2.5}
+  _overlapRadius: 0.5
+  _overlapAngle: 0
+  _capsuleDirection: 0
+  _damageLayers:
+    serializedVersion: 2
+    m_Bits: 4294967291
+  _hitTriggers: 1

@@ -27,6 +27,6 @@
 
 ## 명중 연결과 검증
 
-전진 구간에서 서클 스윕으로 명중을 검사합니다. 소유자의 콜라이더는 제외하고, 같은 콜라이더에는 펀치 한 개당 한 번 `PunchHit(Collider2D)` 이벤트를 발행합니다. Hit Layers로 대상을 제한할 수 있습니다. 팀의 체력/데미지 인터페이스가 아직 없어 실제 체력 감소는 이 이벤트 구독부에서 연결해야 합니다.
+전진 구간의 서클 스윕은 연출용 접촉 이벤트 `PunchHit(Collider2D)`를 발행합니다. 실제 데미지는 별도 OverlapDamageCaster가 Fist 무기 데이터의 범위를 검사해 팀의 IDamagable.TakeDamage로 전달합니다. 기본값은 준비 시간 후 0.1초 간격으로 타격당 1 데미지입니다. Rush Damage Interval과 Attack Damage는 무기 데이터에서 조절하며, 연출용 주먹 수를 늘려도 실제 피해 횟수가 함께 증가하지 않습니다.
 
 `Tools > KYM > Verify Punch Barrage (Play Mode)`는 테스트 씬에서 E키 유지·해제, 기본 손 숨김과 표시 상태 복원, 다수의 겹치는 펀치, 트레일 지오메트리, 반복 명중, 풀 재사용, 무기 교체와 비활성화 정리를 확인합니다. 실행 시 테스트 씬으로 전환하고 완료 후 Play 모드를 종료합니다. 그래픽 장치가 있으면 `Temp/PunchVerification/preview.png`에 화면을 저장합니다.

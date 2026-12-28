@@ -57,11 +57,13 @@ namespace KYM.CombatSystem
         private SpriteRenderer _restingWeaponSprite;
         private bool _wasWeaponHidden;
         private bool _restingVisualsHidden;
+        private OverlapDamageCaster _damageCaster;
+        private float _untilNextDamage;
 
         private float SpawnInterval => Mathf.Max(0.005f, _punchInterval) / Mathf.Clamp(_punchesPerInterval, 1, 12);
 
         public bool IsUsingSkill => _held;
-        // Each collider is reported at most once per punch. Connect the team's damage system here.
+        // Visual contact notification. Actual damage uses the weapon's independent overlap cadence.
         public event Action<Collider2D> PunchHit;
 
         public void Initialize(ModuleOwner owner)
@@ -71,6 +73,7 @@ namespace KYM.CombatSystem
                 return;
 
             _weapon = weapon;
+            _damageCaster = weapon.GetComponent<OverlapDamageCaster>();
             _restingWeaponSprite = weapon.GetComponent<SpriteRenderer>();
             _wielder = weapon.GetComponentInParent<PlayerRenderer>();
             if (_aimTransform == null)
@@ -105,7 +108,10 @@ namespace KYM.CombatSystem
             {
                 _sequence = 0;
                 _untilNextPunch = Mathf.Max(0f, _windup);
+                _untilNextDamage = Mathf.Max(0f, _windup);
             }
+            else
+                _damageCaster?.CancelAttack();
         }
 
         private void SetRestingVisualsHidden(bool hidden)
@@ -177,6 +183,20 @@ namespace KYM.CombatSystem
         {
             if (_held && !CanUse())
                 SetHeld(false);
+            if (_held && deltaTime > 0f)
+            {
+                _untilNextDamage -= deltaTime;
+                if (_untilNextDamage <= 0f)
+                {
+                    float damageInterval = _weapon.CurrentWeapon.RushDamageInterval;
+                    _damageCaster?.BeginAttack();
+                    _damageCaster?.Cast();
+                    // Do not pile up burst damage after a long frame or pause.
+                    _untilNextDamage = damageInterval;
+                }
+                if (!CanUse())
+                    SetHeld(false);
+            }
             if (_held && deltaTime > 0f)
             {
                 _untilNextPunch -= deltaTime;
@@ -297,6 +317,7 @@ namespace KYM.CombatSystem
         private void OnDisable()
         {
             _held = false;
+            _damageCaster?.CancelAttack();
             SetRestingVisualsHidden(false);
             foreach (Punch punch in _pool)
             {
@@ -312,7 +333,12 @@ namespace KYM.CombatSystem
         private void OnDestroy()
         {
             if (_poolRoot != null)
-                Destroy(_poolRoot);
+            {
+                if (Application.isPlaying)
+                    Destroy(_poolRoot);
+                else
+                    DestroyImmediate(_poolRoot);
+            }
         }
     }
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using GGMLib.AnimateSystem;
 using GGMLib.ModuleSystems;
 using Member.Member.KYM.Scripts.CoreSystem.Animator;
@@ -12,6 +13,7 @@ namespace KYM.Players
     {
         [SerializeField] private Animator _animator;
         [SerializeField] private Camera _worldCamera;
+        [SerializeField] private string _idleStateName = "Base Layer.Idle";
         [Tooltip("Resting hand sprites to hide while a weapon replaces them with rush punches.")]
         [SerializeField] private SpriteRenderer[] _handRenderers = System.Array.Empty<SpriteRenderer>();
         [Tooltip("Angle correction for the sprite's forward direction: up = -90, right = 0.")]
@@ -27,6 +29,10 @@ namespace KYM.Players
         private bool[] _handVisibilityBeforeRush;
         private bool _handsHidden;
         private AgentTrigger _agentTrigger;
+        private readonly List<AnimatorClipInfo> _clipInfos = new List<AnimatorClipInfo>();
+        private bool _checkedHitEvent;
+        private bool _hasHitEvent;
+        private bool _hasTimedClip;
 
         public bool IsPlayingAnimation { get; private set; }
         public event Action<bool> AnimationPlaybackFinished;
@@ -82,6 +88,21 @@ namespace KYM.Players
         public void CancelAnimationPlayback()
         {
             FinishPlayback(false);
+        }
+
+        public void CompleteAnimationPlayback()
+        {
+            if (!IsPlayingAnimation)
+                return;
+            if (_animator != null && _animator.isActiveAndEnabled &&
+                _animator.runtimeAnimatorController == _playingController &&
+                !string.IsNullOrWhiteSpace(_idleStateName))
+            {
+                int idleHash = Animator.StringToHash(_idleStateName);
+                if (_animator.HasState(_playingLayer, idleHash))
+                    _animator.Play(idleHash, _playingLayer, 0f);
+            }
+            FinishPlayback(true);
         }
 
         private void FinishPlayback(bool completed)
@@ -165,7 +186,47 @@ namespace KYM.Players
             _playingController = _animator.runtimeAnimatorController;
             _requestedFrame = Time.frameCount;
             _waitingForAnimation = true;
+            _checkedHitEvent = false;
             IsPlayingAnimation = true;
+            return true;
+        }
+
+        public bool TryGetAnimationProgress(out float progress, out bool hasHitEvent)
+        {
+            progress = 0f;
+            hasHitEvent = false;
+            if (!IsPlayingAnimation || _waitingForAnimation || _animator == null ||
+                !_animator.isActiveAndEnabled || _animator.runtimeAnimatorController != _playingController ||
+                _playingLayer >= _animator.layerCount)
+                return false;
+            AnimatorStateInfo state = _animator.GetCurrentAnimatorStateInfo(_playingLayer);
+            if (!IsPlayingState(state))
+                return false;
+
+            if (!_checkedHitEvent)
+            {
+                _hasHitEvent = false;
+                _hasTimedClip = false;
+                _clipInfos.Clear();
+                _animator.GetCurrentAnimatorClipInfo(_playingLayer, _clipInfos);
+                foreach (AnimatorClipInfo info in _clipInfos)
+                {
+                    if (info.clip == null)
+                        continue;
+                    _hasTimedClip |= info.clip.length > 0.0001f;
+                    foreach (AnimationEvent animationEvent in info.clip.events)
+                    {
+                        if (animationEvent.functionName == nameof(AgentTrigger.AttackEventTrigger))
+                        {
+                            _hasHitEvent = true;
+                            break;
+                        }
+                    }
+                }
+                _checkedHitEvent = true;
+            }
+            progress = _hasTimedClip ? state.normalizedTime : 1f;
+            hasHitEvent = _hasHitEvent;
             return true;
         }
 

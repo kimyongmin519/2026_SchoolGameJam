@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using GGMLib.AnimateSystem;
 using KYM.Players;
+using Member.Member.KYM.Scripts.CoreSystem.Animator;
 using UnityEngine;
 
 namespace KYM.CombatSystem
@@ -18,6 +19,10 @@ namespace KYM.CombatSystem
 
         private readonly MeleeComboSequence _combo = new MeleeComboSequence();
         private int _finishedFrame = -1;
+        private AgentTrigger _attackEvents;
+        private bool _damageCastPerformed;
+        private bool _hitEventKnown;
+        private bool _usesHitEvent;
 
         public override bool SupportsPrimaryAttack => true;
         private IReadOnlyList<AnimParamSO> ActiveComboAttacks => CurrentWeapon != null && CurrentWeapon.ComboAttacks.Count > 0
@@ -34,6 +39,8 @@ namespace KYM.CombatSystem
             base.Awake();
             if (_renderer == null)
                 _renderer = GetComponentInParent<PlayerRenderer>();
+            if (_renderer != null)
+                _attackEvents = _renderer.GetComponent<AgentTrigger>();
             _combo.Configure(ComboCount);
         }
 
@@ -42,6 +49,8 @@ namespace KYM.CombatSystem
             base.OnEnable();
             if (_renderer != null)
                 _renderer.AnimationPlaybackFinished += HandleAnimationFinished;
+            if (_attackEvents != null)
+                _attackEvents.OnAttackEvent += CastAttackDamage;
         }
 
         protected override void OnDisable()
@@ -49,6 +58,8 @@ namespace KYM.CombatSystem
             ResetCombo();
             if (_renderer != null)
                 _renderer.AnimationPlaybackFinished -= HandleAnimationFinished;
+            if (_attackEvents != null)
+                _attackEvents.OnAttackEvent -= CastAttackDamage;
             base.OnDisable();
         }
 
@@ -70,6 +81,17 @@ namespace KYM.CombatSystem
                 ResetCombo();
                 return;
             }
+            if (_combo.IsAttacking &&
+                _renderer.TryGetAnimationProgress(out float progress, out bool hasHitEvent))
+            {
+                _hitEventKnown = true;
+                _usesHitEvent = hasHitEvent && _attackEvents != null;
+                if (!_usesHitEvent && progress >= CurrentWeapon.AttackHitNormalizedTime)
+                    CastAttackDamage();
+                // A melee input plays one cycle, including clips authored with Loop Time enabled.
+                if (progress >= 1f && _combo.IsAttacking)
+                    _renderer.CompleteAnimationPlayback();
+            }
             // Starting on a later frame avoids consuming the previous clip's end event twice.
             if (Time.frameCount > _finishedFrame && !_renderer.IsPlayingAnimation &&
                 _combo.TryConsumeBuffered(out int step))
@@ -86,6 +108,8 @@ namespace KYM.CombatSystem
         {
             bool wasAttacking = _combo.IsAttacking;
             _combo.Reset();
+            DamageCaster?.CancelAttack();
+            _damageCastPerformed = false;
             if (wasAttacking && _renderer != null)
                 _renderer.CancelAnimationPlayback();
         }
@@ -106,6 +130,10 @@ namespace KYM.CombatSystem
                 return false;
             }
 
+            _damageCastPerformed = false;
+            _hitEventKnown = false;
+            _usesHitEvent = false;
+            DamageCaster?.BeginAttack();
             ComboAttackStarted?.Invoke(step + 1);
             return true;
         }
@@ -114,8 +142,20 @@ namespace KYM.CombatSystem
         {
             if (!_combo.IsAttacking)
                 return;
+            // A very short clip may finish between two Update calls.
+            if (completed && CanAttack() && !_damageCastPerformed && (!_hitEventKnown || !_usesHitEvent))
+                CastAttackDamage();
+            DamageCaster?.CancelAttack();
             _combo.Complete(completed && CanAttack(), Time.time, _comboResetDelay);
             _finishedFrame = Time.frameCount;
+        }
+
+        private void CastAttackDamage()
+        {
+            if (!_combo.IsAttacking || _damageCastPerformed || !CanAttack())
+                return;
+            _damageCastPerformed = true;
+            DamageCaster?.Cast();
         }
     }
 }

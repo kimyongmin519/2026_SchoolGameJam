@@ -27,10 +27,11 @@
 
 - Sword.asset: `MeleeAttack1`의 Param Name은 `Base Layer.SwordSwing`, `MeleeAttack2`는 `Base Layer.SwordSwing2`입니다.
 - Hammer.asset: `HammerAttack1`, `HammerAttack2`는 현재 프로젝트에 있는 `Base Layer.HammerSwing` 상태를 사용합니다. 기존 2타 배열을 유지하며 각 타격에서 같은 해머 상태를 처음부터 재생합니다. 별도 타격 클립을 준비하면 각 항목의 Param Name을 해당 상태로 바꾸면 됩니다.
+- Spear.asset: `SpearAttack`의 Param Name은 기존 `Base Layer.SpearStab` 상태입니다.
 - Fist.asset: 기본 공격 배열은 비어 있고, 기존 E키 연속 펀치 러쉬를 사용합니다.
 
-각 AnimParamSO는 `03.GameAssets/AnimParams/`, 클립은 `01.Graphics/Animations/Player/`에 있습니다. Visual Controller의 공격 시작용 트리거 파라미터와 Any State 전환을 제거했습니다. 각 공격 상태의 Idle 복귀 전환과 기존 Animation Event는 유지합니다. Play 중 Weapon Inspector에서 Sword 또는 Hammer로 교체하면 해당 무기의 좌클릭 콤보를 사용합니다. 교체 시작 시 이전 입력 예약과 콤보를 지우므로 새 무기는 항상 1타부터 시작합니다. Spear.asset의 공격 배열은 현재 비어 있습니다.
+각 AnimParamSO는 `03.GameAssets/AnimParams/`, 클립은 `01.Graphics/Animations/Player/`에 있습니다. Visual Controller의 공격 시작용 트리거 파라미터와 Any State 전환을 제거했습니다. 각 공격 상태의 Idle 복귀 전환과 기존 Animation Event는 유지합니다. Play 중 Weapon Inspector에서 무기를 교체하면 해당 무기의 좌클릭 콤보를 사용합니다. 교체 시작 시 이전 입력 예약과 콤보를 지우므로 새 무기는 항상 1타부터 시작합니다.
 
 코드에서는 `weapon.TryAttack()`으로 입력을 전달합니다. `MeleeWeapon.ComboCount`는 전체 타수, `CurrentComboStep`은 현재 타수(1부터 시작, 대기 시 0), `IsAttacking`은 타격 진행 여부입니다. `ComboAttackStarted(int step)` 이벤트는 각 타격 시작 시 발생합니다. `ResetCombo()`로 예약과 진행 상태를 취소할 수 있습니다.
 
-`MeleeComboSequence`는 입력 예약과 타수 순서만 담당하는 내부 C# 클래스이며 Animator 재생은 PlayerRenderer가 담당합니다. 실제 데미지와 히트박스는 이 변경에 포함하지 않습니다.
+`MeleeComboSequence`는 입력 예약과 타수 순서만 담당하는 내부 C# 클래스이며 Animator 재생은 PlayerRenderer가 담당합니다. 타격 이벤트 시 OverlapDamageCaster가 무기 데이터의 범위를 검사하고 팀 IDamagable.TakeDamage를 호출합니다. 타격 이벤트가 없는 클립은 Attack Hit Normalized Time에 한 번 검사합니다. 자세한 설정은 OverlapDamageCaster.md를 참고하세요.

@@ -18,3 +18,17 @@ MonoBehaviour:
   _comboAttacks:
   - {fileID: 11400000, guid: cadf69e18ef44031b04caada45cab603, type: 2}
   - {fileID: 11400000, guid: 8772384448a54c60bd276fd85d77be8c, type: 2}
+  _attackDamage: 5
+  _knockbackForce: 2
+  _attackHitNormalizedTime: 0.4
+  _rushDamageInterval: 0.1
+  _overlapShape: 1
+  _overlapOffset: {x: 0, y: 1.1}
+  _overlapSize: {x: 1.8, y: 1.5}
+  _overlapRadius: 1
+  _overlapAngle: 0
+  _capsuleDirection: 0
+  _damageLayers:
+    serializedVersion: 2
+    m_Bits: 4294967291
+  _hitTriggers: 1
