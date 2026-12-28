@@ -1,0 +1,29 @@
+# 개발 규칙
+## 작업 규칙
+- 사용자에 요청에 조금이라도 애매한 부분이 있다면 3가지의 방안을 사용자에게 제시 후 답변을 기다린다.(작업을 마무리 짓지않고 기다린다) 사용자에 답변에 따라 작업한다.
+
+
+## 적용 범위와 프로젝트 구조
+
+- 이 가이드는 `Assets/Member/Member/KYM/`와 하위 폴더의 작업에 적용합니다. 아래 경로는 저장소 루트를 기준으로 합니다. 프로젝트는 C#, URP, New Input System을 사용하는 Unity 2D 프로젝트입니다.
+- 사용자의 요청에 따라 더 상위 폴더에 접근할 수도 있습니다.
+
+## 실행·빌드·테스트 명령
+
+`ProjectSettings/ProjectVersion.txt`의 버전 값이 현재 `UnknownUnityVersion`입니다. 프로젝트를 가져오거나 업그레이드하기 전에 팀에서 사용하는 에디터 버전을 확인합니다.
+
+- Unity Hub로 프로젝트를 열고 `SampleScene.unity`에서 Play를 눌러 실행합니다.
+- **File > Build Profiles**에서 플랫폼과 씬 목록을 확인하고, Git에서 제외되는 `Builds/` 폴더에 빌드합니다. 별도의 빌드 스크립트는 없습니다.
+- 일괄 테스트는 에디터를 닫은 뒤 저장소 루트에서 실행합니다. PowerShell 변수 `$unityEditor`에는 사용할 `Unity.exe`의 전체 경로를 지정합니다.
+
+```powershell
+& $unityEditor -batchmode -projectPath . -runTests -testPlatform EditMode -testResults "$env:TEMP/SchoolGameJam-EditMode.xml" -logFile "$env:TEMP/SchoolGameJam-tests.log"
+```
+
+런타임 테스트는 `EditMode`를 `PlayMode`로 변경합니다.
+
+## 코드 스타일과 이름 규칙
+
+들여쓰기는 공백 4칸을 사용하고 중괄호는 별도 줄에 작성합니다. C# 파일명은 주요 타입명과 맞춥니다. 타입·메서드·프로퍼티는 `PascalCase`, 매개변수·지역 변수는 `camelCase`, 비공개 필드는 `_camelCase`를 사용합니다. 공용 라이브러리의 기존 `GGMLib.*` 네임스페이스, 인터페이스의 `I` 접두사, ScriptableObject의 `SO` 접미사를 따릅니다. 별도의 포매터나 린터 설정은 없습니다.
+
+## 
