@@ -25,6 +25,12 @@ channel.RaiseEvent(new WeaponChangeRequestedEvent(weapon, nextWeaponData));
 
 ## 연출 조정
 
+### Edit Mode 미리보기
+
+씬 또는 Prefab Mode에서 Weapon/MeleeWeapon의 `Initial Weapon`을 변경하면 SpriteRenderer의 스프라이트·색상과 무기의 로컬 장착 회전이 바로 반영됩니다. 참조 중인 WeaponDataSO의 Sprite, Color, Equipped Local Euler Angles를 수정해도 해당 SO를 쓰는 열린 씬의 무기가 함께 갱신됩니다. 선택한 무기의 데미지 범위 Gizmo도 Initial Weapon을 기준으로 표시합니다.
+
+Undo/Redo, 프리팹 열기, Play 종료 후에도 SO 값으로 다시 동기화합니다. 파생된 외형 값은 씬/프리팹 인스턴스에 기록되며 원본 Prefab asset을 직접 수정하지는 않습니다. Initial Weapon을 비우면 스프라이트를 지우고 색상·회전을 기본값으로 되돌립니다. Animation 창에서 모션을 미리보는 동안에는 자동 반영을 멈춰 애니메이션 편집을 방해하지 않습니다. 이 기능은 정적인 외형 미리보기이며 Idle 애니메이션은 Play에서 재생합니다.
+
 ### 무기별 Idle
 
 각 WeaponDataSO의 `Idle Animation`에 AnimParamSO를 지정합니다. 해당 AnimParamSO의 `Param Name`에는 Animator **0번 레이어의 상태 이름 또는 전체 경로**를 넣습니다(예: `Base Layer.SwordIdle`). 클립 파일명이나 트리거 이름이 아니라 상태 이름입니다. 상태에 원하는 기존 Idle 클립을 연결하고 반복할 모션은 Loop Time을 켜세요. 이 기능은 클립을 자동 생성하지 않습니다.

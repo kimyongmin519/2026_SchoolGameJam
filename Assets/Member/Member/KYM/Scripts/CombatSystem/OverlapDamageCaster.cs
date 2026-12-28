@@ -151,7 +151,9 @@ namespace KYM.CombatSystem
         private void OnDrawGizmosSelected()
         {
             Weapon weapon = _weapon != null ? _weapon : GetComponent<Weapon>();
-            WeaponDataSO data = weapon != null ? weapon.CurrentWeapon ?? weapon.InitialWeapon : null;
+            WeaponDataSO data = weapon != null
+                ? (Application.isPlaying ? weapon.CurrentWeapon ?? weapon.InitialWeapon : weapon.InitialWeapon)
+                : null;
             if (data == null)
                 return;
             Transform origin = _castOrigin;

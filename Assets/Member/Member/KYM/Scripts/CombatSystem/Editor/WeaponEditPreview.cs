@@ -43,7 +43,8 @@ namespace KYM.CombatSystem.Editor
         private static void Refresh()
         {
             _scheduled = false;
-            if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling)
+            if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling ||
+                AnimationMode.InAnimationMode())
                 return;
 
             var stage = PrefabStageUtility.GetCurrentPrefabStage();
