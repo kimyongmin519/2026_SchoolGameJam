@@ -1,3 +1,5 @@
+using GGMLib.AnimateSystem;
+
 namespace GDH
 {
     /// <summary>충돌을 끄고 사망 연출을 보여준 뒤 적을 제거한다.</summary>
@@ -6,17 +8,18 @@ namespace GDH
         private float elapsed;
         private bool isReleased;
 
-        public EnemyDeathState(Enemy enemy) : base(enemy) { }
+        public EnemyDeathState(AbstractEnemy enemy) : base(enemy) { }
 
         public override EnemyStateType Type => EnemyStateType.Death;
+        protected override AnimParamSO AnimParam => enemy.Data.DeathParam;
 
         public override void Enter()
         {
+            base.Enter();
             elapsed = 0f;
             isReleased = false;
             enemy.Stop();
             enemy.SetPhysicsActive(false);
-            enemy.SpriteAnimator.PlayOnce(enemy.Data.DeathSprites, enemy.Data.DeathDuration);
         }
 
         public override void OnUpdate(float deltaTime)

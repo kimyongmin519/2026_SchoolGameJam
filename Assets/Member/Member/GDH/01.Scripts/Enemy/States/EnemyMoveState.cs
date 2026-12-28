@@ -1,16 +1,14 @@
+using GGMLib.AnimateSystem;
+
 namespace GDH
 {
     /// <summary>대상을 향해 직선으로 쫓아간다.</summary>
     public class EnemyMoveState : EnemyState
     {
-        public EnemyMoveState(Enemy enemy) : base(enemy) { }
+        public EnemyMoveState(AbstractEnemy enemy) : base(enemy) { }
 
         public override EnemyStateType Type => EnemyStateType.Move;
-
-        public override void Enter()
-        {
-            enemy.SpriteAnimator.PlayLoop(enemy.Data.MoveSprites, enemy.Data.LoopFps);
-        }
+        protected override AnimParamSO AnimParam => enemy.Data.MoveParam;
 
         public override void OnUpdate(float deltaTime)
         {
@@ -26,6 +24,7 @@ namespace GDH
 
         public override void Exit()
         {
+            base.Exit();
             enemy.Stop();
         }
     }

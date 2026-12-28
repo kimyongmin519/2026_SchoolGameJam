@@ -1,3 +1,5 @@
+using GGMLib.AnimateSystem;
+
 namespace GDH
 {
     /// <summary>멈춰서 공격 동작을 하고, 정해진 시점에 한 번 피해를 준다.</summary>
@@ -6,16 +8,17 @@ namespace GDH
         private float elapsed;
         private bool hasAttacked;
 
-        public EnemyAttackState(Enemy enemy) : base(enemy) { }
+        public EnemyAttackState(AbstractEnemy enemy) : base(enemy) { }
 
         public override EnemyStateType Type => EnemyStateType.Attack;
+        protected override AnimParamSO AnimParam => enemy.Data.AttackParam;
 
         public override void Enter()
         {
+            base.Enter();
             elapsed = 0f;
             hasAttacked = false;
             enemy.LookAtTarget();
-            enemy.SpriteAnimator.PlayOnce(enemy.Data.AttackSprites, enemy.Data.AttackDuration);
         }
 
         public override void OnUpdate(float deltaTime)

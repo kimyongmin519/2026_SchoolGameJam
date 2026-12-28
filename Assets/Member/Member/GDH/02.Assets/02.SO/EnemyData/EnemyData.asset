@@ -13,21 +13,20 @@ MonoBehaviour:
   m_Name: EnemyData
   m_EditorClassIdentifier: Assembly-CSharp::GDH.EnemyDataSO
   <AssetIndex>k__BackingField: 0
-  <AssetName>k__BackingField: Enemy
+  <AssetName>k__BackingField: DefaultEnemy
   <MaxHealth>k__BackingField: 3
   <MoveSpeed>k__BackingField: 1
   <AttackDamage>k__BackingField: 5
   <AttackRange>k__BackingField: 0.1
   <AttackCooldown>k__BackingField: 1
   <AttackDuration>k__BackingField: 0.4
-  <AttackHitTiming>k__BackingField: 0
+  <AttackHitTiming>k__BackingField: 0.03
   <HitDuration>k__BackingField: 0.15
   <KnockbackMultiplier>k__BackingField: 1
   <DeathDuration>k__BackingField: 0.5
-  idleSprites: []
-  moveSprites: []
-  attackSprites: []
-  hitSprites: []
-  deathSprites: []
-  <LoopFps>k__BackingField: 8
+  <IdleParam>k__BackingField: {fileID: 11400000, guid: 6d562d509ec4ee84fa79b7d4ccdf54b0, type: 2}
+  <MoveParam>k__BackingField: {fileID: 11400000, guid: 734e2f18ce4c94a4f998238bc9da954b, type: 2}
+  <AttackParam>k__BackingField: {fileID: 11400000, guid: b70bd8302bf75224dad6a7e2e00f9b7c, type: 2}
+  <HitParam>k__BackingField: {fileID: 11400000, guid: 02e88c143687bbf49bf294630e76032a, type: 2}
+  <DeathParam>k__BackingField: {fileID: 11400000, guid: 957c7366beffc7845909e0ef15c3665f, type: 2}
   <IsSpriteFacingRight>k__BackingField: 1

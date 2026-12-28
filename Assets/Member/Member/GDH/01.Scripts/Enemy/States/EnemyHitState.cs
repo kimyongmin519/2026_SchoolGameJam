@@ -1,3 +1,4 @@
+using GGMLib.AnimateSystem;
 using UnityEngine;
 
 namespace GDH
@@ -8,15 +9,16 @@ namespace GDH
         private float elapsed;
         private Vector2 knockback;
 
-        public EnemyHitState(Enemy enemy) : base(enemy) { }
+        public EnemyHitState(AbstractEnemy enemy) : base(enemy) { }
 
         public override EnemyStateType Type => EnemyStateType.Hit;
+        protected override AnimParamSO AnimParam => enemy.Data.HitParam;
 
         public override void Enter()
         {
+            base.Enter();
             elapsed = 0f;
             knockback = enemy.LastKnockback * enemy.Data.KnockbackMultiplier;
-            enemy.SpriteAnimator.PlayOnce(enemy.Data.HitSprites, enemy.Data.HitDuration);
         }
 
         public override void OnUpdate(float deltaTime)
@@ -34,6 +36,7 @@ namespace GDH
 
         public override void Exit()
         {
+            base.Exit();
             enemy.Stop();
         }
     }

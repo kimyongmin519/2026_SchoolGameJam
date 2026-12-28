@@ -1,10 +1,11 @@
+using GGMLib.AnimateSystem;
 using GGMLib.DatabaseSystem.Runtime;
 using UnityEngine;
 
 namespace GDH
 {
     /// <summary>
-    /// 적 한 종류의 능력치와 스프라이트. 에셋만 새로 만들면 적 종류를 늘릴 수 있다.
+    /// 적 한 종류의 능력치와 애니메이션 파라미터. 에셋만 새로 만들면 적 종류를 늘릴 수 있다.
     /// DataTableSO에 등록하면 AssetIndex로 찾아 쓸 수 있다.
     /// </summary>
     [CreateAssetMenu(fileName = "EnemyData", menuName = "GDH/Enemy Data")]
@@ -35,26 +36,14 @@ namespace GDH
         [field: SerializeField, Min(0f)] public float KnockbackMultiplier { get; private set; } = 1f;
         [field: SerializeField, Min(0f)] public float DeathDuration { get; private set; } = 0.5f;
 
-        [Header("Sprite - 한 장만 넣어도 된다")]
-        [SerializeField] private Sprite[] idleSprites;
-        [SerializeField] private Sprite[] moveSprites;
-        [SerializeField] private Sprite[] attackSprites;
-        [SerializeField] private Sprite[] hitSprites;
-        [SerializeField] private Sprite[] deathSprites;
-
-        [field: Tooltip("Idle, Move의 초당 프레임 수. Attack, Hit, Death는 각 Duration에 맞춰 재생된다.")]
-        [field: SerializeField, Min(0f)] public float LoopFps { get; private set; } = 8f;
+        [field: Header("Animation - Animator의 Bool 파라미터")]
+        [field: SerializeField] public AnimParamSO IdleParam { get; private set; }
+        [field: SerializeField] public AnimParamSO MoveParam { get; private set; }
+        [field: SerializeField] public AnimParamSO AttackParam { get; private set; }
+        [field: SerializeField] public AnimParamSO HitParam { get; private set; }
+        [field: SerializeField] public AnimParamSO DeathParam { get; private set; }
 
         [field: Tooltip("원본 스프라이트가 오른쪽을 보고 있으면 체크")]
         [field: SerializeField] public bool IsSpriteFacingRight { get; private set; } = true;
-
-        // Idle과 Move는 한쪽만 넣어도 서로 대신 쓴다.
-        public Sprite[] IdleSprites => HasSprite(idleSprites) ? idleSprites : moveSprites;
-        public Sprite[] MoveSprites => HasSprite(moveSprites) ? moveSprites : idleSprites;
-        public Sprite[] AttackSprites => attackSprites;
-        public Sprite[] HitSprites => hitSprites;
-        public Sprite[] DeathSprites => deathSprites;
-
-        private static bool HasSprite(Sprite[] sprites) => sprites != null && sprites.Length > 0;
     }
 }

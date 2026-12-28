@@ -6,13 +6,9 @@ using UnityEngine;
 
 namespace GDH
 {
-    /// <summary>
-    /// 플레이어를 쫓아가 공격하는 기본 적.
-    /// 행동은 각 EnemyState가 결정하고, 이 클래스는 상태들이 쓰는 기능을 제공한다.
-    /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Rigidbody2D))]
-    public class Enemy : ModuleOwner, IPoolable
+    public abstract class AbstractEnemy : ModuleOwner, IPoolable
     {
         private const string PlayerTag = "Player";
         private const float TargetSearchInterval = 0.5f;
@@ -39,26 +35,22 @@ namespace GDH
         private float nextTargetSearchTime;
         private float nextAttackTime;
         private bool isFromPool;
-
         public GameObject GameObject => this != null ? gameObject : null;
         public EnemyDataSO Data => data;
         public HealthModule Health { get; private set; }
         public SpriteAnimator SpriteAnimator { get; private set; }
         public Vector2 LastKnockback { get; private set; }
         public EnemyStateType CurrentState => stateMachine.Current?.Type ?? EnemyStateType.Idle;
-
         private bool HasTarget =>
             target != null && target.gameObject.activeInHierarchy
             && (targetDamagable == null || !targetDamagable.IsDead);
 
         #region Unity
 
-        // 컴포넌트를 처음 붙일 때 콜라이더가 없으면 추가한다.
         private void Reset()
         {
             if (!TryGetComponent<Collider2D>(out _)) gameObject.AddComponent<CircleCollider2D>();
         }
-
         protected override void Awake()
         {
             base.Awake();
@@ -88,8 +80,8 @@ namespace GDH
                 return;
             }
 
-            Health.Damaged += OnDamaged;
-            Health.Died += OnDied;
+            Health.OnDamaged += OnDamaged;
+            Health.OnDeath += OnDied;
 
             Health.ResetHealth(data.MaxHealth);
             SetPhysicsActive(true);
@@ -101,8 +93,8 @@ namespace GDH
 
         private void OnDisable()
         {
-            Health.Damaged -= OnDamaged;
-            Health.Died -= OnDied;
+            Health.OnDamaged -= OnDamaged;
+            Health.OnDeath -= OnDied;
         }
 
         private void FixedUpdate()

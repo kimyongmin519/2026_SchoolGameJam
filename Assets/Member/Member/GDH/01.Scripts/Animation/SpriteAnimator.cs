@@ -1,65 +1,41 @@
+using GGMLib.AnimateSystem;
 using GGMLib.ModuleSystems;
 using UnityEngine;
 
 namespace GDH
 {
     /// <summary>
-    /// 스프라이트 배열을 순서대로 보여주는 가벼운 애니메이터.
-    /// Animator Controller 없이 동작해서 적이 많이 나오는 게임에 알맞다.
+    /// AnimParamSO로 Animator의 파라미터를 바꾸고, 스프라이트의 좌우 방향을 맞춘다.
+    /// 실제 그림은 Animator Controller의 클립이 정한다.
     /// </summary>
-    [RequireComponent(typeof(SpriteRenderer))]
+    [RequireComponent(typeof(SpriteRenderer), typeof(Animator))]
     public class SpriteAnimator : MonoBehaviour, IModule
     {
         private SpriteRenderer spriteRenderer;
-        private Sprite[] frames;
-        private float framesPerSecond;
-        private bool isLoop;
-        private float elapsed;
+        private Animator animator;
+        private bool canAnimate;
 
         public void Initialize(ModuleOwner owner)
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
+            animator = GetComponent<Animator>();
+
+            // 컨트롤러가 없으면 파라미터를 바꿀 때마다 경고가 나오므로 여기서 한 번만 알린다.
+            canAnimate = animator != null && animator.runtimeAnimatorController != null;
+            if (!canAnimate)
+                Debug.LogWarning($"{owner.name}: Animator나 Animator Controller가 없어 애니메이션이 재생되지 않습니다.", this);
         }
 
-        /// <summary>초당 프레임 수에 맞춰 반복 재생한다.</summary>
-        public void PlayLoop(Sprite[] sprites, float fps)
+        public void SetParam(AnimParamSO param, bool value)
         {
-            Play(sprites, fps, true);
-        }
+            if (!canAnimate || param == null) return;
 
-        /// <summary>duration 동안 모든 프레임을 한 번 재생하고 마지막 프레임에서 멈춘다.</summary>
-        public void PlayOnce(Sprite[] sprites, float duration)
-        {
-            int count = sprites != null ? sprites.Length : 0;
-            Play(sprites, count / Mathf.Max(0.01f, duration), false);
+            animator.SetBool(param.ParamHash, value);
         }
 
         public void SetFlipX(bool isFlipped)
         {
             spriteRenderer.flipX = isFlipped;
-        }
-
-        private void Play(Sprite[] sprites, float fps, bool loop)
-        {
-            // 스프라이트를 아직 넣지 않은 상태라면 재생 중이던 애니메이션을 유지한다.
-            if (sprites == null || sprites.Length == 0) return;
-
-            frames = sprites;
-            framesPerSecond = fps;
-            isLoop = loop;
-            elapsed = 0f;
-            spriteRenderer.sprite = frames[0];
-        }
-
-        private void Update()
-        {
-            if (frames == null) return;
-
-            elapsed += Time.deltaTime;
-
-            int index = (int)(elapsed * framesPerSecond);
-            index = isLoop ? index % frames.Length : Mathf.Min(index, frames.Length - 1);
-            spriteRenderer.sprite = frames[index];
         }
     }
 }

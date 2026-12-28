@@ -8,9 +8,9 @@ namespace GDH
     /// </summary>
     public class EnemyDeadEvent : GameEvent
     {
-        public Enemy Enemy { get; }
+        public AbstractEnemy Enemy { get; }
 
-        public EnemyDeadEvent(Enemy enemy)
+        public EnemyDeadEvent(AbstractEnemy enemy)
         {
             Enemy = enemy;
         }
