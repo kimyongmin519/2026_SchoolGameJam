@@ -42,7 +42,12 @@ namespace PCM
         [SerializeField, Min(0f)] private float bonusMultiplier = 2f;
         [SerializeField] private UnityEvent<string, float> wordSelected = new();
 
-        private Cell?[,] board = new Cell?[0, 0];
+        private string[,] board = new string[0, 0];
+        private readonly Dictionary<string, Word> playable = new(StringComparer.Ordinal);
+        private readonly HashSet<string> previousWords = new(StringComparer.Ordinal);
+        [SerializeField, Min(0f)] private float unlistedBasePower = 10f;
+
+        private const string FallbackLetters = "가나다라마바사아자차카타파하";
         public int Rows => board.GetLength(0);
         public int Columns => board.GetLength(1);
         public Rule ActiveRule => rule;
@@ -68,7 +73,7 @@ namespace PCM
         public void Rebuild()
         {
             DrawRule();
-            board = new Cell?[Mathf.Max(1, rows), Mathf.Max(1, columns)];
+            board = new string[Mathf.Max(1, rows), Mathf.Max(1, columns)];
             var candidates = new List<Word>();
             var seen = new HashSet<string>(StringComparer.Ordinal);
             foreach (Word entry in words)
@@ -80,17 +85,103 @@ namespace PCM
                 if (seen.Add(word.text)) candidates.Add(word);
             }
 
-            int count = Mathf.Min(board.Length, candidates.Count);
-            for (int i = 0; i < count; i++)
+            AddDictionaryWords(candidates, seen);
+
+            for (int i = 0; i < candidates.Count; i++)
             {
-                int chosen = UnityEngine.Random.Range(i, candidates.Count);
-                (candidates[i], candidates[chosen]) = (candidates[chosen], candidates[i]);
-                Word word = candidates[i];
-                board[i / Columns, i % Columns] = Evaluate(word);
+                int next = UnityEngine.Random.Range(i, candidates.Count);
+                (candidates[i], candidates[next]) = (candidates[next], candidates[i]);
             }
+
+            playable.Clear();
+            var placed = new HashSet<string>(StringComparer.Ordinal);
+            var letters = new List<string>();
+            foreach (Word word in candidates)
+            {
+                playable.Add(word.text, word);
+                letters.AddRange(SplitLetters(word.text));
+            }
+
+            // Prefer words that were absent from the preceding board.
+            foreach (Word word in candidates)
+                if (!previousWords.Contains(word.text) && TryPlace(word.text)) placed.Add(word.text);
+            foreach (Word word in candidates)
+                if (previousWords.Contains(word.text) && TryPlace(word.text)) placed.Add(word.text);
+
+            previousWords.Clear();
+            previousWords.UnionWith(placed);
+            if (letters.Count == 0) letters.AddRange(SplitLetters(FallbackLetters));
+            for (int row = 0; row < Rows; row++)
+            for (int column = 0; column < Columns; column++)
+                board[row, column] ??= letters[UnityEngine.Random.Range(0, letters.Count)];
 
             BoardChanged?.Invoke();
         }
+
+        private static string[] dictionaryWords;
+
+        private void AddDictionaryWords(List<Word> candidates, HashSet<string> seen)
+        {
+            if (dictionaryWords == null)
+            {
+                TextAsset source = Resources.Load<TextAsset>("PCM/WordBoard/KoreanHeadwords");
+                dictionaryWords = source == null
+                    ? Array.Empty<string>()
+                    : source.text.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+            }
+
+            int maxLength = Mathf.Max(Rows, Columns);
+            int count = dictionaryWords.Length;
+            int start = count == 0 ? 0 : UnityEngine.Random.Range(0, count);
+            const int candidatesPerBoard = 128;
+            int added = 0;
+            // Random starting point in a pre-shuffled list keeps work per board small.
+            for (int offset = 0; offset < count && added < candidatesPerBoard; offset++)
+            {
+                string word = dictionaryWords[(start + offset) % count];
+                if (word.Length > maxLength || !seen.Add(word)) continue;
+                candidates.Add(new Word { text = word, basePower = unlistedBasePower });
+                added++;
+            }
+        }
+
+
+        private static string[] SplitLetters(string value)
+        {
+            var letters = new List<string>();
+            var elements = System.Globalization.StringInfo.GetTextElementEnumerator(value);
+            while (elements.MoveNext()) letters.Add(elements.GetTextElement());
+            return letters.ToArray();
+        }
+
+        private bool TryPlace(string word)
+        {
+            string[] letters = SplitLetters(word);
+            var starts = new List<(int row, int column, int dy, int dx)>();
+            for (int row = 0; row < Rows; row++)
+            for (int column = 0; column < Columns; column++)
+            {
+                if (CanPlace(row, column, 0, 1, letters.Length)) starts.Add((row, column, 0, 1));
+                if (letters.Length > 1 && CanPlace(row, column, 1, 0, letters.Length))
+                    starts.Add((row, column, 1, 0));
+            }
+
+            if (starts.Count == 0) return false;
+            var start = starts[UnityEngine.Random.Range(0, starts.Count)];
+            for (int i = 0; i < letters.Length; i++)
+                board[start.row + i * start.dy, start.column + i * start.dx] = letters[i];
+            return true;
+        }
+
+        private bool CanPlace(int row, int column, int dy, int dx, int length)
+        {
+            if (row + (length - 1) * dy >= Rows || column + (length - 1) * dx >= Columns)
+                return false;
+            for (int i = 0; i < length; i++)
+                if (board[row + i * dy, column + i * dx] != null) return false;
+            return true;
+        }
+
 
         private void DrawRule()
         {
@@ -144,12 +235,6 @@ namespace PCM
         public void SetRule(Rule nextRule, string contains, float multiplier, int length = 2)
         {
             ApplyRule(nextRule, contains, multiplier, length);
-            for (int row = 0; row < Rows; row++)
-            for (int column = 0; column < Columns; column++)
-            {
-                if (TryGetCell(row, column, out Cell cell))
-                    board[row, column] = Evaluate(cell.Word);
-            }
             BoardChanged?.Invoke();
         }
 
@@ -162,25 +247,37 @@ namespace PCM
             bonusMultiplier = Mathf.Max(0f, multiplier);
         }
 
-        public bool TryGetCell(int row, int column, out Cell cell)
+        public bool TryGetLetter(int row, int column, out string letter)
         {
-            cell = default;
-            if (row < 0 || row >= Rows || column < 0 || column >= Columns)
-                return false;
-            if (!board[row, column].HasValue)
+            letter = null;
+            if (row < 0 || row >= Rows || column < 0 || column >= Columns) return false;
+            letter = board[row, column];
+            return letter != null;
+        }
+
+        public bool SelectLine(Vector2Int start, Vector2Int end) => SelectLine(start, end, out _);
+
+        public bool SelectLine(Vector2Int start, Vector2Int end, out Cell result)
+        {
+            result = default;
+            if (start.x != end.x && start.y != end.y) return false;
+            if (!TryGetLetter(start.y, start.x, out _) || !TryGetLetter(end.y, end.x, out _))
                 return false;
 
-            cell = board[row, column].Value;
+            int dx = Math.Sign(end.x - start.x);
+            int dy = Math.Sign(end.y - start.y);
+            int count = Math.Max(Math.Abs(end.x - start.x), Math.Abs(end.y - start.y)) + 1;
+            var text = new System.Text.StringBuilder();
+            for (int i = 0; i < count; i++) text.Append(board[start.y + i * dy, start.x + i * dx]);
+            string selectedText = text.ToString();
+            if (!playable.TryGetValue(selectedText, out Word word))
+                word = new Word { text = selectedText, basePower = unlistedBasePower };
+
+            result = Evaluate(word);
+            wordSelected.Invoke(word.text, result.Power);
             return true;
         }
 
-        public bool Select(int row, int column)
-        {
-            if (!TryGetCell(row, column, out Cell cell)) return false;
-
-            wordSelected.Invoke(cell.Word.text, cell.Power);
-            return true;
-        }
 
         private Cell Evaluate(Word word)
         {

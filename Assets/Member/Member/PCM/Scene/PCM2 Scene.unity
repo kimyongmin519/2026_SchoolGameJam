@@ -119,6 +119,185 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &229544841
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 229544843}
+  - component: {fileID: 229544842}
+  - component: {fileID: 229544844}
+  m_Layer: 0
+  m_Name: WordBoard
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &229544842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 229544841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 279be3ef2dbe62f45ba5c61ff8b8062f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PCM.WordBoard
+  rows: 6
+  columns: 6
+  words:
+  - text: "\uC0AC\uACFC"
+    basePower: 10
+  - text: "\uC637"
+    basePower: 10
+  - text: "\uBC88\uAC1C"
+    basePower: 10
+  - text: "\uC5BC\uC74C"
+    basePower: 10
+  - text: "\uBC14\uB2E4"
+    basePower: 10
+  - text: "\uBD88\uAF43"
+    basePower: 10
+  - text: "\uAD6C\uB984"
+    basePower: 10
+  - text: "\uBC14\uB78C"
+    basePower: 10
+  - text: "\uAC12"
+    basePower: 10
+  - text: "\uB2EC"
+    basePower: 10
+  - text: "\uBCC4"
+    basePower: 10
+  - text: "\uB208"
+    basePower: 10
+  - text: "\uBE5B"
+    basePower: 10
+  - text: "\uC232"
+    basePower: 10
+  - text: "\uB3CC"
+    basePower: 10
+  - text: "\uAF43"
+    basePower: 10
+  - text: "\uAC15"
+    basePower: 10
+  - text: "\uC0B0"
+    basePower: 10
+  - text: "\uBB3C"
+    basePower: 10
+  - text: "\uAC80"
+    basePower: 10
+  - text: "\uCC3D"
+    basePower: 10
+  - text: "\uD65C"
+    basePower: 10
+  - text: "\uBC29\uD328"
+    basePower: 10
+  - text: "\uB9DD\uCE58"
+    basePower: 10
+  - text: "\uBAA8\uB798"
+    basePower: 10
+  - text: "\uD30C\uB3C4"
+    basePower: 10
+  - text: "\uD3ED\uD48D"
+    basePower: 10
+  - text: "\uD0DC\uC591"
+    basePower: 10
+  - text: "\uB2EC\uBE5B"
+    basePower: 10
+  - text: "\uBCC4\uBE5B"
+    basePower: 10
+  - text: "\uD587\uC0B4"
+    basePower: 10
+  - text: "\uADF8\uB9BC\uC790"
+    basePower: 10
+  - text: "\uD68C\uC624\uB9AC"
+    basePower: 10
+  - text: "\uC18C\uB098\uAE30"
+    basePower: 10
+  - text: "\uBB34\uC9C0\uAC1C"
+    basePower: 10
+  - text: "\uB3C4\uD1A0\uB9AC"
+    basePower: 10
+  - text: "\uACE0\uB4DC\uB984"
+    basePower: 10
+  - text: "\uB208\uC1A1\uC774"
+    basePower: 10
+  - text: "\uB098\uBB47\uC78E"
+    basePower: 10
+  - text: "\uBBFC\uB4E4\uB808"
+    basePower: 10
+  - text: "\uD574\uBC14\uB77C\uAE30"
+    basePower: 10
+  - text: "\uBC29\uC6B8"
+    basePower: 10
+  - text: "\uC5F0\uAE30"
+    basePower: 10
+  - text: "\uC218\uC815"
+    basePower: 10
+  - text: "\uBCF4\uC11D"
+    basePower: 10
+  - text: "\uC6A9\uC554"
+    basePower: 10
+  - text: "\uBFCC\uB9AC"
+    basePower: 10
+  - text: "\uC11C\uB9AC"
+    basePower: 10
+  - text: "\uC774\uC2AC"
+    basePower: 10
+  - text: "\uBC88\uC9D0"
+    basePower: 10
+  rulePool:
+  - {fileID: 11400000, guid: 6e9affe7e89c552429ca563fe0b804d7, type: 2}
+  - {fileID: 11400000, guid: 440caf922e8e806499ba13e52c701f49, type: 2}
+  - {fileID: 11400000, guid: e7a6b6b532d49f0409c4a3173e17cff7, type: 2}
+  - {fileID: 11400000, guid: 36a0f46b9010ef44aa31f7f8da5d16f7, type: 2}
+  - {fileID: 11400000, guid: fc912366d4350174ea63150abc727073, type: 2}
+  - {fileID: 11400000, guid: f5c16888bee944c4bbb039afe92b0909, type: 2}
+  rule: 4
+  requiredLength: 3
+  requiredText: 
+  bonusMultiplier: 2
+  wordSelected:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!4 &229544843
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 229544841}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &229544844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 229544841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7704b1d567a72144a9ccd2f3c418bc65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PCM.WordBoardTextView
+  textPrefab: {fileID: 0}
+  font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  cellSpacing: {x: 2, y: 1}
+  characterSize: 0.15
+  fontSize: 48
 --- !u!1 &792226757
 GameObject:
   m_ObjectHideFlags: 0
@@ -216,3 +395,4 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 792226760}
+  - {fileID: 229544843}
