@@ -28,16 +28,26 @@ namespace GGMLib.SoundSystem
 
         private void HandlePlaySoundEvent(PlaySoundEvent evt)
         {
+            if (poolManager == null || evt.ClipData == null || evt.ClipData.audioClip == null)
+                return;
+
             SoundPlayer player = poolManager.Pop<SoundPlayer>(soundItem);
+            if (player == null)
+            {
+                Debug.LogWarning("Could not get a SoundPlayer from the sound pool.", this);
+                return;
+            }
+
             player.transform.position = evt.Position;
-            player.PlaySound(evt.ClipData);
             player.OnSoundFinished += HandleSoundFinish;
+            player.PlaySound(evt.ClipData);
 
             if (evt.ChannelNumber == 0 && evt.ClipData.loop)
             {
                 if (_soundPlayerDict.TryGetValue(evt.ChannelNumber, out SoundPlayer beforePlayer))
                 {
                     beforePlayer.ForceStopSound();
+                    beforePlayer.OnSoundFinished -= HandleSoundFinish;
                     poolManager.Push(beforePlayer);
                     _soundPlayerDict.Remove(evt.ChannelNumber);
                 }

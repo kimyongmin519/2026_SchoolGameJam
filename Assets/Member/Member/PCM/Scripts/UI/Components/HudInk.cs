@@ -74,9 +74,12 @@ namespace PCM.UI.Components
             switch(kind)
             {
                 case Kind.Face:
-                    Dot(0,-5,32);Arc(0,-4,46,6,13,167);
-                    Box(-40,-6,10,31);Box(40,-6,10,31);
-                    ink=Color.black;Dot(-11,-5,4);Dot(11,-5,4);break;
+                    Color outline = ink;
+                    ink = new Color(.07f,.07f,.07f,.88f);
+                    Dot(0,0,48);
+                    ink = outline;
+                    Arc(0,0,48,2);
+                    break;
                 case Kind.Heart:
                     Dot(-6,5,8);Dot(6,5,8);Tri(new(-13,2),new(13,2),new(0,-14));break;
                 case Kind.Bolt:
