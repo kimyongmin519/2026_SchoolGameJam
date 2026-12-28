@@ -199,7 +199,7 @@ GameObject:
   - component: {fileID: 1024922543879419223}
   - component: {fileID: 774578759698669155}
   - component: {fileID: 7680703938568689089}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ChargeEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}

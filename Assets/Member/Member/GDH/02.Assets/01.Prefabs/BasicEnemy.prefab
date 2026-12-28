@@ -244,7 +244,7 @@ GameObject:
   - component: {fileID: 2030383717695020747}
   - component: {fileID: -8636460663513781193}
   - component: {fileID: 2401964583412133244}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BasicEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}

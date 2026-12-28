@@ -769,6 +769,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BasicEnemy
       objectReference: {fileID: 0}
+    - target: {fileID: 7467707225545829358, guid: c7c5668254a4df047b50e8ad176b82c7, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -840,6 +844,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ChargeEnemy
       objectReference: {fileID: 0}
+    - target: {fileID: 7347722784685437987, guid: 62cb4c41fac03db40ba7df284e8aeb65, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -877,6 +885,10 @@ PrefabInstance:
     - target: {fileID: 6181674959774497025, guid: 83b18dddac375fe4b978f1f4351558cf, type: 3}
       propertyPath: m_Name
       value: SwarmEnemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 6181674959774497025, guid: 83b18dddac375fe4b978f1f4351558cf, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 6797597730693222275, guid: 83b18dddac375fe4b978f1f4351558cf, type: 3}
       propertyPath: m_LocalPosition.x
@@ -921,8 +933,40 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6181674959774497025, guid: 83b18dddac375fe4b978f1f4351558cf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8859497389330092839}
   m_SourcePrefab: {fileID: 100100000, guid: 83b18dddac375fe4b978f1f4351558cf, type: 3}
+--- !u!1 &8859497389330092837 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6181674959774497025, guid: 83b18dddac375fe4b978f1f4351558cf, type: 3}
+  m_PrefabInstance: {fileID: 8859497389330092836}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8859497389330092838 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8552977870834435066, guid: 83b18dddac375fe4b978f1f4351558cf, type: 3}
+  m_PrefabInstance: {fileID: 8859497389330092836}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e99bf936c1f5d794f8c7c90ddb100c81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GDH.HealthModule
+--- !u!114 &8859497389330092839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8859497389330092837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adebe60aea7b6fe448573e7370dddb4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GDH.HealthTester
+  health: {fileID: 8859497389330092838}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
