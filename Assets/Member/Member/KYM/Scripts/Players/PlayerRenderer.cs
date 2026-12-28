@@ -33,8 +33,12 @@ namespace KYM.Players
         private bool _checkedHitEvent;
         private bool _hasHitEvent;
         private bool _hasTimedClip;
+        private AnimParamSO _weaponIdleAnimation;
 
         public bool IsPlayingAnimation { get; private set; }
+        public bool HasWeaponIdleAnimation => _weaponIdleAnimation != null && _animator != null &&
+            _animator.runtimeAnimatorController != null && !string.IsNullOrWhiteSpace(_weaponIdleAnimation.ParamName) &&
+            _animator.HasState(0, Animator.StringToHash(_weaponIdleAnimation.ParamName));
         public event Action<bool> AnimationPlaybackFinished;
 
         public void Initialize(ModuleOwner owner)
@@ -53,6 +57,7 @@ namespace KYM.Players
         private void OnEnable()
         {
             SubscribeAnimationEvents();
+            PlayIdleAnimation();
         }
 
         private void SubscribeAnimationEvents()
@@ -94,15 +99,42 @@ namespace KYM.Players
         {
             if (!IsPlayingAnimation)
                 return;
-            if (_animator != null && _animator.isActiveAndEnabled &&
-                _animator.runtimeAnimatorController == _playingController &&
-                !string.IsNullOrWhiteSpace(_idleStateName))
-            {
-                int idleHash = Animator.StringToHash(_idleStateName);
-                if (_animator.HasState(_playingLayer, idleHash))
-                    _animator.Play(idleHash, _playingLayer, 0f);
-            }
             FinishPlayback(true);
+        }
+
+        public void SetIdleAnimation(AnimParamSO animation)
+        {
+            bool changed = _weaponIdleAnimation != animation;
+            _weaponIdleAnimation = animation;
+            if (changed && animation != null && _animator != null &&
+                _animator.runtimeAnimatorController != null && !HasWeaponIdleAnimation)
+                Debug.LogWarning($"Weapon idle state '{animation.ParamName}' was not found on layer 0. Using the default Idle.", this);
+            PlayIdleAnimation();
+        }
+
+        private void PlayIdleAnimation()
+        {
+            if (!isActiveAndEnabled || IsPlayingAnimation || _handsHidden || _animator == null ||
+                !_animator.isActiveAndEnabled || _animator.runtimeAnimatorController == null)
+                return;
+
+            string stateName = HasWeaponIdleAnimation ? _weaponIdleAnimation.ParamName : _idleStateName;
+            if (string.IsNullOrWhiteSpace(stateName))
+                return;
+            int stateHash = Animator.StringToHash(stateName);
+            if (!_animator.HasState(0, stateHash))
+                return;
+            AnimatorStateInfo state = _animator.GetCurrentAnimatorStateInfo(0);
+            if (state.fullPathHash == stateHash || state.shortNameHash == stateHash)
+                return;
+            if (_animator.IsInTransition(0))
+            {
+                AnimatorStateInfo next = _animator.GetNextAnimatorStateInfo(0);
+                if (next.fullPathHash == stateHash || next.shortNameHash == stateHash)
+                    return;
+            }
+            // Idle is a freely looping pose, not an attack playback lock.
+            _animator.Play(stateHash, 0, 0f);
         }
 
         private void FinishPlayback(bool completed)
@@ -111,6 +143,7 @@ namespace KYM.Players
                 return;
             _waitingForAnimation = false;
             IsPlayingAnimation = false;
+            PlayIdleAnimation();
             AnimationPlaybackFinished?.Invoke(completed);
         }
 
@@ -151,6 +184,8 @@ namespace KYM.Players
                 }
             }
             _handsHidden = hidden;
+            if (!hidden)
+                PlayIdleAnimation();
         }
 
         public bool TryPlayAnimation(string stateName, int layerIndex = 0)
@@ -276,6 +311,7 @@ namespace KYM.Players
         private void LateUpdate()
         {
             UpdateAnimationPlayback();
+            PlayIdleAnimation();
             if (!_hasTarget)
                 return;
 

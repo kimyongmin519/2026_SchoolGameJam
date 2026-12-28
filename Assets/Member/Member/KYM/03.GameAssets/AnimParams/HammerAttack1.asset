@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 263aa13fae6d4329b015e11b0192130e, type: 3}
   m_Name: HammerAttack1
   m_EditorClassIdentifier:
-  <ParamName>k__BackingField: Base Layer.HammerSwing
+  <ParamName>k__BackingField: Base Layer.HammerSlam
   <ParamHash>k__BackingField: 0

@@ -25,7 +25,18 @@ channel.RaiseEvent(new WeaponChangeRequestedEvent(weapon, nextWeaponData));
 
 ## 연출 조정
 
+### 무기별 Idle
+
+각 WeaponDataSO의 `Idle Animation`에 AnimParamSO를 지정합니다. 해당 AnimParamSO의 `Param Name`에는 Animator **0번 레이어의 상태 이름 또는 전체 경로**를 넣습니다(예: `Base Layer.SwordIdle`). 클립 파일명이나 트리거 이름이 아니라 상태 이름입니다. 상태에 원하는 기존 Idle 클립을 연결하고 반복할 모션은 Loop Time을 켜세요. 이 기능은 클립을 자동 생성하지 않습니다.
+
+초기 장착과 무기 교체 시 Idle이 바뀌며, 공격 종료·취소 후에도 현재 무기의 Idle로 복귀합니다. 변환 도중 공격 중이면 Idle 변경이 공격을 끊지 않습니다. Idle은 공격 재생 잠금을 사용하지 않으므로 계속 반복되어도 새 공격을 바로 시작할 수 있습니다. 같은 Idle을 매 프레임 처음부터 다시 재생하지 않습니다.
+
+`Idle Animation`이 비어 있으면 PlayerRenderer의 `Idle State Name`을 사용합니다. 지정한 상태가 없으면 경고 후 기본 Idle을 사용합니다. 유효한 무기별 Idle이 있으면 무기의 고정 장착 회전을 매 프레임 덮어쓰지 않아 Idle 클립에서 무기 회전까지 움직일 수 있습니다. 이 경우 Idle 클립에서 원하는 대기 회전도 지정하세요.
+
+### 변환 설정
+
 - Change Duration: 전체 전환 시간, 기본 0.55초. Time.timeScale을 따릅니다.
+- Attack Ready Progress: 기본 0.7. 전환 후반부터 새 무기로 공격하며 남은 조립 연출을 이어갑니다. 0은 전환 시작, 1은 완료 후 공격입니다. CurrentWeapon은 조립 완료 시 바뀌며, 공격에는 AttackWeapon의 애니메이션·데미지·범위를 사용합니다.
 - Columns / Rows: 조각 격자 수, 기본 8 × 8. 불투명 영역이 없는 셀은 눈에 보이지 않습니다.
 - Scatter Distance: 조각이 모이는 구름의 추가 반경, 로컬 단위입니다.
 - Rotation: 조각별 최대 회전각입니다.

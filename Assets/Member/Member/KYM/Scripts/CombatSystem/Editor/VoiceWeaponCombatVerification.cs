@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using GDH;
+using GGMLib.AnimateSystem;
 using KYM.Players;
 using Member.Member.KYM.Scripts.CoreSystem.Animator;
 using UnityEditor;
+using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -23,15 +25,21 @@ namespace KYM.CombatSystem.Editor
 
         static VoiceWeaponCombatVerification()
         {
-            EditorApplication.delayCall += () =>
-            {
-                string request = DirectoryPath + "/request";
-                if (File.Exists(request) && !EditorApplication.isPlaying && !EditorApplication.isCompiling)
-                {
-                    File.Delete(request);
-                    Run();
-                }
-            };
+            if (File.Exists(DirectoryPath + "/request"))
+                EditorApplication.update += TryRunRequested;
+        }
+
+        private static void TryRunRequested()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling ||
+                EditorApplication.isUpdating)
+                return;
+            EditorApplication.update -= TryRunRequested;
+            string request = DirectoryPath + "/request";
+            if (!File.Exists(request))
+                return;
+            File.Delete(request);
+            Run();
         }
 
         [MenuItem("Tools/KYM/Verify Voice Weapon Combat")]
@@ -69,6 +77,8 @@ namespace KYM.CombatSystem.Editor
                 var weaponObject = new GameObject("Weapon", typeof(SpriteRenderer));
                 weaponObject.transform.SetParent(hand.transform, false);
                 var weapon = weaponObject.AddComponent<MeleeWeapon>();
+                Set(weaponObject.GetComponent<WeaponFragmentModule>(), "_fragmentMaterial",
+                    AssetDatabase.LoadAssetAtPath<Material>(Root + "01.Graphics/Materials/WeaponFragments.mat"));
                 Set(weapon, "_initialWeapon", hammer);
                 Invoke(typeof(MeleeWeapon), weapon, "Awake");
                 Invoke(typeof(MeleeWeapon), weapon, "OnDisable");
@@ -87,15 +97,22 @@ namespace KYM.CombatSystem.Editor
                 Require(weapon.IsChanging && weapon.CurrentWeapon == hammer && bridge.PendingAttackCount == 1,
                     "Sword recognition did not queue an equip and one attack.");
                 Tick(bridge);
-                Require(!weapon.IsAttacking, "Attacked before the requested weapon finished equipping.");
+                Require(!weapon.IsAttacking, "Attacked before the transformation reached its ready threshold.");
                 voice.onEndSound.Invoke("칼");
                 Require(bridge.PendingAttackCount == 1, "Silence cancelled the recognized one-shot command.");
-                CompleteChanges(weapon);
+                float duration = (float)typeof(Weapon).GetField("_changeDuration", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(weapon);
+                float ready = (float)typeof(Weapon).GetField("_attackReadyProgress", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(weapon);
+                SetElapsed(weapon, duration * (ready - 0.01f));
                 Tick(bridge);
-                Require(weapon.CurrentWeapon == sword && weapon.CurrentComboStep == 1 && bridge.PendingAttackCount == 0,
-                    "Equip completion did not start the first sword attack.");
+                Require(!weapon.IsAttacking && weapon.AttackWeapon == null,
+                    "Transformation enabled an attack before the configured threshold.");
+                SetElapsed(weapon, duration * Mathf.Min(1f, ready + 0.001f));
+                Tick(bridge);
+                Require(weapon.IsChanging && weapon.CurrentWeapon == hammer && weapon.AttackWeapon == sword &&
+                    weapon.CurrentComboStep == 1 && bridge.PendingAttackCount == 0,
+                    "The incoming sword did not attack while its fragments were still assembling.");
                 animator.Update(0f);
-                Require(animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.SwordSwing"),
+                Require(animator.GetCurrentAnimatorStateInfo(0).IsName(sword.ComboAttacks[0].ParamName),
                     "Voice sword command did not use its Animator.Play state.");
 
                 var victimRoot = new GameObject("Voice attack damage receiver", typeof(Weapon), typeof(BoxCollider2D));
@@ -110,21 +127,34 @@ namespace KYM.CombatSystem.Editor
                 Require(hit != null, "Existing sword clip is missing its hit event.");
                 animator.Update(hit.time + 1f / 60f);
                 Require(health.CurrentHealth == 100f - sword.AttackDamage,
-                    "Voice command did not reach the real team HealthModule through an attack event.");
+                    "Transforming attack did not use the incoming sword's real damage.");
+                Quaternion attackRotation = weapon.transform.localRotation;
+                CompleteChanges(weapon);
+                Require(weapon.IsAttacking && weapon.CurrentWeapon == sword &&
+                    Quaternion.Angle(attackRotation, weapon.transform.localRotation) < 0.01f,
+                    "Finishing assembly reset the attack or overwrote the animated weapon rotation.");
 
                 voice.onStartSound.Invoke("칼");
                 voice.onStartSound.Invoke("칼");
                 Tick(bridge);
-                Require(bridge.PendingAttackCount == 2 && weapon.CurrentComboStep == 1,
-                    "Repeated recognition interrupted an active attack or lost a command.");
+                Require(bridge.PendingAttackCount == 0 && weapon.CurrentComboStep == 1,
+                    "Recognition during an attack queued an unwanted automatic combo.");
+                Require(!weapon.TryAttack(), "Mouse input during an attack was buffered.");
                 renderer.CompleteAnimationPlayback();
                 Tick(bridge);
-                Require(weapon.CurrentComboStep == 2 && bridge.PendingAttackCount == 1,
-                    "Same-weapon recognition did not continue to combo step two.");
+                Require(!weapon.IsAttacking, "A stored input automatically started the next combo.");
+                voice.onStartSound.Invoke("칼");
+                Require(weapon.CurrentComboStep == 2 && bridge.PendingAttackCount == 0,
+                    "A fresh recognition inside the completion window did not continue the combo.");
                 renderer.CompleteAnimationPlayback();
-                Tick(bridge);
+                voice.onStartSound.Invoke("칼");
                 Require(weapon.CurrentComboStep == 1 && bridge.PendingAttackCount == 0,
-                    "A second queued recognition was lost instead of wrapping the combo.");
+                    "A fresh recognition did not wrap the combo.");
+                renderer.CompleteAnimationPlayback();
+                object sequence = typeof(MeleeWeapon).GetField("_combo", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(weapon);
+                sequence.GetType().GetField("_deadline", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(sequence, (double)Time.time - 1d);
+                voice.onStartSound.Invoke("칼");
+                Require(weapon.CurrentComboStep == 1, "Recognition after the combo window did not restart at the first attack.");
                 renderer.CompleteAnimationPlayback();
                 Tick(bridge);
                 Require(!weapon.IsAttacking, "Voice bridge repeated attacks without another recognition.");
@@ -142,7 +172,7 @@ namespace KYM.CombatSystem.Editor
                 Require(weapon.CurrentWeapon == spear && weapon.CurrentComboStep == 1,
                     "Latest spear recognition did not equip and attack.");
                 animator.Update(0f);
-                Require(animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.SpearStab"),
+                Require(animator.GetCurrentAnimatorStateInfo(0).IsName(spear.ComboAttacks[0].ParamName),
                     "Spear did not use its own attack state.");
                 voice.onEndSound.Invoke("창");
                 Require(weapon.IsAttacking && weapon.CurrentWeapon == spear,
@@ -178,7 +208,7 @@ namespace KYM.CombatSystem.Editor
                 Tick(bridge);
                 Require(weapon.CurrentWeapon == hammer && weapon.IsAttacking, "Hammer recognition did not equip and attack.");
                 animator.Update(0f);
-                Require(animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.HammerSwing"),
+                Require(animator.GetCurrentAnimatorStateInfo(0).IsName(hammer.ComboAttacks[0].ParamName),
                     "Hammer did not use its own attack state.");
                 renderer.CompleteAnimationPlayback();
 
@@ -188,9 +218,22 @@ namespace KYM.CombatSystem.Editor
                 Tick(bridge);
                 Require(weapon.CurrentWeapon == spear && bridge.PendingAttackCount == 0 && !weapon.IsAttacking,
                     "A manual equip override caused an obsolete voice attack.");
+                voice.onStartSound.Invoke("칼");
+                SetElapsed(weapon, duration * Mathf.Min(1f, ready + 0.001f));
+                Tick(bridge);
+                Require(weapon.IsChanging && weapon.IsAttacking, "Could not start another transforming attack.");
+                voice.onStartSound.Invoke("망치");
+                Require(!weapon.IsAttacking && weapon.AttackWeapon == null && bridge.RequestedWeapon == hammer,
+                    "A newer weapon command did not cancel the obsolete transforming attack.");
+                CompleteChanges(weapon);
+                Tick(bridge);
+                Require(weapon.CurrentWeapon == hammer && weapon.CurrentComboStep == 1,
+                    "Replacing a transforming attack did not restart with the latest weapon's first attack.");
+                renderer.CompleteAnimationPlayback();
                 Require(!voice.enabled && voice.modelJson == null, "Verification must not activate microphone recognition.");
                 VerifyScene();
-                WriteResult($"VOICE_WEAPON_VERIFICATION_PASSED: {_checks} assertions; team voice events, sword/hammer/spear equips and Play states, deferred attack, real HP reduction, repeated-label combos, queued commands, latest-type replacement, silence, pause, unknown labels, disable/rebind, external override. Microphone was not started.");
+                VerifyWeaponIdles();
+                WriteResult($"VOICE_WEAPON_VERIFICATION_PASSED: {_checks} assertions; transforming attacks, threshold gate, incoming weapon damage, rotation preservation, fresh-input combos, timeout, per-weapon idles, idle fallback, unlocked idle, attack return, idle rotation, latest-type replacement, silence, pause, disable/rebind. Microphone was not started.");
             }
             catch (Exception exception)
             {
@@ -215,6 +258,74 @@ namespace KYM.CombatSystem.Editor
             return data;
         }
 
+        private static void VerifyWeaponIdles()
+        {
+            // Empty in-memory states verify state selection without creating animation clips or assets.
+            var controller = new AnimatorController();
+            Temporary.Add(controller);
+            controller.AddLayer("Base Layer");
+            AnimatorStateMachine machine = controller.layers[0].stateMachine;
+            Temporary.Add(machine);
+            foreach (string name in new[] { "Idle", "SwordIdle", "HammerIdle", "Attack" })
+                Temporary.Add(machine.AddState(name));
+            var visual = new GameObject("Weapon idle verification", typeof(Animator), typeof(PlayerRenderer));
+            var animator = visual.GetComponent<Animator>();
+            var renderer = visual.GetComponent<PlayerRenderer>();
+            Set(renderer, "_animator", animator);
+            animator.runtimeAnimatorController = controller;
+            animator.Rebind();
+            animator.Update(0f);
+            WeaponDataSO sword = Data("Sword");
+            WeaponDataSO hammer = Data("Hammer");
+            Set(sword, "_idleAnimation", IdleParam("Base Layer.SwordIdle"));
+            Set(hammer, "_idleAnimation", IdleParam("Base Layer.HammerIdle"));
+            var weaponObject = new GameObject("Idle weapon", typeof(SpriteRenderer), typeof(Weapon));
+            weaponObject.transform.SetParent(visual.transform, false);
+            var weapon = weaponObject.GetComponent<Weapon>();
+            Set(weaponObject.GetComponent<WeaponFragmentModule>(), "_fragmentMaterial",
+                AssetDatabase.LoadAssetAtPath<Material>(Root + "01.Graphics/Materials/WeaponFragments.mat"));
+            Set(weapon, "_initialWeapon", sword);
+            Invoke(typeof(Weapon), weapon, "Awake");
+            animator.Update(0f);
+            Require(animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.SwordIdle") && !renderer.IsPlayingAnimation,
+                "Initial weapon idle was missing or blocked attacks.");
+            Require(renderer.TryPlayAnimation("Base Layer.Attack"), "Weapon idle prevented an attack.");
+            animator.Update(0f);
+            weapon.ChangeWeapon(hammer);
+            CompleteChanges(weapon);
+            animator.Update(0f);
+            Require(renderer.IsPlayingAnimation && animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.Attack"),
+                "Changing the idle interrupted an active animation.");
+            renderer.CompleteAnimationPlayback();
+            animator.Update(0f);
+            Require(!renderer.IsPlayingAnimation && animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.HammerIdle"),
+                "Attack did not return to the current weapon's idle.");
+            weapon.transform.localRotation = Quaternion.Euler(0f, 0f, 37f);
+            Invoke(typeof(Weapon), weapon, "LateUpdate");
+            Require(Quaternion.Angle(weapon.transform.localRotation, Quaternion.Euler(0f, 0f, 37f)) < 0.01f,
+                "Equipped rotation overwrote the weapon-specific idle motion.");
+            animator.Play("Base Layer.Idle");
+            animator.Update(0f);
+            Invoke(typeof(PlayerRenderer), renderer, "LateUpdate");
+            animator.Update(0f);
+            Require(animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.HammerIdle"),
+                "A fixed Animator Idle transition replaced the selected weapon idle.");
+            renderer.SetIdleAnimation(null);
+            animator.Update(0f);
+            Require(!renderer.HasWeaponIdleAnimation && !renderer.IsPlayingAnimation &&
+                animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.Idle"), "Empty idle did not fall back to the default.");
+        }
+
+        private static AnimParamSO IdleParam(string stateName)
+        {
+            var param = ScriptableObject.CreateInstance<AnimParamSO>();
+            Temporary.Add(param);
+            var settings = new SerializedObject(param);
+            settings.FindProperty("<ParamName>k__BackingField").stringValue = stateName;
+            settings.ApplyModifiedPropertiesWithoutUndo();
+            return param;
+        }
+
         private static void Bind(VoiceWeaponCombatModule bridge, WeaponDataSO[] weapons)
         {
             var settings = new SerializedObject(bridge);
@@ -234,9 +345,12 @@ namespace KYM.CombatSystem.Editor
 
         private static void AdvanceChange(Weapon weapon)
         {
-            typeof(Weapon).GetField("_elapsed", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(weapon, 100f);
+            SetElapsed(weapon, 100f);
             Invoke(typeof(Weapon), weapon, "Update");
         }
+
+        private static void SetElapsed(Weapon weapon, float value) =>
+            typeof(Weapon).GetField("_elapsed", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(weapon, value);
 
         private static void CompleteChanges(Weapon weapon)
         {
