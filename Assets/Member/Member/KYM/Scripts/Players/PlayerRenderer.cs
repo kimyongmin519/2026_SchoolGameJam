@@ -1,30 +1,96 @@
+using System;
+using GGMLib.AnimateSystem;
 using GGMLib.ModuleSystems;
+using Member.Member.KYM.Scripts.CoreSystem.Animator;
 using UnityEngine;
 
 namespace KYM.Players
 {
     [DisallowMultipleComponent]
+    [RequireComponent(typeof(Animator))]
     public class PlayerRenderer : MonoBehaviour, IModule
     {
-        [SerializeField] private Transform _visual;
         [SerializeField] private Animator _animator;
         [SerializeField] private Camera _worldCamera;
+        [Tooltip("Resting hand sprites to hide while a weapon replaces them with rush punches.")]
+        [SerializeField] private SpriteRenderer[] _handRenderers = System.Array.Empty<SpriteRenderer>();
         [Tooltip("Angle correction for the sprite's forward direction: up = -90, right = 0.")]
         [SerializeField] private float _angleOffset = -90f;
 
         private Vector2 _pointerScreenPosition;
         private bool _hasTarget;
+        private int _playingStateHash;
+        private int _playingLayer;
+        private int _requestedFrame;
+        private bool _waitingForAnimation;
+        private RuntimeAnimatorController _playingController;
+        private bool[] _handVisibilityBeforeRush;
+        private bool _handsHidden;
+        private AgentTrigger _agentTrigger;
+
+        public bool IsPlayingAnimation { get; private set; }
+        public event Action<bool> AnimationPlaybackFinished;
 
         public void Initialize(ModuleOwner owner)
         {
-            if (_visual == null)
-                _visual = owner.transform.Find("Visual");
-
-            if (_animator == null && _visual != null)
-                _animator = _visual.GetComponent<Animator>();
+            UnsubscribeAnimationEvents();
+            _agentTrigger = owner.GetModule<AgentTrigger>();
+            if (_animator == null)
+                _animator = GetComponent<Animator>();
 
             if (_worldCamera == null)
                 _worldCamera = Camera.main;
+            if (isActiveAndEnabled)
+                SubscribeAnimationEvents();
+        }
+
+        private void OnEnable()
+        {
+            SubscribeAnimationEvents();
+        }
+
+        private void SubscribeAnimationEvents()
+        {
+            if (_agentTrigger == null)
+                return;
+            _agentTrigger.OnAnimationEndEvent -= HandleAnimationEnd;
+            _agentTrigger.OnAnimationEndEvent += HandleAnimationEnd;
+        }
+
+        private void UnsubscribeAnimationEvents()
+        {
+            if (_agentTrigger != null)
+                _agentTrigger.OnAnimationEndEvent -= HandleAnimationEnd;
+        }
+
+        private void HandleAnimationEnd()
+        {
+            if (!_waitingForAnimation)
+                FinishPlayback(true);
+        }
+
+        public bool TryPlayAnimation(AnimParamSO animation, int layerIndex = 0)
+        {
+            if (animation == null)
+            {
+                Debug.LogWarning("Assign a named AnimParamSO to every combo attack.", this);
+                return false;
+            }
+            return TryPlayAnimation(animation.ParamName, layerIndex);
+        }
+
+        public void CancelAnimationPlayback()
+        {
+            FinishPlayback(false);
+        }
+
+        private void FinishPlayback(bool completed)
+        {
+            if (!IsPlayingAnimation)
+                return;
+            _waitingForAnimation = false;
+            IsPlayingAnimation = false;
+            AnimationPlaybackFinished?.Invoke(completed);
         }
 
         public void SetPointerScreenPosition(Vector2 screenPosition)
@@ -38,9 +104,37 @@ namespace KYM.Players
             _hasTarget = false;
         }
 
+        public void SetHandsHidden(bool hidden)
+        {
+            if (_handsHidden == hidden)
+                return;
+
+            if (hidden)
+            {
+                if (_handVisibilityBeforeRush == null || _handVisibilityBeforeRush.Length != _handRenderers.Length)
+                    _handVisibilityBeforeRush = new bool[_handRenderers.Length];
+                for (int i = 0; i < _handRenderers.Length; i++)
+                {
+                    if (_handRenderers[i] == null)
+                        continue;
+                    _handVisibilityBeforeRush[i] = _handRenderers[i].forceRenderingOff;
+                    _handRenderers[i].forceRenderingOff = true;
+                }
+            }
+            else
+            {
+                for (int i = 0; i < _handRenderers.Length && i < _handVisibilityBeforeRush.Length; i++)
+                {
+                    if (_handRenderers[i] != null)
+                        _handRenderers[i].forceRenderingOff = _handVisibilityBeforeRush[i];
+                }
+            }
+            _handsHidden = hidden;
+        }
+
         public bool TryPlayAnimation(string stateName, int layerIndex = 0)
         {
-            if (!isActiveAndEnabled)
+            if (!isActiveAndEnabled || IsPlayingAnimation)
                 return false;
 
             if (_animator == null || !_animator.isActiveAndEnabled ||
@@ -65,12 +159,63 @@ namespace KYM.Players
             }
 
             _animator.Play(stateHash, layerIndex, 0f);
+            // Play is evaluated later by Animator. Lock now to reject requests in this frame.
+            _playingStateHash = stateHash;
+            _playingLayer = layerIndex;
+            _playingController = _animator.runtimeAnimatorController;
+            _requestedFrame = Time.frameCount;
+            _waitingForAnimation = true;
+            IsPlayingAnimation = true;
             return true;
+        }
+
+        private void UpdateAnimationPlayback()
+        {
+            if (!IsPlayingAnimation)
+                return;
+
+            if (_animator == null || !_animator.isActiveAndEnabled ||
+                _animator.runtimeAnimatorController != _playingController ||
+                _playingLayer >= _animator.layerCount)
+            {
+                FinishPlayback(false);
+                return;
+            }
+
+            bool transitioning = _animator.IsInTransition(_playingLayer);
+            if (transitioning && IsPlayingState(_animator.GetNextAnimatorStateInfo(_playingLayer)))
+            {
+                _waitingForAnimation = false;
+                return;
+            }
+
+            AnimatorStateInfo state = _animator.GetCurrentAnimatorStateInfo(_playingLayer);
+            if (IsPlayingState(state))
+            {
+                // A repeated state may still report its previous completed playback before Play is evaluated.
+                if (_waitingForAnimation && Time.frameCount == _requestedFrame && state.normalizedTime >= 1f)
+                    return;
+
+                _waitingForAnimation = false;
+                if (!state.loop && state.normalizedTime >= 1f)
+                    FinishPlayback(true);
+                return;
+            }
+
+            // Give a newly requested state this frame to enter. Leaving it also cancels the lock.
+            if (!_waitingForAnimation || Time.frameCount != _requestedFrame)
+                FinishPlayback(false);
+        }
+
+        private bool IsPlayingState(AnimatorStateInfo state)
+        {
+            return state.fullPathHash == _playingStateHash || state.shortNameHash == _playingStateHash;
         }
 
         private void LateUpdate()
         {
-            if (!_hasTarget || _visual == null)
+            UpdateAnimationPlayback();
+            if (!_hasTarget)
                 return;
 
             if (_worldCamera == null)
@@ -81,20 +226,23 @@ namespace KYM.Players
 
             // Recalculate even with a stationary mouse, since the player/camera can move.
             Ray pointerRay = _worldCamera.ScreenPointToRay(_pointerScreenPosition);
-            Plane playerPlane = new Plane(Vector3.forward, _visual.position);
+            Plane playerPlane = new Plane(Vector3.forward, transform.position);
             if (!playerPlane.Raycast(pointerRay, out float distance))
                 return;
 
-            Vector2 direction = pointerRay.GetPoint(distance) - _visual.position;
+            Vector2 direction = pointerRay.GetPoint(distance) - transform.position;
             if (direction.sqrMagnitude < 0.000001f)
                 return;
 
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-            _visual.rotation = Quaternion.Euler(0f, 0f, angle + _angleOffset);
+            transform.rotation = Quaternion.Euler(0f, 0f, angle + _angleOffset);
         }
 
         private void OnDisable()
         {
+            UnsubscribeAnimationEvents();
+            FinishPlayback(false);
+            SetHandsHidden(false);
             ClearTarget();
         }
     }
