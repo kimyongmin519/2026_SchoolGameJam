@@ -28,8 +28,6 @@ namespace KYM.Players
         private void OnEnable()
         {
             _input.MoveChanged += _movement.SetMoveInput;
-            _input.SkillRequested += UseSkill;
-            _input.WeaponSkillHeldChanged += SetWeaponSkillHeld;
             _input.PointerPositionChanged += _renderer.SetPointerScreenPosition;
             _movement.SetMoveInput(_input.MoveInput);
             if (_input.HasPointerPosition)
@@ -39,8 +37,6 @@ namespace KYM.Players
         private void OnDisable()
         {
             _input.MoveChanged -= _movement.SetMoveInput;
-            _input.SkillRequested -= UseSkill;
-            _input.WeaponSkillHeldChanged -= SetWeaponSkillHeld;
             SetWeaponSkillHeld(false);
             _input.PointerPositionChanged -= _renderer.SetPointerScreenPosition;
             _movement.SetMoveInput(Vector2.zero);
@@ -52,8 +48,8 @@ namespace KYM.Players
             if (!isActiveAndEnabled)
                 return;
 
-            if (_weapon != null && (_weapon.IsChanging ||
-                (_weapon.CurrentWeapon != null && _weapon.CurrentWeapon.SkillType == WeaponSkillType.PunchBarrage)))
+            if (_weapon != null && (_weapon.AttackWeapon == null ||
+                _weapon.AttackWeapon.SkillType == WeaponSkillType.PunchBarrage))
                 return;
 
             if (_weapon != null && _weapon.SupportsPrimaryAttack)

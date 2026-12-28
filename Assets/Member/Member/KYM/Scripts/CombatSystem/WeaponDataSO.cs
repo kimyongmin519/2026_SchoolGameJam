@@ -26,6 +26,8 @@ namespace KYM.CombatSystem
         [Tooltip("Resting weapon rotation relative to its parent hand, in Euler degrees. Use Z for 2D facing.")]
         [SerializeField] private Vector3 _equippedLocalEulerAngles;
         [SerializeField] private WeaponSkillType _skillType;
+        [Tooltip("Idle Animator state name/path, played with Animator.Play without locking attacks. Empty uses the renderer's default Idle.")]
+        [SerializeField] private AnimParamSO _idleAnimation;
         [Tooltip("Animator state names/paths in combo order, played directly with Animator.Play. Empty uses the MeleeWeapon fallback array.")]
         [SerializeField] private AnimParamSO[] _comboAttacks = Array.Empty<AnimParamSO>();
 
@@ -52,6 +54,7 @@ namespace KYM.CombatSystem
         public Vector3 EquippedLocalEulerAngles => _equippedLocalEulerAngles;
         public Quaternion EquippedLocalRotation => Quaternion.Euler(_equippedLocalEulerAngles);
         public WeaponSkillType SkillType => _skillType;
+        public AnimParamSO IdleAnimation => _idleAnimation;
         public IReadOnlyList<AnimParamSO> ComboAttacks => _comboAttacks ?? Array.Empty<AnimParamSO>();
         public float AttackDamage => Mathf.Max(0f, _attackDamage);
         public float KnockbackForce => Mathf.Max(0f, _knockbackForce);

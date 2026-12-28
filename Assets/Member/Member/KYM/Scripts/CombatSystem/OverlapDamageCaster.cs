@@ -41,7 +41,7 @@ namespace KYM.CombatSystem
         public void BeginAttack()
         {
             _attackVersion++;
-            _attackWeapon = _weapon != null ? _weapon.CurrentWeapon : null;
+            _attackWeapon = _weapon != null ? _weapon.AttackWeapon : null;
             _damagedTargets.Clear();
             _attackActive = _attackWeapon != null;
         }
@@ -58,7 +58,7 @@ namespace KYM.CombatSystem
         public int Cast()
         {
             if (_isCasting || !isActiveAndEnabled || !_attackActive || _weapon == null ||
-                !_weapon.isActiveAndEnabled || _weapon.IsChanging || _attackWeapon != _weapon.CurrentWeapon ||
+                !_weapon.isActiveAndEnabled || _attackWeapon != _weapon.AttackWeapon ||
                 _castOrigin == null || _attackWeapon.AttackDamage <= 0f)
                 return 0;
 
@@ -91,7 +91,7 @@ namespace KYM.CombatSystem
                 {
                     // Death/feedback listeners may disable or change the attacking weapon.
                     if (version != _attackVersion || !_attackActive || !_weapon.isActiveAndEnabled ||
-                        _weapon.IsChanging || data != _weapon.CurrentWeapon)
+                        data != _weapon.AttackWeapon)
                         break;
                     if (!TryResolveTarget(collider, out IDamagable target) || !_damagedTargets.Add(target))
                         continue;
@@ -151,7 +151,9 @@ namespace KYM.CombatSystem
         private void OnDrawGizmosSelected()
         {
             Weapon weapon = _weapon != null ? _weapon : GetComponent<Weapon>();
-            WeaponDataSO data = weapon != null ? weapon.CurrentWeapon ?? weapon.InitialWeapon : null;
+            WeaponDataSO data = weapon != null
+                ? (Application.isPlaying ? weapon.CurrentWeapon ?? weapon.InitialWeapon : weapon.InitialWeapon)
+                : null;
             if (data == null)
                 return;
             Transform origin = _castOrigin;

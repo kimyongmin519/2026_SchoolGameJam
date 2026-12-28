@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9582d5b10ba05544fbe2167372b637fe, type: 3}
   m_Name: Fist
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   _sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   _color: {r: 1, g: 1, b: 1, a: 1}
   _equippedLocalEulerAngles: {x: 0, y: 0, z: 0}
@@ -29,5 +29,5 @@ MonoBehaviour:
   _capsuleDirection: 0
   _damageLayers:
     serializedVersion: 2
-    m_Bits: 4294967291
+    m_Bits: 51
   _hitTriggers: 1
