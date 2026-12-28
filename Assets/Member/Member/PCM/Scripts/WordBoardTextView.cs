@@ -1,15 +1,20 @@
+using GDH;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Experimental.GlobalIllumination;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
+using static UnityEngine.Rendering.DebugUI.Table;
 
 namespace PCM
 {
     [RequireComponent(typeof(WordBoard))]
     public sealed class WordBoardTextView : MonoBehaviour
     {
+        private const int FontResolution = 64;
+
         [SerializeField] private TextMesh textPrefab;
         [SerializeField] private Font font;
-        [SerializeField] private Vector2 cellSpacing = new Vector2(2f, 1f);
         [SerializeField, Min(0.01f)] private float characterSize = 0.15f;
         [SerializeField, Min(1)] private int fontSize = 48;
 
@@ -19,6 +24,8 @@ namespace PCM
         private TextMesh resultLabel;
         private bool dragging;
         private Vector2Int startCell;
+        private SquareMaker _squareMaker;
+        private Vector2 cellSpacing;
 
         private void Awake()
         {
@@ -27,6 +34,8 @@ namespace PCM
 
         private void OnEnable()
         {
+            if (_squareMaker == null)
+                _squareMaker = new SquareMaker();
             board.BoardChanged += Refresh;
             Refresh();
         }
@@ -46,6 +55,27 @@ namespace PCM
 
         private void Refresh()
         {
+            if (_squareMaker.SquareSprite == null)
+                _squareMaker.CreateSquareAssets();
+
+            Vector2 boardSize = new(board.Columns * board.BoardData.CellSize.x, board.Rows * board.BoardData.CellSize.y);
+            BoardDataSO data = board.BoardData;
+
+            cellSpacing = new Vector2(data.CellSize.x, data.CellSize.y);
+
+            _squareMaker.CreateSquare("Background", board.transform, Vector2.zero, boardSize + Vector2.one * (data.BorderWidth * 2f),
+               data.LineColor, data.SortingOrder);
+
+            Vector2 firstCell = new((data.CellSize.x - boardSize.x) * 0.5f, (boardSize.y - data.CellSize.y) * 0.5f);
+
+            for (int y = 0; y < board.Rows; y++)
+            {
+                for (int x = 0; x < board.Columns; x++)
+                {
+                    Vector2 position = firstCell + new Vector2(x * data.CellSize.x, -y * data.CellSize.y);
+                    CreateCell(x, y, position);
+                }
+            }
             dragging = false;
             if (resultLabel != null) resultLabel.gameObject.SetActive(false);
             int used = 0;
@@ -57,13 +87,16 @@ namespace PCM
 
                     if (used == pool.Count) pool.Add(CreateText());
                     TextMesh item = pool[used++];
+                    item.fontSize = FontResolution;
+                    item.characterSize = Mathf.Min(data.CellSize.x, data.CellSize.y) * 0.5f * 10f / FontResolution;
+                    item.text = letter;
+                    item.color = data.LetterColor;
+                    item.gameObject.SetActive(true);
                     item.transform.localPosition = new Vector3(
                         (column - (board.Columns - 1) * 0.5f) * cellSpacing.x,
                         ((board.Rows - 1) * 0.5f - row) * cellSpacing.y,
                         0f);
-                    item.text = letter;
-                    item.color = Color.white;
-                    item.gameObject.SetActive(true);
+                    item.gameObject.GetComponent<MeshRenderer>().sortingOrder = 100;
                 }
             }
 
@@ -118,13 +151,13 @@ namespace PCM
         private void PaintSelection(bool visible, Vector2Int end)
         {
             for (int row = 0; row < board.Rows; row++)
-            for (int column = 0; column < board.Columns; column++)
-            {
-                bool inside = visible &&
-                    column >= Mathf.Min(startCell.x, end.x) && column <= Mathf.Max(startCell.x, end.x) &&
-                    row >= Mathf.Min(startCell.y, end.y) && row <= Mathf.Max(startCell.y, end.y);
-                pool[row * board.Columns + column].color = inside ? Color.yellow : Color.white;
-            }
+                for (int column = 0; column < board.Columns; column++)
+                {
+                    bool inside = visible &&
+                        column >= Mathf.Min(startCell.x, end.x) && column <= Mathf.Max(startCell.x, end.x) &&
+                        row >= Mathf.Min(startCell.y, end.y) && row <= Mathf.Max(startCell.y, end.y);
+                    pool[row * board.Columns + column].color = inside ? board.BoardData.SelectedColor : board.BoardData.LetterColor;
+                }
         }
 
         private void ShowResult(string message)
@@ -176,6 +209,17 @@ namespace PCM
                 item.GetComponent<MeshRenderer>().sharedMaterial = displayFont.material;
             }
             return item;
+        }
+        private void CreateCell(int x, int y, Vector2 position)
+        {
+            GameObject cell = new($"Cell ({x}, {y})");
+            cell.transform.SetParent(board.transform, false);
+            cell.transform.localPosition = position;
+
+            BoardDataSO data = board.BoardData;
+
+            _squareMaker.CreateSquare("Square", cell.transform, Vector2.zero, data.CellSize - Vector2.one * data.LineWidth, data.CellColor,
+                data.SortingOrder + 1);
         }
     }
 }

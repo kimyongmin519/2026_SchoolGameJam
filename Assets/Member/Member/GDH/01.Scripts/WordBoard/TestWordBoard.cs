@@ -8,7 +8,7 @@ namespace GDH
     /// 빈 오브젝트에 붙이면 실행할 때 그 위치를 중심으로 단어 판을 만든다.
     /// 다시 만들려면 <see cref="Generate"/>를 호출하거나 컴포넌트 메뉴의 "판 다시 생성"을 누른다.
     /// </summary>
-    public class WordBoard : MonoBehaviour
+    public class TestWordBoard : MonoBehaviour
     {
         private const int FontResolution = 64;
 
@@ -74,7 +74,7 @@ namespace GDH
                 return;
             }
 
-            Data = WordBoardGenerator.Generate(words, columns, rows, wordCount, overlapChance, new System.Random());
+            Data = TestWordBoardGenerator.Generate(words, columns, rows, wordCount, overlapChance, new System.Random());
             if (Data.Placements.Count < wordCount)
                 Debug.LogWarning($"단어 {wordCount}개 중 {Data.Placements.Count}개만 놓았습니다. " +
                                  "단어 목록을 늘리거나, 판을 키우거나, 단어 수를 줄여 주세요.", this);

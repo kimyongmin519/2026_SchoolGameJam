@@ -1,3 +1,4 @@
+using GDH;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -31,6 +32,7 @@ namespace PCM
                 Power = power;
             }
         }
+        [field: SerializeField] public BoardDataSO BoardData { get; private set; }
 
         [SerializeField, Min(1)] private int rows = 3;
         [SerializeField, Min(1)] private int columns = 3;

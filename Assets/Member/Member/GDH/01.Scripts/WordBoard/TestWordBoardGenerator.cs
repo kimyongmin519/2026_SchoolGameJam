@@ -40,7 +40,7 @@ namespace GDH
     /// 단어를 가로(→)나 세로(↓)로 한 칸에 한 글자씩 놓고, 남은 칸을 무작위 글자로 채운다.
     /// 단어끼리는 같은 글자인 칸에서만 겹칠 수 있다.
     /// </summary>
-    public static class WordBoardGenerator
+    public static class TestWordBoardGenerator
     {
         private const char Empty = '\0';
         private const int MaxAttempts = 10;
