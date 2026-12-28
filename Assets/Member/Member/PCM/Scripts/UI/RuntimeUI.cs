@@ -8,18 +8,18 @@ namespace PCM.UI
 {
     public sealed class RuntimeUI : MonoBehaviour
     {
-        [field: SerializeField] public VoiceWeapon source { get; set; }
-        [field:SerializeField]public VoiceUIContainer voice { get; set; }
-        [field: SerializeField] public int durationSeconds { get; set; } = 1800;
+        [field: SerializeField, UnityEngine.Serialization.FormerlySerializedAs("source")] public VoiceWeapon source { get; set; }
+        [field: SerializeField, UnityEngine.Serialization.FormerlySerializedAs("voice")] public VoiceUIContainer voice { get; set; }
 
         public HudInk radar, pauseIcon;
         public ProgressBarUI health, stamina, experience;
         public Text timer, level;
-        float remaining, previousScale;
+        double elapsed;
+        float previousScale;
         int shown=-1;
         void Awake()
         {
-            remaining=durationSeconds;
+            elapsed=0;
             radar.contacts=System.Array.Empty<Vector2>();
             radar.SetVerticesDirty();
             RefreshClock();
@@ -35,13 +35,13 @@ namespace PCM.UI
         }
         void Update()
         {
-            if(Keyboard.current.spaceKey.wasPressedThisFrame)TogglePause();
-            remaining=Mathf.Max(0,remaining-Time.deltaTime);
+            if(Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)TogglePause();
+            if (!pauseIcon.paused) elapsed += Time.deltaTime;
             RefreshClock();
         }
         void RefreshClock()
         {
-            int t=Mathf.CeilToInt(remaining);
+            int t=(int)elapsed;
             if(t==shown)return;
             shown=t;timer.text=$"{t/60:00}:{t%60:00}";
         }

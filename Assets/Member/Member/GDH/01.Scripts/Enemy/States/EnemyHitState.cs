@@ -28,11 +28,9 @@ namespace GDH
             {
                 Debug.Log("test");
                 enemy.ChangeState(enemy.DecideNextState());
-                enemy.SpriteAnimator.SetColor(Color.white);
                 return;
             }
 
-            enemy.SpriteAnimator.SetColor(Color.red);
             enemy.SetVelocity(knockback * (1f - progress));
             elapsed += deltaTime;
         }

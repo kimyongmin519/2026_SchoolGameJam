@@ -62,7 +62,7 @@ namespace PCM.UI.Components
         }
         void Grain(float left,float right,float height,float gap)
         {
-            ink=new Color(1,1,1,.16f);
+            ink=new Color(0,0,0,.16f);
             for(float x=left;x+height<right;x+=gap)
                 Line(new Vector2(x,-height/2),new Vector2(x+height,height/2),.7f);
         }
@@ -76,19 +76,19 @@ namespace PCM.UI.Components
                 case Kind.Face:
                     Dot(0,-5,32);Arc(0,-4,46,6,13,167);
                     Box(-40,-6,10,31);Box(40,-6,10,31);
-                    ink=Color.white;Dot(-11,-5,4);Dot(11,-5,4);break;
+                    ink=Color.black;Dot(-11,-5,4);Dot(11,-5,4);break;
                 case Kind.Heart:
                     Dot(-6,5,8);Dot(6,5,8);Tri(new(-13,2),new(13,2),new(0,-14));break;
                 case Kind.Bolt:
                     Tri(new(6,16),new(-11,-2),new(1,-2));Tri(new(-6,-16),new(11,2),new(-1,2));break;
                 case Kind.Gauge:
-                    Pill(w,h);ink=Color.white;Pill(w-6,h-6);break;
+                    Pill(w,h);ink=Color.black;Pill(w-6,h-6);break;
                 case Kind.Pause:
                     if(paused)Tri(new(-11,16),new(15,0),new(-11,-16));
-                    else { Box(-8,0,8,32); Box(8,0,8,32); }break;
+                    else { Box(0,12,38,5); Box(0,0,38,5); Box(0,-12,38,5); }break;
                 case Kind.Radar:
                     float radius=Mathf.Min(w,h)/2;
-                    Dot(0,0,radius);ink=Color.black;Arc(0,0,radius,3);
+                    Dot(0,0,radius);ink=Color.white;Arc(0,0,radius,3);
                     Tri(new(0,12),new(-10,-9),new(10,-9));
                     foreach(var p in contacts) { var v=Vector2.ClampMagnitude(p,1)*(radius-9);Dot(v.x,v.y,4); }break;
                 case Kind.Fill: Pill(w,h);Grain(-w/2+h/2,w/2-h/2,h-4,6);break;
@@ -96,7 +96,7 @@ namespace PCM.UI.Components
                     Pill(w,h);Grain(-w/2+h/2,w/2-h/2,h-4,6);ink=color;
                     Tri(new(-21,h/2-1),new(0,h/2+34),new(21,h/2-1));break;
                 case Kind.Weapon:
-                    Pill(w,h);ink=Color.black;
+                    Pill(w,h);ink=Color.white;
                     switch(weapon)
                     {
                         case "총": case "기관총":

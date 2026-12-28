@@ -18,17 +18,17 @@ namespace PCM.UI.Editor
             t.anchorMin=t.anchorMax=new Vector2(ax,ay);t.sizeDelta=new Vector2(w,h);t.anchoredPosition=new Vector2(x,y);
             return t;
         }
-        static HudInk Ink(Transform p,K k,float x,float y,float w,float h,bool white=false)
+        static HudInk Ink(Transform p,K k,float x,float y,float w,float h,bool cutout=false)
         {
             var g=Rect(p,k.ToString(),x,y,w,h).gameObject.AddComponent<HudInk>();
-            g.kind=k;g.color=white?Color.white:Color.black;g.raycastTarget=false;return g;
+            g.kind=k;g.color=cutout?Color.black:Color.white;g.raycastTarget=false;return g;
         }
-        static Text Label(RectTransform t,string value,int size,bool white=false)
+        static Text Label(RectTransform t,string value,int size,bool cutout=false)
         {
             var a=t.gameObject.AddComponent<Text>();
             a.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             a.alignment=TextAnchor.MiddleCenter;a.fontStyle=FontStyle.Bold;a.fontSize=size;
-            a.text=value;a.color=white?Color.white:Color.black;a.raycastTarget=false;return a;
+            a.text=value;a.color=cutout?Color.black:Color.white;a.raycastTarget=false;return a;
         }
         static ProgressBarUI Bar(RectTransform t,int amount,int max,bool xp=false)
         {
@@ -62,7 +62,7 @@ namespace PCM.UI.Editor
             if(Object.FindAnyObjectByType<RuntimeUI>())throw new System.Exception("HUD already present");
             var cam=Camera.main;
             if(!cam)cam=Object.FindAnyObjectByType<Camera>();
-            cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=Color.white;
+            cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=Color.black;
             var root=Rect(null,"PCM HUD",0,0,1920,1080);
             var go=root.gameObject;
             go.AddComponent<Canvas>().renderMode=RenderMode.ScreenSpaceOverlay;
@@ -74,7 +74,7 @@ namespace PCM.UI.Editor
             Ink(stats,K.Face,-172,0,100,100);Ink(stats,K.Heart,-76,23,32,32);Ink(stats,K.Bolt,-76,-23,32,32);
             ui.health=Bar(Rect(stats,"Health",89,23,280,34),85,100);
             ui.stamina=Bar(Rect(stats,"Stamina",89,-23,280,34),60,100);
-            ui.timer=Label(Rect(root,"Timer",0,-48,230,72,.5f,1),"30:00",54);
+            ui.timer=Label(Rect(root,"Timer",0,-48,230,72,.5f,1),"00:00",54);
             var top=Rect(root,"Navigation",-110,-130,190,240,1,1);
             ui.pauseIcon=Ink(top,K.Pause,65,84,60,60);ui.pauseIcon.raycastTarget=true;
             ui.pauseIcon.gameObject.AddComponent<PauseControl>();
