@@ -50,7 +50,6 @@ MonoBehaviour:
   _comboAttacks:
   - {fileID: 11400000, guid: cadf69e18ef44031b04caada45cab603, type: 2}
   - {fileID: 11400000, guid: 8772384448a54c60bd276fd85d77be8c, type: 2}
-  _attackHitNormalizedTime: 0.4
   _renderer: {fileID: 0}
   _animationLayer: 0
   _eventChannel: {fileID: 11400000, guid: 51457ace3ba16174489ab4b98eec0a26, type: 2}

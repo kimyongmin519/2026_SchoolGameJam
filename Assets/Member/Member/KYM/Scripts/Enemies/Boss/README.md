@@ -34,6 +34,10 @@ Boss (Boss, Rigidbody2D, Collider2D)
 
 `Boss.StateChanged`, `BossSkillModule.SkillStarted`, `SkillFinished`를 구독해 연출을 연결할 수 있다. SkillFinished는 정상 완료와 실행 중 조건 상실에 따른 종료를 알리며, `CancelCurrent()`의 명시적 취소는 알리지 않는다. Boss의 Event Channel에 채널을 지정하면 `BossStateChangedEvent`도 전달한다. 애니메이션 에셋은 자동 생성하지 않는다.
 
+Event Channel은 선택 사항이며 AI 동작에는 필요하지 않다. 프로젝트 창에서 Create → Lib → EventChannel로 GameEventChannelSO 에셋(예: BossEventChannel)을 만들어 연결한다. UI·사망 연출 등 수신 측에서 같은 채널의 BossStateChangedEvent를 구독한다. 여러 보스가 채널을 공유하면 이벤트의 Boss 필드로 발신자를 구분한다.
+
+스파이크 프리팹은 공용 `KYM.CombatSystem.Projectile`을 사용한다. 다른 공격에도 같은 컴포넌트를 사용하고 `Launch(발사자 루트 Transform, 방향)`으로 발사할 수 있다. 자세한 사용법은 `Scripts/CombatSystem/Projectile.md`를 참고한다.
+
 비활성화하면 실행 중인 동작을 취소한다. 다시 켜도 체력·쿨타임은 유지한다. 풀 재사용 등 새 전투를 시작하려면 Health.ResetHealth() 후, 활성 상태에서 Boss.RestartBattle()을 호출한다.
 
 ## 리플렉트 이동 + 무작위 12방향 스파이크

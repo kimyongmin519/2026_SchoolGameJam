@@ -115,15 +115,6 @@ namespace PCM.UI
             resume.onClick.AddListener(owner.TogglePause);
             title.onClick.AddListener(GoTitle);
             title.interactable=!string.IsNullOrWhiteSpace(data.titleScene) && Application.CanStreamedLevelBeLoaded(data.titleScene);
-            PixelPanelEffect.Apply(sheet.GetComponent<Image>(), 6f, 0f);
-            PixelPanelEffect.Apply(close.image, 3f, 2f);
-            PixelPanelEffect.Apply(resume.image, 4f, 2f);
-            PixelPanelEffect.Apply(title.image, 4f, 2f);
-            foreach (var slider in sliders)
-            {
-                if (slider && slider.handleRect)
-                    PixelPanelEffect.Apply(slider.handleRect.GetComponent<Image>(), 2f, 2f);
-            }
             InitVolumes();
         }
 

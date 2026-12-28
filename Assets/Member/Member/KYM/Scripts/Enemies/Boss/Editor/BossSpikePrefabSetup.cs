@@ -1,4 +1,5 @@
 using System.IO;
+using KYM.CombatSystem;
 using UnityEditor;
 using UnityEngine;
 
@@ -45,7 +46,7 @@ namespace KYM.Enemies.Bosses.Editor
                 importer.SaveAndReimport();
             }
             AssetDatabase.Refresh();
-            var root = new GameObject("BossSpike", typeof(BossSpikeProjectile), typeof(SpriteRenderer));
+            var root = new GameObject("BossSpike", typeof(CircleCollider2D), typeof(Projectile), typeof(SpriteRenderer));
             try
             {
                 root.GetComponent<SpriteRenderer>().sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SpritePath);

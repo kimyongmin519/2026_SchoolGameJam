@@ -20,7 +20,6 @@ namespace KYM.CombatSystem
         [SerializeField, Min(0.05f)] private float _letterHeight = 0.45f;
         [SerializeField, Min(0.1f)] private float _maxLength = 3f;
         [SerializeField] private AnimParamSO[] _comboAttacks = Array.Empty<AnimParamSO>();
-        [SerializeField, Range(0f, 1f)] private float _attackHitNormalizedTime = 0.4f;
         [SerializeField] private PlayerRenderer _renderer;
         [SerializeField, Min(0)] private int _animationLayer;
         [SerializeField] private GameEventChannelSO _eventChannel;
@@ -33,9 +32,6 @@ namespace KYM.CombatSystem
         private Quaternion _restLocalRotation;
         private readonly MeleeComboSequence _combo = new MeleeComboSequence();
         private AgentTrigger _attackEvents;
-        private bool _damageCastPerformed;
-        private bool _hitEventKnown;
-        private bool _usesHitEvent;
         private bool _initialized;
 
         public string CurrentText { get; private set; } = string.Empty;
@@ -102,7 +98,10 @@ namespace KYM.CombatSystem
         private void OpenComboWindow()
         {
             if (CanAttack() && _renderer.IsPlayingAnimation)
+            {
                 _combo.OpenComboWindow();
+                _damage.CancelAttack();
+            }
         }
 
         private void HandleRequest(TextWeaponRequestedEvent evt)
@@ -187,9 +186,6 @@ namespace KYM.CombatSystem
                 CancelAttack();
                 return false;
             }
-            _damageCastPerformed = false;
-            _hitEventKnown = false;
-            _usesHitEvent = false;
             _damage.BeginAttack();
             ComboAttackStarted?.Invoke(step + 1);
             return true;
@@ -210,12 +206,8 @@ namespace KYM.CombatSystem
             }
             if (Time.timeScale <= 0f || !IsAttacking)
                 return;
-            if (_renderer.TryGetAnimationProgress(out float progress, out bool hasHitEvent))
+            if (_renderer.TryGetAnimationProgress(out float progress, out _))
             {
-                _hitEventKnown = true;
-                _usesHitEvent = hasHitEvent && _attackEvents != null;
-                if (!_usesHitEvent && progress >= _attackHitNormalizedTime)
-                    CastAttackDamage();
                 if (progress >= 1f && IsAttacking)
                     _renderer.CompleteAnimationPlayback();
             }
@@ -231,14 +223,14 @@ namespace KYM.CombatSystem
                 1f / Mathf.Max(0.001f, Mathf.Abs(parentScale.y)), 1f);
             _textMesh.transform.localRotation = Quaternion.Euler(_textRotation);
             _textMesh.transform.localPosition = _textMesh.transform.localRotation * _gripOffset;
+            // Query after animation, aiming, and text scale correction have updated the visible weapon.
+            CastAttackDamage();
         }
 
         private void HandleAnimationFinished(bool completed)
         {
             if (!IsAttacking)
                 return;
-            if (completed && CanAttack() && !_damageCastPerformed && (!_hitEventKnown || !_usesHitEvent))
-                CastAttackDamage();
             _damage.CancelAttack();
             _combo.Reset();
             transform.localRotation = _restLocalRotation;
@@ -246,9 +238,9 @@ namespace KYM.CombatSystem
 
         private void CastAttackDamage()
         {
-            if (!IsAttacking || _damageCastPerformed || !CanAttack() || Time.timeScale <= 0f)
+            if (!IsAttacking || IsComboWindowOpen || !CanAttack() ||
+                !_renderer.IsPlayingAnimation || Time.timeScale <= 0f)
                 return;
-            _damageCastPerformed = true;
             _damage.Cast(_textRenderer);
         }
 
@@ -257,7 +249,6 @@ namespace KYM.CombatSystem
             bool wasAttacking = IsAttacking;
             _combo.Reset();
             _damage?.CancelAttack();
-            _damageCastPerformed = false;
             if (wasAttacking && _renderer != null)
                 _renderer.CancelAnimationPlayback();
             if (wasAttacking)
