@@ -161,7 +161,7 @@ Animator:
   m_GameObject: {fileID: 6998991780349303332}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 5ea4cb07be62b9840b21de1228b6f762, type: 2}
+  m_Controller: {fileID: 9100000, guid: 99f23582d8b338e4b8291872e190eb3e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -186,7 +186,7 @@ GameObject:
   - component: {fileID: -8636460663513781193}
   - component: {fileID: 2401964583412133244}
   m_Layer: 0
-  m_Name: DefaultEnemy
+  m_Name: BasicEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

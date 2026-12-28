@@ -10,16 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f36c2a989d5cd0e448330418825fed56, type: 3}
-  m_Name: EnemyData
+  m_Name: BasicEnemyData
   m_EditorClassIdentifier: Assembly-CSharp::GDH.EnemyDataSO
   <AssetIndex>k__BackingField: 0
-  <AssetName>k__BackingField: DefaultEnemy
+  <AssetName>k__BackingField: BasicEnemy
   <MaxHealth>k__BackingField: 3
-  <MoveSpeed>k__BackingField: 1
-  <AttackDamage>k__BackingField: 5
+  <MoveSpeed>k__BackingField: 2
+  <AttackDamage>k__BackingField: 25
   <AttackRange>k__BackingField: 0.1
   <AttackCooldown>k__BackingField: 1
-  <AttackDuration>k__BackingField: 0.4
+  <AttackDuration>k__BackingField: 0.6
   <AttackHitTiming>k__BackingField: 0.03
   <HitDuration>k__BackingField: 0.15
   <KnockbackMultiplier>k__BackingField: 1

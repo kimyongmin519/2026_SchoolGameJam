@@ -227,6 +227,8 @@ GameObject:
   - component: {fileID: 914774817}
   - component: {fileID: 914774816}
   - component: {fileID: 914774818}
+  - component: {fileID: 914774819}
+  - component: {fileID: 914774820}
   m_Layer: 0
   m_Name: Player(tag and hp only)
   m_TagString: Player
@@ -322,6 +324,46 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GDH.HealthModule
   maxHealth: 100
+--- !u!50 &914774819
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 914774815}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
+--- !u!114 &914774820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 914774815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adebe60aea7b6fe448573e7370dddb4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GDH.HealthTester
+  health: {fileID: 914774818}
 --- !u!1 &1254257839
 GameObject:
   m_ObjectHideFlags: 0
@@ -515,6 +557,18 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1689351370416355659, guid: c7c5668254a4df047b50e8ad176b82c7, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1689351370416355659, guid: c7c5668254a4df047b50e8ad176b82c7, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1689351370416355659, guid: c7c5668254a4df047b50e8ad176b82c7, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1689351370416355659, guid: c7c5668254a4df047b50e8ad176b82c7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -554,10 +608,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3992003175988771210, guid: c7c5668254a4df047b50e8ad176b82c7, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 9100000, guid: 99f23582d8b338e4b8291872e190eb3e, type: 2}
     - target: {fileID: 7467707225545829358, guid: c7c5668254a4df047b50e8ad176b82c7, type: 3}
       propertyPath: m_Name
       value: Enemy

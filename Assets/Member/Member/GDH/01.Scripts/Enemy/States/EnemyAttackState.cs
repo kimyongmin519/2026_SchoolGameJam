@@ -2,7 +2,6 @@ using GGMLib.AnimateSystem;
 
 namespace GDH
 {
-    /// <summary>멈춰서 공격 동작을 하고, 정해진 시점에 한 번 피해를 준다.</summary>
     public class EnemyAttackState : EnemyState
     {
         private float elapsed;
