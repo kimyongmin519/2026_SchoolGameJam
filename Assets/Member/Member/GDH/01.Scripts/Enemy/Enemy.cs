@@ -182,7 +182,6 @@ namespace GDH
             if (target != null && targetDamagable == null)
                 Debug.LogWarning($"{target.name}에 IDamagable(Health)이 없어 적이 피해를 줄 수 없습니다.", target);
         }
-
         private void SearchTarget()
         {
             if (Time.time < nextTargetSearchTime) return;
@@ -191,7 +190,6 @@ namespace GDH
             GameObject player = GameObject.FindGameObjectWithTag(PlayerTag);
             if (player != null) SetTarget(player.transform);
         }
-
         private bool IsTargetInRange()
         {
             // 덩치가 달라도 사거리가 같게 느껴지도록 콜라이더 표면 사이의 거리로 잰다.
