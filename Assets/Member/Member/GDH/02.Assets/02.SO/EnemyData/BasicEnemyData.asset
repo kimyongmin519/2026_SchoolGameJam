@@ -15,8 +15,8 @@ MonoBehaviour:
   <AssetIndex>k__BackingField: 0
   <AssetName>k__BackingField: BasicEnemy
   <MaxHealth>k__BackingField: 3
-  <MoveSpeed>k__BackingField: 2
-  <AttackDamage>k__BackingField: 25
+  <MoveSpeed>k__BackingField: 1
+  <AttackDamage>k__BackingField: 10
   <AttackRange>k__BackingField: 0.1
   <AttackCooldown>k__BackingField: 1
   <AttackDuration>k__BackingField: 0.6
