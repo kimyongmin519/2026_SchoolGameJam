@@ -8129,7 +8129,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8890282503632120854
 RectTransform:
   m_ObjectHideFlags: 0
@@ -16400,10 +16400,12 @@ MonoBehaviour:
     - name: "\uC99D\uD3ED"
       icon: {fileID: 0}
       obtained: 0
+  soundChannel: {fileID: 11400000, guid: 6d5f88d6eddc7b2479cd0347c0841343, type: 2}
+  clickSound: {fileID: 11400000, guid: af62c23dae8445529999dadc41abf732, type: 2}
+  audioMixer: {fileID: 24100000, guid: b8d92eb345862c34bb5e647cf885a33b, type: 2}
   sheet: {fileID: 5525700119413781222}
   counter: {fileID: 5889441350093641577}
   pages: {fileID: 6610628114703525937}
-  run: {fileID: 6705277780288966902}
   prev: {fileID: 7192734095387193626}
   next: {fileID: 6681682451695095353}
   close: {fileID: 8504239963193145202}
