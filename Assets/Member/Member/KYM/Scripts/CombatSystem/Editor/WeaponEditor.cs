@@ -10,6 +10,7 @@ namespace KYM.CombatSystem.Editor
 
         private void OnEnable()
         {
+            WeaponEditPreview.ScheduleRefresh();
             _previewTarget = AssetDatabase.LoadAssetAtPath<WeaponDataSO>(
                 "Assets/Member/Member/KYM/03.GameAssets/Weapons/Hammer.asset");
             if (Application.isPlaying)
@@ -18,7 +19,8 @@ namespace KYM.CombatSystem.Editor
 
         public override void OnInspectorGUI()
         {
-            DrawDefaultInspector();
+            if (DrawDefaultInspector())
+                WeaponEditPreview.ScheduleRefresh();
             EditorGUILayout.Space();
             EditorGUI.BeginChangeCheck();
             _previewTarget = (WeaponDataSO)EditorGUILayout.ObjectField(
