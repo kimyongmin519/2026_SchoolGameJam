@@ -1,0 +1,5345 @@
+fileFormatVersion: 2
+guid: fd03fed28bcbe4a478cca96506385100
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5393448996881579246
+    second: Hammer_0
+  - first:
+      213: -2512138695857015927
+    second: Hammer_1
+  - first:
+      213: -2226416280841244690
+    second: Hammer_2
+  - first:
+      213: -5763565293700006746
+    second: Hammer_3
+  - first:
+      213: 5856978609090855344
+    second: Hammer_4
+  - first:
+      213: -7801564940174359135
+    second: Hammer_5
+  - first:
+      213: -9991286360639240
+    second: Hammer_6
+  - first:
+      213: -6569209872628177435
+    second: Hammer_7
+  - first:
+      213: 6164952823647192524
+    second: Hammer_8
+  - first:
+      213: -8702884938246959123
+    second: Hammer_9
+  - first:
+      213: 38966346182198642
+    second: Hammer_10
+  - first:
+      213: -7253809737462916377
+    second: Hammer_11
+  - first:
+      213: 7316489222811094738
+    second: Hammer_12
+  - first:
+      213: 6641905801170023633
+    second: Hammer_13
+  - first:
+      213: 7132123197822483853
+    second: Hammer_14
+  - first:
+      213: -3355569703591817144
+    second: Hammer_15
+  - first:
+      213: 8683137251533789455
+    second: Hammer_16
+  - first:
+      213: 5363620867472611656
+    second: Hammer_17
+  - first:
+      213: 3182099132347419443
+    second: Hammer_18
+  - first:
+      213: -8992472790051180034
+    second: Hammer_19
+  - first:
+      213: 28095888859275324
+    second: Hammer_20
+  - first:
+      213: 3105342347016094236
+    second: Hammer_21
+  - first:
+      213: -5776136144006789896
+    second: Hammer_22
+  - first:
+      213: -8847192631357607337
+    second: Hammer_23
+  - first:
+      213: -7488720970017474334
+    second: Hammer_24
+  - first:
+      213: -1661548856077047955
+    second: Hammer_25
+  - first:
+      213: 2273962956255540558
+    second: Hammer_26
+  - first:
+      213: -5375986471953034389
+    second: Hammer_27
+  - first:
+      213: -2636678850468160022
+    second: Hammer_28
+  - first:
+      213: 5690908379561717210
+    second: Hammer_29
+  - first:
+      213: 7151523730735448891
+    second: Hammer_30
+  - first:
+      213: 2468901741099197388
+    second: Hammer_31
+  - first:
+      213: 3250726640549103152
+    second: Hammer_32
+  - first:
+      213: -592705199053124992
+    second: Hammer_33
+  - first:
+      213: 1083739598979167950
+    second: Hammer_34
+  - first:
+      213: 3313361067209695932
+    second: Hammer_35
+  - first:
+      213: -8466238035472143343
+    second: Hammer_36
+  - first:
+      213: -6791125772927159372
+    second: Hammer_37
+  - first:
+      213: -5604691775104969099
+    second: Hammer_38
+  - first:
+      213: 1478890281611623901
+    second: Hammer_39
+  - first:
+      213: 5916633784026082495
+    second: Hammer_40
+  - first:
+      213: 3972665108039272779
+    second: Hammer_41
+  - first:
+      213: -2662782304468461057
+    second: Hammer_42
+  - first:
+      213: -3885713159518212499
+    second: Hammer_43
+  - first:
+      213: 7928967159497012127
+    second: Hammer_44
+  - first:
+      213: -394615177502639984
+    second: Hammer_45
+  - first:
+      213: 7801241318798120349
+    second: Hammer_46
+  - first:
+      213: 2033473597242177038
+    second: Hammer_47
+  - first:
+      213: -5283644923414657940
+    second: Hammer_48
+  - first:
+      213: 6842999698168644259
+    second: Hammer_49
+  - first:
+      213: 5405571268503804521
+    second: Hammer_50
+  - first:
+      213: 2003816300631162449
+    second: Hammer_51
+  - first:
+      213: -6303885041264615742
+    second: Hammer_52
+  - first:
+      213: -4699321879841962147
+    second: Hammer_53
+  - first:
+      213: 629808519030300518
+    second: Hammer_54
+  - first:
+      213: 3725018992795947168
+    second: Hammer_55
+  - first:
+      213: -4180797773143881656
+    second: Hammer_56
+  - first:
+      213: 8397842643320775239
+    second: Hammer_57
+  - first:
+      213: 6284817412563259685
+    second: Hammer_58
+  - first:
+      213: -6678800191060743671
+    second: Hammer_59
+  - first:
+      213: 1450932012966791865
+    second: Hammer_60
+  - first:
+      213: 4467594587784615666
+    second: Hammer_61
+  - first:
+      213: 6849674137190826231
+    second: Hammer_62
+  - first:
+      213: 8237749472320139522
+    second: Hammer_63
+  - first:
+      213: -14619544985258938
+    second: Hammer_64
+  - first:
+      213: 322192867967213327
+    second: Hammer_65
+  - first:
+      213: -1549956676281725955
+    second: Hammer_66
+  - first:
+      213: 6256783767813621060
+    second: Hammer_67
+  - first:
+      213: -6852121296084459927
+    second: Hammer_68
+  - first:
+      213: -6424487020372128018
+    second: Hammer_69
+  - first:
+      213: 4429754096848926077
+    second: Hammer_70
+  - first:
+      213: -9159035210779854984
+    second: Hammer_71
+  - first:
+      213: -8463954336136972866
+    second: Hammer_72
+  - first:
+      213: 74901733095142648
+    second: Hammer_73
+  - first:
+      213: -1746618359818196500
+    second: Hammer_74
+  - first:
+      213: 8442493782686313432
+    second: Hammer_75
+  - first:
+      213: 8212078688239280630
+    second: Hammer_76
+  - first:
+      213: -7390885078937999106
+    second: Hammer_77
+  - first:
+      213: 4335748849494049308
+    second: Hammer_78
+  - first:
+      213: -5516468042647614797
+    second: Hammer_79
+  - first:
+      213: -5391582941385204361
+    second: Hammer_80
+  - first:
+      213: -1309228969381969355
+    second: Hammer_81
+  - first:
+      213: -1145839079787898832
+    second: Hammer_82
+  - first:
+      213: -8603214426457109129
+    second: Hammer_83
+  - first:
+      213: 8208258253554514156
+    second: Hammer_84
+  - first:
+      213: -3378991216460684429
+    second: Hammer_85
+  - first:
+      213: -7075640420419682227
+    second: Hammer_86
+  - first:
+      213: 184570157863841878
+    second: Hammer_87
+  - first:
+      213: -7713595186210084552
+    second: Hammer_88
+  - first:
+      213: 3000260002618620959
+    second: Hammer_89
+  - first:
+      213: -1190811328216317757
+    second: Hammer_90
+  - first:
+      213: 5864053574066835110
+    second: Hammer_91
+  - first:
+      213: 6297290134319118977
+    second: Hammer_92
+  - first:
+      213: -7006066198401920500
+    second: Hammer_93
+  - first:
+      213: 4278453134509566978
+    second: Hammer_94
+  - first:
+      213: -6729362231090898375
+    second: Hammer_95
+  - first:
+      213: 4272050416263080064
+    second: Hammer_96
+  - first:
+      213: -3576978732409767593
+    second: Hammer_97
+  - first:
+      213: 4711011919941911688
+    second: Hammer_98
+  - first:
+      213: -8666225678280348570
+    second: Hammer_99
+  - first:
+      213: 5313339578427963452
+    second: Hammer_100
+  - first:
+      213: -8266030735877555747
+    second: Hammer_101
+  - first:
+      213: 4548008392575596700
+    second: Hammer_102
+  - first:
+      213: -1054089376477856625
+    second: Hammer_103
+  - first:
+      213: -6509452918832340448
+    second: Hammer_104
+  - first:
+      213: -3735664942208703619
+    second: Hammer_105
+  - first:
+      213: 634665028564067897
+    second: Hammer_106
+  - first:
+      213: 3275916016262050592
+    second: Hammer_107
+  - first:
+      213: -2359729080897106487
+    second: Hammer_108
+  - first:
+      213: -7846678273124058369
+    second: Hammer_109
+  - first:
+      213: 8339417008985544874
+    second: Hammer_110
+  - first:
+      213: 6457449432314255656
+    second: Hammer_111
+  - first:
+      213: 973526281766345196
+    second: Hammer_112
+  - first:
+      213: 6680480761412520037
+    second: Hammer_113
+  - first:
+      213: 5620068930229710484
+    second: Hammer_114
+  - first:
+      213: 2351524933268413804
+    second: Hammer_115
+  - first:
+      213: -4899555632520696860
+    second: Hammer_116
+  - first:
+      213: 8720925946012435823
+    second: Hammer_117
+  - first:
+      213: 3288294353826877368
+    second: Hammer_118
+  - first:
+      213: -7758070869700299982
+    second: Hammer_119
+  - first:
+      213: -3605190107131086941
+    second: Hammer_120
+  - first:
+      213: 3659787756049754332
+    second: Hammer_121
+  - first:
+      213: 4601063704864555935
+    second: Hammer_122
+  - first:
+      213: 3262384473679073440
+    second: Hammer_123
+  - first:
+      213: -7007528822413733219
+    second: Hammer_124
+  - first:
+      213: 3799828525864884722
+    second: Hammer_125
+  - first:
+      213: 397379993058574870
+    second: Hammer_126
+  - first:
+      213: -5500562984109218392
+    second: Hammer_127
+  - first:
+      213: -8264170590790066586
+    second: Hammer_128
+  - first:
+      213: -2985873124923811525
+    second: Hammer_129
+  - first:
+      213: -6773117018049125848
+    second: Hammer_130
+  - first:
+      213: 1646162049795982534
+    second: Hammer_131
+  - first:
+      213: 4752183235386600198
+    second: Hammer_132
+  - first:
+      213: 1989637016623336144
+    second: Hammer_133
+  - first:
+      213: 2527760751769460640
+    second: Hammer_134
+  - first:
+      213: 3593608397568568863
+    second: Hammer_135
+  - first:
+      213: -6543424407663417433
+    second: Hammer_136
+  - first:
+      213: 5750520830226494335
+    second: Hammer_137
+  - first:
+      213: 3176662667243522119
+    second: Hammer_138
+  - first:
+      213: 228443966223263011
+    second: Hammer_139
+  - first:
+      213: 6309531589026202917
+    second: Hammer_140
+  - first:
+      213: 2815038516413457297
+    second: Hammer_141
+  - first:
+      213: -1818306678028682898
+    second: Hammer_142
+  - first:
+      213: -2193055653103147113
+    second: Hammer_143
+  - first:
+      213: -7085519294462302459
+    second: Hammer_144
+  - first:
+      213: 9159361532556592126
+    second: Hammer_145
+  - first:
+      213: -6853801003164110587
+    second: Hammer_146
+  - first:
+      213: 2192305437638608666
+    second: Hammer_147
+  - first:
+      213: -8444326026666397572
+    second: Hammer_148
+  - first:
+      213: 5906088886145531831
+    second: Hammer_149
+  - first:
+      213: -7898367195462996846
+    second: Hammer_150
+  - first:
+      213: -4915550602962156369
+    second: Hammer_151
+  - first:
+      213: 3346985082034137173
+    second: Hammer_152
+  - first:
+      213: 5703114811966895408
+    second: Hammer_153
+  - first:
+      213: -2366769092251036536
+    second: Hammer_154
+  - first:
+      213: 6477328048865216362
+    second: Hammer_155
+  - first:
+      213: -3307862674302884918
+    second: Hammer_156
+  - first:
+      213: 9039595749527861770
+    second: Hammer_157
+  - first:
+      213: -1366611035143387891
+    second: Hammer_158
+  - first:
+      213: -273212599057304219
+    second: Hammer_159
+  - first:
+      213: 4417938384564895496
+    second: Hammer_160
+  - first:
+      213: -6255108493596771956
+    second: Hammer_161
+  - first:
+      213: -3587371643557215355
+    second: Hammer_162
+  - first:
+      213: -485194426333926014
+    second: Hammer_163
+  - first:
+      213: -6496469730901596747
+    second: Hammer_164
+  - first:
+      213: -6792232264737932066
+    second: Hammer_165
+  - first:
+      213: 2822060997770118747
+    second: Hammer_166
+  - first:
+      213: -3729772221036059651
+    second: Hammer_167
+  - first:
+      213: 2318551722198318904
+    second: Hammer_168
+  - first:
+      213: 9160382684192611836
+    second: Hammer_169
+  - first:
+      213: -6949559581110436022
+    second: Hammer_170
+  - first:
+      213: -4795543063081962155
+    second: Hammer_171
+  - first:
+      213: 4531099789256648556
+    second: Hammer_172
+  - first:
+      213: -2633475483143774564
+    second: Hammer_173
+  - first:
+      213: -2000111022484575644
+    second: Hammer_174
+  - first:
+      213: -4208379370456584455
+    second: Hammer_175
+  - first:
+      213: -1771633923555304206
+    second: Hammer_176
+  - first:
+      213: 3876190071425510516
+    second: Hammer_177
+  - first:
+      213: 829752940079625510
+    second: Hammer_178
+  - first:
+      213: -6329406672297114346
+    second: Hammer_179
+  - first:
+      213: -2570910195996877823
+    second: Hammer_180
+  - first:
+      213: 5900219511280896731
+    second: Hammer_181
+  - first:
+      213: -341508009630675043
+    second: Hammer_182
+  - first:
+      213: 4344861439946220137
+    second: Hammer_183
+  - first:
+      213: -3304756011583040566
+    second: Hammer_184
+  - first:
+      213: 2150016192621025673
+    second: Hammer_185
+  - first:
+      213: -5195563907706952920
+    second: Hammer_186
+  - first:
+      213: -2736801487353546589
+    second: Hammer_187
+  - first:
+      213: -4237261802422205582
+    second: Hammer_188
+  - first:
+      213: 1462266051292041288
+    second: Hammer_189
+  - first:
+      213: 3604080853970981189
+    second: Hammer_190
+  - first:
+      213: 6758267201468917034
+    second: Hammer_191
+  - first:
+      213: 8744349861335368934
+    second: Hammer_192
+  - first:
+      213: 1776947357604655255
+    second: Hammer_193
+  - first:
+      213: -6093411673248274364
+    second: Hammer_194
+  - first:
+      213: 8242275505758522953
+    second: Hammer_195
+  - first:
+      213: 7943908562268100913
+    second: Hammer_196
+  - first:
+      213: -6789844898713210259
+    second: Hammer_197
+  - first:
+      213: -769940858733935626
+    second: Hammer_198
+  - first:
+      213: 26915197527667757
+    second: Hammer_199
+  - first:
+      213: -5144795367862008235
+    second: Hammer_200
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Hammer_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1024
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eec3055794169da40800000000000000
+      internalID: 5393448996881579246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_1
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 1015
+        width: 254
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 983fdee7a27132dd0800000000000000
+      internalID: -2512138695857015927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_2
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 251
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eefaf4a403e2a11e0800000000000000
+      internalID: -2226416280841244690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_3
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 255
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6acbd3de6e3b300b0800000000000000
+      internalID: -5763565293700006746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_4
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 253
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b10ceb630b284150800000000000000
+      internalID: 5856978609090855344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_5
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 258
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a504c875064bb390800000000000000
+      internalID: -7801564940174359135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_6
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 254
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f8ff9d5af08cdff0800000000000000
+      internalID: -9991286360639240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_7
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 248
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e5220f0d6a75d4a0800000000000000
+      internalID: -6569209872628177435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_8
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 249
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc548860eef4e8550800000000000000
+      internalID: 6164952823647192524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_9
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 249
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: def41be2244293780800000000000000
+      internalID: -8702884938246959123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_10
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 250
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27582667faf6a8000800000000000000
+      internalID: 38966346182198642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_11
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 248
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ead042e97a455b90800000000000000
+      internalID: -7253809737462916377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_12
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 241
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2de01a80f24698560800000000000000
+      internalID: 7316489222811094738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_13
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 220
+        width: 22
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d47856c22acc2c50800000000000000
+      internalID: 6641905801170023633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_14
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 224
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8d3884c2446af260800000000000000
+      internalID: 7132123197822483853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_15
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 230
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 840d856122f9e61d0800000000000000
+      internalID: -3355569703591817144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_16
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 223
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0912a53353b08870800000000000000
+      internalID: 8683137251533789455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_17
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 202
+        width: 24
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 849d393e2c86f6a40800000000000000
+      internalID: 5363620867472611656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_18
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 229
+        width: 19
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33b85a72d46192c20800000000000000
+      internalID: 3182099132347419443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_19
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 224
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef132a044a1543380800000000000000
+      internalID: -8992472790051180034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_20
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 230
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c302b13ef01d36000800000000000000
+      internalID: 28095888859275324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_21
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 223
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c124fdb6964681b20800000000000000
+      internalID: 3105342347016094236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_22
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 224
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f44e22c7ca07dfa0800000000000000
+      internalID: -5776136144006789896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_23
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 218
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 752f97c1d25783580800000000000000
+      internalID: -8847192631357607337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_24
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 217
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e8f61864f7b21890800000000000000
+      internalID: -7488720970017474334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_25
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 215
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6722906e1ef0f8e0800000000000000
+      internalID: -1661548856077047955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_26
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 217
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e453200c24dbe8f10800000000000000
+      internalID: 2273962956255540558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_27
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 211
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b631fe579c8a465b0800000000000000
+      internalID: -5375986471953034389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_28
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 222
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aed5f032e82a86bd0800000000000000
+      internalID: -2636678850468160022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_29
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 221
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adde11df40b2afe40800000000000000
+      internalID: 5690908379561717210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_30
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 205
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b33434551f05f3360800000000000000
+      internalID: 7151523730735448891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_31
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 208
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc3af8f7d0d434220800000000000000
+      internalID: 2468901741099197388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_32
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 205
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03604df08a6ec1d20800000000000000
+      internalID: 3250726640549103152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_33
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 207
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08a49e103c946c7f0800000000000000
+      internalID: -592705199053124992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_34
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 212
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec67d226c673a0f00800000000000000
+      internalID: 1083739598979167950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_35
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 208
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb2a4afe55c6bfd20800000000000000
+      internalID: 3313361067209695932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_36
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 207
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11c28cfdc51e18a80800000000000000
+      internalID: -8466238035472143343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_37
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 207
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b33da7271311c1a0800000000000000
+      internalID: -6791125772927159372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_38
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 202
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 576905586822832b0800000000000000
+      internalID: -5604691775104969099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_39
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 208
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dddfc3920e2168410800000000000000
+      internalID: 1478890281611623901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_40
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 209
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbc23f2341b1c1250800000000000000
+      internalID: 5916633784026082495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_41
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 188
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4905402eddb12730800000000000000
+      internalID: 3972665108039272779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_42
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 197
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff916f32a95eb0bd0800000000000000
+      internalID: -2662782304468461057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_43
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 192
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6e2bd3087c231ac0800000000000000
+      internalID: -3885713159518212499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_44
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 193
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f93be814f99590e60800000000000000
+      internalID: 7928967159497012127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_45
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 182
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0983af9369b068af0800000000000000
+      internalID: -394615177502639984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_46
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 200
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d95df0e85a3934c60800000000000000
+      internalID: 7801241318798120349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_47
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 192
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0671cf7679583c10800000000000000
+      internalID: 2033473597242177038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_48
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 197
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c64c294afe8bca6b0800000000000000
+      internalID: -5283644923414657940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_49
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 196
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a2827f38f737fe50800000000000000
+      internalID: 6842999698168644259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_50
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 194
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96a1a33cd62740b40800000000000000
+      internalID: 5405571268503804521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_51
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 192
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15ef14a0f4cfecb10800000000000000
+      internalID: 2003816300631162449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_52
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 193
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ce168254f91488a0800000000000000
+      internalID: -6303885041264615742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_53
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 190
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d578ccaf5a7a8ceb0800000000000000
+      internalID: -4699321879841962147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_54
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 182
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66fd05dd2878db800800000000000000
+      internalID: 629808519030300518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_55
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 177
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a09f27b90de1b330800000000000000
+      internalID: 3725018992795947168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_56
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 180
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 848c30e7392daf5c0800000000000000
+      internalID: -4180797773143881656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_57
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 192
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74223c2f3612b8470800000000000000
+      internalID: 8397842643320775239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_58
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 188
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 521d50a6328283750800000000000000
+      internalID: 6284817412563259685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_59
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 181
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90a630eac922053a0800000000000000
+      internalID: -6678800191060743671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_60
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 180
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bac02a7afeb22410800000000000000
+      internalID: 1450932012966791865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_61
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 186
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f61c557b95100e30800000000000000
+      internalID: 4467594587784615666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_62
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 190
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f0807e265eee0f50800000000000000
+      internalID: 6849674137190826231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_63
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 192
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 201bd46ef7d525270800000000000000
+      internalID: 8237749472320139522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_64
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 168
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 644306ee99f0ccff0800000000000000
+      internalID: -14619544985258938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_65
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 177
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0f9954d4b8a87400800000000000000
+      internalID: 322192867967213327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_66
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 177
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfb8bfc6d927d7ae0800000000000000
+      internalID: -1549956676281725955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_67
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 166
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44506fcdfaf84d650800000000000000
+      internalID: 6256783767813621060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_68
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 182
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96e1ffc3cff58e0a0800000000000000
+      internalID: -6852121296084459927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_69
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 177
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eee8c96e713a7d6a0800000000000000
+      internalID: -6424487020372128018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_70
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 177
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d75f20991e5a97d30800000000000000
+      internalID: 4429754096848926077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_71
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 183
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 877fb20a00294e080800000000000000
+      internalID: -9159035210779854984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_72
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 180
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb5bd6f006ef98a80800000000000000
+      internalID: -8463954336136972866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_73
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 162
+        width: 19
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f4723ababa1a0100800000000000000
+      internalID: 74901733095142648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_74
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 163
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce96cd01bd3c2c7e0800000000000000
+      internalID: -1746618359818196500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_75
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 166
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8db26777d53c92570800000000000000
+      internalID: 8442493782686313432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_76
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 170
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f1ee08be0a27f170800000000000000
+      internalID: 8212078688239280630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_77
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 157
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef86a26ed2d4e6990800000000000000
+      internalID: -7390885078937999106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_78
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 169
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c12c6695b9cab2c30800000000000000
+      internalID: 4335748849494049308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_79
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 166
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bac13fea819173b0800000000000000
+      internalID: -5516468042647614797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_80
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 159
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77ddda171ef3d25b0800000000000000
+      internalID: -5391582941385204361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_81
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 164
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 532465e503fa4dde0800000000000000
+      internalID: -1309228969381969355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_82
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 158
+        width: 21
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0385b778d692910f0800000000000000
+      internalID: -1145839079787898832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_83
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 156
+        width: 17
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77d02889f0e3b9880800000000000000
+      internalID: -8603214426457109129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_84
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 158
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce8f8c3746799e170800000000000000
+      internalID: 8208258253554514156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_85
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 159
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37322bb24696b11d0800000000000000
+      internalID: -3378991216460684429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_86
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 153
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d404d76a6864ecd90800000000000000
+      internalID: -7075640420419682227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_87
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 152
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 650bc97a499bf8200800000000000000
+      internalID: 184570157863841878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_88
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 160
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 839e8c8eb0ec3f490800000000000000
+      internalID: -7713595186210084552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_89
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 147
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1c35e9839013a920800000000000000
+      internalID: 3000260002618620959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_90
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 161
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c0c72bf763697fe0800000000000000
+      internalID: -1190811328216317757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_91
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 149
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ae0d1218ad416150800000000000000
+      internalID: 5864053574066835110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_92
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 152
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18ab9af3308746750800000000000000
+      internalID: 6297290134319118977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_93
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 125
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c02d16b89e375ce90800000000000000
+      internalID: -7006066198401920500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_94
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 132
+        width: 29
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20c6996257e106b30800000000000000
+      internalID: 4278453134509566978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_95
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 150
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93a95ea54b08c92a0800000000000000
+      internalID: -6729362231090898375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_96
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 146
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 088abe3283f594b30800000000000000
+      internalID: 4272050416263080064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_97
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 145
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 759b6956bc40c5ec0800000000000000
+      internalID: -3576978732409767593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_98
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 138
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 884c4c49160e06140800000000000000
+      internalID: 4711011919941911688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_99
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 146
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66c2bb649a16bb780800000000000000
+      internalID: -8666225678280348570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_100
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 122
+        width: 20
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c38f83ff136ccb940800000000000000
+      internalID: 5313339578427963452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_101
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 143
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd9be8d47d8294d80800000000000000
+      internalID: -8266030735877555747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_102
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 144
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c98b6f26985cd1f30800000000000000
+      internalID: 4548008392575596700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_103
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 149
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8c36810c4f1f51f0800000000000000
+      internalID: -1054089376477856625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_104
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 148
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0226ed21f07c9a5a0800000000000000
+      internalID: -6509452918832340448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_105
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 150
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7325c70780482cc0800000000000000
+      internalID: -3735664942208703619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_106
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 145
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 936acea1b78cec800800000000000000
+      internalID: 634665028564067897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_107
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 132
+        width: 5
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 023ff4f9244667d20800000000000000
+      internalID: 3275916016262050592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_108
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 120
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cd08fe37ee804fd0800000000000000
+      internalID: -2359729080897106487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_109
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 126
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffa3aaf1faffa1390800000000000000
+      internalID: -7846678273124058369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_110
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 111
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa81f66e59f8bb370800000000000000
+      internalID: 8339417008985544874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_111
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 127
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8299320bb087d9950800000000000000
+      internalID: 6457449432314255656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_112
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 139
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce9903ccef8a28d00800000000000000
+      internalID: 973526281766345196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_113
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 128
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56803d89bd5d5bc50800000000000000
+      internalID: 6680480761412520037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_114
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 130
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49e2d876aee7efd40800000000000000
+      internalID: 5620068930229710484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_115
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 122
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6d10f7c77b42a020800000000000000
+      internalID: 2351524933268413804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_116
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 127
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ebe6567c18410cb0800000000000000
+      internalID: -4899555632520696860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_117
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 135
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f650f8441f3f60970800000000000000
+      internalID: 8720925946012435823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_118
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 126
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bf06ccea4e52ad20800000000000000
+      internalID: 3288294353826877368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_119
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 133
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2333535e5abc55490800000000000000
+      internalID: -7758070869700299982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_120
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 129
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a7f2bcd2bac7fdc0800000000000000
+      internalID: -3605190107131086941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_121
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 115
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd86ba0e29d2ac230800000000000000
+      internalID: 3659787756049754332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_122
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 123
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f930565ef034adf30800000000000000
+      internalID: 4601063704864555935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_123
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 121
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a0146ad461564d20800000000000000
+      internalID: 3262384473679073440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_124
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 119
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d92d7bad9a140ce90800000000000000
+      internalID: -7007528822413733219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_125
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 130
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f9929379e3bbb430800000000000000
+      internalID: 3799828525864884722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_126
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 127
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6128a1f8ff6c38500800000000000000
+      internalID: 397379993058574870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_127
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 115
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a5e183fb131aa3b0800000000000000
+      internalID: -5500562984109218392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_128
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 109
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66e5ab412a4cf4d80800000000000000
+      internalID: -8264170590790066586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_129
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 121
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b39d784763c0096d0800000000000000
+      internalID: -2985873124923811525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_130
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 111
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 822670525fd0102a0800000000000000
+      internalID: -6773117018049125848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_131
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 111
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c481dc99a758d610800000000000000
+      internalID: 1646162049795982534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_132
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 108
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60be8c4797523f140800000000000000
+      internalID: 4752183235386600198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_133
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 99
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0da4dc7335c9c9b10800000000000000
+      internalID: 1989637016623336144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_134
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 109
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0af9466d209641320800000000000000
+      internalID: 2527760751769460640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_135
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 110
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1e6fee3ccf0fd130800000000000000
+      internalID: 3593608397568568863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_136
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 88
+        width: 22
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a7e9967b261135a0800000000000000
+      internalID: -6543424407663417433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_137
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 112
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f73722f3a34fdcf40800000000000000
+      internalID: 5750520830226494335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_138
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 108
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7488b4c7dd5c51c20800000000000000
+      internalID: 3176662667243522119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_139
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 99
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 325a1d1b3989b2300800000000000000
+      internalID: 228443966223263011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_140
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 110
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52543070d85ff8750800000000000000
+      internalID: 6309531589026202917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_141
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 100
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 193eddfad96011720800000000000000
+      internalID: 2815038516413457297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_142
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 104
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e69316bc5b314c6e0800000000000000
+      internalID: -1818306678028682898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_143
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 101
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 797ef18b083b091e0800000000000000
+      internalID: -2193055653103147113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_144
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 104
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 507e56c0ebd2bad90800000000000000
+      internalID: -7085519294462302459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_145
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 97
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef3c96519c69c1f70800000000000000
+      internalID: 9159361532556592126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_146
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 112
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 501ff25fc4862e0a0800000000000000
+      internalID: -6853801003164110587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_147
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 104
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a174b912e22ac6e10800000000000000
+      internalID: 2192305437638608666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_148
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 88
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c70b6fcf73abfca80800000000000000
+      internalID: -8444326026666397572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_149
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 102
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bf3696dc84a6f150800000000000000
+      internalID: 5906088886145531831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_150
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 97
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29c64d012ec536290800000000000000
+      internalID: -7898367195462996846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_151
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 104
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa4cbf235c478cbb0800000000000000
+      internalID: -4915550602962156369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_152
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 102
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5582d23f231e27e20800000000000000
+      internalID: 3346985082034137173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_153
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 69
+        width: 19
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0353e8084b8852f40800000000000000
+      internalID: 5703114811966895408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_154
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 101
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 884d00fdc0c872fd0800000000000000
+      internalID: -2366769092251036536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_155
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 96
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a670946ca8714e950800000000000000
+      internalID: 6477328048865216362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_156
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 77
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac3276c6c6c1812d0800000000000000
+      internalID: -3307862674302884918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_157
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 75
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0a3dbbb078137d70800000000000000
+      internalID: 9039595749527861770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_158
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 95
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0546201182d80de0800000000000000
+      internalID: -1366611035143387891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_159
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 78
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5653705b69a553cf0800000000000000
+      internalID: -273212599057304219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_160
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 89
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80fbd83bd8baf4d30800000000000000
+      internalID: 4417938384564895496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_161
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 17
+        width: 47
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c89b2af47f36139a0800000000000000
+      internalID: -6255108493596771956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_162
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 63
+        width: 26
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58386743f78173ec0800000000000000
+      internalID: -3587371643557215355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_163
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 81
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28ded5b6d3e3449f0800000000000000
+      internalID: -485194426333926014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_164
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 76
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b568831337e7d5a0800000000000000
+      internalID: -6496469730901596747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_165
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 56
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edc3954fdb42db1a0800000000000000
+      internalID: -6792232264737932066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_166
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 49
+        width: 30
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b56829a8689f92720800000000000000
+      internalID: 2822060997770118747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_167
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 59
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df3a6081def2d3cc0800000000000000
+      internalID: -3729772221036059651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_168
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 51
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83f3003d1862d2020800000000000000
+      internalID: 2318551722198318904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_169
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 61
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfd90f97487302f70800000000000000
+      internalID: 9160382684192611836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_170
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 54
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4fff7e91643e8f90800000000000000
+      internalID: -6949559581110436022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_171
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 56
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55539e3fdfec27db0800000000000000
+      internalID: -4795543063081962155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_172
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 48
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c676d746043b1ee30800000000000000
+      internalID: 4531099789256648556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_173
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 53
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9ed3863004047bd0800000000000000
+      internalID: -2633475483143774564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_174
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 46
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46aa6714f9d2e34e0800000000000000
+      internalID: -2000111022484575644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_175
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 41
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fe6adf6245d895c0800000000000000
+      internalID: -4208379370456584455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_176
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 47
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fc54724554e967e0800000000000000
+      internalID: -1771633923555304206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_177
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 50
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47ca631455efac530800000000000000
+      internalID: 3876190071425510516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_178
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 25
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62538cc17efd38b00800000000000000
+      internalID: 829752940079625510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_179
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 34
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6154eba8a2e6928a0800000000000000
+      internalID: -6329406672297114346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_180
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 44
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10c1d2a4cca425cd0800000000000000
+      internalID: -2570910195996877823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_181
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 31
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bda0ab2826ac1e150800000000000000
+      internalID: 5900219511280896731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_182
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 31
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9f430e4648b24bf0800000000000000
+      internalID: -341508009630675043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_183
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 15
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9626946a57c0c4c30800000000000000
+      internalID: 4344861439946220137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_184
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 0
+        width: 37
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac39144bae52322d0800000000000000
+      internalID: -3304756011583040566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_185
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 27
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 989938ef55466dd10800000000000000
+      internalID: 2150016192621025673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_186
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 10
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82369493726a5e7b0800000000000000
+      internalID: -5195563907706952920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_187
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 25
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a8f7852c8de40ad0800000000000000
+      internalID: -2736801487353546589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_188
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 30
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2730b4637d83235c0800000000000000
+      internalID: -4237261802422205582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_189
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 17
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 840106ae9330b4410800000000000000
+      internalID: 1462266051292041288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_190
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 20
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5411ab20174440230800000000000000
+      internalID: 3604080853970981189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_191
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 14
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a256ab086303acd50800000000000000
+      internalID: 6758267201468917034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_192
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 13
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e481ac8edb2a5970800000000000000
+      internalID: 8744349861335368934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_193
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 3
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7903892053cf8a810800000000000000
+      internalID: 1776947357604655255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_194
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 19
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44861d11e5adf6ba0800000000000000
+      internalID: -6093411673248274364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_195
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 28
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94ec3ad27e1726270800000000000000
+      internalID: 8242275505758522953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_196
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 10
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1399c2eafbe6e3e60800000000000000
+      internalID: 7943908562268100913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_197
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 2
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d62733ce900a5c1a0800000000000000
+      internalID: -6789844898713210259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_198
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 5
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f3ca194ede9055f0800000000000000
+      internalID: -769940858733935626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_199
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 5
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2432b3ca3f9f5000800000000000000
+      internalID: 26915197527667757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hammer_200
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 0
+        width: 13
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55682880fd30a98b0800000000000000
+      internalID: -5144795367862008235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Hammer_0: 5393448996881579246
+      Hammer_1: -2512138695857015927
+      Hammer_10: 38966346182198642
+      Hammer_100: 5313339578427963452
+      Hammer_101: -8266030735877555747
+      Hammer_102: 4548008392575596700
+      Hammer_103: -1054089376477856625
+      Hammer_104: -6509452918832340448
+      Hammer_105: -3735664942208703619
+      Hammer_106: 634665028564067897
+      Hammer_107: 3275916016262050592
+      Hammer_108: -2359729080897106487
+      Hammer_109: -7846678273124058369
+      Hammer_11: -7253809737462916377
+      Hammer_110: 8339417008985544874
+      Hammer_111: 6457449432314255656
+      Hammer_112: 973526281766345196
+      Hammer_113: 6680480761412520037
+      Hammer_114: 5620068930229710484
+      Hammer_115: 2351524933268413804
+      Hammer_116: -4899555632520696860
+      Hammer_117: 8720925946012435823
+      Hammer_118: 3288294353826877368
+      Hammer_119: -7758070869700299982
+      Hammer_12: 7316489222811094738
+      Hammer_120: -3605190107131086941
+      Hammer_121: 3659787756049754332
+      Hammer_122: 4601063704864555935
+      Hammer_123: 3262384473679073440
+      Hammer_124: -7007528822413733219
+      Hammer_125: 3799828525864884722
+      Hammer_126: 397379993058574870
+      Hammer_127: -5500562984109218392
+      Hammer_128: -8264170590790066586
+      Hammer_129: -2985873124923811525
+      Hammer_13: 6641905801170023633
+      Hammer_130: -6773117018049125848
+      Hammer_131: 1646162049795982534
+      Hammer_132: 4752183235386600198
+      Hammer_133: 1989637016623336144
+      Hammer_134: 2527760751769460640
+      Hammer_135: 3593608397568568863
+      Hammer_136: -6543424407663417433
+      Hammer_137: 5750520830226494335
+      Hammer_138: 3176662667243522119
+      Hammer_139: 228443966223263011
+      Hammer_14: 7132123197822483853
+      Hammer_140: 6309531589026202917
+      Hammer_141: 2815038516413457297
+      Hammer_142: -1818306678028682898
+      Hammer_143: -2193055653103147113
+      Hammer_144: -7085519294462302459
+      Hammer_145: 9159361532556592126
+      Hammer_146: -6853801003164110587
+      Hammer_147: 2192305437638608666
+      Hammer_148: -8444326026666397572
+      Hammer_149: 5906088886145531831
+      Hammer_15: -3355569703591817144
+      Hammer_150: -7898367195462996846
+      Hammer_151: -4915550602962156369
+      Hammer_152: 3346985082034137173
+      Hammer_153: 5703114811966895408
+      Hammer_154: -2366769092251036536
+      Hammer_155: 6477328048865216362
+      Hammer_156: -3307862674302884918
+      Hammer_157: 9039595749527861770
+      Hammer_158: -1366611035143387891
+      Hammer_159: -273212599057304219
+      Hammer_16: 8683137251533789455
+      Hammer_160: 4417938384564895496
+      Hammer_161: -6255108493596771956
+      Hammer_162: -3587371643557215355
+      Hammer_163: -485194426333926014
+      Hammer_164: -6496469730901596747
+      Hammer_165: -6792232264737932066
+      Hammer_166: 2822060997770118747
+      Hammer_167: -3729772221036059651
+      Hammer_168: 2318551722198318904
+      Hammer_169: 9160382684192611836
+      Hammer_17: 5363620867472611656
+      Hammer_170: -6949559581110436022
+      Hammer_171: -4795543063081962155
+      Hammer_172: 4531099789256648556
+      Hammer_173: -2633475483143774564
+      Hammer_174: -2000111022484575644
+      Hammer_175: -4208379370456584455
+      Hammer_176: -1771633923555304206
+      Hammer_177: 3876190071425510516
+      Hammer_178: 829752940079625510
+      Hammer_179: -6329406672297114346
+      Hammer_18: 3182099132347419443
+      Hammer_180: -2570910195996877823
+      Hammer_181: 5900219511280896731
+      Hammer_182: -341508009630675043
+      Hammer_183: 4344861439946220137
+      Hammer_184: -3304756011583040566
+      Hammer_185: 2150016192621025673
+      Hammer_186: -5195563907706952920
+      Hammer_187: -2736801487353546589
+      Hammer_188: -4237261802422205582
+      Hammer_189: 1462266051292041288
+      Hammer_19: -8992472790051180034
+      Hammer_190: 3604080853970981189
+      Hammer_191: 6758267201468917034
+      Hammer_192: 8744349861335368934
+      Hammer_193: 1776947357604655255
+      Hammer_194: -6093411673248274364
+      Hammer_195: 8242275505758522953
+      Hammer_196: 7943908562268100913
+      Hammer_197: -6789844898713210259
+      Hammer_198: -769940858733935626
+      Hammer_199: 26915197527667757
+      Hammer_2: -2226416280841244690
+      Hammer_20: 28095888859275324
+      Hammer_200: -5144795367862008235
+      Hammer_21: 3105342347016094236
+      Hammer_22: -5776136144006789896
+      Hammer_23: -8847192631357607337
+      Hammer_24: -7488720970017474334
+      Hammer_25: -1661548856077047955
+      Hammer_26: 2273962956255540558
+      Hammer_27: -5375986471953034389
+      Hammer_28: -2636678850468160022
+      Hammer_29: 5690908379561717210
+      Hammer_3: -5763565293700006746
+      Hammer_30: 7151523730735448891
+      Hammer_31: 2468901741099197388
+      Hammer_32: 3250726640549103152
+      Hammer_33: -592705199053124992
+      Hammer_34: 1083739598979167950
+      Hammer_35: 3313361067209695932
+      Hammer_36: -8466238035472143343
+      Hammer_37: -6791125772927159372
+      Hammer_38: -5604691775104969099
+      Hammer_39: 1478890281611623901
+      Hammer_4: 5856978609090855344
+      Hammer_40: 5916633784026082495
+      Hammer_41: 3972665108039272779
+      Hammer_42: -2662782304468461057
+      Hammer_43: -3885713159518212499
+      Hammer_44: 7928967159497012127
+      Hammer_45: -394615177502639984
+      Hammer_46: 7801241318798120349
+      Hammer_47: 2033473597242177038
+      Hammer_48: -5283644923414657940
+      Hammer_49: 6842999698168644259
+      Hammer_5: -7801564940174359135
+      Hammer_50: 5405571268503804521
+      Hammer_51: 2003816300631162449
+      Hammer_52: -6303885041264615742
+      Hammer_53: -4699321879841962147
+      Hammer_54: 629808519030300518
+      Hammer_55: 3725018992795947168
+      Hammer_56: -4180797773143881656
+      Hammer_57: 8397842643320775239
+      Hammer_58: 6284817412563259685
+      Hammer_59: -6678800191060743671
+      Hammer_6: -9991286360639240
+      Hammer_60: 1450932012966791865
+      Hammer_61: 4467594587784615666
+      Hammer_62: 6849674137190826231
+      Hammer_63: 8237749472320139522
+      Hammer_64: -14619544985258938
+      Hammer_65: 322192867967213327
+      Hammer_66: -1549956676281725955
+      Hammer_67: 6256783767813621060
+      Hammer_68: -6852121296084459927
+      Hammer_69: -6424487020372128018
+      Hammer_7: -6569209872628177435
+      Hammer_70: 4429754096848926077
+      Hammer_71: -9159035210779854984
+      Hammer_72: -8463954336136972866
+      Hammer_73: 74901733095142648
+      Hammer_74: -1746618359818196500
+      Hammer_75: 8442493782686313432
+      Hammer_76: 8212078688239280630
+      Hammer_77: -7390885078937999106
+      Hammer_78: 4335748849494049308
+      Hammer_79: -5516468042647614797
+      Hammer_8: 6164952823647192524
+      Hammer_80: -5391582941385204361
+      Hammer_81: -1309228969381969355
+      Hammer_82: -1145839079787898832
+      Hammer_83: -8603214426457109129
+      Hammer_84: 8208258253554514156
+      Hammer_85: -3378991216460684429
+      Hammer_86: -7075640420419682227
+      Hammer_87: 184570157863841878
+      Hammer_88: -7713595186210084552
+      Hammer_89: 3000260002618620959
+      Hammer_9: -8702884938246959123
+      Hammer_90: -1190811328216317757
+      Hammer_91: 5864053574066835110
+      Hammer_92: 6297290134319118977
+      Hammer_93: -7006066198401920500
+      Hammer_94: 4278453134509566978
+      Hammer_95: -6729362231090898375
+      Hammer_96: 4272050416263080064
+      Hammer_97: -3576978732409767593
+      Hammer_98: 4711011919941911688
+      Hammer_99: -8666225678280348570
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

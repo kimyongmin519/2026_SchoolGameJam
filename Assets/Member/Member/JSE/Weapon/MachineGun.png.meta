@@ -1,0 +1,7997 @@
+fileFormatVersion: 2
+guid: adeefa06d91dfff4abee1a61f1535605
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7328056045838175250
+    second: MachineGun_0
+  - first:
+      213: 5285752966706943970
+    second: MachineGun_1
+  - first:
+      213: 4008487512795766874
+    second: MachineGun_2
+  - first:
+      213: -1052275310874343254
+    second: MachineGun_3
+  - first:
+      213: -1732759814613390963
+    second: MachineGun_4
+  - first:
+      213: 8162007766895341907
+    second: MachineGun_5
+  - first:
+      213: 893861242243556278
+    second: MachineGun_6
+  - first:
+      213: -4056017461884141613
+    second: MachineGun_7
+  - first:
+      213: -4907293685089727947
+    second: MachineGun_8
+  - first:
+      213: 80819926522968471
+    second: MachineGun_9
+  - first:
+      213: -6638097364605768530
+    second: MachineGun_10
+  - first:
+      213: -6938011431982283160
+    second: MachineGun_11
+  - first:
+      213: -7284820659189931964
+    second: MachineGun_12
+  - first:
+      213: 5993253250158609201
+    second: MachineGun_13
+  - first:
+      213: -3292803808495692776
+    second: MachineGun_14
+  - first:
+      213: 8014257657134980574
+    second: MachineGun_15
+  - first:
+      213: -2646911266756491929
+    second: MachineGun_16
+  - first:
+      213: 6379645809158563258
+    second: MachineGun_17
+  - first:
+      213: -8570740859394894418
+    second: MachineGun_18
+  - first:
+      213: -6019607250052624815
+    second: MachineGun_19
+  - first:
+      213: -4119074002459748170
+    second: MachineGun_20
+  - first:
+      213: 2284243786677704133
+    second: MachineGun_21
+  - first:
+      213: 8851195782663623244
+    second: MachineGun_22
+  - first:
+      213: -6623510547457735950
+    second: MachineGun_23
+  - first:
+      213: 3209706616893846921
+    second: MachineGun_24
+  - first:
+      213: 7370126636566444564
+    second: MachineGun_25
+  - first:
+      213: -880734993251695213
+    second: MachineGun_26
+  - first:
+      213: -7971343350615911907
+    second: MachineGun_27
+  - first:
+      213: -8632650897230196545
+    second: MachineGun_28
+  - first:
+      213: -3977576996292888767
+    second: MachineGun_29
+  - first:
+      213: 3586387041195782562
+    second: MachineGun_30
+  - first:
+      213: 1513554562234681472
+    second: MachineGun_31
+  - first:
+      213: 7231949481854757877
+    second: MachineGun_32
+  - first:
+      213: 1754242601169623115
+    second: MachineGun_33
+  - first:
+      213: -4054925179703696799
+    second: MachineGun_34
+  - first:
+      213: -2033201794121105932
+    second: MachineGun_35
+  - first:
+      213: -5202591236794967308
+    second: MachineGun_36
+  - first:
+      213: 6475895780145547502
+    second: MachineGun_37
+  - first:
+      213: -8629737577632362513
+    second: MachineGun_38
+  - first:
+      213: -2640783803981997487
+    second: MachineGun_39
+  - first:
+      213: 1040409298312093197
+    second: MachineGun_40
+  - first:
+      213: -1250209443665874411
+    second: MachineGun_41
+  - first:
+      213: 7249403945638701707
+    second: MachineGun_42
+  - first:
+      213: -6398080310123090999
+    second: MachineGun_43
+  - first:
+      213: -8951240896970678746
+    second: MachineGun_44
+  - first:
+      213: -8883688280405916206
+    second: MachineGun_45
+  - first:
+      213: 742331956212946135
+    second: MachineGun_46
+  - first:
+      213: 8982973249337512276
+    second: MachineGun_47
+  - first:
+      213: 2604172990157611783
+    second: MachineGun_48
+  - first:
+      213: 7306503842541586708
+    second: MachineGun_49
+  - first:
+      213: -6425643441820453524
+    second: MachineGun_50
+  - first:
+      213: -8748515664360551881
+    second: MachineGun_51
+  - first:
+      213: 425481338636292863
+    second: MachineGun_52
+  - first:
+      213: 8930677356501575388
+    second: MachineGun_53
+  - first:
+      213: 1173416004058574647
+    second: MachineGun_54
+  - first:
+      213: 777640395810367004
+    second: MachineGun_55
+  - first:
+      213: -1840302952849996331
+    second: MachineGun_56
+  - first:
+      213: -6462156255172714437
+    second: MachineGun_57
+  - first:
+      213: -425985807213146503
+    second: MachineGun_58
+  - first:
+      213: 2345517983380543442
+    second: MachineGun_59
+  - first:
+      213: -2751710225050290053
+    second: MachineGun_60
+  - first:
+      213: 4185241586821510918
+    second: MachineGun_61
+  - first:
+      213: 5342873102041132591
+    second: MachineGun_62
+  - first:
+      213: 767244523491372299
+    second: MachineGun_63
+  - first:
+      213: 7980654550795145027
+    second: MachineGun_64
+  - first:
+      213: 6094728570640693705
+    second: MachineGun_65
+  - first:
+      213: 1496441923405175459
+    second: MachineGun_66
+  - first:
+      213: -584088178858342071
+    second: MachineGun_67
+  - first:
+      213: 6406956039649831430
+    second: MachineGun_68
+  - first:
+      213: -6717269664720352484
+    second: MachineGun_69
+  - first:
+      213: -5914464662130377278
+    second: MachineGun_70
+  - first:
+      213: -6557987642947537196
+    second: MachineGun_71
+  - first:
+      213: -3032558392999808520
+    second: MachineGun_72
+  - first:
+      213: 35355685450390679
+    second: MachineGun_73
+  - first:
+      213: -2215339900571220877
+    second: MachineGun_74
+  - first:
+      213: 4360599579444862411
+    second: MachineGun_75
+  - first:
+      213: 8136504754653681110
+    second: MachineGun_76
+  - first:
+      213: -6629547648824633558
+    second: MachineGun_77
+  - first:
+      213: -7540834722445867930
+    second: MachineGun_78
+  - first:
+      213: -7312774369068551283
+    second: MachineGun_79
+  - first:
+      213: 3811019636028114362
+    second: MachineGun_80
+  - first:
+      213: 7543282772694945326
+    second: MachineGun_81
+  - first:
+      213: 5249463433693054328
+    second: MachineGun_82
+  - first:
+      213: -2662832782861046168
+    second: MachineGun_83
+  - first:
+      213: -5622498931489691135
+    second: MachineGun_84
+  - first:
+      213: 8498710186051357646
+    second: MachineGun_85
+  - first:
+      213: -258322753916436279
+    second: MachineGun_86
+  - first:
+      213: -8093576610071608889
+    second: MachineGun_87
+  - first:
+      213: -5619384378498327560
+    second: MachineGun_88
+  - first:
+      213: 1695391652557143697
+    second: MachineGun_89
+  - first:
+      213: -6221739968906529142
+    second: MachineGun_90
+  - first:
+      213: -623906321981958975
+    second: MachineGun_91
+  - first:
+      213: 6671454211641372748
+    second: MachineGun_92
+  - first:
+      213: -2638494199389347862
+    second: MachineGun_93
+  - first:
+      213: 2900193322419053656
+    second: MachineGun_94
+  - first:
+      213: -5425692609152263969
+    second: MachineGun_95
+  - first:
+      213: 2400893131730130362
+    second: MachineGun_96
+  - first:
+      213: -660212663471133266
+    second: MachineGun_97
+  - first:
+      213: -1447260072888284911
+    second: MachineGun_98
+  - first:
+      213: 4301466373291573494
+    second: MachineGun_99
+  - first:
+      213: 7120872834350109986
+    second: MachineGun_100
+  - first:
+      213: -2976078210475289781
+    second: MachineGun_101
+  - first:
+      213: 2408950437580666123
+    second: MachineGun_102
+  - first:
+      213: -1316490755974065043
+    second: MachineGun_103
+  - first:
+      213: -6783224285380497104
+    second: MachineGun_104
+  - first:
+      213: 7313673728739849764
+    second: MachineGun_105
+  - first:
+      213: -286816783784924739
+    second: MachineGun_106
+  - first:
+      213: -7897195201095824569
+    second: MachineGun_107
+  - first:
+      213: -7297716535889408351
+    second: MachineGun_108
+  - first:
+      213: 2604086744930755698
+    second: MachineGun_109
+  - first:
+      213: -429431172336671083
+    second: MachineGun_110
+  - first:
+      213: 6326493768974464443
+    second: MachineGun_111
+  - first:
+      213: -3616631725656203368
+    second: MachineGun_112
+  - first:
+      213: -1035592434262924059
+    second: MachineGun_113
+  - first:
+      213: -4766751538686430503
+    second: MachineGun_114
+  - first:
+      213: -5588397000416651528
+    second: MachineGun_115
+  - first:
+      213: -6082722320043268276
+    second: MachineGun_116
+  - first:
+      213: 2688073929408458264
+    second: MachineGun_117
+  - first:
+      213: 402722602821106268
+    second: MachineGun_118
+  - first:
+      213: 1022913991992997317
+    second: MachineGun_119
+  - first:
+      213: 3467131165391515665
+    second: MachineGun_120
+  - first:
+      213: -3640270123232704477
+    second: MachineGun_121
+  - first:
+      213: 197701365593877716
+    second: MachineGun_122
+  - first:
+      213: -5829516605861163892
+    second: MachineGun_123
+  - first:
+      213: -157973774355467916
+    second: MachineGun_124
+  - first:
+      213: -3898538132372615647
+    second: MachineGun_125
+  - first:
+      213: -957639098953589710
+    second: MachineGun_126
+  - first:
+      213: 7503179135412056200
+    second: MachineGun_127
+  - first:
+      213: -1785873278760037656
+    second: MachineGun_128
+  - first:
+      213: -3499118337618139838
+    second: MachineGun_129
+  - first:
+      213: -8808095927082337156
+    second: MachineGun_130
+  - first:
+      213: 2784747497026212270
+    second: MachineGun_131
+  - first:
+      213: -735707293823302144
+    second: MachineGun_132
+  - first:
+      213: 7215252069508772392
+    second: MachineGun_133
+  - first:
+      213: -4459167778139695909
+    second: MachineGun_134
+  - first:
+      213: -4368608731559747370
+    second: MachineGun_135
+  - first:
+      213: -1120469715407428743
+    second: MachineGun_136
+  - first:
+      213: 3847027930960158036
+    second: MachineGun_137
+  - first:
+      213: 3494412534802522914
+    second: MachineGun_138
+  - first:
+      213: -388851921674811165
+    second: MachineGun_139
+  - first:
+      213: 4463267701964871865
+    second: MachineGun_140
+  - first:
+      213: -5600525794949659631
+    second: MachineGun_141
+  - first:
+      213: 4457428809173948928
+    second: MachineGun_142
+  - first:
+      213: -6471307490161879977
+    second: MachineGun_143
+  - first:
+      213: -8087397872768601467
+    second: MachineGun_144
+  - first:
+      213: -2183148502864104926
+    second: MachineGun_145
+  - first:
+      213: -6819863268828713949
+    second: MachineGun_146
+  - first:
+      213: 4576306158802323048
+    second: MachineGun_147
+  - first:
+      213: 987726730431128168
+    second: MachineGun_148
+  - first:
+      213: -3687954033005039060
+    second: MachineGun_149
+  - first:
+      213: 5749003147538962606
+    second: MachineGun_150
+  - first:
+      213: 7565596783351685950
+    second: MachineGun_151
+  - first:
+      213: 7572830319525278364
+    second: MachineGun_152
+  - first:
+      213: 425845764925207984
+    second: MachineGun_153
+  - first:
+      213: 7846422652619041211
+    second: MachineGun_154
+  - first:
+      213: -3473331287276978894
+    second: MachineGun_155
+  - first:
+      213: 3083067263628243467
+    second: MachineGun_156
+  - first:
+      213: 2118348958592329309
+    second: MachineGun_157
+  - first:
+      213: 3548350559057921005
+    second: MachineGun_158
+  - first:
+      213: -5707100153758432079
+    second: MachineGun_159
+  - first:
+      213: 5576778276338569810
+    second: MachineGun_160
+  - first:
+      213: -4044178186751723954
+    second: MachineGun_161
+  - first:
+      213: -8859634189319820795
+    second: MachineGun_162
+  - first:
+      213: -2266256614260293124
+    second: MachineGun_163
+  - first:
+      213: 8201456255254194533
+    second: MachineGun_164
+  - first:
+      213: -6702968482597326587
+    second: MachineGun_165
+  - first:
+      213: -5059296290703355319
+    second: MachineGun_166
+  - first:
+      213: -2553750309082027366
+    second: MachineGun_167
+  - first:
+      213: 3556458170318197066
+    second: MachineGun_168
+  - first:
+      213: -5733727769831095274
+    second: MachineGun_169
+  - first:
+      213: -3814569673813257413
+    second: MachineGun_170
+  - first:
+      213: 7884626408532190040
+    second: MachineGun_171
+  - first:
+      213: 5630286529173679222
+    second: MachineGun_172
+  - first:
+      213: 7008272971960090674
+    second: MachineGun_173
+  - first:
+      213: -8805435501748861873
+    second: MachineGun_174
+  - first:
+      213: 6553578587843470587
+    second: MachineGun_175
+  - first:
+      213: -8620134663200427195
+    second: MachineGun_176
+  - first:
+      213: 8915419363971596450
+    second: MachineGun_177
+  - first:
+      213: -7163709816144949301
+    second: MachineGun_178
+  - first:
+      213: -4705064892853844004
+    second: MachineGun_179
+  - first:
+      213: -2261181061490289131
+    second: MachineGun_180
+  - first:
+      213: 1692303913303910598
+    second: MachineGun_181
+  - first:
+      213: 7667325610851977831
+    second: MachineGun_182
+  - first:
+      213: 5002917397407487411
+    second: MachineGun_183
+  - first:
+      213: 1581290698826603854
+    second: MachineGun_184
+  - first:
+      213: -3769552743201029670
+    second: MachineGun_185
+  - first:
+      213: -8834224162167890547
+    second: MachineGun_186
+  - first:
+      213: -5606430024973923493
+    second: MachineGun_187
+  - first:
+      213: 4674752261552261515
+    second: MachineGun_188
+  - first:
+      213: -4934267032037849611
+    second: MachineGun_189
+  - first:
+      213: 1981708041623194734
+    second: MachineGun_190
+  - first:
+      213: 2568018318296083572
+    second: MachineGun_191
+  - first:
+      213: 8587035004037049673
+    second: MachineGun_192
+  - first:
+      213: 7805771634375669495
+    second: MachineGun_193
+  - first:
+      213: 2313944786074174057
+    second: MachineGun_194
+  - first:
+      213: 1727771895163877256
+    second: MachineGun_195
+  - first:
+      213: -7285991041275169132
+    second: MachineGun_196
+  - first:
+      213: -7015259566803266750
+    second: MachineGun_197
+  - first:
+      213: -4570332526399385567
+    second: MachineGun_198
+  - first:
+      213: -8323931030115969846
+    second: MachineGun_199
+  - first:
+      213: -9074545785268387413
+    second: MachineGun_200
+  - first:
+      213: -7686412433212103119
+    second: MachineGun_201
+  - first:
+      213: -5867436620378508276
+    second: MachineGun_202
+  - first:
+      213: -762238815360553277
+    second: MachineGun_203
+  - first:
+      213: 8249846443630307698
+    second: MachineGun_204
+  - first:
+      213: -2012006465145831834
+    second: MachineGun_205
+  - first:
+      213: 1257443046004458323
+    second: MachineGun_206
+  - first:
+      213: 8988451194673555680
+    second: MachineGun_207
+  - first:
+      213: -1208717112485337338
+    second: MachineGun_208
+  - first:
+      213: 7494525726917394608
+    second: MachineGun_209
+  - first:
+      213: -214118522991835383
+    second: MachineGun_210
+  - first:
+      213: 3676581786499493873
+    second: MachineGun_211
+  - first:
+      213: 5828662240405622648
+    second: MachineGun_212
+  - first:
+      213: -7072011530086555570
+    second: MachineGun_213
+  - first:
+      213: -3905681230911989818
+    second: MachineGun_214
+  - first:
+      213: -6127868212774766728
+    second: MachineGun_215
+  - first:
+      213: 8991883591141877866
+    second: MachineGun_216
+  - first:
+      213: -7812482889631836731
+    second: MachineGun_217
+  - first:
+      213: 2084187491388454
+    second: MachineGun_218
+  - first:
+      213: 940571916463740595
+    second: MachineGun_219
+  - first:
+      213: 5177636204635505523
+    second: MachineGun_220
+  - first:
+      213: -8975498923774399604
+    second: MachineGun_221
+  - first:
+      213: -827742937381506487
+    second: MachineGun_222
+  - first:
+      213: -1287855392978554943
+    second: MachineGun_223
+  - first:
+      213: 581589895830318682
+    second: MachineGun_224
+  - first:
+      213: 684534879458774027
+    second: MachineGun_225
+  - first:
+      213: 7887743693156644752
+    second: MachineGun_226
+  - first:
+      213: 1529753115856226389
+    second: MachineGun_227
+  - first:
+      213: 6426368831232818995
+    second: MachineGun_228
+  - first:
+      213: 5334166057897459149
+    second: MachineGun_229
+  - first:
+      213: -2636591926136505625
+    second: MachineGun_230
+  - first:
+      213: -3432688622775813062
+    second: MachineGun_231
+  - first:
+      213: 6662128459280230892
+    second: MachineGun_232
+  - first:
+      213: -8068492557524630267
+    second: MachineGun_233
+  - first:
+      213: 8509468869290299371
+    second: MachineGun_234
+  - first:
+      213: -8334118487781391935
+    second: MachineGun_235
+  - first:
+      213: -5182095083845471168
+    second: MachineGun_236
+  - first:
+      213: 1807189846747632577
+    second: MachineGun_237
+  - first:
+      213: 8218218150529725431
+    second: MachineGun_238
+  - first:
+      213: 2123726397730896064
+    second: MachineGun_239
+  - first:
+      213: -7256196762214412442
+    second: MachineGun_240
+  - first:
+      213: 6160893926718277466
+    second: MachineGun_241
+  - first:
+      213: -2023998277444803893
+    second: MachineGun_242
+  - first:
+      213: -6362037022776253086
+    second: MachineGun_243
+  - first:
+      213: -705333485145152945
+    second: MachineGun_244
+  - first:
+      213: 9098915222598581903
+    second: MachineGun_245
+  - first:
+      213: 2384972974593882013
+    second: MachineGun_246
+  - first:
+      213: -979129798628248091
+    second: MachineGun_247
+  - first:
+      213: -798336261919749431
+    second: MachineGun_248
+  - first:
+      213: 3340942353307899001
+    second: MachineGun_249
+  - first:
+      213: 5102252973773388117
+    second: MachineGun_250
+  - first:
+      213: 2342287369153869067
+    second: MachineGun_251
+  - first:
+      213: 3199093287229299360
+    second: MachineGun_252
+  - first:
+      213: 660167498500688055
+    second: MachineGun_253
+  - first:
+      213: 2065577746700886528
+    second: MachineGun_254
+  - first:
+      213: -1552599126364290985
+    second: MachineGun_255
+  - first:
+      213: 1180129306253668176
+    second: MachineGun_256
+  - first:
+      213: -3753085670947160369
+    second: MachineGun_257
+  - first:
+      213: 1526087979741781542
+    second: MachineGun_258
+  - first:
+      213: -8627072417878647179
+    second: MachineGun_259
+  - first:
+      213: -2472320001007079299
+    second: MachineGun_260
+  - first:
+      213: -967180891767626667
+    second: MachineGun_261
+  - first:
+      213: 457188788016132935
+    second: MachineGun_262
+  - first:
+      213: 6066102485939637616
+    second: MachineGun_263
+  - first:
+      213: -1858728351173937349
+    second: MachineGun_264
+  - first:
+      213: 5979479483300349619
+    second: MachineGun_265
+  - first:
+      213: 8687692838233894489
+    second: MachineGun_266
+  - first:
+      213: 9044147119274233221
+    second: MachineGun_267
+  - first:
+      213: 3004163230195863821
+    second: MachineGun_268
+  - first:
+      213: 4450024682785668038
+    second: MachineGun_269
+  - first:
+      213: -7010686195404204206
+    second: MachineGun_270
+  - first:
+      213: -7192550579828791893
+    second: MachineGun_271
+  - first:
+      213: -1984836519555072611
+    second: MachineGun_272
+  - first:
+      213: 7896209512789562907
+    second: MachineGun_273
+  - first:
+      213: -187417088073226977
+    second: MachineGun_274
+  - first:
+      213: -3032803734289120797
+    second: MachineGun_275
+  - first:
+      213: -1788362874745649074
+    second: MachineGun_276
+  - first:
+      213: -1429955939680562037
+    second: MachineGun_277
+  - first:
+      213: 1742441418945959040
+    second: MachineGun_278
+  - first:
+      213: -6580637901562068771
+    second: MachineGun_279
+  - first:
+      213: -532036937154171976
+    second: MachineGun_280
+  - first:
+      213: 8545823481528170805
+    second: MachineGun_281
+  - first:
+      213: 2317175753866982329
+    second: MachineGun_282
+  - first:
+      213: 7196957856627477582
+    second: MachineGun_283
+  - first:
+      213: -3707157862443468280
+    second: MachineGun_284
+  - first:
+      213: 7114189562793909731
+    second: MachineGun_285
+  - first:
+      213: 9023862118215380316
+    second: MachineGun_286
+  - first:
+      213: 5530982199716544557
+    second: MachineGun_287
+  - first:
+      213: 5987230894303774210
+    second: MachineGun_288
+  - first:
+      213: 4804379892251288421
+    second: MachineGun_289
+  - first:
+      213: 4870378855990639086
+    second: MachineGun_290
+  - first:
+      213: 4846568118968340016
+    second: MachineGun_291
+  - first:
+      213: 6438058457771693023
+    second: MachineGun_292
+  - first:
+      213: 6286807818160887705
+    second: MachineGun_293
+  - first:
+      213: -5354414650049546684
+    second: MachineGun_294
+  - first:
+      213: -642822456030648427
+    second: MachineGun_295
+  - first:
+      213: 1395164959867813939
+    second: MachineGun_296
+  - first:
+      213: 5332102810390874428
+    second: MachineGun_297
+  - first:
+      213: 7567412175254593575
+    second: MachineGun_298
+  - first:
+      213: -3169570459548377024
+    second: MachineGun_299
+  - first:
+      213: 5552691228705773080
+    second: MachineGun_300
+  - first:
+      213: -3198779979798941897
+    second: MachineGun_301
+  - first:
+      213: 1575586670936011420
+    second: MachineGun_302
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MachineGun_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 796
+        width: 658
+        height: 228
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21c8652e52c72b560800000000000000
+      internalID: 7328056045838175250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1024
+        height: 681
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e7d80f6154ca5940800000000000000
+      internalID: 5285752966706943970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_2
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 946
+        width: 32
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a50e7cea72201a730800000000000000
+      internalID: 4008487512795766874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_3
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 1006
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa8cb611e219561f0800000000000000
+      internalID: -1052275310874343254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_4
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 993
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d89a5e0112004f7e0800000000000000
+      internalID: -1732759814613390963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_5
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 679
+        width: 351
+        height: 345
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 351b6cfd1d6454170800000000000000
+      internalID: 8162007766895341907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_6
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 992
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b3aa6e5012a76c00800000000000000
+      internalID: 893861242243556278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_7
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 988
+        width: 22
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3df3d9dab9126b7c0800000000000000
+      internalID: -4056017461884141613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_8
+      rect:
+        serializedVersion: 2
+        x: 823
+        y: 321
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53a85b3b46ac5ebb0800000000000000
+      internalID: -4907293685089727947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_9
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 309
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 799bc238b412f1100800000000000000
+      internalID: 80819926522968471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_10
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 302
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eac6736fd9db0e3a0800000000000000
+      internalID: -6638097364605768530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_11
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 306
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 866c81d9c5b37bf90800000000000000
+      internalID: -6938011431982283160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_12
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 309
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 440ae84053e17ea90800000000000000
+      internalID: -7284820659189931964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_13
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 274
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 133c8a0d3105c2350800000000000000
+      internalID: 5993253250158609201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_14
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 273
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8149f87d16c9d42d0800000000000000
+      internalID: -3292803808495692776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_15
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 255
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edd1cf7b0ec583f60800000000000000
+      internalID: 8014257657134980574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_16
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 259
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76500011a38444bd0800000000000000
+      internalID: -2646911266756491929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_17
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 239
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab5a4b7001e098850800000000000000
+      internalID: 6379645809158563258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_18
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 222
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea557dd199c9e0980800000000000000
+      internalID: -8570740859394894418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_19
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 226
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15e4f3d691f067ca0800000000000000
+      internalID: -6019607250052624815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 207
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b817dfb40c16d6c0800000000000000
+      internalID: -4119074002459748170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_21
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 210
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c5515d1f9343bf10800000000000000
+      internalID: 2284243786677704133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_22
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 210
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c42d91f2ba3c5da70800000000000000
+      internalID: 8851195782663623244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_23
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 202
+        width: 22
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f28abcff309414a0800000000000000
+      internalID: -6623510547457735950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_24
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 206
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 985bd2d892b2b8c20800000000000000
+      internalID: 3209706616893846921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_25
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 214
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41aff2a9023f74660800000000000000
+      internalID: 7370126636566444564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 186
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3950af1a03007c3f0800000000000000
+      internalID: -880734993251695213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_27
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 194
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d12ddd3e479106190800000000000000
+      internalID: -7971343350615911907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_28
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 200
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb013a82fb9a23880800000000000000
+      internalID: -8632650897230196545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_29
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 195
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1477235cbceccc8c0800000000000000
+      internalID: -3977576996292888767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_30
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 194
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a1f981330865c130800000000000000
+      internalID: 3586387041195782562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_31
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 187
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0888b2eead9310510800000000000000
+      internalID: 1513554562234681472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_32
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 201
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fbe58bbcbb0d5460800000000000000
+      internalID: 7231949481854757877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_33
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 195
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b489294f952585810800000000000000
+      internalID: 1754242601169623115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_34
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 192
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16269f078030ab7c0800000000000000
+      internalID: -4054925179703696799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_35
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 187
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fd79b89dbd98c3e0800000000000000
+      internalID: -2033201794121105932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_36
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 198
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fa964ba5deacc7b0800000000000000
+      internalID: -5202591236794967308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_37
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 194
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee8c60ab6e00fd950800000000000000
+      internalID: 6475895780145547502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_38
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 182
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fef026c35630d3880800000000000000
+      internalID: -8629737577632362513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_39
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 184
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15a5c0b2f1d0a5bd0800000000000000
+      internalID: -2640783803981997487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_40
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 178
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0ed7e69eb6407e00800000000000000
+      internalID: 1040409298312093197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_41
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 175
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 512f477822d56aee0800000000000000
+      internalID: -1250209443665874411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_42
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 186
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8a2c15ca7e0b9460800000000000000
+      internalID: 7249403945638701707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_43
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 182
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cb21be3bd37537a0800000000000000
+      internalID: -6398080310123090999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_44
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 181
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62e1d1574ddc6c380800000000000000
+      internalID: -8951240896970678746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_45
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 175
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d5ca17a39cc6b480800000000000000
+      internalID: -8883688280405916206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_46
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 182
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d45e7b2bfa4d4a00800000000000000
+      internalID: 742331956212946135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_47
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 179
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4515991939ee9ac70800000000000000
+      internalID: 8982973249337512276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_48
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 184
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 703e20c7981e32420800000000000000
+      internalID: 2604172990157611783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_49
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 177
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 419c7b4888ae56560800000000000000
+      internalID: 7306503842541586708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_50
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 187
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6539fc855783d6a0800000000000000
+      internalID: -6425643441820453524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_51
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 50
+        width: 96
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73a49d9da57079680800000000000000
+      internalID: -8748515664360551881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_52
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 166
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff259ffe50d97e500800000000000000
+      internalID: 425481338636292863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_53
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 174
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd6a6ed2db320fb70800000000000000
+      internalID: 8930677356501575388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_54
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 174
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73f6baf73afc84010800000000000000
+      internalID: 1173416004058574647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_55
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 172
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c166543e1dbbaca00800000000000000
+      internalID: 777640395810367004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_56
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 179
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d50648f63ee576e0800000000000000
+      internalID: -1840302952849996331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_57
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 178
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b30ac57bf1fc156a0800000000000000
+      internalID: -6462156255172714437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_58
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 170
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97ec3b15a28961af0800000000000000
+      internalID: -425985807213146503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_59
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 170
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d710b5cd24fc8020800000000000000
+      internalID: 2345517983380543442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_60
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 141
+        width: 19
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7831172126ffc9d0800000000000000
+      internalID: -2751710225050290053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_61
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 164
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60730b18c07f41a30800000000000000
+      internalID: 4185241586821510918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_62
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 165
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2ea62f47c2b52a40800000000000000
+      internalID: 5342873102041132591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_63
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 162
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0d219e34dcc5aa00800000000000000
+      internalID: 767244523491372299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_64
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 163
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34fcf37d70bf0ce60800000000000000
+      internalID: 7980654550795145027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_65
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 158
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c9767ff753d49450800000000000000
+      internalID: 6094728570640693705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_66
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 159
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aa5197300e64c410800000000000000
+      internalID: 1496441923405175459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_67
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 159
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 949c4ad55e6e4e7f0800000000000000
+      internalID: -584088178858342071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_68
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 163
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60a2fd292941ae850800000000000000
+      internalID: 6406956039649831430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_69
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 158
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1b06dd54d677c2a0800000000000000
+      internalID: -6717269664720352484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_70
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 139
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cd3e19d9b99beda0800000000000000
+      internalID: -5914464662130377278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_71
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 146
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d6f5b40cf85df4a0800000000000000
+      internalID: -6557987642947537196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_72
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 146
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f1fd9075303ae5d0800000000000000
+      internalID: -3032558392999808520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_73
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 133
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79c9f000fcb9d7000800000000000000
+      internalID: 35355685450390679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_74
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 111
+        width: 22
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37404b909188141e0800000000000000
+      internalID: -2215339900571220877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_75
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 133
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcd578cc636f38c30800000000000000
+      internalID: 4360599579444862411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_76
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 130
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d5d86e17fbaae070800000000000000
+      internalID: 8136504754653681110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_77
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 132
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a27184ac98d1ff3a0800000000000000
+      internalID: -6629547648824633558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_78
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 130
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 664cea2e5c2995790800000000000000
+      internalID: -7540834722445867930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_79
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 131
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d837611c47ec38a90800000000000000
+      internalID: -7312774369068551283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_80
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 125
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab58e75da2673e430800000000000000
+      internalID: 3811019636028114362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_81
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 129
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2e4eca37bf1fa860800000000000000
+      internalID: 7543282772694945326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_82
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 125
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8754daa1e27d9d840800000000000000
+      internalID: 5249463433693054328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_83
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 122
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86e6d4931b7bb0bd0800000000000000
+      internalID: -2662832782861046168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_84
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 121
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10a2b86d20fd8f1b0800000000000000
+      internalID: -5622498931489691135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_85
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 132
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecbc598d2eb71f570800000000000000
+      internalID: 8498710186051357646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_86
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 127
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c0096fe2d04a6cf0800000000000000
+      internalID: -258322753916436279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_87
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 126
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c1854a64f6ddaf80800000000000000
+      internalID: -8093576610071608889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_88
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 128
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fb5a373eafe302b0800000000000000
+      internalID: -5619384378498327560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_89
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 127
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19eb4d5b9bd378710800000000000000
+      internalID: 1695391652557143697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_90
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 121
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a86f9746670f7a9a0800000000000000
+      internalID: -6221739968906529142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_91
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 122
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c4152971807757f0800000000000000
+      internalID: -623906321981958975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_92
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 117
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c40fa243244c59c50800000000000000
+      internalID: 6671454211641372748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_93
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 115
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aef1877418f226bd0800000000000000
+      internalID: -2638494199389347862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_94
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 115
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8546fbaf57e8f3820800000000000000
+      internalID: 2900193322419053656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_95
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 117
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd8540b815114b4b0800000000000000
+      internalID: -5425692609152263969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_96
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 114
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab51374359fa15120800000000000000
+      internalID: 2400893131730130362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_97
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 111
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eada69d941476d6f0800000000000000
+      internalID: -660212663471133266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_98
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 113
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11943e1b1ac4aebe0800000000000000
+      internalID: -1447260072888284911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_99
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 110
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f0055950e0e1bb30800000000000000
+      internalID: 4301466373291573494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_100
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 121
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 225da266d1c62d260800000000000000
+      internalID: 7120872834350109986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_101
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 106
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4317d0b2a8d2b6d0800000000000000
+      internalID: -2976078210475289781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_102
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 122
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b057489e8af4e6120800000000000000
+      internalID: 2408950437580666123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_103
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 114
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d64941ce1a2eabde0800000000000000
+      internalID: -1316490755974065043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_104
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 104
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 031b71693752dd1a0800000000000000
+      internalID: -6783224285380497104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_105
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 111
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42635acb1836f7560800000000000000
+      internalID: 7313673728739849764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_106
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 109
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db921ee97a5050cf0800000000000000
+      internalID: -286816783784924739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_107
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 108
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74b83c44ec6876290800000000000000
+      internalID: -7897195201095824569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_108
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 110
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ae41deb97d49ba90800000000000000
+      internalID: -7297716535889408351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_109
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 113
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 274a6e3f813932420800000000000000
+      internalID: 2604086744930755698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_110
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 114
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 596a46dbf9a5a0af0800000000000000
+      internalID: -429431172336671083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_111
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 106
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb5f17d40983cc750800000000000000
+      internalID: 6326493768974464443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_112
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 93
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89f9ad47b942fcdc0800000000000000
+      internalID: -3616631725656203368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_113
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 102
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e42da7fa26d0a1f0800000000000000
+      internalID: -1035592434262924059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_114
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 99
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d27c0c1bb819ddb0800000000000000
+      internalID: -4766751538686430503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_115
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 99
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f69e4669860272b0800000000000000
+      internalID: -5588397000416651528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_116
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 99
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c472b7e0744d59ba0800000000000000
+      internalID: -6082722320043268276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_117
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 100
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81e216c2ff4fd4520800000000000000
+      internalID: 2688073929408458264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_118
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 104
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5a3c24d212c69500800000000000000
+      internalID: 402722602821106268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_119
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 99
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c5f4882bde123e00800000000000000
+      internalID: 1022913991992997317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_120
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 105
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 110f8dedc69bd1030800000000000000
+      internalID: 3467131165391515665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_121
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 101
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3284f322c992b7dc0800000000000000
+      internalID: -3640270123232704477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_122
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 98
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dc25d338506eb200800000000000000
+      internalID: 197701365593877716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_123
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 96
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8c87677885691fa0800000000000000
+      internalID: -5829516605861163892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_124
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 100
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 471f6bf60b3cecdf0800000000000000
+      internalID: -157973774355467916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_125
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 95
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12e8d94593c95e9c0800000000000000
+      internalID: -3898538132372615647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_126
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 104
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23c98d33058c5b2f0800000000000000
+      internalID: -957639098953589710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_127
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 98
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 880bb5c8ba5a02860800000000000000
+      internalID: 7503179135412056200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_128
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 95
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e255a507bd4737e0800000000000000
+      internalID: -1785873278760037656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_129
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 94
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 245273b3962a07fc0800000000000000
+      internalID: -3499118337618139838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_130
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 98
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7c31beeb6b53c580800000000000000
+      internalID: -8808095927082337156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_131
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 94
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea1d765281965a620800000000000000
+      internalID: 2784747497026212270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_132
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 101
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0068ffc3d1e3ac5f0800000000000000
+      internalID: -735707293823302144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_133
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 86
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 822f8f77789b12460800000000000000
+      internalID: 7215252069508772392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_134
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 96
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd49d1e088add12c0800000000000000
+      internalID: -4459167778139695909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_135
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 94
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d026b821859f53c0800000000000000
+      internalID: -4368608731559747370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_136
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 96
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 973ae87faba4370f0800000000000000
+      internalID: -1120469715407428743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_137
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 91
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45dd2e15583636530800000000000000
+      internalID: 3847027930960158036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_138
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 96
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 223a39bafa5ae7030800000000000000
+      internalID: 3494412534802522914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_139
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 95
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e8485acc358a9af0800000000000000
+      internalID: -388851921674811165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_140
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 96
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b81719d356b0fd30800000000000000
+      internalID: 4463267701964871865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_141
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 95
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1140d9c567fe642b0800000000000000
+      internalID: -5600525794949659631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_142
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 90
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00ad76ea2e7fbdd30800000000000000
+      internalID: 4457428809173948928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_143
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 88
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7549398cf1c4136a0800000000000000
+      internalID: -6471307490161879977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_144
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 94
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 582b06ccb7ac3cf80800000000000000
+      internalID: -8087397872768601467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_145
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 89
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 222fbd2e006e3b1e0800000000000000
+      internalID: -2183148502864104926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_146
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 88
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32ceabc7d7afa51a0800000000000000
+      internalID: -6819863268828713949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_147
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 94
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86648d2843e428f30800000000000000
+      internalID: 4576306158802323048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_148
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 79
+        width: 20
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86261866a3c15bd00800000000000000
+      internalID: 987726730431128168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_149
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 80
+        width: 23
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c22f3cab851c1dcc0800000000000000
+      internalID: -3687954033005039060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_150
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 91
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea899a537ef88cf40800000000000000
+      internalID: 5749003147538962606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_151
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 96
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e33e381b0366ef860800000000000000
+      internalID: 7565596783351685950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_152
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 82
+        width: 8
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c92bc939d09181960800000000000000
+      internalID: 7572830319525278364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_153
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 78
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b5b87b8778e8e500800000000000000
+      internalID: 425845764925207984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_154
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 82
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb9afe694d714ec60800000000000000
+      internalID: 7846422652619041211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_155
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 78
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23dfa92c89f3ccfc0800000000000000
+      internalID: -3473331287276978894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_156
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 85
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b02723b675149ca20800000000000000
+      internalID: 3083067263628243467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_157
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 79
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d56e6338723e56d10800000000000000
+      internalID: 2118348958592329309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_158
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 70
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de3c43398064e3130800000000000000
+      internalID: 3548350559057921005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_159
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 85
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b4c6adc5ae4cc0b0800000000000000
+      internalID: -5707100153758432079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_160
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 81
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25296489b42b46d40800000000000000
+      internalID: 5576778276338569810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_161
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 78
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e46b74abd5130e7c0800000000000000
+      internalID: -4044178186751723954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_162
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 75
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50aafa925a14c0580800000000000000
+      internalID: -8859634189319820795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_163
+      rect:
+        serializedVersion: 2
+        x: 955
+        y: 88
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf1c221dd93ac80e0800000000000000
+      internalID: -2266256614260293124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_164
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 81
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 569e45fc20d61d170800000000000000
+      internalID: 8201456255254194533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_165
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 69
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 501b52ecda54af2a0800000000000000
+      internalID: -6702968482597326587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_166
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 73
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 942dc2334d4c9c9b0800000000000000
+      internalID: -5059296290703355319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_167
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 71
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9a2f1ecf914f8cd0800000000000000
+      internalID: -2553750309082027366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_168
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 79
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a411a5cecd31b5130800000000000000
+      internalID: 3556458170318197066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_169
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 72
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 614cc60d8f4bd60b0800000000000000
+      internalID: -5733727769831095274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_170
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 80
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b331265971def0bc0800000000000000
+      internalID: -3814569673813257413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_171
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 74
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 853a93ba1f1db6d60800000000000000
+      internalID: 7884626408532190040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_172
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 71
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67c601b84cbc22e40800000000000000
+      internalID: 5630286529173679222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_173
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 56
+        width: 25
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23007a6f223624160800000000000000
+      internalID: 7008272971960090674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_174
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 72
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4445a9701fccc580800000000000000
+      internalID: -8805435501748861873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_175
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 81
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf42408d00df2fa50800000000000000
+      internalID: 6553578587843470587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_176
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 80
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54338ebf1312f5880800000000000000
+      internalID: -8620134663200427195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_177
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 73
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a08a25fcaee9bb70800000000000000
+      internalID: 8915419363971596450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_178
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 73
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcf83be80e3659c90800000000000000
+      internalID: -7163709816144949301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_179
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 78
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd70940986044beb0800000000000000
+      internalID: -4705064892853844004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_180
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 78
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 516d7090ecbae90e0800000000000000
+      internalID: -2261181061490289131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_181
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 66
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c8ab7461754c7710800000000000000
+      internalID: 1692303913303910598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_182
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 77
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76a46141500d76a60800000000000000
+      internalID: 7667325610851977831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_183
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 40
+        width: 43
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b55819cddeed6540800000000000000
+      internalID: 5002917397407487411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_184
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 62
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4d5036338fd1f510800000000000000
+      internalID: 1581290698826603854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_185
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 59
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad1476380cbdfabc0800000000000000
+      internalID: -3769552743201029670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_186
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 67
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8d5fc32ee7866580800000000000000
+      internalID: -8834224162167890547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_187
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 68
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5b485fa895f132b0800000000000000
+      internalID: -5606430024973923493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_188
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 58
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b89c6caf96e00e040800000000000000
+      internalID: 4674752261552261515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_189
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 63
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f58678f646f58bb0800000000000000
+      internalID: -4934267032037849611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_190
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 62
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6c4c7dd6f0708b10800000000000000
+      internalID: 1981708041623194734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_191
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 57
+        width: 24
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47cebb6fd0f63a320800000000000000
+      internalID: 2568018318296083572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_192
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 69
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94d297117d64b2770800000000000000
+      internalID: 8587035004037049673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_193
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 63
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f638c8d1fba35c60800000000000000
+      internalID: 7805771634375669495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_194
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 65
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96281dbe588cc1020800000000000000
+      internalID: 2313944786074174057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_195
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 63
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 887752072674af710800000000000000
+      internalID: 1727771895163877256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_196
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 66
+        width: 14
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4967d1430c5f2ea90800000000000000
+      internalID: -7285991041275169132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_197
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 68
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 243d789a79ac4ae90800000000000000
+      internalID: -7015259566803266750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_198
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 61
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1201d8a28cae290c0800000000000000
+      internalID: -4570332526399385567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_199
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 61
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac4161784d47b7c80800000000000000
+      internalID: -8323931030115969846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_200
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 64
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba14f03ffacb01280800000000000000
+      internalID: -9074545785268387413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_201
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 48
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1362f39cd90645590800000000000000
+      internalID: -7686412433212103119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_202
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 48
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0478341b7da29ea0800000000000000
+      internalID: -5867436620378508276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_203
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 55
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ce6b6006dbfb65f0800000000000000
+      internalID: -762238815360553277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_204
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 54
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 279aa1481a75d7270800000000000000
+      internalID: 8249846443630307698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_205
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 51
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66e713fa7cae314e0800000000000000
+      internalID: -2012006465145831834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_206
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 54
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3538162c9c5537110800000000000000
+      internalID: 1257443046004458323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_207
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 59
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e8e37b1db46dbc70800000000000000
+      internalID: 8988451194673555680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_208
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 52
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6072064b036c93fe0800000000000000
+      internalID: -1208717112485337338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_209
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 57
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b000f0e077e10860800000000000000
+      internalID: 7494525726917394608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_210
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 60
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9078d39765c470df0800000000000000
+      internalID: -214118522991835383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_211
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 56
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ff29fbc7a7d50330800000000000000
+      internalID: 3676581786499493873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_212
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 52
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87f0c131d6193e050800000000000000
+      internalID: 5828662240405622648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_213
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 53
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4069b58bfa2bdd90800000000000000
+      internalID: -7072011530086555570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_214
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 36
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c794991d9b3cc9c0800000000000000
+      internalID: -3905681230911989818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_215
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 30
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 877f62bc35075faa0800000000000000
+      internalID: -6127868212774766728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_216
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 46
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a68ecaf2c7699cc70800000000000000
+      internalID: 8991883591141877866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_217
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 34
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c55da5443c749390800000000000000
+      internalID: -7812482889631836731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_218
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 8
+        width: 29
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62cc117be87670000800000000000000
+      internalID: 2084187491388454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_219
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 42
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b69786bc259d0d00800000000000000
+      internalID: 940571916463740595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_220
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 45
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 373408122b8aad740800000000000000
+      internalID: 5177636204635505523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_221
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 22
+        width: 23
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8ba686784f907380800000000000000
+      internalID: -8975498923774399604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_222
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 50
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 942790c1f244384f0800000000000000
+      internalID: -827742937381506487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_223
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 28
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cf217be75e902ee0800000000000000
+      internalID: -1287855392978554943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_224
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 29
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5e2ce9cde8321800800000000000000
+      internalID: 581589895830318682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_225
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 31
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0c418698d4ff7900800000000000000
+      internalID: 684534879458774027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_226
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 43
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 097fded0915e67d60800000000000000
+      internalID: 7887743693156644752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_227
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 30
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55848a89a56ca3510800000000000000
+      internalID: 1529753115856226389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_228
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 36
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33f3645576c0f2950800000000000000
+      internalID: 6426368831232818995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_229
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 46
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcd7ced94c3c60a40800000000000000
+      internalID: 5334166057897459149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_230
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 50
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ea78f8cc91f86bd0800000000000000
+      internalID: -2636591926136505625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_231
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 43
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3c3cee72e3ac50d0800000000000000
+      internalID: -3432688622775813062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_232
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 46
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce92b674982a47c50800000000000000
+      internalID: 6662128459280230892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_233
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 25
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5058cd384c4f60090800000000000000
+      internalID: -8068492557524630267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_234
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 34
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bef0b4df9d4b71670800000000000000
+      internalID: 8509468869290299371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_235
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 34
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c146c33463475c80800000000000000
+      internalID: -8334118487781391935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_236
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 30
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 044b7172aff7518b0800000000000000
+      internalID: -5182095083845471168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_237
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 45
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c3d519379d641910800000000000000
+      internalID: 1807189846747632577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_238
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 34
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f3fdfcadd9fc0270800000000000000
+      internalID: 8218218150529725431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_239
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 39
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c8bed028edf87d10800000000000000
+      internalID: 2123726397730896064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_240
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 32
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66fcedf5d7fcc4b90800000000000000
+      internalID: -7256196762214412442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_241
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 36
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5787e07264ef7550800000000000000
+      internalID: 6160893926718277466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_242
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 30
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc266ee4a4059e3e0800000000000000
+      internalID: -2023998277444803893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_243
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 46
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 265a989090185b7a0800000000000000
+      internalID: -6362037022776253086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_244
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 41
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f422cb9aee62636f0800000000000000
+      internalID: -705333485145152945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_245
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 38
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8ef164df27d54e70800000000000000
+      internalID: 9098915222598581903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_246
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 26
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d973395c840291120800000000000000
+      internalID: 2384972974593882013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_247
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 50
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e573c3c2ae6962f0800000000000000
+      internalID: -979129798628248091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_248
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 35
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cac5f8466dbbe4f0800000000000000
+      internalID: -798336261919749431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_249
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 43
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97499f78e596d5e20800000000000000
+      internalID: 3340942353307899001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_250
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 46
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55971f7fb08dec640800000000000000
+      internalID: 5102252973773388117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_251
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 32
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b05fc48c3f9718020800000000000000
+      internalID: 2342287369153869067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_252
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 40
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aa93ac2566756c20800000000000000
+      internalID: 3199093287229299360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_253
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 30
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b8446897d2692900800000000000000
+      internalID: 660167498500688055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_254
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 41
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 002ee0844086aac10800000000000000
+      internalID: 2065577746700886528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_255
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 29
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7508972125f047ae0800000000000000
+      internalID: -1552599126364290985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_256
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 36
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05f2748f959a06010800000000000000
+      internalID: 1180129306253668176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_257
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 32
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcef59b877c5aebc0800000000000000
+      internalID: -3753085670947160369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_258
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 44
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62e90889ee0cd2510800000000000000
+      internalID: 1526087979741781542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_259
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 52
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57ed5c8185b764880800000000000000
+      internalID: -8627072417878647179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_260
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 41
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7031e8de0e80bdd0800000000000000
+      internalID: -2472320001007079299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_261
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 38
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55425a07a12e392f0800000000000000
+      internalID: -967180891767626667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_262
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 24
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7433ef8c7c2485600800000000000000
+      internalID: 457188788016132935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_263
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 44
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07dcb8542102f2450800000000000000
+      internalID: 6066102485939637616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_264
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 33
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b37745e99687436e0800000000000000
+      internalID: -1858728351173937349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_265
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 37
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b68adfc8e06bf250800000000000000
+      internalID: 5979479483300349619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_266
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 34
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95ee2a46b92e09870800000000000000
+      internalID: 8687692838233894489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_267
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 35
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58d86b413e3438d70800000000000000
+      internalID: 9044147119274233221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_268
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 49
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d015d178a8ee0b920800000000000000
+      internalID: 3004163230195863821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_269
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 30
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cbf82b2fd9a1cd30800000000000000
+      internalID: 4450024682785668038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_270
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 19
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 257923bac0a05be90800000000000000
+      internalID: -7010686195404204206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_271
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 25
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba5664cfa5dee2c90800000000000000
+      internalID: -7192550579828791893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_272
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 24
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9d72ba93b17474e0800000000000000
+      internalID: -1984836519555072611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_273
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 15
+        width: 31
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b16d1e947b8f49d60800000000000000
+      internalID: 7896209512789562907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_274
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 24
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f15ae80c629266df0800000000000000
+      internalID: -187417088073226977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_275
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 24
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e10838721159e5d0800000000000000
+      internalID: -3032803734289120797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_276
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 26
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e480a49c0757e27e0800000000000000
+      internalID: -1788362874745649074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_277
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 26
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8451ea26a6c72ce0800000000000000
+      internalID: -1429955939680562037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_278
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 31
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 084933a1d356e2810800000000000000
+      internalID: 1742441418945959040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_279
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 14
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd0cbe9b1b0eca4a0800000000000000
+      internalID: -6580637901562068771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_280
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 24
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bbe9897933dd98f0800000000000000
+      internalID: -532036937154171976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_281
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 23
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 539bda1cd2dd89670800000000000000
+      internalID: 8545823481528170805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_282
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 18
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b3b36b3213482020800000000000000
+      internalID: 2317175753866982329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_283
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 21
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4cccbb1a0bb0e360800000000000000
+      internalID: 7196957856627477582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_284
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 26
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80ab2c2c0978d8cc0800000000000000
+      internalID: -3707157862443468280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_285
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 16
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ed5f1bf6bdaab260800000000000000
+      internalID: 7114189562793909731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_286
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 20
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5de45a39c23b3d70800000000000000
+      internalID: 9023862118215380316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_287
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 16
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d200d19910ff1cc40800000000000000
+      internalID: 5530982199716544557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_288
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 16
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2068833d6cae61350800000000000000
+      internalID: 5987230894303774210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_289
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 16
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 563eaabae069ca240800000000000000
+      internalID: 4804379892251288421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_290
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 19
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee935e0e3cf079340800000000000000
+      internalID: 4870378855990639086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_291
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 22
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03e47d6a608724340800000000000000
+      internalID: 4846568118968340016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_292
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 16
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd35eaa9e04985950800000000000000
+      internalID: 6438058457771693023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_293
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 3
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 997d0a4d66a3f3750800000000000000
+      internalID: 6286807818160887705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_294
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 15
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44636a3ae3c41b5b0800000000000000
+      internalID: -5354414650049546684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_295
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 10
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59726aec16c3417f0800000000000000
+      internalID: -642822456030648427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_296
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 12
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3304efb932f9c5310800000000000000
+      internalID: 1395164959867813939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_297
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 2
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c39c53f514f6ff940800000000000000
+      internalID: 5332102810390874428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_298
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 4
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 720240f8749d40960800000000000000
+      internalID: 7567412175254593575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_299
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 9
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0402c0cc57c6304d0800000000000000
+      internalID: -3169570459548377024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_300
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 10
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8165f6ac04f1f0d40800000000000000
+      internalID: 5552691228705773080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_301
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 3
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73fe3756e86ab93d0800000000000000
+      internalID: -3198779979798941897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MachineGun_302
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 9
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c923bf9babb9dd510800000000000000
+      internalID: 1575586670936011420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      MachineGun_0: 7328056045838175250
+      MachineGun_1: 5285752966706943970
+      MachineGun_10: -6638097364605768530
+      MachineGun_100: 7120872834350109986
+      MachineGun_101: -2976078210475289781
+      MachineGun_102: 2408950437580666123
+      MachineGun_103: -1316490755974065043
+      MachineGun_104: -6783224285380497104
+      MachineGun_105: 7313673728739849764
+      MachineGun_106: -286816783784924739
+      MachineGun_107: -7897195201095824569
+      MachineGun_108: -7297716535889408351
+      MachineGun_109: 2604086744930755698
+      MachineGun_11: -6938011431982283160
+      MachineGun_110: -429431172336671083
+      MachineGun_111: 6326493768974464443
+      MachineGun_112: -3616631725656203368
+      MachineGun_113: -1035592434262924059
+      MachineGun_114: -4766751538686430503
+      MachineGun_115: -5588397000416651528
+      MachineGun_116: -6082722320043268276
+      MachineGun_117: 2688073929408458264
+      MachineGun_118: 402722602821106268
+      MachineGun_119: 1022913991992997317
+      MachineGun_12: -7284820659189931964
+      MachineGun_120: 3467131165391515665
+      MachineGun_121: -3640270123232704477
+      MachineGun_122: 197701365593877716
+      MachineGun_123: -5829516605861163892
+      MachineGun_124: -157973774355467916
+      MachineGun_125: -3898538132372615647
+      MachineGun_126: -957639098953589710
+      MachineGun_127: 7503179135412056200
+      MachineGun_128: -1785873278760037656
+      MachineGun_129: -3499118337618139838
+      MachineGun_13: 5993253250158609201
+      MachineGun_130: -8808095927082337156
+      MachineGun_131: 2784747497026212270
+      MachineGun_132: -735707293823302144
+      MachineGun_133: 7215252069508772392
+      MachineGun_134: -4459167778139695909
+      MachineGun_135: -4368608731559747370
+      MachineGun_136: -1120469715407428743
+      MachineGun_137: 3847027930960158036
+      MachineGun_138: 3494412534802522914
+      MachineGun_139: -388851921674811165
+      MachineGun_14: -3292803808495692776
+      MachineGun_140: 4463267701964871865
+      MachineGun_141: -5600525794949659631
+      MachineGun_142: 4457428809173948928
+      MachineGun_143: -6471307490161879977
+      MachineGun_144: -8087397872768601467
+      MachineGun_145: -2183148502864104926
+      MachineGun_146: -6819863268828713949
+      MachineGun_147: 4576306158802323048
+      MachineGun_148: 987726730431128168
+      MachineGun_149: -3687954033005039060
+      MachineGun_15: 8014257657134980574
+      MachineGun_150: 5749003147538962606
+      MachineGun_151: 7565596783351685950
+      MachineGun_152: 7572830319525278364
+      MachineGun_153: 425845764925207984
+      MachineGun_154: 7846422652619041211
+      MachineGun_155: -3473331287276978894
+      MachineGun_156: 3083067263628243467
+      MachineGun_157: 2118348958592329309
+      MachineGun_158: 3548350559057921005
+      MachineGun_159: -5707100153758432079
+      MachineGun_16: -2646911266756491929
+      MachineGun_160: 5576778276338569810
+      MachineGun_161: -4044178186751723954
+      MachineGun_162: -8859634189319820795
+      MachineGun_163: -2266256614260293124
+      MachineGun_164: 8201456255254194533
+      MachineGun_165: -6702968482597326587
+      MachineGun_166: -5059296290703355319
+      MachineGun_167: -2553750309082027366
+      MachineGun_168: 3556458170318197066
+      MachineGun_169: -5733727769831095274
+      MachineGun_17: 6379645809158563258
+      MachineGun_170: -3814569673813257413
+      MachineGun_171: 7884626408532190040
+      MachineGun_172: 5630286529173679222
+      MachineGun_173: 7008272971960090674
+      MachineGun_174: -8805435501748861873
+      MachineGun_175: 6553578587843470587
+      MachineGun_176: -8620134663200427195
+      MachineGun_177: 8915419363971596450
+      MachineGun_178: -7163709816144949301
+      MachineGun_179: -4705064892853844004
+      MachineGun_18: -8570740859394894418
+      MachineGun_180: -2261181061490289131
+      MachineGun_181: 1692303913303910598
+      MachineGun_182: 7667325610851977831
+      MachineGun_183: 5002917397407487411
+      MachineGun_184: 1581290698826603854
+      MachineGun_185: -3769552743201029670
+      MachineGun_186: -8834224162167890547
+      MachineGun_187: -5606430024973923493
+      MachineGun_188: 4674752261552261515
+      MachineGun_189: -4934267032037849611
+      MachineGun_19: -6019607250052624815
+      MachineGun_190: 1981708041623194734
+      MachineGun_191: 2568018318296083572
+      MachineGun_192: 8587035004037049673
+      MachineGun_193: 7805771634375669495
+      MachineGun_194: 2313944786074174057
+      MachineGun_195: 1727771895163877256
+      MachineGun_196: -7285991041275169132
+      MachineGun_197: -7015259566803266750
+      MachineGun_198: -4570332526399385567
+      MachineGun_199: -8323931030115969846
+      MachineGun_2: 4008487512795766874
+      MachineGun_20: -4119074002459748170
+      MachineGun_200: -9074545785268387413
+      MachineGun_201: -7686412433212103119
+      MachineGun_202: -5867436620378508276
+      MachineGun_203: -762238815360553277
+      MachineGun_204: 8249846443630307698
+      MachineGun_205: -2012006465145831834
+      MachineGun_206: 1257443046004458323
+      MachineGun_207: 8988451194673555680
+      MachineGun_208: -1208717112485337338
+      MachineGun_209: 7494525726917394608
+      MachineGun_21: 2284243786677704133
+      MachineGun_210: -214118522991835383
+      MachineGun_211: 3676581786499493873
+      MachineGun_212: 5828662240405622648
+      MachineGun_213: -7072011530086555570
+      MachineGun_214: -3905681230911989818
+      MachineGun_215: -6127868212774766728
+      MachineGun_216: 8991883591141877866
+      MachineGun_217: -7812482889631836731
+      MachineGun_218: 2084187491388454
+      MachineGun_219: 940571916463740595
+      MachineGun_22: 8851195782663623244
+      MachineGun_220: 5177636204635505523
+      MachineGun_221: -8975498923774399604
+      MachineGun_222: -827742937381506487
+      MachineGun_223: -1287855392978554943
+      MachineGun_224: 581589895830318682
+      MachineGun_225: 684534879458774027
+      MachineGun_226: 7887743693156644752
+      MachineGun_227: 1529753115856226389
+      MachineGun_228: 6426368831232818995
+      MachineGun_229: 5334166057897459149
+      MachineGun_23: -6623510547457735950
+      MachineGun_230: -2636591926136505625
+      MachineGun_231: -3432688622775813062
+      MachineGun_232: 6662128459280230892
+      MachineGun_233: -8068492557524630267
+      MachineGun_234: 8509468869290299371
+      MachineGun_235: -8334118487781391935
+      MachineGun_236: -5182095083845471168
+      MachineGun_237: 1807189846747632577
+      MachineGun_238: 8218218150529725431
+      MachineGun_239: 2123726397730896064
+      MachineGun_24: 3209706616893846921
+      MachineGun_240: -7256196762214412442
+      MachineGun_241: 6160893926718277466
+      MachineGun_242: -2023998277444803893
+      MachineGun_243: -6362037022776253086
+      MachineGun_244: -705333485145152945
+      MachineGun_245: 9098915222598581903
+      MachineGun_246: 2384972974593882013
+      MachineGun_247: -979129798628248091
+      MachineGun_248: -798336261919749431
+      MachineGun_249: 3340942353307899001
+      MachineGun_25: 7370126636566444564
+      MachineGun_250: 5102252973773388117
+      MachineGun_251: 2342287369153869067
+      MachineGun_252: 3199093287229299360
+      MachineGun_253: 660167498500688055
+      MachineGun_254: 2065577746700886528
+      MachineGun_255: -1552599126364290985
+      MachineGun_256: 1180129306253668176
+      MachineGun_257: -3753085670947160369
+      MachineGun_258: 1526087979741781542
+      MachineGun_259: -8627072417878647179
+      MachineGun_26: -880734993251695213
+      MachineGun_260: -2472320001007079299
+      MachineGun_261: -967180891767626667
+      MachineGun_262: 457188788016132935
+      MachineGun_263: 6066102485939637616
+      MachineGun_264: -1858728351173937349
+      MachineGun_265: 5979479483300349619
+      MachineGun_266: 8687692838233894489
+      MachineGun_267: 9044147119274233221
+      MachineGun_268: 3004163230195863821
+      MachineGun_269: 4450024682785668038
+      MachineGun_27: -7971343350615911907
+      MachineGun_270: -7010686195404204206
+      MachineGun_271: -7192550579828791893
+      MachineGun_272: -1984836519555072611
+      MachineGun_273: 7896209512789562907
+      MachineGun_274: -187417088073226977
+      MachineGun_275: -3032803734289120797
+      MachineGun_276: -1788362874745649074
+      MachineGun_277: -1429955939680562037
+      MachineGun_278: 1742441418945959040
+      MachineGun_279: -6580637901562068771
+      MachineGun_28: -8632650897230196545
+      MachineGun_280: -532036937154171976
+      MachineGun_281: 8545823481528170805
+      MachineGun_282: 2317175753866982329
+      MachineGun_283: 7196957856627477582
+      MachineGun_284: -3707157862443468280
+      MachineGun_285: 7114189562793909731
+      MachineGun_286: 9023862118215380316
+      MachineGun_287: 5530982199716544557
+      MachineGun_288: 5987230894303774210
+      MachineGun_289: 4804379892251288421
+      MachineGun_29: -3977576996292888767
+      MachineGun_290: 4870378855990639086
+      MachineGun_291: 4846568118968340016
+      MachineGun_292: 6438058457771693023
+      MachineGun_293: 6286807818160887705
+      MachineGun_294: -5354414650049546684
+      MachineGun_295: -642822456030648427
+      MachineGun_296: 1395164959867813939
+      MachineGun_297: 5332102810390874428
+      MachineGun_298: 7567412175254593575
+      MachineGun_299: -3169570459548377024
+      MachineGun_3: -1052275310874343254
+      MachineGun_30: 3586387041195782562
+      MachineGun_300: 5552691228705773080
+      MachineGun_301: -3198779979798941897
+      MachineGun_302: 1575586670936011420
+      MachineGun_31: 1513554562234681472
+      MachineGun_32: 7231949481854757877
+      MachineGun_33: 1754242601169623115
+      MachineGun_34: -4054925179703696799
+      MachineGun_35: -2033201794121105932
+      MachineGun_36: -5202591236794967308
+      MachineGun_37: 6475895780145547502
+      MachineGun_38: -8629737577632362513
+      MachineGun_39: -2640783803981997487
+      MachineGun_4: -1732759814613390963
+      MachineGun_40: 1040409298312093197
+      MachineGun_41: -1250209443665874411
+      MachineGun_42: 7249403945638701707
+      MachineGun_43: -6398080310123090999
+      MachineGun_44: -8951240896970678746
+      MachineGun_45: -8883688280405916206
+      MachineGun_46: 742331956212946135
+      MachineGun_47: 8982973249337512276
+      MachineGun_48: 2604172990157611783
+      MachineGun_49: 7306503842541586708
+      MachineGun_5: 8162007766895341907
+      MachineGun_50: -6425643441820453524
+      MachineGun_51: -8748515664360551881
+      MachineGun_52: 425481338636292863
+      MachineGun_53: 8930677356501575388
+      MachineGun_54: 1173416004058574647
+      MachineGun_55: 777640395810367004
+      MachineGun_56: -1840302952849996331
+      MachineGun_57: -6462156255172714437
+      MachineGun_58: -425985807213146503
+      MachineGun_59: 2345517983380543442
+      MachineGun_6: 893861242243556278
+      MachineGun_60: -2751710225050290053
+      MachineGun_61: 4185241586821510918
+      MachineGun_62: 5342873102041132591
+      MachineGun_63: 767244523491372299
+      MachineGun_64: 7980654550795145027
+      MachineGun_65: 6094728570640693705
+      MachineGun_66: 1496441923405175459
+      MachineGun_67: -584088178858342071
+      MachineGun_68: 6406956039649831430
+      MachineGun_69: -6717269664720352484
+      MachineGun_7: -4056017461884141613
+      MachineGun_70: -5914464662130377278
+      MachineGun_71: -6557987642947537196
+      MachineGun_72: -3032558392999808520
+      MachineGun_73: 35355685450390679
+      MachineGun_74: -2215339900571220877
+      MachineGun_75: 4360599579444862411
+      MachineGun_76: 8136504754653681110
+      MachineGun_77: -6629547648824633558
+      MachineGun_78: -7540834722445867930
+      MachineGun_79: -7312774369068551283
+      MachineGun_8: -4907293685089727947
+      MachineGun_80: 3811019636028114362
+      MachineGun_81: 7543282772694945326
+      MachineGun_82: 5249463433693054328
+      MachineGun_83: -2662832782861046168
+      MachineGun_84: -5622498931489691135
+      MachineGun_85: 8498710186051357646
+      MachineGun_86: -258322753916436279
+      MachineGun_87: -8093576610071608889
+      MachineGun_88: -5619384378498327560
+      MachineGun_89: 1695391652557143697
+      MachineGun_9: 80819926522968471
+      MachineGun_90: -6221739968906529142
+      MachineGun_91: -623906321981958975
+      MachineGun_92: 6671454211641372748
+      MachineGun_93: -2638494199389347862
+      MachineGun_94: 2900193322419053656
+      MachineGun_95: -5425692609152263969
+      MachineGun_96: 2400893131730130362
+      MachineGun_97: -660212663471133266
+      MachineGun_98: -1447260072888284911
+      MachineGun_99: 4301466373291573494
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
