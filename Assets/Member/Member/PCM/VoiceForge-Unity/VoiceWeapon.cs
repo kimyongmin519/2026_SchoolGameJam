@@ -27,8 +27,19 @@ public class VoiceWeapon : MonoBehaviour {
     long total,pending;
     double phase,level1,level2,hopEnergy;
     float previous;
+    string device;
+    float nextCheck;
+    bool waiting;
     void OnEnable(){
-        if(!modelJson || Microphone.devices.Length==0){Debug.LogError("Assign model JSON and check microphone.");enabled=false;return;}
+#if UNITY_EDITOR
+        if(!modelJson)
+            modelJson=UnityEditor.AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/Member/Member/PCM/WeaponsFast.json");
+#endif
+        if(!modelJson){
+            Debug.LogError("VoiceWeapon: Model Json에 WeaponsFast.json을 연결하세요.",this);
+            enabled=false;
+            return;
+        }
         m=JsonUtility.FromJson<Model>(modelJson.text);
         if(m==null || m.version!=4 || m.filters==null || m.weights==null || m.labels==null || m.weights.Length!=m.steps*m.bands*m.labels.Length){
             Debug.LogError("Export the model JSON again with VoiceForge4.",this);enabled=false;return;
@@ -40,23 +51,56 @@ public class VoiceWeapon : MonoBehaviour {
         logits=new double[m.labels.Length];
         window=new double[m.frame];
         for(int i=0;i<m.frame;i++)window[i]=.5-.5*Math.Cos(2*Math.PI*i/(m.frame-1));
-        Microphone.GetDeviceCaps(null,out int low,out int high);
-        int frequency=high>0 ? Mathf.Clamp(44100,low,high) : 44100;
-        mic=Microphone.Start(null,true,3,frequency);
-        if(!mic){Debug.LogError("Microphone unavailable");enabled=false;return;}
+        waiting=false;
+        nextCheck=0;
+    }
+    void Connect(){
+        nextCheck=Time.realtimeSinceStartup+2f;
+        var devices=Microphone.devices;
+        foreach(var name in devices){
+            if(string.IsNullOrEmpty(name))continue;
+            try{
+                Microphone.GetDeviceCaps(name,out int low,out int high);
+                int frequency=high>0 ? Mathf.Clamp(44100,low,high) : 44100;
+                mic=Microphone.Start(name,true,3,frequency);
+                if(mic){device=name;break;}
+            }catch(Exception ex){
+                if(!waiting)Debug.LogWarning($"VoiceWeapon: {name} 연결 실패 ({ex.Message})",this);
+            }
+        }
+        if(!mic){
+            if(!waiting)Debug.LogWarning(devices.Length==0
+                ? "VoiceWeapon: Unity에서 마이크를 찾지 못했습니다. Windows 입력 장치와 데스크톱 앱 마이크 권한을 확인하세요. 2초마다 재시도합니다."
+                : "VoiceWeapon: 마이크 녹음을 시작하지 못했습니다. 2초마다 재시도합니다.",this);
+            waiting=true;
+            return;
+        }
+        waiting=false;
+        Debug.Log($"VoiceWeapon: 마이크 연결됨 ({device})",this);
         block=new float[Block*mic.channels];
         active=last=0;total=0;pending=-m.pre-1;quiet=m.restHops;
         phase=level1=level2=hopEnergy=0;previous=0;
         current=m.labels[0];rawTop="";score=0;
     }
-    void OnDisable(){
-        if(mic){Microphone.End(null);Destroy(mic);mic=null;}
+    void Disconnect(){
+        if(mic){
+            if(Array.IndexOf(Microphone.devices,device)>=0)Microphone.End(device);
+            Destroy(mic);mic=null;
+        }
         End();
-        current="";
+        if(ring!=null)Array.Clear(ring,0,ring.Length);
+        current=rawTop="";score=0;
     }
+    void OnDisable()=>Disconnect();
     void Update(){
+        if(Time.realtimeSinceStartup>=nextCheck){
+            nextCheck=Time.realtimeSinceStartup+2f;
+            if(mic && (Array.IndexOf(Microphone.devices,device)<0 || !Microphone.IsRecording(device)))
+                Disconnect();
+            if(!mic && isActiveAndEnabled)Connect();
+        }
         if(!mic)return;
-        int pos=Microphone.GetPosition(null);
+        int pos=Microphone.GetPosition(device);
         if(pos<0)return;
         while(mic && (pos-last+mic.samples)%mic.samples>=Block){
             if(!mic.GetData(block,last))return;
