@@ -26,7 +26,6 @@ namespace GDH
             float progress = elapsed / enemy.Data.HitDuration;
             if (progress >= 1.00f)
             {
-                Debug.Log("test");
                 enemy.ChangeState(enemy.DecideNextState());
                 return;
             }

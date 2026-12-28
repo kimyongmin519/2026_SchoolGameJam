@@ -17,10 +17,10 @@ MonoBehaviour:
   <MaxHealth>k__BackingField: 10
   <MoveSpeed>k__BackingField: 1
   <AttackDamage>k__BackingField: 10
-  <AttackRange>k__BackingField: 0.1
+  <AttackRange>k__BackingField: 0.5
   <AttackCooldown>k__BackingField: 1
   <AttackDuration>k__BackingField: 0.6
-  <AttackHitTiming>k__BackingField: 0.03
+  <AttackHitTiming>k__BackingField: 0
   <HitDuration>k__BackingField: 0.15
   <KnockbackMultiplier>k__BackingField: 1
   <DeathDuration>k__BackingField: 0.5

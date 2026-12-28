@@ -22,7 +22,7 @@ namespace GDH
             Current.Enter();
         }
 
-        public void Tick(float deltaTime)
+        public void Update(float deltaTime)
         {
             Current?.OnUpdate(deltaTime);
         }

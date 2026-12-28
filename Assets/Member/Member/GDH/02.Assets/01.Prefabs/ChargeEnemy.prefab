@@ -198,7 +198,7 @@ GameObject:
   - component: {fileID: 4117600611404458378}
   - component: {fileID: 1024922543879419223}
   - component: {fileID: 774578759698669155}
-  - component: {fileID: 7680703938568689089}
+  - component: {fileID: 349747442162729957}
   m_Layer: 6
   m_Name: ChargeEnemy
   m_TagString: Untagged
@@ -297,7 +297,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &7680703938568689089
+--- !u!114 &349747442162729957
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -306,15 +306,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 7347722784685437987}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 29b7a41e628e0824ca08baae9bf3e96e, type: 3}
+  m_Script: {fileID: 11500000, guid: 4f41e30dfcfe8de4995a960e2d8bfc1e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GDH.DefaultEnemy
+  m_EditorClassIdentifier: Assembly-CSharp::GDH.ChargeEnemy
   data: {fileID: 11400000, guid: d41b6e6b92a2af542b676f93e8ef0d74, type: 2}
   poolManager: {fileID: 11400000, guid: a7d8705260bdcf649b37f936989fc070, type: 2}
   <PoolItem>k__BackingField: {fileID: 11400000, guid: 22299fc9db44bc54bbdeed43ae8a47a6, type: 2}
   enemyChannel: {fileID: 0}
   hitFeedback: {fileID: 4701002431882828350}
   deathFeedback: {fileID: 4701002431882828350}
+  chargeDistance: 2
+  chargeCooldown: 5
 --- !u!1 &7534420418257122152
 GameObject:
   m_ObjectHideFlags: 0
