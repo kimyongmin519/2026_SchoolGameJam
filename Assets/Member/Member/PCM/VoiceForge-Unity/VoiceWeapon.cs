@@ -25,6 +25,8 @@ public class VoiceWeapon : MonoBehaviour {
     double[] re,im,feat,logits,window;
     int active,last,quiet,need;
     long total,pending;
+    long nextContinuousCheck;
+    int continuousCandidate, continuousMatches;
     double phase,level1,level2,hopEnergy;
     float previous;
     string device;
@@ -79,6 +81,7 @@ public class VoiceWeapon : MonoBehaviour {
         Debug.Log($"VoiceWeapon: 마이크 연결됨 ({device})",this);
         block=new float[Block*mic.channels];
         active=last=0;total=0;pending=-m.pre-1;quiet=m.restHops;
+        ResetContinuousCheck();
         phase=level1=level2=hopEnergy=0;previous=0;
         current=m.labels[0];rawTop="";score=0;
     }
@@ -108,6 +111,7 @@ public class VoiceWeapon : MonoBehaviour {
             if(total>0){
                 End();
                 total=0;pending=-m.pre-1;quiet=m.restHops;
+                ResetContinuousCheck();
                 phase=level1=level2=hopEnergy=0;previous=0;
                 Array.Clear(ring,0,ring.Length);
             }
@@ -144,7 +148,10 @@ public class VoiceWeapon : MonoBehaviour {
         double level=Math.Sqrt(hopEnergy/m.hop),smooth=(level+level1+level2)/3;
         level2=level1;level1=level;hopEnergy=0;
         if(smooth<m.rest){
-            if(++quiet==m.restHops)End();
+            if(quiet<m.restHops && ++quiet==m.restHops){
+                End();
+                ResetContinuousCheck();
+            }
         }
         else if(quiet<m.restHops)quiet=0;
         else if(smooth>=m.start){
@@ -154,10 +161,20 @@ public class VoiceWeapon : MonoBehaviour {
         if(pending>=-m.pre && total>=pending+need){
             long from=pending;
             pending=-m.pre-1;
-            Fire(from);
+            Fire(from,false);
+            nextContinuousCheck=total+m.rate/10;
+        }
+        else if(pending < -m.pre && quiet==0 && smooth>=m.start &&
+                total>=need && total>=nextContinuousCheck){
+            nextContinuousCheck=total+m.rate/40;
+            Fire(total-need,true);
         }
     }
-    void Fire(long from){
+    void ResetContinuousCheck(){
+        nextContinuousCheck=0;
+        continuousCandidate=continuousMatches=0;
+    }
+    void Fire(long from,bool continuous){
         Extract(from);
         int best=0,count=logits.Length;
         for(int k=0;k<count;k++){
@@ -170,7 +187,21 @@ public class VoiceWeapon : MonoBehaviour {
         for(int k=0;k<count;k++)sum+=Math.Exp(logits[k]-logits[best]);
         score=(float)(1/sum);
         rawTop=m.labels[best];
-        if(best==0 || score<minConfidence || Array.IndexOf(ignoredLabels,rawTop)>=0)return;
+        bool accepted=best!=0 && score>=minConfidence && Array.IndexOf(ignoredLabels,rawTop)<0;
+        if(continuous){
+            // A continuous sound may change weapon, but must not repeat the current attack.
+            if(!accepted || best==active || score<.8f){
+                continuousMatches=0;
+                return;
+            }
+            if(best!=continuousCandidate){
+                continuousCandidate=best;
+                continuousMatches=0;
+            }
+            if(++continuousMatches<2)return;
+        }
+        if(!accepted)return;
+        continuousMatches=0;
         End();
         active=best;
         current=rawTop;
