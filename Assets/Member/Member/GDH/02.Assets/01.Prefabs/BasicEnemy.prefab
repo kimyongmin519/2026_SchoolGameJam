@@ -356,7 +356,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GDH.DefaultEnemy
   data: {fileID: 11400000, guid: c9c8ccb447f12654e87c88ac35feeb0d, type: 2}
   poolManager: {fileID: 11400000, guid: a7d8705260bdcf649b37f936989fc070, type: 2}
-  <PoolItem>k__BackingField: {fileID: 11400000, guid: ceb1cf4fb12d4264197e3b873e8cc049, type: 2}
+  <PoolItem>k__BackingField: {fileID: 11400000, guid: 22299fc9db44bc54bbdeed43ae8a47a6, type: 2}
   enemyChannel: {fileID: 0}
   hitFeedback: {fileID: 7714093825561047282}
   deathFeedback: {fileID: 7714093825561047282}
