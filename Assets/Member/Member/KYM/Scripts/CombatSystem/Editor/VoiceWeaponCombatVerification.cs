@@ -58,6 +58,7 @@ namespace KYM.CombatSystem.Editor
                 var sword = Data("Sword");
                 var hammer = Data("Hammer");
                 var spear = Data("Spear");
+                var fist = Data("Fist");
                 var sourceObject = new GameObject("Inactive microphone source");
                 sourceObject.SetActive(false);
                 var voice = sourceObject.AddComponent<VoiceWeapon>();
@@ -90,7 +91,7 @@ namespace KYM.CombatSystem.Editor
                 Set(bridge, "_voiceSource", voice);
                 Set(bridge, "_weapon", weapon);
                 Set(bridge, "_renderer", renderer);
-                Bind(bridge, new[] { sword, hammer, spear });
+                Bind(bridge, new[] { sword, hammer, spear, fist, fist });
                 bridge.Initialize(weapon);
 
                 voice.onStartSound.Invoke("칼");
@@ -116,6 +117,13 @@ namespace KYM.CombatSystem.Editor
                     "Voice sword command did not use its Animator.Play state.");
 
                 var victimRoot = new GameObject("Voice attack damage receiver", typeof(Weapon), typeof(BoxCollider2D));
+                for (int layer = 0; layer < 32; layer++)
+                {
+                    if ((sword.DamageLayers.value & (1 << layer)) == 0)
+                        continue;
+                    victimRoot.layer = layer;
+                    break;
+                }
                 victimRoot.transform.position = visualObject.transform.position + Vector3.up * 1.1f;
                 victimRoot.GetComponent<BoxCollider2D>().size = Vector2.one * 0.2f;
                 var health = new GameObject("HealthModule").AddComponent<HealthModule>();
@@ -230,10 +238,64 @@ namespace KYM.CombatSystem.Editor
                 Require(weapon.CurrentWeapon == hammer && weapon.CurrentComboStep == 1,
                     "Replacing a transforming attack did not restart with the latest weapon's first attack.");
                 renderer.CompleteAnimationPlayback();
+
+                Require(fist.SkillType == WeaponSkillType.None && fist.ComboAttacks.Count == 1 &&
+                    fist.ComboAttacks[0].ParamName == "Base Layer.RightPunch",
+                    "Fist must use the authored punch state through normal melee.");
+                voice.onStartSound.Invoke("퍽");
+                SetElapsed(weapon, duration * Mathf.Min(1f, ready + 0.001f));
+                Tick(bridge);
+                Require(weapon.IsAttacking && weapon.AttackWeapon == fist && bridge.PendingAttackCount == 0,
+                    "퍽 did not start a fist melee attack during the incoming transformation.");
+                animator.Update(0f);
+                Require(animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.RightPunch"),
+                    "Fist did not use the existing RightPunch Animator state.");
+                voice.onStartSound.Invoke("주먹");
+                voice.onStartSound.Invoke("퍽");
+                voice.onEndSound.Invoke("주먹");
+                Require(weapon.IsAttacking && bridge.PendingAttackCount == 0,
+                    "Fist aliases buffered extra attacks or sound end cancelled the punch.");
+                health.ResetHealth(100f);
+                for (int layer = 0; layer < 32; layer++)
+                {
+                    if ((fist.DamageLayers.value & (1 << layer)) == 0) continue;
+                    victimRoot.layer = layer;
+                    break;
+                }
+                victimRoot.transform.position = visualObject.transform.position +
+                    visualObject.transform.rotation * (Vector3)fist.OverlapOffset;
+                var duplicate = new GameObject("Second fist target collider", typeof(BoxCollider2D));
+                duplicate.layer = victimRoot.layer;
+                duplicate.transform.SetParent(victimRoot.transform, false);
+                duplicate.GetComponent<BoxCollider2D>().size = Vector2.one * 0.2f;
+                Physics2D.SyncTransforms();
+                AnimationClip punchClip = AssetDatabase.LoadAssetAtPath<AnimationClip>(
+                    Root + "01.Graphics/Animations/Player/RightPunch.anim");
+                AnimationEvent punchHit = Array.Find(punchClip.events,
+                    evt => evt.functionName == nameof(AgentTrigger.AttackEventTrigger));
+                float advanceToPunchHit = punchHit != null ? punchHit.time + 1f / 60f :
+                    punchClip.length * Mathf.Min(1f, fist.AttackHitNormalizedTime + 0.02f);
+                Invoke(typeof(PlayerRenderer), renderer, "LateUpdate");
+                animator.Update(advanceToPunchHit);
+                Invoke(typeof(MeleeWeapon), weapon, "Update");
+                Require(health.CurrentHealth == 100f - fist.AttackDamage,
+                    "Fist overlap must damage a multi-collider target exactly once.");
+                Invoke(typeof(MeleeWeapon), weapon, "Update");
+                Require(health.CurrentHealth == 100f - fist.AttackDamage,
+                    "The fist dealt repeated damage from one voice command.");
+                renderer.CompleteAnimationPlayback();
+                CompleteChanges(weapon);
+                Tick(bridge);
+                Require(!weapon.IsAttacking, "A held recognition automatically repeated the punch.");
+                voice.onStartSound.Invoke("주먹");
+                Require(weapon.IsAttacking && weapon.CurrentWeapon == fist,
+                    "The model's actual 주먹 label did not trigger a fresh fist attack.");
+                renderer.CancelAnimationPlayback();
                 Require(!voice.enabled && voice.modelJson == null, "Verification must not activate microphone recognition.");
                 VerifyScene();
                 VerifyWeaponIdles();
-                WriteResult($"VOICE_WEAPON_VERIFICATION_PASSED: {_checks} assertions; transforming attacks, threshold gate, incoming weapon damage, rotation preservation, fresh-input combos, timeout, per-weapon idles, idle fallback, unlocked idle, attack return, idle rotation, latest-type replacement, silence, pause, disable/rebind. Microphone was not started.");
+                VerifyEditPreview();
+                WriteResult($"VOICE_WEAPON_VERIFICATION_PASSED: {_checks} assertions; transforming attacks, incoming damage, fresh-input combos, 퍽/주먹 fist aliases, authored punch state, one overlap hit per punch, per-weapon idles, edit preview, silence, pause, disable/rebind. Microphone was not started.");
             }
             catch (Exception exception)
             {
@@ -326,12 +388,66 @@ namespace KYM.CombatSystem.Editor
             return param;
         }
 
+        private static void VerifyEditPreview()
+        {
+            WeaponDataSO sword = Data("Sword");
+            WeaponDataSO hammer = Data("Hammer");
+            var settings = new SerializedObject(hammer);
+            settings.FindProperty("_equippedLocalEulerAngles").vector3Value = new Vector3(0f, 0f, 73f);
+            settings.FindProperty("_color").colorValue = Color.cyan;
+            settings.ApplyModifiedPropertiesWithoutUndo();
+            var item = new GameObject("Inactive edit preview", typeof(SpriteRenderer), typeof(Weapon));
+            item.SetActive(false);
+            Weapon weapon = item.GetComponent<Weapon>();
+            SpriteRenderer sprite = item.GetComponent<SpriteRenderer>();
+            Set(weapon, "_initialWeapon", sword);
+            WeaponEditPreview.RefreshWeapon(weapon);
+            Require(sprite.sprite == sword.Sprite && Quaternion.Angle(item.transform.localRotation, sword.EquippedLocalRotation) < 0.01f,
+                "Initial Weapon did not immediately update sprite and rotation in Edit Mode.");
+            Set(weapon, "_initialWeapon", hammer);
+            WeaponEditPreview.RefreshWeapon(weapon);
+            Require(sprite.sprite == hammer.Sprite && sprite.color == Color.cyan &&
+                Quaternion.Angle(item.transform.localRotation, hammer.EquippedLocalRotation) < 0.01f,
+                "Swapping the SO retained the previous weapon's appearance.");
+            settings.Update();
+            settings.FindProperty("_sprite").objectReferenceValue = sword.Sprite;
+            settings.FindProperty("_color").colorValue = Color.green;
+            settings.FindProperty("_equippedLocalEulerAngles").vector3Value = new Vector3(0f, 0f, -38f);
+            settings.ApplyModifiedPropertiesWithoutUndo();
+            WeaponEditPreview.ScheduleRefresh();
+            typeof(WeaponEditPreview).GetMethod("Update", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, null);
+            Require(sprite.sprite == sword.Sprite && sprite.color == Color.green &&
+                Quaternion.Angle(item.transform.localRotation, hammer.EquippedLocalRotation) < 0.01f,
+                "Editor update did not synchronize SO edits on an inactive weapon.");
+            bool wasAnimating = AnimationMode.InAnimationMode();
+            try
+            {
+                if (!wasAnimating) AnimationMode.StartAnimationMode();
+                Set(weapon, "_initialWeapon", sword);
+                WeaponEditPreview.RefreshWeapon(weapon);
+                Require(sprite.sprite == sword.Sprite && sprite.color == sword.Color &&
+                    Quaternion.Angle(item.transform.localRotation, sword.EquippedLocalRotation) < 0.01f,
+                    "Unrelated animation preview blocked this weapon's appearance update.");
+            }
+            finally
+            {
+                if (!wasAnimating) AnimationMode.StopAnimationMode();
+            }
+            Set(weapon, "_initialWeapon", null);
+            WeaponEditPreview.RefreshWeapon(weapon);
+            Require(sprite.sprite == null && sprite.color == Color.white &&
+                Quaternion.Angle(item.transform.localRotation, Quaternion.identity) < 0.01f,
+                "Clearing Initial Weapon retained a stale sprite/rotation.");
+            Require(weapon.CurrentWeapon == null && !weapon.IsChanging,
+                "Authoring preview initialized runtime weapon state or started a transition.");
+        }
+
         private static void Bind(VoiceWeaponCombatModule bridge, WeaponDataSO[] weapons)
         {
             var settings = new SerializedObject(bridge);
             SerializedProperty bindings = settings.FindProperty("_bindings");
             bindings.arraySize = weapons.Length;
-            string[] labels = { "칼", "망치", "창" };
+            string[] labels = { "칼", "망치", "창", "퍽", "주먹" };
             for (int i = 0; i < weapons.Length; i++)
             {
                 SerializedProperty binding = bindings.GetArrayElementAtIndex(i);
@@ -383,7 +499,20 @@ namespace KYM.CombatSystem.Editor
                 var settings = new SerializedObject(bridge);
                 Require(settings.FindProperty("_voiceSource").objectReferenceValue == manager.GetComponent<VoiceWeapon>(),
                     "The bridge must use the existing team voice source.");
-                Require(settings.FindProperty("_bindings").arraySize == 3, "The three voice weapon mappings are missing.");
+                SerializedProperty bindings = settings.FindProperty("_bindings");
+                Require(bindings.arraySize == 5, "Voice weapon mappings, including fist aliases, are missing.");
+                WeaponDataSO fist = AssetDatabase.LoadAssetAtPath<WeaponDataSO>(Root + "03.GameAssets/Weapons/Fist.asset");
+                foreach (string label in new[] { "퍽", "주먹" })
+                {
+                    bool mapped = false;
+                    for (int i = 0; i < bindings.arraySize; i++)
+                    {
+                        SerializedProperty binding = bindings.GetArrayElementAtIndex(i);
+                        mapped |= binding.FindPropertyRelative("_label").stringValue == label &&
+                            binding.FindPropertyRelative("_weapon").objectReferenceValue == fist;
+                    }
+                    Require(mapped, $"Scene label '{label}' is not bound to Fist.");
+                }
                 Require(!manager.GetComponent<VoiceWeaponDisplay>().enabled,
                     "The empty display-only adapter must not compete with the game weapon.");
             }

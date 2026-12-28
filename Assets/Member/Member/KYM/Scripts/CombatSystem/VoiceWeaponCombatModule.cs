@@ -21,7 +21,7 @@ namespace KYM.CombatSystem
         [SerializeField] private VoiceWeapon _voiceSource;
         [SerializeField] private Weapon _weapon;
         [SerializeField] private PlayerRenderer _renderer;
-        [Tooltip("Exact model labels, for example: 칼, 망치, 창. Each recognition requests one primary attack.")]
+        [Tooltip("Exact model labels, for example: 칼, 망치, 창, 퍽, 주먹. Aliases can share one weapon. Each recognition requests one melee attack.")]
         [SerializeField] private Binding[] _bindings = Array.Empty<Binding>();
 
         private VoiceWeapon _subscribedVoice;

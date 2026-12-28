@@ -1,6 +1,6 @@
 # MeleeWeapon
 
-`MeleeWeapon : Weapon`은 기존 무기 데이터, 조각 전환, EventChannel, E키 러쉬 기능을 상속합니다. 좌클릭 기본 공격은 **장착한 WeaponDataSO의 `Combo Attacks`** 순서대로 진행합니다. 무기마다 서로 다른 AnimParamSO 배열과 콤보 타수를 지정할 수 있습니다.
+`MeleeWeapon : Weapon`은 기존 무기 데이터, 조각 전환, EventChannel 기능을 상속합니다. 음성 감지 또는 `TryAttack()` 호출은 **장착한 WeaponDataSO의 `Combo Attacks`** 순서대로 공격을 진행합니다. 무기마다 서로 다른 AnimParamSO 배열과 콤보 타수를 지정할 수 있습니다. 클릭/E키 공격 입력은 제거된 상태입니다.
 
 ## 설정
 
@@ -16,11 +16,11 @@
 
 ## 콤보 규칙
 
-- 클릭 또는 음성 감지로 첫 공격을 시작합니다. 공격 도중 같은 무기 입력은 무시하며 다음 공격을 예약하지 않습니다.
+- 코드 호출 또는 음성 감지로 첫 공격을 시작합니다. 공격 도중 같은 무기 입력은 무시하며 다음 공격을 예약하지 않습니다.
 - 다음 타격은 자동으로 나오지 않습니다. 공격 **종료 후** `Combo Reset Delay`(기본 0.6초) 안에 새로 입력하면 다음 타격, 시간이 지나면 1타입니다. 음성을 유지하는 것만으로는 콤보가 이어지지 않습니다.
 - 마지막 타격 다음에는 다시 1타로 순환합니다. 무기 교체 시작, 비활성화, 애니메이션 취소 시 콤보를 초기화합니다.
 - 무기 변환 중에도 `Attack Ready Progress`(기본 0.7)에 도달하면 들어오는 무기로 공격할 수 있습니다. 조각 조립은 공격 도중 계속 진행합니다. 공격 애니메이션·피해량·범위는 새 무기 데이터를 사용하며, 변환 완료 시 공격 자세를 덮어쓰지 않습니다. 다른 무기로 교체가 예약된 중간 무기는 공격하지 않습니다.
-- 주먹 러쉬 데이터가 장착되어 있으면 기존 E키 러쉬를 사용하며 좌클릭 콤보는 실행하지 않습니다.
+- Fist는 일반 근접 공격 데이터입니다. 별도로 Skill Type을 PunchBarrage로 지정한 데이터는 레거시 연타 모듈용이며 일반 콤보에서 제외됩니다.
 - null 항목, 존재하지 않는 Animator 상태, 잘못된 Animator Layer는 경고 후 콤보를 초기화합니다. 재생 전 `Animator.HasState`로 상태를 확인합니다.
 
 ## 연결된 예제
@@ -30,7 +30,7 @@
 - Sword.asset: `MeleeAttack1`의 Param Name은 `Base Layer.SwordSwing`, `MeleeAttack2`는 `Base Layer.SwordSwing2`입니다.
 - Hammer.asset: `HammerAttack1`, `HammerAttack2`는 현재 프로젝트에 있는 `Base Layer.HammerSlam` 상태를 사용합니다. 기존 2타 배열을 유지하며 각 타격에서 같은 해머 상태를 처음부터 재생합니다. 별도 타격 클립을 준비하면 각 항목의 Param Name을 해당 상태로 바꾸면 됩니다.
 - Spear.asset: `SpearAttack`의 Param Name은 기존 `Base Layer.SpearStab` 상태입니다.
-- Fist.asset: 기본 공격 배열은 비어 있고, 기존 E키 연속 펀치 러쉬를 사용합니다.
+- Fist.asset: `FistAttack`의 Param Name은 기존 `Base Layer.RightPunch` 상태입니다. `퍽` 또는 모델 라벨 `주먹`으로 단발 오버랩 공격을 실행합니다. 클립 제작은 사용자가 담당하며, 타격 이벤트가 없으면 데이터의 Attack Hit Normalized Time에 판정합니다.
 
 각 AnimParamSO는 `03.GameAssets/AnimParams/`, 클립은 `01.Graphics/Animations/Player/`에 있습니다. Visual Controller의 공격 시작용 트리거 파라미터와 Any State 전환을 제거했습니다. 각 공격 상태의 Idle 복귀 전환과 기존 Animation Event는 유지합니다. 무기를 교체하면 해당 무기의 콤보를 사용합니다. 교체 시작 시 콤보를 지우므로 새 무기는 항상 1타부터 시작합니다.
 

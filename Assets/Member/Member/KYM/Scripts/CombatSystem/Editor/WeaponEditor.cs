@@ -20,11 +20,19 @@ namespace KYM.CombatSystem.Editor
         public override void OnInspectorGUI()
         {
             if (DrawDefaultInspector())
-                WeaponEditPreview.ScheduleRefresh();
+            {
+                serializedObject.ApplyModifiedProperties();
+                WeaponEditPreview.RefreshWeapon((Weapon)target);
+            }
+            if (!Application.isPlaying)
+            {
+                EditorGUILayout.HelpBox("Initial Weapon을 바꾸면 스프라이트, 색상, 장착 회전이 즉시 반영됩니다.", MessageType.Info);
+                return;
+            }
             EditorGUILayout.Space();
             EditorGUI.BeginChangeCheck();
             _previewTarget = (WeaponDataSO)EditorGUILayout.ObjectField(
-                "Preview Target", _previewTarget, typeof(WeaponDataSO), false);
+                "Change Target (Play Mode)", _previewTarget, typeof(WeaponDataSO), false);
             if (EditorGUI.EndChangeCheck() && Application.isPlaying)
                 ((Weapon)target).Prewarm(_previewTarget);
             using (new EditorGUI.DisabledScope(!Application.isPlaying || _previewTarget == null))

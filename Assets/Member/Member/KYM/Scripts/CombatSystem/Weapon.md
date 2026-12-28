@@ -4,7 +4,7 @@
 
 실제 피해는 무기에 붙은 OverlapDamageCaster가 담당합니다. 각 WeaponDataSO의 Damage / Damage Overlap에서 피해량, 넉백, 범위 모양·크기·위치, 레이어를 지정합니다. 타격 한 번에 범위를 검사해 팀 HealthModule의 체력을 감소시키며, 같은 대상의 여러 콜라이더는 중복 처리하지 않습니다. Scene에서 무기를 선택하면 범위를 볼 수 있습니다. 상세 설정과 검증 메뉴는 OverlapDamageCaster.md를 참고하세요.
 
-빠른 확인: `03.GameAssets/Prefabs/WeaponExample.prefab`을 씬에 넣고 Play를 누른 뒤 Inspector에서 `Change Weapon (Play Mode)` 버튼을 누릅니다. Preview Target 기본값은 `03.GameAssets/Weapons/Hammer.asset`이고 초기 무기는 Sword입니다. 두 데이터는 프로젝트에 있던 JSE 무기 스프라이트를 참조합니다.
+빠른 확인: `03.GameAssets/Prefabs/WeaponExample.prefab`을 씬에 넣고 Edit Mode에서 `Initial Weapon`을 변경하면 외형을 바로 확인할 수 있습니다. Play에서는 `Change Target (Play Mode)`에 데이터를 넣고 `Change Weapon (Play Mode)` 버튼을 누르면 변환 연출을 확인할 수 있습니다. 변경 대상 기본값은 Hammer이며 초기 무기는 Sword입니다.
 
 1. `Create > KYM > Combat > Weapon Data`로 무기별 데이터를 만들고 Sprite, Color, Combo Attacks, Equipped Local Euler Angles를 지정합니다.
 2. Hierarchy에서 `GameObject > KYM > Weapon`을 선택합니다. 플레이어의 손 Transform 아래에 배치하면 이동과 회전을 그대로 따라갑니다.
@@ -29,7 +29,7 @@ channel.RaiseEvent(new WeaponChangeRequestedEvent(weapon, nextWeaponData));
 
 씬 또는 Prefab Mode에서 Weapon/MeleeWeapon의 `Initial Weapon`을 변경하면 SpriteRenderer의 스프라이트·색상과 무기의 로컬 장착 회전이 바로 반영됩니다. 참조 중인 WeaponDataSO의 Sprite, Color, Equipped Local Euler Angles를 수정해도 해당 SO를 쓰는 열린 씬의 무기가 함께 갱신됩니다. 선택한 무기의 데미지 범위 Gizmo도 Initial Weapon을 기준으로 표시합니다.
 
-Undo/Redo, 프리팹 열기, Play 종료 후에도 SO 값으로 다시 동기화합니다. 파생된 외형 값은 씬/프리팹 인스턴스에 기록되며 원본 Prefab asset을 직접 수정하지는 않습니다. Initial Weapon을 비우면 스프라이트를 지우고 색상·회전을 기본값으로 되돌립니다. Animation 창에서 모션을 미리보는 동안에는 자동 반영을 멈춰 애니메이션 편집을 방해하지 않습니다. 이 기능은 정적인 외형 미리보기이며 Idle 애니메이션은 Play에서 재생합니다.
+Undo/Redo, 프리팹 열기, Play 종료 후에도 SO 값으로 다시 동기화합니다. Inspector에서 SO를 바꾸면 즉시 적용하고, 0.2초마다 다시 확인해 에디터 변경 이벤트가 누락되어도 갱신합니다. 파생된 외형 값은 씬/프리팹 인스턴스에 기록되며 원본 Prefab asset을 직접 수정하지는 않습니다. Initial Weapon을 비우면 스프라이트를 지우고 색상·회전을 기본값으로 되돌립니다. Animation 창의 미리보기가 제어 중인 개별 프로퍼티만 보호하며, 다른 오브젝트의 모션 미리보기는 이 무기의 갱신을 막지 않습니다. 이 기능은 정적인 외형 미리보기이며 Idle 애니메이션은 Play에서 재생합니다. Play 전용 Change Target은 Edit Mode에서는 표시하지 않습니다.
 
 ### 무기별 Idle
 

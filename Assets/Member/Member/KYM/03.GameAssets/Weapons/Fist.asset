@@ -15,8 +15,10 @@ MonoBehaviour:
   _sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   _color: {r: 1, g: 1, b: 1, a: 1}
   _equippedLocalEulerAngles: {x: 0, y: 0, z: 0}
-  _skillType: 1
-  _comboAttacks: []
+  _skillType: 0
+  _idleAnimation: {fileID: 0}
+  _comboAttacks:
+  - {fileID: 11400000, guid: 3027cfbf1f6a408785e90820e9c55cf0, type: 2}
   _attackDamage: 1
   _knockbackForce: 0.3
   _attackHitNormalizedTime: 0.4
@@ -29,5 +31,5 @@ MonoBehaviour:
   _capsuleDirection: 0
   _damageLayers:
     serializedVersion: 2
-    m_Bits: 51
+    m_Bits: 64
   _hitTriggers: 1
