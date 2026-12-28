@@ -1,4 +1,5 @@
 using System;
+using KYM.CombatSystem;
 using UnityEngine;
 
 namespace KYM.Enemies.Bosses
@@ -7,13 +8,13 @@ namespace KYM.Enemies.Bosses
     {
         public const int SpikeCount = 12;
 
-        [SerializeField] private BossSpikeProjectile _spikePrefab;
+        [SerializeField] private Projectile _spikePrefab;
         [SerializeField, Min(0.02f)] private float _minimumFlightTime = 2f;
         [SerializeField, Min(0.02f)] private float _maximumFlightTime = 5f;
         [SerializeField] private float _angleOffset;
 
         public event Action BurstFired;
-        public BossSpikeProjectile SpikePrefab => _spikePrefab;
+        public Projectile SpikePrefab => _spikePrefab;
 
         protected override float InitialCooldown => UnityEngine.Random.Range(
             Mathf.Max(0.02f, _minimumFlightTime), Mathf.Max(_minimumFlightTime, _maximumFlightTime, 0.02f));
@@ -30,9 +31,9 @@ namespace KYM.Enemies.Bosses
             {
                 float angle = (_angleOffset + i * (360f / SpikeCount)) * Mathf.Deg2Rad;
                 Vector2 direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
-                BossSpikeProjectile spike = Instantiate(_spikePrefab, Owner.Body.position, Quaternion.identity);
+                Projectile spike = Instantiate(_spikePrefab, Owner.Body.position, Quaternion.identity);
                 spike.gameObject.SetActive(true);
-                spike.Launch(Owner, direction);
+                spike.Launch(Owner.transform, direction);
             }
             BurstFired?.Invoke();
         }
