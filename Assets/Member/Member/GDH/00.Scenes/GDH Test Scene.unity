@@ -773,6 +773,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 7467707225545829358, guid: c7c5668254a4df047b50e8ad176b82c7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -800,6 +804,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 349747442162729957, guid: 62cb4c41fac03db40ba7df284e8aeb65, type: 3}
+      propertyPath: chargeCD
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 349747442162729957, guid: 62cb4c41fac03db40ba7df284e8aeb65, type: 3}
+      propertyPath: chargeTime
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 349747442162729957, guid: 62cb4c41fac03db40ba7df284e8aeb65, type: 3}
+      propertyPath: chargeSpeed
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 349747442162729957, guid: 62cb4c41fac03db40ba7df284e8aeb65, type: 3}
+      propertyPath: chargeDuration
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4117600611404458378, guid: 62cb4c41fac03db40ba7df284e8aeb65, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -889,6 +909,10 @@ PrefabInstance:
     - target: {fileID: 6181674959774497025, guid: 83b18dddac375fe4b978f1f4351558cf, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6181674959774497025, guid: 83b18dddac375fe4b978f1f4351558cf, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6797597730693222275, guid: 83b18dddac375fe4b978f1f4351558cf, type: 3}
       propertyPath: m_LocalPosition.x

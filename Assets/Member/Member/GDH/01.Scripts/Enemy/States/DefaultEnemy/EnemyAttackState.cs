@@ -31,7 +31,6 @@ namespace GDH
                 enemy.Attack();
             }
 
-            // Attack()의 결과로 상태가 바뀌었다면(반사 피해 등) 여기서 덮어쓰지 않는다.
             if (enemy.CurrentState != Type) return;
 
             if (hasAttacked && elapsed >= enemy.Data.AttackDuration)

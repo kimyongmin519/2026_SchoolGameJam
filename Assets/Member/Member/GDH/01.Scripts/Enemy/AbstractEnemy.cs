@@ -10,38 +10,42 @@ namespace GDH
     [RequireComponent(typeof(Rigidbody2D))]
     public abstract class AbstractEnemy : ModuleOwner, IPoolable
     {
-        private const string PlayerTag = "Player";
-        private const float TargetSearchInterval = 0.5f;
+        protected const string PlayerTag = "Player";
+        protected const float TargetSearchInterval = 0.5f;
 
-        [SerializeField] private EnemyDataSO data;
+        [SerializeField] protected EnemyDataSO data;
 
         [Header("Pool")]
-        [SerializeField] private PoolManagerSO poolManager;
+        [SerializeField] protected PoolManagerSO poolManager;
         [field: SerializeField] public PoolItemSO PoolItem { get; set; }
 
         [Header("Event / Feedback - 비워 두면 사용하지 않는다")]
         [Tooltip("죽을 때 EnemyDeadEvent를 보낼 채널")]
-        [SerializeField] private GameEventChannelSO enemyChannel;
-        [SerializeField] private FeedbackPlayer hitFeedback;
-        [SerializeField] private FeedbackPlayer deathFeedback;
+        [SerializeField] protected GameEventChannelSO enemyChannel;
+        [SerializeField] protected FeedbackPlayer hitFeedback;
+        [SerializeField] protected FeedbackPlayer deathFeedback;
 
-        private readonly EnemyStateMachine stateMachine = new();
-        private Rigidbody2D body;
-        private Collider2D bodyCollider;
+        protected readonly EnemyStateMachine stateMachine = new();
+        protected Rigidbody2D body;
+        protected Collider2D bodyCollider;
 
-        private Transform target;
-        private Collider2D targetCollider;
-        private IDamagable targetDamagable;
-        private float nextTargetSearchTime;
-        private float nextAttackTime;
-        private bool isFromPool;
+        protected Transform target;
+        protected Collider2D targetCollider;
+        protected IDamagable targetDamagable;
+        protected float nextTargetSearchTime;
+        protected float nextAttackTime;
+        protected float moveSpeed;
+        protected bool isFromPool;
+        protected Vector2 moveDir;
         public GameObject GameObject => this != null ? gameObject : null;
         public EnemyDataSO Data => data;
         public HealthModule Health { get; private set; }
         public SpriteAnimator SpriteAnimator { get; private set; }
         public Vector2 LastKnockback { get; private set; }
+        public Vector2 MoveDir => moveDir;
+        public float MoveSpeed => moveSpeed;
         public EnemyStateType CurrentState => stateMachine.Current?.Type ?? EnemyStateType.Idle;
-        private bool HasTarget =>
+        protected bool HasTarget =>
             target != null && target.gameObject.activeInHierarchy
             && (targetDamagable == null || !targetDamagable.IsDead);
 
@@ -59,6 +63,7 @@ namespace GDH
             bodyCollider = GetComponent<Collider2D>();
             Health = GetModule<HealthModule>();
             SpriteAnimator = GetModule<SpriteAnimator>();
+            moveSpeed = data.MoveSpeed;
 
             body.gravityScale = 0f;
             body.freezeRotation = true;
@@ -97,10 +102,10 @@ namespace GDH
             Health.OnDeath -= OnDied;
         }
 
-        private void FixedUpdate()
+        protected virtual void FixedUpdate()
         {
             if (target == null) SearchTarget();
-            stateMachine.Tick(Time.fixedDeltaTime);
+            stateMachine.Update(Time.fixedDeltaTime);
         }
 
         #endregion
@@ -204,7 +209,7 @@ namespace GDH
             SetVelocity(direction * data.MoveSpeed);
             LookAtTarget();
         }
-
+        public Vector2 GetTargetDirection() => ((Vector2) target.position - body.position).normalized;
         public void Stop()
         {
             SetVelocity(Vector2.zero);
@@ -214,7 +219,10 @@ namespace GDH
         {
             body.linearVelocity = velocity;
         }
-
+        public void SetMoveDir(Vector2 dir)
+        {
+            moveDir = dir;
+        }
         public void LookAtTarget()
         {
             if (target == null) return;
