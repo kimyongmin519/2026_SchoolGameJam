@@ -24,12 +24,15 @@ namespace GDH
         public override void OnUpdate(float deltaTime)
         {
             float progress = elapsed / enemy.Data.HitDuration;
-            if (progress >= 1f)
+            if (progress >= 1.00f)
             {
+                Debug.Log("test");
                 enemy.ChangeState(enemy.DecideNextState());
+                enemy.SpriteAnimator.SetColor(Color.white);
                 return;
             }
 
+            enemy.SpriteAnimator.SetColor(Color.red);
             enemy.SetVelocity(knockback * (1f - progress));
             elapsed += deltaTime;
         }

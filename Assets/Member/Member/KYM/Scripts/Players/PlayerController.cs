@@ -5,10 +5,10 @@ using UnityEngine;
 namespace KYM.Players
 {
     [DisallowMultipleComponent]
-    [RequireComponent(typeof(PlayerInputReader), typeof(PlayerMovementModule), typeof(AnimationSkillModule))]
-    [RequireComponent(typeof(PlayerRenderer))]
+    [RequireComponent(typeof(PlayerInputReader))]
     public class PlayerController : ModuleOwner
     {
+        [SerializeField] private Weapon _weapon;
         private PlayerInputReader _input;
         private PlayerMovementModule _movement;
         private AnimationSkillModule _skill;
@@ -21,12 +21,15 @@ namespace KYM.Players
             _movement = GetModule<PlayerMovementModule>();
             _skill = GetModule<AnimationSkillModule>();
             _renderer = GetModule<PlayerRenderer>();
+            if (_weapon == null)
+                _weapon = GetComponentInChildren<Weapon>();
         }
 
         private void OnEnable()
         {
             _input.MoveChanged += _movement.SetMoveInput;
             _input.SkillRequested += UseSkill;
+            _input.WeaponSkillHeldChanged += SetWeaponSkillHeld;
             _input.PointerPositionChanged += _renderer.SetPointerScreenPosition;
             _movement.SetMoveInput(_input.MoveInput);
             if (_input.HasPointerPosition)
@@ -37,6 +40,8 @@ namespace KYM.Players
         {
             _input.MoveChanged -= _movement.SetMoveInput;
             _input.SkillRequested -= UseSkill;
+            _input.WeaponSkillHeldChanged -= SetWeaponSkillHeld;
+            SetWeaponSkillHeld(false);
             _input.PointerPositionChanged -= _renderer.SetPointerScreenPosition;
             _movement.SetMoveInput(Vector2.zero);
             _renderer.ClearTarget();
@@ -44,8 +49,23 @@ namespace KYM.Players
 
         public void UseSkill()
         {
-            if (isActiveAndEnabled)
-                _skill.UseSkill();
+            if (!isActiveAndEnabled)
+                return;
+
+            if (_weapon != null && (_weapon.IsChanging ||
+                (_weapon.CurrentWeapon != null && _weapon.CurrentWeapon.SkillType == WeaponSkillType.PunchBarrage)))
+                return;
+
+            if (_weapon != null && _weapon.SupportsPrimaryAttack)
+                _weapon.TryAttack();
+            else
+                _skill?.UseSkill();
+        }
+
+        private void SetWeaponSkillHeld(bool held)
+        {
+            if (_weapon != null)
+                _weapon.SetSkillHeld(held && isActiveAndEnabled && !_renderer.IsPlayingAnimation);
         }
     }
 }

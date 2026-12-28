@@ -13,6 +13,8 @@ namespace KYM.CombatSystem
 
         private PlayerRenderer _renderer;
 
+        public bool IsUsingSkill => _renderer != null && _renderer.IsPlayingAnimation;
+
         public void Initialize(ModuleOwner owner)
         {
             _renderer = owner.GetModule<PlayerRenderer>();
@@ -24,7 +26,7 @@ namespace KYM.CombatSystem
             TryUse();
         }
 
-        /// <summary>Plays the configured skill from the beginning, regardless of its caller.</summary>
+        /// <summary>Starts the skill only when no other skill animation is playing.</summary>
         public bool TryUse()
         {
             if (!isActiveAndEnabled)
