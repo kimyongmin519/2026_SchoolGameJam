@@ -7,21 +7,9 @@ namespace PCM.UI
     [RequireComponent(typeof(Image))]
     public sealed class PixelPanelEffect : BaseMeshEffect
     {
-        private Outline outline;
-        private float step;
-        private float rim;
-
-        public static void Apply(Image image, float cornerStep, float outlineWidth)
-        {
-            if (!image) return;
-            var effect = image.GetComponent<PixelPanelEffect>();
-            if (!effect) effect = image.gameObject.AddComponent<PixelPanelEffect>();
-            effect.step = cornerStep;
-            effect.rim = outlineWidth;
-            effect.outline = image.GetComponent<Outline>();
-            if (effect.outline) effect.outline.enabled = false;
-            image.SetVerticesDirty();
-        }
+        [SerializeField] private Outline outline;
+        [SerializeField] private float step;
+        [SerializeField] private float rim;
 
         public override void ModifyMesh(VertexHelper vertices)
         {
