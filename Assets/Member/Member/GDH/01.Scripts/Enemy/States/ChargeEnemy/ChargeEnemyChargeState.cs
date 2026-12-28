@@ -25,11 +25,11 @@ namespace GDH
                 enemy.ChangeState(type);
                 return;
             }
-            if (_currentTime <= 0.85f)
+            if (_currentTime <= 0.75f)
                 enemy.SetMoveDir(enemy.GetTargetDirection());
             else
-                enemy.SetVelocity(enemy.MoveDir * enemy.MoveSpeed * 7);
-            if (_currentTime >= 1f)
+                enemy.SetVelocity(enemy.MoveDir * enemy.MoveSpeed * 5);
+            if (_currentTime >= 1.25f)
             {
                 enemy.ChangeState(type);
             }
