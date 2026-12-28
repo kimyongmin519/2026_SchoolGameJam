@@ -7,6 +7,8 @@ namespace PCM.UI.Components
     [RequireComponent(typeof(CanvasRenderer))]
     public sealed class HudInk : MaskableGraphic
     {
+        public const float PixelStep = 4f;
+
         public enum Kind { Face, Heart, Bolt, Gauge, Pause, Radar, Capsule, Weapon, Mic, Wave, Experience, Divider, Fill }
         public Kind kind;
         [Range(0,1)] public float progress = 1;
@@ -75,7 +77,7 @@ namespace PCM.UI.Components
         void PixelFrame(float size)
         {
             const float stroke = 2f;
-            const float step = 5f;
+            const float step = PixelStep;
             float radius = size / 2f - stroke / 2f;
             Color32 outline = ink;
             ink = new Color(.07f, .07f, .07f, .88f);
@@ -107,7 +109,7 @@ namespace PCM.UI.Components
 
         void PixelHeart()
         {
-            float pixel = Mathf.Min(w, h) / 10f;
+            float pixel = Mathf.Min(PixelStep, Mathf.Min(w / 9f, h / 8f));
             for (int row = 0; row < HeartPixels.Length; row++)
             for (int column = 0; column < HeartPixels[row].Length; column++)
                 if (HeartPixels[row][column] == '#')
@@ -134,27 +136,34 @@ namespace PCM.UI.Components
                 case Kind.Bolt:
                     Tri(new(6,16),new(-11,-2),new(1,-2));Tri(new(-6,-16),new(11,2),new(-1,2));break;
                 case Kind.Gauge:
-                    SteppedBox(w,h,4f);ink=Color.black;SteppedBox(w-6,h-6,3f);break;
+                    SteppedBox(w,h,PixelStep);ink=Color.black;SteppedBox(w-6,h-6,3f);break;
                 case Kind.Pause:
+                    Color glyph = ink;
+                    SteppedBox(w, h, PixelStep);
+                    ink = new Color32(20, 20, 20, 255);
+                    SteppedBox(w - 4f, h - 4f, PixelStep);
+                    ink = glyph;
                     if (paused)
                     {
                         for (int row = -2; row <= 2; row++)
                         {
-                            float width = (5 - 2 * Mathf.Abs(row)) * 6f;
-                            Box(-12f + width / 2f, row * 6f, width, 6f);
+                            float width = (5 - 2 * Mathf.Abs(row)) * PixelStep;
+                            Box(-8f + width / 2f, row * PixelStep, width, PixelStep);
                         }
                     }
                     else
                     {
-                        for (int row = -1; row <= 1; row++) Box(0f, row * 12f, 36f, 6f);
+                        for (int row = -1; row <= 1; row++)
+                            Box(0f, row * PixelStep * 3f, PixelStep * 8f, PixelStep);
                     }
                     break;
+
                 case Kind.Radar:
                     float radius=Mathf.Min(w,h)/2;
                     Dot(0,0,radius);ink=Color.white;Arc(0,0,radius,3);
                     Tri(new(0,12),new(-10,-9),new(10,-9));
                     foreach(var p in contacts) { var v=Vector2.ClampMagnitude(p,1)*(radius-9);Dot(v.x,v.y,4); }break;
-                case Kind.Fill: SteppedBox(w,h,4f);break;
+                case Kind.Fill: SteppedBox(w,h,PixelStep);break;
                 case Kind.Capsule:
                     Pill(w,h);Grain(-w/2+h/2,w/2-h/2,h-4,6);ink=color;
                     Tri(new(-21,h/2-1),new(0,h/2+34),new(21,h/2-1));break;

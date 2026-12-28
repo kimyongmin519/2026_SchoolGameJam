@@ -67,7 +67,7 @@ namespace PCM.UI
             if(Debug.isDebugBuild && level && experience && keyboard!=null && keyboard.f8Key.wasPressedThisFrame &&
                 int.TryParse(level.text.Replace("LV.", ""),out int current))
                 SetExperience(current+1,experience.progress);
-            if (keyboard != null && (keyboard.escapeKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame))
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
             {
                 if ((pauseIcon.paused || Time.timeScale > 0f) && menuView != null)
                     menuView.PlayClickSound();
