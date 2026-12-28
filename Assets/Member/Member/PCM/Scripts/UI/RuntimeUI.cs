@@ -16,7 +16,6 @@ namespace PCM.UI
         public ProgressBarUI health, stamina, experience;
         public Text timer, level;
         public PauseMenu menuView;
-        public LevelDraft draft;
         public UnityEngine.Events.UnityEvent<int> cardSelected = new UnityEngine.Events.UnityEvent<int>();
         double elapsed;
         float previousScale;
@@ -27,8 +26,6 @@ namespace PCM.UI
         {
             if (!menuView) menuView = FindAnyObjectByType<PauseMenu>(FindObjectsInactive.Include);
             if (menuView) menuView.Bind(this);
-            if (!draft) draft = FindAnyObjectByType<LevelDraft>(FindObjectsInactive.Include);
-            if (draft && menuView) draft.Bind(this,menuView);
             health.EnableDamageTrail();
             levelScale = level.transform.localScale;
             elapsed=0;
@@ -36,6 +33,11 @@ namespace PCM.UI
             radar.SetVerticesDirty();
             RefreshClock();
         }
+        void Start()
+        {
+            if (menuView) menuView.ApplySavedMixerVolumes();
+        }
+
         void OnEnable()
         {
             voice.Bind(source ? source : FindAnyObjectByType<VoiceWeapon>());
@@ -43,7 +45,6 @@ namespace PCM.UI
         void OnDisable()
         {
             levelTween?.Kill();
-            if (draft) draft.Cancel();
             voice.Unbind();
             if(pauseIcon.paused)TogglePause();
         }
@@ -57,7 +58,12 @@ namespace PCM.UI
             if(Debug.isDebugBuild && keyboard!=null && keyboard.f8Key.wasPressedThisFrame &&
                 int.TryParse(level.text.Replace("LV.", ""),out int current))
                 SetExperience(current+1,experience.progress);
-            if(keyboard != null && (keyboard.escapeKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame))TogglePause();
+            if (keyboard != null && (keyboard.escapeKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame))
+            {
+                if ((pauseIcon.paused || Time.timeScale > 0f) && menuView != null)
+                    menuView.PlayClickSound();
+                TogglePause();
+            }
             if (!pauseIcon.paused) elapsed += Time.deltaTime;
             RefreshClock();
         }
@@ -80,7 +86,6 @@ namespace PCM.UI
                     .OnKill(() => { level.transform.localScale = levelScale; levelTween = null; });
                 bool gained = int.TryParse(level.text.Replace("LV.", ""), out int oldLevel) && value > oldLevel;
                 experience.SetProgress(gained ? 0 : 1, true);
-                if(gained && draft)draft.QueueLevels(oldLevel,value);
             }
             level.text=label;
             experience.SetProgress(fraction);
@@ -156,7 +161,6 @@ namespace PCM.UI
             pauseIcon.paused=!pauseIcon.paused;
             Time.timeScale=pauseIcon.paused?0:previousScale;
             if (menuView) menuView.SetOpen(pauseIcon.paused);
-            if (!pauseIcon.paused && draft)draft.TryOpen();
             pauseIcon.SetVerticesDirty();
         }
     }
