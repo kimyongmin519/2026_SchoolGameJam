@@ -1,0 +1,346 @@
+using System;
+using System.Collections.Generic;
+using GGMLib.AnimateSystem;
+using GGMLib.ModuleSystems;
+using Member.Member.KYM.Scripts.CoreSystem.Animator;
+using UnityEngine;
+
+namespace KYM.Players
+{
+    [DisallowMultipleComponent]
+    [RequireComponent(typeof(Animator))]
+    public class PlayerRenderer : MonoBehaviour, IModule
+    {
+        [SerializeField] private Animator _animator;
+        [SerializeField] private Camera _worldCamera;
+        [SerializeField] private string _idleStateName = "Base Layer.Idle";
+        [Tooltip("Resting hand sprites to hide while a weapon replaces them with rush punches.")]
+        [SerializeField] private SpriteRenderer[] _handRenderers = System.Array.Empty<SpriteRenderer>();
+        [Tooltip("Angle correction for the sprite's forward direction: up = -90, right = 0.")]
+        [SerializeField] private float _angleOffset = -90f;
+
+        private Vector2 _pointerScreenPosition;
+        private bool _hasTarget;
+        private int _playingStateHash;
+        private int _playingLayer;
+        private int _requestedFrame;
+        private bool _waitingForAnimation;
+        private RuntimeAnimatorController _playingController;
+        private bool[] _handVisibilityBeforeRush;
+        private bool _handsHidden;
+        private AgentTrigger _agentTrigger;
+        private readonly List<AnimatorClipInfo> _clipInfos = new List<AnimatorClipInfo>();
+        private bool _checkedHitEvent;
+        private bool _hasHitEvent;
+        private bool _hasTimedClip;
+        private AnimParamSO _weaponIdleAnimation;
+
+        public bool IsPlayingAnimation { get; private set; }
+        public bool HasWeaponIdleAnimation => _weaponIdleAnimation != null && _animator != null &&
+            _animator.runtimeAnimatorController != null && !string.IsNullOrWhiteSpace(_weaponIdleAnimation.ParamName) &&
+            _animator.HasState(0, Animator.StringToHash(_weaponIdleAnimation.ParamName));
+        public event Action<bool> AnimationPlaybackFinished;
+
+        public void Initialize(ModuleOwner owner)
+        {
+            UnsubscribeAnimationEvents();
+            _agentTrigger = owner.GetModule<AgentTrigger>();
+            if (_animator == null)
+                _animator = GetComponent<Animator>();
+
+            if (_worldCamera == null)
+                _worldCamera = Camera.main;
+            if (isActiveAndEnabled)
+                SubscribeAnimationEvents();
+        }
+
+        private void OnEnable()
+        {
+            SubscribeAnimationEvents();
+            PlayIdleAnimation();
+        }
+
+        private void SubscribeAnimationEvents()
+        {
+            if (_agentTrigger == null)
+                return;
+            _agentTrigger.OnAnimationEndEvent -= HandleAnimationEnd;
+            _agentTrigger.OnAnimationEndEvent += HandleAnimationEnd;
+        }
+
+        private void UnsubscribeAnimationEvents()
+        {
+            if (_agentTrigger != null)
+                _agentTrigger.OnAnimationEndEvent -= HandleAnimationEnd;
+        }
+
+        private void HandleAnimationEnd()
+        {
+            if (!_waitingForAnimation)
+                FinishPlayback(true);
+        }
+
+        public bool TryPlayAnimation(AnimParamSO animation, int layerIndex = 0)
+        {
+            if (animation == null)
+            {
+                Debug.LogWarning("Assign a named AnimParamSO to every combo attack.", this);
+                return false;
+            }
+            return TryPlayAnimation(animation.ParamName, layerIndex);
+        }
+
+        public void CancelAnimationPlayback()
+        {
+            FinishPlayback(false);
+        }
+
+        public void CompleteAnimationPlayback()
+        {
+            if (!IsPlayingAnimation)
+                return;
+            FinishPlayback(true);
+        }
+
+        public void SetIdleAnimation(AnimParamSO animation)
+        {
+            bool changed = _weaponIdleAnimation != animation;
+            _weaponIdleAnimation = animation;
+            if (changed && animation != null && _animator != null &&
+                _animator.runtimeAnimatorController != null && !HasWeaponIdleAnimation)
+                Debug.LogWarning($"Weapon idle state '{animation.ParamName}' was not found on layer 0. Using the default Idle.", this);
+            PlayIdleAnimation();
+        }
+
+        private void PlayIdleAnimation()
+        {
+            if (!isActiveAndEnabled || IsPlayingAnimation || _handsHidden || _animator == null ||
+                !_animator.isActiveAndEnabled || _animator.runtimeAnimatorController == null)
+                return;
+
+            string stateName = HasWeaponIdleAnimation ? _weaponIdleAnimation.ParamName : _idleStateName;
+            if (string.IsNullOrWhiteSpace(stateName))
+                return;
+            int stateHash = Animator.StringToHash(stateName);
+            if (!_animator.HasState(0, stateHash))
+                return;
+            AnimatorStateInfo state = _animator.GetCurrentAnimatorStateInfo(0);
+            if (state.fullPathHash == stateHash || state.shortNameHash == stateHash)
+                return;
+            if (_animator.IsInTransition(0))
+            {
+                AnimatorStateInfo next = _animator.GetNextAnimatorStateInfo(0);
+                if (next.fullPathHash == stateHash || next.shortNameHash == stateHash)
+                    return;
+            }
+            // Idle is a freely looping pose, not an attack playback lock.
+            _animator.Play(stateHash, 0, 0f);
+        }
+
+        private void FinishPlayback(bool completed)
+        {
+            if (!IsPlayingAnimation)
+                return;
+            _waitingForAnimation = false;
+            IsPlayingAnimation = false;
+            PlayIdleAnimation();
+            AnimationPlaybackFinished?.Invoke(completed);
+        }
+
+        public void SetPointerScreenPosition(Vector2 screenPosition)
+        {
+            _pointerScreenPosition = screenPosition;
+            _hasTarget = true;
+        }
+
+        public void ClearTarget()
+        {
+            _hasTarget = false;
+        }
+
+        public void SetHandsHidden(bool hidden)
+        {
+            if (_handsHidden == hidden)
+                return;
+
+            if (hidden)
+            {
+                if (_handVisibilityBeforeRush == null || _handVisibilityBeforeRush.Length != _handRenderers.Length)
+                    _handVisibilityBeforeRush = new bool[_handRenderers.Length];
+                for (int i = 0; i < _handRenderers.Length; i++)
+                {
+                    if (_handRenderers[i] == null)
+                        continue;
+                    _handVisibilityBeforeRush[i] = _handRenderers[i].forceRenderingOff;
+                    _handRenderers[i].forceRenderingOff = true;
+                }
+            }
+            else
+            {
+                for (int i = 0; i < _handRenderers.Length && i < _handVisibilityBeforeRush.Length; i++)
+                {
+                    if (_handRenderers[i] != null)
+                        _handRenderers[i].forceRenderingOff = _handVisibilityBeforeRush[i];
+                }
+            }
+            _handsHidden = hidden;
+            if (!hidden)
+                PlayIdleAnimation();
+        }
+
+        public bool TryPlayAnimation(string stateName, int layerIndex = 0)
+        {
+            if (!isActiveAndEnabled || IsPlayingAnimation)
+                return false;
+
+            if (_animator == null || !_animator.isActiveAndEnabled ||
+                _animator.runtimeAnimatorController == null)
+            {
+                Debug.LogWarning("Assign an active Visual Animator with a Controller to PlayerRenderer.", this);
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(stateName) || layerIndex < 0 ||
+                layerIndex >= _animator.layerCount)
+            {
+                Debug.LogWarning("Set a valid animation state name and layer index.", this);
+                return false;
+            }
+
+            int stateHash = Animator.StringToHash(stateName);
+            if (!_animator.HasState(layerIndex, stateHash))
+            {
+                Debug.LogWarning($"Animation state '{stateName}' was not found on layer {layerIndex}.", this);
+                return false;
+            }
+
+            _animator.Play(stateHash, layerIndex, 0f);
+            // Play is evaluated later by Animator. Lock now to reject requests in this frame.
+            _playingStateHash = stateHash;
+            _playingLayer = layerIndex;
+            _playingController = _animator.runtimeAnimatorController;
+            _requestedFrame = Time.frameCount;
+            _waitingForAnimation = true;
+            _checkedHitEvent = false;
+            IsPlayingAnimation = true;
+            return true;
+        }
+
+        public bool TryGetAnimationProgress(out float progress, out bool hasHitEvent)
+        {
+            progress = 0f;
+            hasHitEvent = false;
+            if (!IsPlayingAnimation || _waitingForAnimation || _animator == null ||
+                !_animator.isActiveAndEnabled || _animator.runtimeAnimatorController != _playingController ||
+                _playingLayer >= _animator.layerCount)
+                return false;
+            AnimatorStateInfo state = _animator.GetCurrentAnimatorStateInfo(_playingLayer);
+            if (!IsPlayingState(state))
+                return false;
+
+            if (!_checkedHitEvent)
+            {
+                _hasHitEvent = false;
+                _hasTimedClip = false;
+                _clipInfos.Clear();
+                _animator.GetCurrentAnimatorClipInfo(_playingLayer, _clipInfos);
+                foreach (AnimatorClipInfo info in _clipInfos)
+                {
+                    if (info.clip == null)
+                        continue;
+                    _hasTimedClip |= info.clip.length > 0.0001f;
+                    foreach (AnimationEvent animationEvent in info.clip.events)
+                    {
+                        if (animationEvent.functionName == nameof(AgentTrigger.AttackEventTrigger))
+                        {
+                            _hasHitEvent = true;
+                            break;
+                        }
+                    }
+                }
+                _checkedHitEvent = true;
+            }
+            progress = _hasTimedClip ? state.normalizedTime : 1f;
+            hasHitEvent = _hasHitEvent;
+            return true;
+        }
+
+        private void UpdateAnimationPlayback()
+        {
+            if (!IsPlayingAnimation)
+                return;
+
+            if (_animator == null || !_animator.isActiveAndEnabled ||
+                _animator.runtimeAnimatorController != _playingController ||
+                _playingLayer >= _animator.layerCount)
+            {
+                FinishPlayback(false);
+                return;
+            }
+
+            bool transitioning = _animator.IsInTransition(_playingLayer);
+            if (transitioning && IsPlayingState(_animator.GetNextAnimatorStateInfo(_playingLayer)))
+            {
+                _waitingForAnimation = false;
+                return;
+            }
+
+            AnimatorStateInfo state = _animator.GetCurrentAnimatorStateInfo(_playingLayer);
+            if (IsPlayingState(state))
+            {
+                // A repeated state may still report its previous completed playback before Play is evaluated.
+                if (_waitingForAnimation && Time.frameCount == _requestedFrame && state.normalizedTime >= 1f)
+                    return;
+
+                _waitingForAnimation = false;
+                if (!state.loop && state.normalizedTime >= 1f)
+                    FinishPlayback(true);
+                return;
+            }
+
+            // Give a newly requested state this frame to enter. Leaving it also cancels the lock.
+            if (!_waitingForAnimation || Time.frameCount != _requestedFrame)
+                FinishPlayback(false);
+        }
+
+        private bool IsPlayingState(AnimatorStateInfo state)
+        {
+            return state.fullPathHash == _playingStateHash || state.shortNameHash == _playingStateHash;
+        }
+
+        private void LateUpdate()
+        {
+            UpdateAnimationPlayback();
+            PlayIdleAnimation();
+            if (!_hasTarget)
+                return;
+
+            if (_worldCamera == null)
+                _worldCamera = Camera.main;
+
+            if (_worldCamera == null)
+                return;
+
+            // Recalculate even with a stationary mouse, since the player/camera can move.
+            Ray pointerRay = _worldCamera.ScreenPointToRay(_pointerScreenPosition);
+            Plane playerPlane = new Plane(Vector3.forward, transform.position);
+            if (!playerPlane.Raycast(pointerRay, out float distance))
+                return;
+
+            Vector2 direction = pointerRay.GetPoint(distance) - transform.position;
+            if (direction.sqrMagnitude < 0.000001f)
+                return;
+
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.Euler(0f, 0f, angle + _angleOffset);
+        }
+
+        private void OnDisable()
+        {
+            UnsubscribeAnimationEvents();
+            FinishPlayback(false);
+            SetHandsHidden(false);
+            ClearTarget();
+        }
+    }
+}
