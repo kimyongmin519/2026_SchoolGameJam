@@ -256,6 +256,77 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &530731016
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 530731019}
+  - component: {fileID: 530731018}
+  - component: {fileID: 530731017}
+  m_Layer: 0
+  m_Name: VoiceManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &530731017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 530731016}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1d4993d0739d294e9f37be9105182ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VoiceWeaponDisplay
+  bindings: []
+--- !u!114 &530731018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 530731016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7e79385d00f91c45a9450e395ae5979, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VoiceWeapon
+  modelJson: {fileID: 4900000, guid: ebc962ea744618245a6fd6edf5c906a2, type: 3}
+  minConfidence: 0
+  ignoredLabels:
+  - "\uAE30\uD0C0"
+  onStartSound:
+    m_PersistentCalls:
+      m_Calls: []
+  onEndSound:
+    m_PersistentCalls:
+      m_Calls: []
+  current: 
+  rawTop: 
+  score: 0
+--- !u!4 &530731019
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 530731016}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -669,6 +740,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _animator: {fileID: 2000019880}
   _worldCamera: {fileID: 519420031}
+  _idleStateName: Base Layer.Idle
   _handRenderers:
   - {fileID: 1883340647}
   - {fileID: 1477981478}
@@ -939,6 +1011,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2100000011}
   - component: {fileID: 1491808863}
+  - component: {fileID: 2400000002}
   m_Layer: 0
   m_Name: Combat
   m_TagString: Untagged
@@ -1137,6 +1210,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _stateName: SwordEffect
   _layerIndex: 0
+--- !u!114 &2400000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100000010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d2bee0b0504f439feab45fb8b6deca, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _voiceSource: {fileID: 530731018}
+  _weapon: {fileID: 0}
+  _renderer: {fileID: 0}
+  _bindings:
+  - _label: 칼
+    _weapon: {fileID: 11400000, guid: 20df746da4ca4dfcaf815be02bf18d68, type: 2}
+  - _label: 망치
+    _weapon: {fileID: 11400000, guid: f831b716aa94426d891a7d905d31a499, type: 2}
+  - _label: 창
+    _weapon: {fileID: 11400000, guid: cd1b64b3b0b1654408050b46b614beb6, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1144,3 +1239,4 @@ SceneRoots:
   - {fileID: 519420032}
   - {fileID: 619394802}
   - {fileID: 1491808858}
+  - {fileID: 530731019}
