@@ -8,27 +8,30 @@ namespace KYM.Players
     [RequireComponent(typeof(PlayerInputReader))]
     public class PlayerController : ModuleOwner
     {
-        [SerializeField] private Weapon _weapon;
+        [SerializeField] private TextWeaponModule _weapon;
         private PlayerInputReader _input;
         private PlayerMovementModule _movement;
-        private AnimationSkillModule _skill;
         private PlayerRenderer _renderer;
+
+        public PlayerDashSkill DashSkill { get; private set; }
 
         protected override void Awake()
         {
             base.Awake();
             _input = GetComponent<PlayerInputReader>();
             _movement = GetModule<PlayerMovementModule>();
-            _skill = GetModule<AnimationSkillModule>();
             _renderer = GetModule<PlayerRenderer>();
+            DashSkill = GetModule<PlayerDashSkill>();
             if (_weapon == null)
-                _weapon = GetComponentInChildren<Weapon>();
+                _weapon = GetComponentInChildren<TextWeaponModule>();
         }
 
         private void OnEnable()
         {
             _input.MoveChanged += _movement.SetMoveInput;
             _input.PointerPositionChanged += _renderer.SetPointerScreenPosition;
+            _input.AttackRequested += UseSkill;
+            _input.DashRequested += UseDash;
             _movement.SetMoveInput(_input.MoveInput);
             if (_input.HasPointerPosition)
                 _renderer.SetPointerScreenPosition(_input.PointerScreenPosition);
@@ -37,7 +40,10 @@ namespace KYM.Players
         private void OnDisable()
         {
             _input.MoveChanged -= _movement.SetMoveInput;
-            SetWeaponSkillHeld(false);
+            _input.AttackRequested -= UseSkill;
+            _input.DashRequested -= UseDash;
+            DashSkill?.Cancel();
+            _weapon?.CancelAttack();
             _input.PointerPositionChanged -= _renderer.SetPointerScreenPosition;
             _movement.SetMoveInput(Vector2.zero);
             _renderer.ClearTarget();
@@ -48,20 +54,13 @@ namespace KYM.Players
             if (!isActiveAndEnabled)
                 return;
 
-            if (_weapon != null && (_weapon.AttackWeapon == null ||
-                _weapon.AttackWeapon.SkillType == WeaponSkillType.PunchBarrage))
-                return;
-
-            if (_weapon != null && _weapon.SupportsPrimaryAttack)
-                _weapon.TryAttack();
-            else
-                _skill?.UseSkill();
+            _weapon?.TryAttack();
         }
 
-        private void SetWeaponSkillHeld(bool held)
+        public void UseDash()
         {
-            if (_weapon != null)
-                _weapon.SetSkillHeld(held && isActiveAndEnabled && !_renderer.IsPlayingAnimation);
+            if (isActiveAndEnabled)
+                DashSkill?.TryUse();
         }
     }
 }

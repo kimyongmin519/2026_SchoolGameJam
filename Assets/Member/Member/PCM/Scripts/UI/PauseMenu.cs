@@ -2,6 +2,9 @@ using System;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Audio;
+using GGMLib.EventSystem;
+using GGMLib.SoundSystem;
 using UnityEngine.SceneManagement;
 
 namespace PCM.UI
@@ -42,8 +45,31 @@ namespace PCM.UI
         Font font;
         public Font MenuFont => font;
         bool ownFont;
+        [SerializeField] private GameEventChannelSO soundChannel;
+        [SerializeField] private SoundClipSO clickSound;
+        [SerializeField] private AudioMixer audioMixer;
         [SerializeField] RectTransform sheet;
-        [SerializeField] Text counter, pages, run;
+
+        public void PlayClickSound()
+        {
+            if (soundChannel != null && clickSound != null)
+                soundChannel.RaiseEvent(SoundEvent.PlaySoundEvent.Init(transform.position, clickSound));
+        }
+
+        public void ApplySavedMixerVolumes()
+        {
+            ApplyMixerVolume(1);
+            ApplyMixerVolume(2);
+        }
+
+        private void ApplyMixerVolume(int channel)
+        {
+            if (audioMixer == null) return;
+            float level = volume[channel];
+            float decibels = level > 0f ? Mathf.Max(-80f, 20f * Mathf.Log10(level)) : -80f;
+            audioMixer.SetFloat(channel == 1 ? "BgmVolume" : "SfxVolume", decibels);
+        }
+        [SerializeField] Text counter, pages;
         [SerializeField] Button prev, next, close, title, resume;
         [SerializeField] Slider[] sliders = new Slider[3];
         [SerializeField] Text[] values = new Text[3], numbers = new Text[12];
@@ -82,10 +108,22 @@ namespace PCM.UI
             }
             prev.onClick.AddListener(()=>{page--;Refresh();});
             next.onClick.AddListener(()=>{page++;Refresh();});
+            close.onClick.AddListener(PlayClickSound);
+            resume.onClick.AddListener(PlayClickSound);
+            title.onClick.AddListener(PlayClickSound);
             close.onClick.AddListener(owner.TogglePause);
             resume.onClick.AddListener(owner.TogglePause);
             title.onClick.AddListener(GoTitle);
             title.interactable=!string.IsNullOrWhiteSpace(data.titleScene) && Application.CanStreamedLevelBeLoaded(data.titleScene);
+            PixelPanelEffect.Apply(sheet.GetComponent<Image>(), 6f, 0f);
+            PixelPanelEffect.Apply(close.image, 3f, 2f);
+            PixelPanelEffect.Apply(resume.image, 4f, 2f);
+            PixelPanelEffect.Apply(title.image, 4f, 2f);
+            foreach (var slider in sliders)
+            {
+                if (slider && slider.handleRect)
+                    PixelPanelEffect.Apply(slider.handleRect.GetComponent<Image>(), 2f, 2f);
+            }
             InitVolumes();
         }
 
@@ -124,6 +162,7 @@ namespace PCM.UI
                 sliders[i].onValueChanged.AddListener(v=>{
                     volume[channel]=v;
                     Apply(channel);
+                    if (channel > 0) ApplyMixerVolume(channel);
                     Pulse(channel);
                     values[channel].text=Mathf.RoundToInt(100*v)+"%";
                     PlayerPrefs.SetFloat(Pref+channel,v);
@@ -157,7 +196,6 @@ namespace PCM.UI
             input.interactable=show;
             if(show)
             {
-                run.text=owner.level.text+"     /     "+owner.timer.text;
                 if(!gameObject.activeSelf)shutter.sizeDelta=new Vector2(0,1080);
                 gameObject.SetActive(true);
                 Refresh();

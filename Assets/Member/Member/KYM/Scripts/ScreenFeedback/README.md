@@ -11,12 +11,14 @@
 2. `Tools > KYM > Screen Feedback > Setup Selected Cinemachine Camera`를 실행합니다.
    `CameraShakeManager`가 추가되고 기본 이벤트 채널이 연결됩니다. 씬 저장은 직접 합니다.
    Main Camera의 CinemachineBrain에 붙이는 컴포넌트가 아닙니다.
-3. `03.GameAssets/ScreenFeedback/ScreenFeedback.prefab`을 씬에 배치합니다.
-   `FeedbackPlayer`, `ScreenFeedback`, `CameraShakeFeedbackEffect`와 기본 채널이 연결되어 있습니다.
-4. 피격, 공격, 폭발 등의 기존 이벤트에서 이 프리팹의
-   `FeedbackPlayer.PlayAllFeedbacks()` 또는 `ScreenFeedback.CreateFeedback()`을 호출합니다.
-   각 상황에 맞게 프리팹을 복제하거나 기존 피드백 오브젝트에 두 컴포넌트를 추가해도 됩니다.
-   기존 적의 hitFeedback/deathFeedback에도 이 프리팹의 FeedbackPlayer를 지정할 수 있습니다.
+3. `03.GameAssets/ScreenFeedback/ScreenFeedbackManager.prefab`을 씬에 하나 배치합니다.
+   `ScreenFeedbackManager`에 히트용 `ScreenFeedback`과 기본 이벤트 채널이 연결되어 있습니다.
+4. 명중한 공격은 같은 이벤트 채널에 `HitScreenFeedbackRequestedEvent`를 전달합니다.
+   매니저가 요청을 받고 자신이 가진 `ScreenFeedback.CreateFeedback()`을 직접 호출합니다.
+   UnityEvent 등에서는 `ScreenFeedbackManager.PlayHitFeedback()`을 직접 호출할 수도 있습니다.
+
+별도의 효과 묶음이 필요하면 기존 `ScreenFeedback.prefab`도 사용할 수 있습니다.
+이 프리팹은 `FeedbackPlayer`, `ScreenFeedback`, `CameraShakeFeedbackEffect`를 포함합니다.
 
 효과의 `_settings`에서 지속 시간(초), 위치 진폭(X/Y 월드 단위), 회전 진폭(Z축 각도),
 노이즈 주파수, 비스케일 시간을 조절합니다. 진폭은 최대치이며 선형으로 감쇠합니다.
@@ -25,11 +27,20 @@
 
 ## 실행과 중단
 
+TestScene에는 FollowCam의 `CameraShakeManager`와 중앙 `ScreenFeedbackManager`가 연결되어 있습니다.
+`TextWeaponDamageModule`이 유효한 대상에게 피해를 전달한 뒤 히트 피드백을 요청합니다.
+TextWeapon 프리팹에는 요청 채널이 연결되어 있습니다.
+적 프리팹에는 스크린 피드백 컴포넌트나 채널이 필요하지 않습니다.
+처치 시에도 같은 명중 요청을 사용하며, 빈 공격·이미 죽은 대상은 요청하지 않습니다.
+쉐이크 강도는 `ScreenFeedbackManager` 오브젝트의 `CameraShakeFeedbackEffect`에서 조절합니다.
+같은 히트 피드백을 연속 요청하면 하나의 효과를 재시작합니다.
+
 - 같은 효과 컴포넌트에서 다시 실행하면 해당 쉐이크의 시간이 재시작됩니다.
 - 서로 다른 효과 컴포넌트의 쉐이크는 합산됩니다.
 - `StopAllFeedbacks()` 또는 `StopFeedback()`은 해당 오브젝트의 효과만 중단합니다.
 - 피드백/효과 비활성화, 풀 반환 시 해당 쉐이크를 중단합니다.
-- 매니저 비활성화 시 구독을 해제하고 모든 쉐이크를 제거합니다.
+- `ScreenFeedbackManager` 비활성화 시 요청 구독을 해제하고 자신의 히트 피드백을 중단합니다.
+- `CameraShakeManager` 비활성화 시 구독을 해제하고 모든 쉐이크를 제거합니다.
 - 직접 호출할 때는 `manager.Shake(source, settings)`, `manager.StopShake(source)`를 사용합니다.
   `source`는 효과 수명을 대표하는 UnityEngine.Object이며 null은 허용하지 않습니다.
 - 이벤트로 호출할 때는 동일한 `GameEventChannelSO`에
@@ -49,6 +60,7 @@ Cinemachine 상태의 Noise 단계에서 위치/회전 보정만 적용하므로
 
 ## 검증
 
-`Tools > KYM > Verify Screen Feedback`은 임시 프리뷰 씬에서 이벤트 전달, 재실행,
+`Tools > KYM > Verify Screen Feedback`은 임시 씬에서 이벤트 전달, 재실행,
 중첩/개별 중단, 시간 스케일, 감쇠/만료, 진폭 제한, Cinemachine 상태 보정,
-비활성화 구독 해제 및 프리팹 연결을 확인합니다.
+비활성화 구독 해제 및 프리팹 연결을 확인합니다. 적 컴포넌트가 없는 피해 대상에 대한
+실제 텍스트 무기 명중, 처치, 중복 명중 차단 및 빈 공격도 검사합니다.

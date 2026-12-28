@@ -1,5 +1,5 @@
 using GGMLib.ModuleSystems;
-using Member.Member.KYM.Scripts.CoreSystem.Animator;
+using Member.Member.KYM.Scripts.Agents;
 using UnityEngine;
 
 namespace KYM.CombatSystem

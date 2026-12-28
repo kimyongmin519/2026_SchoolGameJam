@@ -1,3 +1,4 @@
+using GDH;
 using UnityEngine;
 using UnityEngine.UI;
 using PCM.UI.Components;
@@ -16,7 +17,9 @@ namespace PCM.UI
         public ProgressBarUI health, stamina, experience;
         public Text timer, level;
         public PauseMenu menuView;
-        public LevelDraft draft;
+        [SerializeField] private HealthModule playerHealth;
+        private HealthModule boundHealth;
+        private float nextHealthSearch;
         public UnityEngine.Events.UnityEvent<int> cardSelected = new UnityEngine.Events.UnityEvent<int>();
         double elapsed;
         float previousScale;
@@ -27,24 +30,28 @@ namespace PCM.UI
         {
             if (!menuView) menuView = FindAnyObjectByType<PauseMenu>(FindObjectsInactive.Include);
             if (menuView) menuView.Bind(this);
-            if (!draft) draft = FindAnyObjectByType<LevelDraft>(FindObjectsInactive.Include);
-            if (draft && menuView) draft.Bind(this,menuView);
-            health.EnableDamageTrail();
-            levelScale = level.transform.localScale;
+            if (health) health.EnableDamageTrail();
+            if (level) levelScale = level.transform.localScale;
             elapsed=0;
-            radar.contacts=System.Array.Empty<Vector2>();
-            radar.SetVerticesDirty();
+            SetContacts(null);
             RefreshClock();
         }
+        void Start()
+        {
+            ConnectPlayerHealth();
+            if (menuView) menuView.ApplySavedMixerVolumes();
+        }
+
         void OnEnable()
         {
-            voice.Bind(source ? source : FindAnyObjectByType<VoiceWeapon>());
+            if (voice) voice.Bind(source ? source : FindAnyObjectByType<VoiceWeapon>());
         }
         void OnDisable()
         {
+            BindPlayerHealth(null);
+            nextHealthSearch = 0f;
             levelTween?.Kill();
-            if (draft) draft.Cancel();
-            voice.Unbind();
+            if (voice) voice.Unbind();
             if(pauseIcon.paused)TogglePause();
         }
         public void SetObtained(int index, bool obtained = true)
@@ -53,22 +60,68 @@ namespace PCM.UI
         }
         void Update()
         {
+            if (!boundHealth && health && Time.unscaledTime >= nextHealthSearch)
+                ConnectPlayerHealth();
+
             var keyboard = Keyboard.current;
-            if(Debug.isDebugBuild && keyboard!=null && keyboard.f8Key.wasPressedThisFrame &&
+            if(Debug.isDebugBuild && level && experience && keyboard!=null && keyboard.f8Key.wasPressedThisFrame &&
                 int.TryParse(level.text.Replace("LV.", ""),out int current))
                 SetExperience(current+1,experience.progress);
-            if(keyboard != null && (keyboard.escapeKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame))TogglePause();
+            if (keyboard != null && (keyboard.escapeKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame))
+            {
+                if ((pauseIcon.paused || Time.timeScale > 0f) && menuView != null)
+                    menuView.PlayClickSound();
+                TogglePause();
+            }
             if (!pauseIcon.paused) elapsed += Time.deltaTime;
             RefreshClock();
         }
+        private void ConnectPlayerHealth()
+        {
+            nextHealthSearch = Time.unscaledTime + 0.25f;
+            if (!health) return;
+            if (playerHealth)
+            {
+                BindPlayerHealth(playerHealth);
+                return;
+            }
+
+            var player = GameObject.FindWithTag("Player");
+            if (player && player.TryGetComponent<HealthModule>(out var sourceHealth))
+                BindPlayerHealth(sourceHealth);
+            else if (player)
+                BindPlayerHealth(player.GetComponentInChildren<HealthModule>());
+        }
+
+        public void BindPlayerHealth(HealthModule sourceHealth)
+        {
+            if (boundHealth) boundHealth.OnHealthChanged -= UpdatePlayerHealth;
+            boundHealth = sourceHealth;
+            if (!boundHealth) return;
+
+            boundHealth.OnHealthChanged += UpdatePlayerHealth;
+            UpdatePlayerHealth(boundHealth.CurrentHealth, boundHealth.MaxHealth);
+            if (health) health.SetProgress(health.progress, true);
+        }
+
+        private void UpdatePlayerHealth(float current, float maximum)
+        {
+            if (!health) return;
+            health.SetProgress(maximum > 0f ? current / maximum : 0f);
+            string label = $"{current:0.##}/{maximum:0.##}";
+            if (health.normal) health.normal.text = label;
+            if (health.inverted) health.inverted.text = label;
+        }
+
         void RefreshClock()
         {
             int t=(int)elapsed;
-            if(t==shown)return;
+            if(!timer || t==shown)return;
             shown=t;timer.text=$"{t/60:00}:{t%60:00}";
         }
         public void SetExperience(int value,float fraction)
         {
+            if (!level || !experience) return;
             string label = "LV." + value;
             if (Application.isPlaying && isActiveAndEnabled && level.text != label)
             {
@@ -80,7 +133,6 @@ namespace PCM.UI
                     .OnKill(() => { level.transform.localScale = levelScale; levelTween = null; });
                 bool gained = int.TryParse(level.text.Replace("LV.", ""), out int oldLevel) && value > oldLevel;
                 experience.SetProgress(gained ? 0 : 1, true);
-                if(gained && draft)draft.QueueLevels(oldLevel,value);
             }
             level.text=label;
             experience.SetProgress(fraction);
@@ -146,6 +198,7 @@ namespace PCM.UI
 #endif
         public void SetContacts(Vector2[] normalizedPositions)
         {
+            if (!radar) return;
             radar.contacts=normalizedPositions ?? System.Array.Empty<Vector2>();
             radar.SetVerticesDirty();
         }
@@ -156,7 +209,6 @@ namespace PCM.UI
             pauseIcon.paused=!pauseIcon.paused;
             Time.timeScale=pauseIcon.paused?0:previousScale;
             if (menuView) menuView.SetOpen(pauseIcon.paused);
-            if (!pauseIcon.paused && draft)draft.TryOpen();
             pauseIcon.SetVerticesDirty();
         }
     }

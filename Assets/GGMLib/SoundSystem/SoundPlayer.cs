@@ -1,5 +1,5 @@
 using System;
-using System.Threading.Tasks;
+using System.Collections;
 using GGMLib.ObjectPool.Runtime;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -46,17 +46,17 @@ namespace GGMLib.SoundSystem
             _audioSource.clip = clipData.audioClip;
             _audioSource.loop = clipData.loop;
 
-            if (!_audioSource.loop)
-            {
-                float time = _audioSource.clip.length + 2f;
-                _ = DisableSoundTimer(time);
-            }
             _audioSource.Play();
+            if (!_audioSource.loop)
+                StartCoroutine(ReturnWhenFinished());
         }
 
-        private async Task DisableSoundTimer(float time)
+        private IEnumerator ReturnWhenFinished()
         {
-            await Awaitable.WaitForSecondsAsync(time);
+            yield return null;
+            while (_audioSource.isPlaying)
+                yield return null;
+
             OnSoundFinished?.Invoke(this);
         }
 
