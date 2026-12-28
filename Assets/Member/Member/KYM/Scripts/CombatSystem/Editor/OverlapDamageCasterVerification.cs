@@ -230,6 +230,10 @@ namespace KYM.CombatSystem.Editor
             var fistData = Object.Instantiate(AssetDatabase.LoadAssetAtPath<WeaponDataSO>(
                 "Assets/Member/Member/KYM/03.GameAssets/Weapons/Fist.asset"));
             ExtraData.Add(fistData);
+            // The equipped fist now uses normal melee. Keep this legacy rush fixture explicit.
+            var rushSettings = new SerializedObject(fistData);
+            rushSettings.FindProperty("_skillType").intValue = (int)WeaponSkillType.PunchBarrage;
+            rushSettings.ApplyModifiedPropertiesWithoutUndo();
             Set(fistData, "_attackDamage", 1f);
             Set(fistData, "_rushDamageInterval", 0.1f);
             var fistObject = new GameObject("Weapon", typeof(SpriteRenderer), typeof(PunchBarrageModule));

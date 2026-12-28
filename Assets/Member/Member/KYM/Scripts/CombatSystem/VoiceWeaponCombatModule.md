@@ -9,6 +9,11 @@
 | 칼 | Sword | SwordSwing → SwordSwing2 |
 | 망치 | Hammer | HammerSlam |
 | 창 | Spear | SpearStab |
+| 퍽 / 주먹 | Fist | RightPunch |
+
+현재 음성 모델은 주먹 소리를 `주먹` 라벨로 반환합니다. `퍽`도 같은 Fist 데이터로 연결해 두었습니다. 한 번 감지할 때마다 MeleeWeapon 공격 한 번을 요청하며, 연속 펀치 러쉬는 실행하지 않습니다. 클릭/E키 공격 입력은 제거된 상태입니다.
+
+주먹은 `Fist.asset > Combo Attacks > FistAttack`으로 기존 `Base Layer.RightPunch` 상태를 재생합니다. 애니메이션 클립과 Controller는 수정하지 않았습니다. 직접 만든 클립을 이 상태에 연결하거나 FistAttack의 Param Name을 원하는 상태 경로로 바꾸면 됩니다. 애니메이션 타격 프레임에 `AgentTrigger.AttackEventTrigger` 이벤트를 넣으면 그 순간 오버랩으로 피해를 줍니다. 이벤트가 없으면 Fist 데이터의 `Attack Hit Normalized Time`(현재 0.4)에 한 번 판정합니다. Damage Layers, Overlap Shape/Offset/Size와 Attack Damage도 Fist 데이터에서 조정합니다. 한 공격에서 같은 대상의 여러 콜라이더가 겹쳐도 피해는 한 번입니다.
 
 무기 변환을 기다리는 최초 공격 요청만 보관합니다. 같은 무기를 공격하는 중의 감지와 중복 변환 요청은 추가 공격으로 예약하지 않습니다. 공격 종료 후 MeleeWeapon의 `Combo Reset Delay`(기본 0.6초) 안에 새 감지 이벤트가 들어오면 다음 콤보, 시간이 지나면 1타입니다. 이미 장착한 무기는 교체 연출 없이 공격합니다.
 

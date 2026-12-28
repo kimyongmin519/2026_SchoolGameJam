@@ -16,6 +16,7 @@ MonoBehaviour:
   _color: {r: 1, g: 1, b: 1, a: 1}
   _equippedLocalEulerAngles: {x: 0, y: 0, z: 0}
   _skillType: 0
+  _idleAnimation: {fileID: 0}
   _comboAttacks:
   - {fileID: 11400000, guid: 41ef030fbd9440abb14c50b4ae4af7bf, type: 2}
   _attackDamage: 6
@@ -30,5 +31,5 @@ MonoBehaviour:
   _capsuleDirection: 0
   _damageLayers:
     serializedVersion: 2
-    m_Bits: 51
+    m_Bits: 64
   _hitTriggers: 1
