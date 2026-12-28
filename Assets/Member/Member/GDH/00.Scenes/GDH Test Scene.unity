@@ -723,11 +723,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1689351370416355659, guid: c7c5668254a4df047b50e8ad176b82c7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 4.93
       objectReference: {fileID: 0}
     - target: {fileID: 1689351370416355659, guid: c7c5668254a4df047b50e8ad176b82c7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.3
+      value: 3.21
       objectReference: {fileID: 0}
     - target: {fileID: 1689351370416355659, guid: c7c5668254a4df047b50e8ad176b82c7, type: 3}
       propertyPath: m_LocalPosition.z
@@ -775,7 +775,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7467707225545829358, guid: c7c5668254a4df047b50e8ad176b82c7, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -804,29 +804,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 349747442162729957, guid: 62cb4c41fac03db40ba7df284e8aeb65, type: 3}
-      propertyPath: chargeCD
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 349747442162729957, guid: 62cb4c41fac03db40ba7df284e8aeb65, type: 3}
-      propertyPath: chargeTime
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 349747442162729957, guid: 62cb4c41fac03db40ba7df284e8aeb65, type: 3}
-      propertyPath: chargeSpeed
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 349747442162729957, guid: 62cb4c41fac03db40ba7df284e8aeb65, type: 3}
-      propertyPath: chargeDuration
-      value: 2
-      objectReference: {fileID: 0}
     - target: {fileID: 4117600611404458378, guid: 62cb4c41fac03db40ba7df284e8aeb65, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0.58
       objectReference: {fileID: 0}
     - target: {fileID: 4117600611404458378, guid: 62cb4c41fac03db40ba7df284e8aeb65, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.7
+      value: -2.44
       objectReference: {fileID: 0}
     - target: {fileID: 4117600611404458378, guid: 62cb4c41fac03db40ba7df284e8aeb65, type: 3}
       propertyPath: m_LocalPosition.z
@@ -864,24 +848,20 @@ PrefabInstance:
       propertyPath: m_Name
       value: ChargeEnemy
       objectReference: {fileID: 0}
-    - target: {fileID: 7347722784685437987, guid: 62cb4c41fac03db40ba7df284e8aeb65, type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 7347722784685437987, guid: 62cb4c41fac03db40ba7df284e8aeb65, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7467707223854015994}
+      addedObject: {fileID: 7467707223854016000}
   m_SourcePrefab: {fileID: 100100000, guid: 62cb4c41fac03db40ba7df284e8aeb65, type: 3}
 --- !u!1 &7467707223854015993 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7347722784685437987, guid: 62cb4c41fac03db40ba7df284e8aeb65, type: 3}
   m_PrefabInstance: {fileID: 2871296069791354050}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &7467707223854015994
+--- !u!114 &7467707223854016000
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -912,15 +892,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6181674959774497025, guid: 83b18dddac375fe4b978f1f4351558cf, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6797597730693222275, guid: 83b18dddac375fe4b978f1f4351558cf, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 6.42
       objectReference: {fileID: 0}
     - target: {fileID: 6797597730693222275, guid: 83b18dddac375fe4b978f1f4351558cf, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.78
       objectReference: {fileID: 0}
     - target: {fileID: 6797597730693222275, guid: 83b18dddac375fe4b978f1f4351558cf, type: 3}
       propertyPath: m_LocalPosition.z

@@ -36,6 +36,7 @@ namespace GDH
         protected float nextAttackTime;
         protected float moveSpeed;
         protected bool isFromPool;
+        protected bool isMoving;
         protected Vector2 moveDir;
         public GameObject GameObject => this != null ? gameObject : null;
         public EnemyDataSO Data => data;
@@ -45,7 +46,7 @@ namespace GDH
         public Vector2 MoveDir => moveDir;
         public float MoveSpeed => moveSpeed;
         public EnemyStateType CurrentState => stateMachine.Current?.Type ?? EnemyStateType.Idle;
-        protected bool HasTarget =>
+        public bool HasTarget =>
             target != null && target.gameObject.activeInHierarchy
             && (targetDamagable == null || !targetDamagable.IsDead);
 
@@ -212,11 +213,13 @@ namespace GDH
         public Vector2 GetTargetDirection() => ((Vector2) target.position - body.position).normalized;
         public void Stop()
         {
-            SetVelocity(Vector2.zero);
+            isMoving = false;
+            body.linearVelocity = Vector2.zero;
         }
 
         public void SetVelocity(Vector2 velocity)
         {
+            isMoving = true;
             body.linearVelocity = velocity;
         }
         public void SetMoveDir(Vector2 dir)
