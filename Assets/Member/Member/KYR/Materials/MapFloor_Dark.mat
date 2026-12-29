@@ -31,7 +31,7 @@ Material:
     m_Floats:
     - _CellSize: 2.5
     - _Coverage: 0.9
-    - _DitherWidth: 3
+    - _DitherWidth: 1
     - _Drift: 0.5
     - _FrameRate: 12
     - _PixelsPerUnit: 24
