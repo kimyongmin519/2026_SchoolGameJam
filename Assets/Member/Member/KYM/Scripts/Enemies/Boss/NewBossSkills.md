@@ -35,6 +35,8 @@ WordProjectileVisual에서 Font, Color, Height, Maximum Width, 정렬 레이어�
 
 보스의 모듈 자식에 `AttackRangeIndicatorModule`을 붙입니다. 준비 시작 시 전투 영역의 왼쪽/오른쪽 중 하나를 무작위로 선택하고 해당 반쪽을 붉은 사각형으로 예고합니다. 색·투명도·표시 속도는 범위 표시 모듈에서 설정합니다.
 
+HalfArenaSweep은 `Left Preparation State`와 `Right Preparation State`에 서로 다른 Animator 상태 이름을 지정합니다. 공통 Preparation State 대신 이 두 값을 사용하며 둘 다 지정해야 스킬을 사용할 수 있습니다. 공격 방향을 먼저 선택한 뒤 그 방향의 준비 애니메이션을 재생하므로 예고 영역·애니메이션·피해 방향이 일치합니다. 두 클립 각각에 `AttackEventTrigger`를 넣어 공격 시점을 정합니다.
+
 공격 이벤트에서 예고를 숨기고 큰 사각형 오브젝트를 휘두릅니다. Swing Duration, Start Angle, End Angle로 움직임을 조절합니다. Swing Visual Prefab에 나중에 비주얼을 연결할 수 있습니다. 커스텀 프리팹은 자체 크기를 사용하며 선택 영역 중심을 회전축으로 사용합니다.
 
 Hit Progress(기본 0.5)에 도달하면 예고한 반쪽 전체에 한 번 피해를 줍니다. 피해 범위는 스윙 비주얼의 콜라이더와 별개로 예고 영역에 고정됩니다. Damage Layers에 플레이어 레이어를 반드시 지정합니다. 대상에 콜라이더가 여러 개 있어도 피해는 한 번만 줍니다.

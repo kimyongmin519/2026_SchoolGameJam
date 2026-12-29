@@ -21,9 +21,11 @@ namespace KYM.Enemies.Bosses
         protected override bool IsExecutionReady => _attackRequested;
         protected override bool IsTargetInRange(Boss boss) => true;
         protected abstract float PatternDuration { get; }
+        protected virtual string PreparationState => _preparationState;
+        protected virtual bool HasPreparationStates => !string.IsNullOrWhiteSpace(_preparationState);
 
         protected override bool CanExecute(Boss boss) =>
-            !string.IsNullOrWhiteSpace(_preparationState) &&
+            HasPreparationStates &&
             boss.GetModule<BossRenderer>() != null &&
             boss.GetModule<BossRenderer>().GetComponent<AgentTrigger>() != null;
 
@@ -38,7 +40,7 @@ namespace KYM.Enemies.Bosses
             _trigger.OnAnimationEndEvent += FinishAnimation;
             _renderer.AnimationFinished += FinishAnimation;
             OnPreparing();
-            _renderer.Play(_preparationState, true);
+            _renderer.Play(PreparationState, true);
             if (!_renderer.IsPlayingAnimation)
             {
                 Debug.LogWarning($"{name}: 준비 애니메이션을 재생할 수 없어 스킬을 취소합니다.", this);
