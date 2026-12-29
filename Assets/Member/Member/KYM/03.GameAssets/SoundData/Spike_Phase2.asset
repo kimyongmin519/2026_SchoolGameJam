@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Spike_Phase2
   m_EditorClassIdentifier: SoundSystem::GGMLib.SoundSystem.SoundClipSO
   audioTypes: 1
-  audioClip: {fileID: 8300000, guid: f3ff5e46607a92141ba287b631360eb3, type: 3}
+  audioClip: {fileID: 8300000, guid: b8c9d157d1be0cf45a1755a9e4809eb7, type: 3}
   loop: 1
   randomizePitch: 0
   randomPitchModifier: 0

@@ -18,8 +18,10 @@ namespace KYM.Enemies.Bosses
         [SerializeField, Min(0.01f)] private float _rangeWidth = 0.25f;
         [Header("애니메이션")]
         [SerializeField] private string _animationState = "Base Layer.SpikeBurst";
+        [SerializeField] private string _phaseTwoAnimationState;
         [SerializeField] private BossScaleMotionSettings _punch = BossScaleMotionSettings.Punch;
         [Header("2페이즈 연속 발사")]
+        [Tooltip("1타 모션 종료 후 2타 모션과 공격 예고를 시작하고, 이 시간 뒤 발사합니다.")]
         [SerializeField, Min(0.01f)] private float _secondBurstDelay = 0.3f;
         [SerializeField] private float _secondBurstAngle = 15f;
 
@@ -30,6 +32,10 @@ namespace KYM.Enemies.Bosses
         private bool _doubleBurst;
         private int _shotsFired;
         private float _burstElapsed;
+        private bool _firstAnimationFinished;
+        private bool _secondBurstWarning;
+        private string AnimationState => _doubleBurst && !string.IsNullOrWhiteSpace(_phaseTwoAnimationState)
+            ? _phaseTwoAnimationState : _animationState;
 
         public event Action BurstFired;
         public Projectile SpikePrefab => _spikePrefab;
@@ -40,18 +46,31 @@ namespace KYM.Enemies.Bosses
             Owner != null && Owner.CurrentState == BossStateType.Move;
         protected override bool IsTargetInRange(Boss boss) => true;
         protected override bool CanExecute(Boss boss) => _spikePrefab != null;
-        protected override float ActiveDuration => base.ActiveDuration + (_doubleBurst ? _secondBurstDelay : 0f);
+        // The second warning starts on animation completion, so its start time is not fixed.
+        protected override float ActiveDuration => _doubleBurst ? float.PositiveInfinity : base.ActiveDuration;
 
         protected override void OnStarted()
         {
             _renderer = Owner.GetModule<BossRenderer>();
-            _renderer?.Play(_animationState);
             _shotAngleOffset = _angleOffset;
             _doubleBurst = Owner.Phases != null && Owner.Phases.CurrentPhase >= 2;
             _shotsFired = 0;
             _burstElapsed = 0f;
+            _firstAnimationFinished = false;
+            _secondBurstWarning = false;
+            if (_doubleBurst && _renderer != null)
+                _renderer.AnimationFinished += OnFirstAnimationFinished;
+            _renderer?.Play(AnimationState, _doubleBurst);
+            _firstAnimationFinished = _renderer == null || !_renderer.IsPlayingAnimation;
             _indicator = Owner.GetModule<AttackRangeIndicatorModule>();
             ShowRange();
+        }
+
+        private void OnFirstAnimationFinished()
+        {
+            _firstAnimationFinished = true;
+            if (_renderer != null)
+                _renderer.AnimationFinished -= OnFirstAnimationFinished;
         }
 
         private void ShowRange()
@@ -72,18 +91,31 @@ namespace KYM.Enemies.Bosses
         protected override void OnExecute()
         {
             Fire();
-            if (IsRunning && _doubleBurst)
-            {
-                _shotAngleOffset = _angleOffset + _secondBurstAngle;
-                ShowRange();
-            }
         }
 
         protected override void OnActiveTick(float deltaTime)
         {
+            if (!_doubleBurst)
+                return;
+            if (_shotsFired == 1 && !_secondBurstWarning)
+            {
+                if (!_firstAnimationFinished)
+                    return;
+                _secondBurstWarning = true;
+                _burstElapsed = 0f;
+                _shotAngleOffset = _angleOffset + _secondBurstAngle;
+                _renderer?.Play(AnimationState, true);
+                ShowRange();
+                return;
+            }
             _burstElapsed += deltaTime;
-            if (_doubleBurst && _shotsFired == 1 && _burstElapsed >= _secondBurstDelay)
+            if (_shotsFired == 1 && _secondBurstWarning && _burstElapsed >= _secondBurstDelay)
+            {
                 Fire();
+                _burstElapsed = 0f;
+            }
+            else if (_shotsFired >= 2 && _burstElapsed >= Mathf.Max(0f, base.ActiveDuration))
+                Complete();
         }
 
         private void Fire()
@@ -91,8 +123,6 @@ namespace KYM.Enemies.Bosses
             _indicator?.Hide();
             if (_spikePrefab == null)
                 return;
-            if (_shotsFired > 0)
-                _renderer?.Play(_animationState);
             for (int i = 0; i < SpikeCount; i++)
             {
                 Vector2 direction = GetDirection(i);
@@ -107,6 +137,8 @@ namespace KYM.Enemies.Bosses
 
         protected override void OnStopped(bool cancelled)
         {
+            if (_renderer != null)
+                _renderer.AnimationFinished -= OnFirstAnimationFinished;
             _indicator?.Hide();
             if (cancelled)
                 _renderer?.Stop();

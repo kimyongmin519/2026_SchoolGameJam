@@ -54,24 +54,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8772384448a54c60bd276fd85d77be8c, type: 2}
   _renderer: {fileID: 0}
   _animationLayer: 0
---- !u!114 &11400006
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 07b4fd4b6d5d4df3b84aff6ea666ba17, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  _color: {r: 0.72, g: 0.9, b: 1, a: 0.35}
-  _lifetime: 0.16
-  _minimumSampleDistance: 0.035
-  _pixelSize: 0.08
-  _taperSteps: 6
-  _sortingOrderOffset: -1
   _throwSpeed: 18
   _pickupRadius: 1
   _throwMaxDistance: 30
@@ -85,6 +67,31 @@ MonoBehaviour:
   _fistHitSize: {x: 0.65, y: 0.65}
   _fistDamageMultiplier: 0.6
   _eventChannel: {fileID: 11400000, guid: 51457ace3ba16174489ab4b98eec0a26, type: 2}
+  _meleeChargeAnimation: {fileID: 11400000, guid: 86db60dd3a6746f18efcc61437a02da8, type: 2}
+  _chargedMeleeAnimation: {fileID: 11400000, guid: c9e85efcd3734b2d9a26f419abbb9afc, type: 2}
+  _meleeChargeDuration: 0.25
+  _chargedMeleeDamageMultiplier: 2
+  _embeddedTickInterval: 0.5
+  _embeddedTickDamageMultiplier: 0.2
+--- !u!114 &11400006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07b4fd4b6d5d4df3b84aff6ea666ba17, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _color: {r: 0.72, g: 0.9, b: 1, a: 0.35}
+  _trailMaterial: {fileID: 2100000, guid: 681b37711e7045ecbfe0066c8d75b726, type: 2}
+  _lifetime: 0.16
+  _minimumSampleDistance: 0.035
+  _pixelSize: 0.08
+  _taperSteps: 6
+  _sortingOrderOffset: -1
 --- !u!114 &11400004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -99,6 +106,8 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   _damage: 5
   _knockback: 2
+  _effectChannel: {fileID: 11400000, guid: 8cc75d5a39ac4337a7f1e81f33b0d30a, type: 2}
+  _bossHitParticles: {fileID: 11400000, guid: 2bb896ef890c417fbcbb0b9c9ab6992a, type: 2}
   _damageLayers:
     serializedVersion: 2
     m_Bits: 4294967295

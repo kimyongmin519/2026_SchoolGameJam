@@ -1,6 +1,8 @@
 using GDH;
+using GGMLib.EventSystem;
 using GGMLib.ModuleSystems;
 using KYM.CombatSystem;
+using KYM.ScreenFeedbackSystem;
 using UnityEngine;
 
 namespace KYM.Players
@@ -10,10 +12,12 @@ namespace KYM.Players
     public class PlayerController : ModuleOwner
     {
         [SerializeField] private TextWeaponModule _weapon;
+        [SerializeField] private GameEventChannelSO _screenFeedbackChannel;
         private PlayerInputReader _input;
         private PlayerMovementModule _movement;
         private PlayerRenderer _renderer;
         private WordThrowModule _wordThrow;
+        private bool _meleePressed;
 
         public PlayerDashSkill DashSkill { get; private set; }
         public HealthModule Health { get; private set; }
@@ -35,9 +39,15 @@ namespace KYM.Players
         {
             _input.MoveChanged += _movement.SetMoveInput;
             if (Health != null)
+            {
                 Health.OnDamaged += OnDamaged;
+                Health.OnDeath += StopHitBlink;
+                Health.OnHealthChanged += HandleHealthChanged;
+            }
             _input.PointerPositionChanged += _renderer.SetPointerScreenPosition;
-            _input.AttackRequested += UseSkill;
+            _input.AttackRequested += ReleaseMelee;
+            _input.AttackChargeStarted += BeginMelee;
+            _input.AttackCanceled += CancelMelee;
             _input.ThrowRequested += ThrowWord;
             _input.ThrowChargeStarted += BeginThrowCharge;
             _input.ThrowCanceled += CancelThrow;
@@ -51,8 +61,16 @@ namespace KYM.Players
         {
             _input.MoveChanged -= _movement.SetMoveInput;
             if (Health != null)
+            {
                 Health.OnDamaged -= OnDamaged;
-            _input.AttackRequested -= UseSkill;
+                Health.OnDeath -= StopHitBlink;
+                Health.OnHealthChanged -= HandleHealthChanged;
+            }
+            StopHitBlink();
+            _input.AttackRequested -= ReleaseMelee;
+            _input.AttackChargeStarted -= BeginMelee;
+            _input.AttackCanceled -= CancelMelee;
+            CancelMelee();
             _input.ThrowRequested -= ThrowWord;
             _input.ThrowChargeStarted -= BeginThrowCharge;
             _input.ThrowCanceled -= CancelThrow;
@@ -71,6 +89,29 @@ namespace KYM.Players
                 return;
 
             _weapon?.TryAttack();
+        }
+
+        private void BeginMelee()
+        {
+            _meleePressed = isActiveAndEnabled && _weapon != null &&
+                _weapon.TryBeginMeleeCharge();
+        }
+
+        private void ReleaseMelee()
+        {
+            if (!_meleePressed)
+                return;
+            _meleePressed = false;
+            if (!isActiveAndEnabled || _weapon == null)
+                return;
+            _weapon.ReleaseMeleeCharge();
+        }
+
+        private void CancelMelee()
+        {
+            _meleePressed = false;
+            if (_weapon != null && _weapon.HasMeleeInput)
+                _weapon.CancelAttack();
         }
 
         public void UseDash()
@@ -101,6 +142,21 @@ namespace KYM.Players
         private void OnDamaged(float damage, Vector2 knockback)
         {
             _movement?.ApplyKnockback(knockback);
+            if (_screenFeedbackChannel != null)
+                _screenFeedbackChannel.RaiseEvent(new PlayerDamagedScreenFeedbackRequestedEvent());
+            if (Health != null && !Health.IsDead)
+                _renderer?.BeginHitBlink(Health.InvulnerabilityRemaining);
+        }
+
+        private void StopHitBlink()
+        {
+            _renderer?.StopHitBlink();
+        }
+
+        private void HandleHealthChanged(float current, float maximum)
+        {
+            if (Health != null && !Health.IsInvulnerable)
+                StopHitBlink();
         }
     }
 }

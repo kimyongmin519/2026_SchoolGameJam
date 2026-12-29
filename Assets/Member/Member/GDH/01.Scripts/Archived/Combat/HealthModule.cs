@@ -10,6 +10,11 @@ namespace GDH
     {
         [Tooltip("적은 EnemyDataSO의 체력으로 덮어쓴다.")]
         [SerializeField, Min(1f)] private float maxHealth = 100f;
+        [SerializeField, Min(0f)] private float _hitInvulnerabilityDuration;
+        private float _invulnerableUntil;
+
+        public float InvulnerabilityRemaining => Mathf.Max(0f, _invulnerableUntil - Time.time);
+        public bool IsInvulnerable => InvulnerabilityRemaining > 0f;
 
         public event Action<float, float> OnHealthChanged;
         public event Action<float, Vector2> OnDamaged;
@@ -28,11 +33,15 @@ namespace GDH
             maxHealth = Mathf.Max(1f, newMaxHealth);
             CurrentHealth = maxHealth;
             IsDead = false;
+            _invulnerableUntil = 0f;
             OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
         }
         public void TakeDamage(float damage, Vector2 knockback = default)
         {
-            if (IsDead || damage <= 0f) return;
+            if (IsDead || IsInvulnerable || damage <= 0f) return;
+
+            // Arm before callbacks so additional hits in the same frame are also rejected.
+            _invulnerableUntil = Time.time + Mathf.Max(0f, _hitInvulnerabilityDuration);
 
             CurrentHealth = Mathf.Max(0f, CurrentHealth - damage);
             IsDead = CurrentHealth <= 0f;

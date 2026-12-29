@@ -9,6 +9,8 @@ namespace KYM.ScreenFeedbackSystem
     {
         public void PlayEffect()
         {
+            if (IsPlaying)
+                Stop();
             Play(new EffectPlayData(transform.position, transform.rotation, Color.white));
         }
 

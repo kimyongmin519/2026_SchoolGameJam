@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f5320696561b4409966e807f38cbdbaf, type: 3}
-  m_Name: HitCircle
+  m_Name: BossHitSquareBurstPool
   m_EditorClassIdentifier: ObjectPool_Runtime_assembly::GGMLib.ObjectPool.Runtime.PoolItemSO
-  itemName: HitCircle
-  prefab: {fileID: 2587466452878244508, guid: 34ce305ee6acd584cb313f43516a9fcc, type: 3}
-  initCount: 10
+  itemName: BossHitSquareBurst
+  prefab: {fileID: 6998650819723624181, guid: 6e9850f0b2004286827712b5c61041b6, type: 3}
+  initCount: 8

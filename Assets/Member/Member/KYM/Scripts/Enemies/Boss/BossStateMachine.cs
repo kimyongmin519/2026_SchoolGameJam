@@ -179,7 +179,9 @@ namespace KYM.Enemies.Bosses
             {
                 Owner.Skills.CancelCurrent();
                 Owner.Movement.Stop();
+                Owner.GetModule<BossRenderer>()?.PlayDeath();
             }
+            public override void Exit() => Owner.GetModule<BossRenderer>()?.Stop();
             public override void Tick(float deltaTime) { }
         }
     }

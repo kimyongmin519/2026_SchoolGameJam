@@ -1,5 +1,8 @@
 # 검기 이펙트 연결
 
+현재는 검기 제거 요청에 따라 `Player.prefab`의 `VfxModule`을 비활성화했습니다.
+아래 내용은 다시 활성화할 때 사용하는 연결 설명입니다.
+
 `TestScene`의 `Player/Visual/VFX`에 `VfxModule`, 그 자식 `SwingEffect`에 `SpriteRenderer`, `Animator`, `SpriteAnimationEffect`를 연결했습니다. 이펙트는 평소 비활성화되어 있으며, 생성·파괴하지 않고 같은 오브젝트를 재사용합니다.
 
 1. 검기 스프라이트로 Animation Clip을 만듭니다. **SwingEffect 오브젝트를 선택한 상태에서** Animation 창에서 만들면 SpriteRenderer의 Sprite를 애니메이션할 수 있습니다. 클립의 **Loop Time을 해제**합니다.

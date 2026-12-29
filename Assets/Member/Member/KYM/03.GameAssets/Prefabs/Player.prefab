@@ -40,7 +40,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 828414554607365087}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f077e58014414c2a9c88de92d33e316d, type: 3}
   m_Name: 
@@ -149,6 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _weapon: {fileID: 0}
+  _screenFeedbackChannel: {fileID: 11400000, guid: 37b91319be41493a820856483cb6b7f3, type: 2}
 --- !u!114 &7104126592450238874
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -960,6 +961,10 @@ PrefabInstance:
     - target: {fileID: 3013270018397235961, guid: febe83a41c2881049affa58c4799fb6d, type: 3}
       propertyPath: maxHealth
       value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3013270018397235961, guid: febe83a41c2881049affa58c4799fb6d, type: 3}
+      propertyPath: _hitInvulnerabilityDuration
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 7849961152157675175, guid: febe83a41c2881049affa58c4799fb6d, type: 3}
       propertyPath: m_LocalPosition.x
