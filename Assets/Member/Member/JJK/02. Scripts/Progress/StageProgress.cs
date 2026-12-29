@@ -15,7 +15,9 @@ namespace JJK.Progress
         private static readonly string[] BossScenes =
         {
             "Assets/Member/Member/KYM/00.Scenes/SpikeBoss Scene.unity",
-            "Assets/Member/Member/KYM/00.Scenes/NerdBoss Scene.unity"
+            "Assets/Member/Member/KYM/00.Scenes/NerdBoss Scene.unity",
+            "Assets/Member/Member/KYM/00.Scenes/SpikeBoss MK2 Scene.unity",
+            "Assets/Member/Member/KYM/00.Scenes/NerdBoss MK2 Scene.unity"
         };
         private static readonly List<string> ClearedScenes = new();
 

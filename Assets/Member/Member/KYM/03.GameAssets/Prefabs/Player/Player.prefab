@@ -1052,7 +1052,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 11400001, guid: 635a1c6fe9bf46be94a470c96a13a4a5, type: 3}
       propertyPath: _grantTestWord
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 11400001, guid: 635a1c6fe9bf46be94a470c96a13a4a5, type: 3}
       propertyPath: _fistSwingSound
@@ -1094,6 +1094,10 @@ PrefabInstance:
       propertyPath: _hitEffect
       value: 
       objectReference: {fileID: 11400000, guid: 54e7c9f63bf860a4194a7f474e7317ed, type: 2}
+    - target: {fileID: 11400004, guid: 635a1c6fe9bf46be94a470c96a13a4a5, type: 3}
+      propertyPath: _hitTriggers
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 11400004, guid: 635a1c6fe9bf46be94a470c96a13a4a5, type: 3}
       propertyPath: _effectChannel
       value: 

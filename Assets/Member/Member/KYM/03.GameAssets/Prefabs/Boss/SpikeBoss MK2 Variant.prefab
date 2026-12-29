@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &688347896946487073
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 843920170003, guid: 0b89e16bd37be914f8d6c3e289f48bca, type: 3}
+      propertyPath: _phaseTwoBgm
+      value: 
+      objectReference: {fileID: 11400000, guid: 8a46968fe2d399a4e88a347c8c4832c8, type: 2}
+    - target: {fileID: 1682598781021095331, guid: 0b89e16bd37be914f8d6c3e289f48bca, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1682598781021095331, guid: 0b89e16bd37be914f8d6c3e289f48bca, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1682598781021095331, guid: 0b89e16bd37be914f8d6c3e289f48bca, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1682598781021095331, guid: 0b89e16bd37be914f8d6c3e289f48bca, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1682598781021095331, guid: 0b89e16bd37be914f8d6c3e289f48bca, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1682598781021095331, guid: 0b89e16bd37be914f8d6c3e289f48bca, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1682598781021095331, guid: 0b89e16bd37be914f8d6c3e289f48bca, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1682598781021095331, guid: 0b89e16bd37be914f8d6c3e289f48bca, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1682598781021095331, guid: 0b89e16bd37be914f8d6c3e289f48bca, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1682598781021095331, guid: 0b89e16bd37be914f8d6c3e289f48bca, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2344143057548168949, guid: 0b89e16bd37be914f8d6c3e289f48bca, type: 3}
+      propertyPath: m_Color.b
+      value: 0.28773582
+      objectReference: {fileID: 0}
+    - target: {fileID: 2344143057548168949, guid: 0b89e16bd37be914f8d6c3e289f48bca, type: 3}
+      propertyPath: m_Color.r
+      value: 0.5719981
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010460260957174565, guid: 0b89e16bd37be914f8d6c3e289f48bca, type: 3}
+      propertyPath: m_Name
+      value: SpikeBoss MK2 Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 6842015743198374632, guid: 0b89e16bd37be914f8d6c3e289f48bca, type: 3}
+      propertyPath: _phaseTwoColor.b
+      value: 0.16420433
+      objectReference: {fileID: 0}
+    - target: {fileID: 6842015743198374632, guid: 0b89e16bd37be914f8d6c3e289f48bca, type: 3}
+      propertyPath: _phaseTwoColor.g
+      value: 0.16420433
+      objectReference: {fileID: 0}
+    - target: {fileID: 6842015743198374632, guid: 0b89e16bd37be914f8d6c3e289f48bca, type: 3}
+      propertyPath: _phaseTwoColor.r
+      value: 0.8490566
+      objectReference: {fileID: 0}
+    - target: {fileID: 8431920045073342641, guid: 0b89e16bd37be914f8d6c3e289f48bca, type: 3}
+      propertyPath: maxHealth
+      value: 1300
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3010460260957174565, guid: 0b89e16bd37be914f8d6c3e289f48bca, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 783563214001}
+  m_SourcePrefab: {fileID: 100100000, guid: 0b89e16bd37be914f8d6c3e289f48bca, type: 3}
+--- !u!1 &2326898019748402180 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3010460260957174565, guid: 0b89e16bd37be914f8d6c3e289f48bca, type: 3}
+  m_PrefabInstance: {fileID: 688347896946487073}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &783563214001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2326898019748402180}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f4fc0dffba84ff49a924e1502169d71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KYM.Enemies.Bosses.SpikeBossPassives
+  _seekerSpeed: 2

@@ -26,5 +26,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Member/Member/KYM/00.Scenes/NerdBoss Scene.unity
     guid: bae70523e14d4af418f02cb0a8181c40
+  - enabled: 1
+    path: Assets/Member/Member/KYM/00.Scenes/SpikeBoss MK2 Scene.unity
+    guid: b1761174fdb93a94db4e233904d3f1ad
+  - enabled: 1
+    path: Assets/Member/Member/KYM/00.Scenes/NerdBoss MK2 Scene.unity
+    guid: a33a67bacff9d3c4ba9f566dd53873ad
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

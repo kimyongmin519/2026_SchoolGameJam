@@ -31,7 +31,7 @@ namespace KYM.ScreenFeedbackSystem
             PlayHitStop();
         }
 
-        public const float ResultDuration = 3f;
+        public const float ResultDuration = 1f;
 
         private void HandleResult(ResultHitStopRequestedEvent evt) => PlayHitStop(ResultDuration);
 

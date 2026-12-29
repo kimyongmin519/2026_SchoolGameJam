@@ -625,11 +625,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KYR.IntroPlayer
   cuts:
   - picture: {fileID: 2800000, guid: c5483fdc2fb05564f9adffa4f00dd5c0, type: 3}
-    text: "\uB09C \uD55C\uAD6D\uC5B4\uB97C \uC2EB\uC5B4\uD55C\uB2E4."
+    text: "\uC774 \uB9C8\uC744\uC5D0\uC11C\uB294 \uD55C\uAD6D\uC5B4\uB9CC \uC368\uC57C\uD568."
     centerText: 1
     duration: 4
   - picture: {fileID: 2800000, guid: c5483fdc2fb05564f9adffa4f00dd5c0, type: 3}
-    text: "\uC624\uB298\uB3C4 \uCEE4\uBBA4\uC5D0\uC11C \uB9E4\uAD6D\uB178\uC9D3\uC744 \uD558\uACE0 \uC787\uCC0C. "
+    text: "\uADFC\uB370 \uB098\uB294 \uC601\uC5B4\uB97C \uC500. Huss! Huss! Huss!"
     centerText: 1
     duration: 3
   - picture: {fileID: 2800000, guid: f298ff7272111f543b5f0418cb42d9dd, type: 3}
@@ -637,11 +637,11 @@ MonoBehaviour:
     centerText: 1
     duration: 2
   - picture: {fileID: 2800000, guid: 4848a647c54790e4c8368b40c5209ad8, type: 3}
-    text: "\"\uB124 \uC774\uB188! \uAC10\uD788 \uD55C\uAD6D\uC5B4\uB97C \uBB34\uC2DC\uD558\uB2E4\uB2C8!\""
+    text: "\"\uB124 \uC774\uB188! \uAC10\uD788 \uC678\uAD6D\uC5B4\uB97C \uC4F0\uB2E4\uB2C8!\""
     centerText: 1
     duration: 6
   - picture: {fileID: 2800000, guid: 4848a647c54790e4c8368b40c5209ad8, type: 3}
-    text: "\"\uD55C\uAD6D\uC5B4\uB97C \uBB34\uC2DC\uD55C \uC8C4\uB97C \uC53B\uACE0 \uC2F6\uB2E4\uBA74...\""
+    text: "\"\uC774 \uC911\uC8C4\uB97C \uC53B\uACE0 \uC2F6\uB2E4\uBA74...\""
     centerText: 1
     duration: 5
   - picture: {fileID: 2800000, guid: cfe11c6959f791741aa27065b5ab580f, type: 3}

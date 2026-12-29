@@ -1351,8 +1351,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89563567008dfd34b8c5aea99dbbe6dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GDH.BossPhaseBackground
-  phases: {fileID: 5282316374701716876}
-  phaseTwoMaterial: {fileID: 2100000, guid: 4f8255ac68d788e41964466136dba311, type: 2}
+  phases: {fileID: 0}
+  phaseTwoMaterial: {fileID: 0}
   blendDuration: 1.5
 --- !u!1 &2107191014
 GameObject:
@@ -1780,17 +1780,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 088fe26bd2ff12841b9b81fbe0db35d1, type: 3}
---- !u!114 &5282316374701716876 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5435072591264641267, guid: 1226dfcc2eb23704c9d65d0b618b60b3, type: 3}
-  m_PrefabInstance: {fileID: 5282316374701716875}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0efd78a31bd4b0043b0909492e0aa152, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KYM.Enemies.Bosses.BossPhaseModule
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

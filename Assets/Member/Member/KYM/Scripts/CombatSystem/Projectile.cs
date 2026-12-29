@@ -39,6 +39,9 @@ namespace KYM.CombatSystem
         private float _flightAcceleration;
         private float _maximumFlightSpeed;
         private float _currentDamage;
+        private BossActor _pursuitOwner;
+        private List<Collider2D> _overlaps;
+        private Transform _contactTarget;
         private GameEventChannelSO _reflectedEffectChannel;
         private PoolItemSO _reflectedHitEffect;
         private PoolItemSO _reflectedBossHitParticles;
@@ -63,7 +66,7 @@ namespace KYM.CombatSystem
 
         public bool TryReflect(Transform newOwner, Vector2 direction, LayerMask damageLayers)
         {
-            if (!_launched || _despawning || !isActiveAndEnabled || newOwner == null ||
+            if (!_launched || _overlaps != null || _despawning || !isActiveAndEnabled || newOwner == null ||
                 _owner == newOwner || direction.sqrMagnitude < 0.0001f || Time.timeScale <= 0f)
                 return false;
             _owner = newOwner;
@@ -136,10 +139,68 @@ namespace KYM.CombatSystem
             Tick(Time.fixedDeltaTime);
         }
 
+        public void BeginPursuit(BossActor boss, float speed)
+        {
+            _pursuitOwner = boss;
+            _currentSpeed = speed;
+            _overlaps = new List<Collider2D>();
+            _body.linearVelocity = Vector2.zero;
+        }
+
+        private void TickPursuit(float deltaTime)
+        {
+            if (_pursuitOwner == null || !_pursuitOwner.isActiveAndEnabled || _pursuitOwner.IsDead ||
+                _pursuitOwner.Phases.CurrentPhase != 2)
+            {
+                Despawn();
+                return;
+            }
+            if (!_pursuitOwner.HasTarget)
+            {
+                _body.linearVelocity = Vector2.zero;
+                _contactTarget = null;
+                return;
+            }
+
+            Transform target = _pursuitOwner.Target;
+            Vector2 offset = (Vector2)target.position - _body.position;
+            if (offset.sqrMagnitude > 0.0001f)
+            {
+                Direction = offset.normalized;
+                _body.rotation = Mathf.Atan2(Direction.y, Direction.x) * Mathf.Rad2Deg;
+            }
+            _body.linearVelocity = Vector2.ClampMagnitude(offset / deltaTime, _currentSpeed);
+
+            var filter = new ContactFilter2D();
+            filter.SetLayerMask(_damageLayers);
+            filter.useTriggers = true;
+            _body.Overlap(filter, _overlaps);
+            foreach (Collider2D collider in _overlaps)
+            {
+                if (!collider.transform.IsChildOf(target))
+                    continue;
+                if (_contactTarget == target)
+                    return;
+                IDamagable health = FindTarget(collider);
+                if (health == null)
+                    continue;
+                _contactTarget = target;
+                PlayerDamageFeedback.Apply(health, _owner, _currentDamage, Direction * _knockback,
+                    collider.ClosestPoint(_body.position), -Direction);
+                return;
+            }
+            _contactTarget = null;
+        }
+
         internal void Tick(float deltaTime)
         {
             if (!_launched)
                 return;
+            if (_overlaps != null)
+            {
+                TickPursuit(deltaTime);
+                return;
+            }
             _remaining -= Mathf.Max(0f, deltaTime);
             if (_remaining <= 0f)
             {
@@ -228,7 +289,7 @@ namespace KYM.CombatSystem
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (!_launched || IsBouncingWall(other) || !IsHitCandidate(other))
+            if (!_launched || _overlaps != null || IsBouncingWall(other) || !IsHitCandidate(other))
                 return;
 
             Vector2 point = other.ClosestPoint(_body.position);
