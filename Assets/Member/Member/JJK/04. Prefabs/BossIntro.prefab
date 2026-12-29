@@ -174,7 +174,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df6c90b2b11cfb044bf40db1153680db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JJK.BossIntro.BossIntro
-  effectChannel: {fileID: 11400000, guid: 19c42ed3d59fb764897cae3fb44c3675, type: 2}
+  effectChannel: {fileID: 11400000, guid: 13717c03d5b944d4999caa4573269380, type: 2}
   canvas: {fileID: 8538827987282900482}
   dim: {fileID: 6221930934054426975}
   band: {fileID: 2425083806875483055}
@@ -184,14 +184,14 @@ MonoBehaviour:
   nameText: {fileID: 2471043913693594234}
   nameShadow: {fileID: 8516206689318452078}
   startScale: 2.5
-  enterDuration: 0.5
-  contentDuration: 0.45
+  enterDuration: 0.4
+  contentDuration: 0.4
   holdDuration: 1.2
-  bounceDuration: 0.22
+  bounceDuration: 0.4
   bounceDistance: 260
   bounceHeight: 430
-  exitDuration: 0.7
-  exitDistance: 1800
+  exitDuration: 0.5
+  exitDistance: 2000
   exitHeight: 1400
   dimAlpha: 0.6
 --- !u!1 &2630385645756196572
