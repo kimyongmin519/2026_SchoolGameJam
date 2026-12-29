@@ -59,12 +59,12 @@ namespace GDH
         }
         private async Task BoardStarterAsync()
         {
-            float time = 2000;
+            float time = UnityEngine.Random.Range(25, 151) * 20;
             while (time > 0)
             {
                 OnTextChange?.Invoke(GetShuffledString(_conditionText));
-                await Task.Delay(50);
-                time -= 50;
+                await Task.Delay(20);
+                time -= 20;
             }
             OnTextChange?.Invoke(_conditionText);
         }

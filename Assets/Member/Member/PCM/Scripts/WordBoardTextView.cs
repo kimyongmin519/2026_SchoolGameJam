@@ -274,7 +274,8 @@ namespace PCM
                 _board.Columns * data.CellSize.x * 0.5f + data.CellSize.x * 0.5f,
                 _board.Rows * data.CellSize.y * 0.5f,
                 0f);
-            timeLabel.text = remainingTime != 0 ? Mathf.CeilToInt(remainingTime).ToString() : "시간 끝 :(";
+            float num = Mathf.Ceil(remainingTime * 10) / 10;
+            timeLabel.text = remainingTime != 0 ? num.ToString() : "시간 끝 :(";
             timeLabel.gameObject.SetActive(true);
         }
 
