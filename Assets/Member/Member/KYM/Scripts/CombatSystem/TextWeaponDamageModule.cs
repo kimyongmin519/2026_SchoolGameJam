@@ -200,7 +200,8 @@ namespace KYM.CombatSystem
                 particleEvent = new EffectCreateEvent(_bossHitParticles, data);
             }
 
-            target.TakeDamage(_damage * damageMultiplier, direction.normalized * _knockback);
+            PlayerDamageFeedback.Apply(target, _ownerRoot, _damage * damageMultiplier,
+                direction.normalized * _knockback, effectPosition);
             if (effectEvent != null && effectChannel != null)
                 effectChannel.RaiseEvent(effectEvent);
             if (particleEvent != null && effectChannel != null)
