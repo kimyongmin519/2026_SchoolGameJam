@@ -6,6 +6,7 @@ using GGMLib.ObjectPool.Runtime;
 using KYM.EffectSystem;
 using KYM.ScreenFeedbackSystem;
 using UnityEngine;
+using BossActor = Member.Member.KYM.Scripts.Enemies.Boss.Boss;
 
 namespace KYM.CombatSystem
 {
@@ -20,12 +21,18 @@ namespace KYM.CombatSystem
         [Header("명중 이펙트")]
         [SerializeField] private GameEventChannelSO _effectChannel;
         [SerializeField] private PoolItemSO _hitEffect;
+        [SerializeField] private PoolItemSO _bossHitParticles;
 
         private readonly List<Collider2D> _results = new List<Collider2D>(32);
         private readonly HashSet<IDamagable> _hitTargets = new HashSet<IDamagable>();
+        private readonly List<RaycastHit2D> _surfaceHits = new List<RaycastHit2D>(8);
         private Transform _ownerRoot;
         private bool _active;
         private int _version;
+        private readonly List<Collider2D> _reflectionResults = new List<Collider2D>(32);
+        private readonly HashSet<Projectile> _reflected = new HashSet<Projectile>();
+        private bool _reflectionFeedbackPlayed;
+        public float BaseDamage => _damage;
 
         public void Initialize(ModuleOwner owner)
         {
@@ -42,6 +49,7 @@ namespace KYM.CombatSystem
             _screenFeedbackChannel = source._screenFeedbackChannel;
             _effectChannel = source._effectChannel;
             _hitEffect = source._hitEffect;
+            _bossHitParticles = source._bossHitParticles;
         }
 
         public bool IsOwner(Collider2D collider)
@@ -53,6 +61,8 @@ namespace KYM.CombatSystem
         {
             _version++;
             _hitTargets.Clear();
+            _reflected.Clear();
+            _reflectionFeedbackPlayed = false;
             _active = true;
         }
 
@@ -63,7 +73,7 @@ namespace KYM.CombatSystem
             _hitTargets.Clear();
         }
 
-        public int Cast(Renderer textRenderer)
+        public int Cast(Renderer textRenderer, float damageMultiplier = 1f)
         {
             if (!_active || !isActiveAndEnabled || textRenderer == null || !textRenderer.enabled || _damage <= 0f)
                 return 0;
@@ -72,7 +82,46 @@ namespace KYM.CombatSystem
             Vector2 center = visual.TransformPoint(bounds.center);
             Vector3 scale = visual.lossyScale;
             Vector2 size = new Vector2(Mathf.Abs(bounds.size.x * scale.x), Mathf.Abs(bounds.size.y * scale.y));
-            return Cast(center, size, visual.eulerAngles.z);
+            return Cast(center, size, visual.eulerAngles.z, damageMultiplier);
+        }
+
+        public void ReflectProjectiles(Renderer visual, Vector2 direction)
+        {
+            Bounds bounds = visual.localBounds;
+            Vector3 scale = visual.transform.lossyScale;
+            ReflectProjectiles(visual.transform.TransformPoint(bounds.center),
+                new Vector2(Mathf.Abs(bounds.size.x * scale.x), Mathf.Abs(bounds.size.y * scale.y)),
+                visual.transform.eulerAngles.z, direction);
+        }
+
+        public void ReflectProjectiles(Vector2 center, Vector2 size, float angle, Vector2 direction)
+        {
+            if (!_active || !isActiveAndEnabled || Time.timeScale <= 0f)
+                return;
+            var filter = new ContactFilter2D();
+            filter.SetLayerMask(~0);
+            filter.useTriggers = true;
+            _reflectionResults.Clear();
+            Physics2D.OverlapBox(center, size, angle, filter, _reflectionResults);
+            bool reflectedAny = false;
+            foreach (Collider2D collider in _reflectionResults)
+            {
+                if (collider == null || IsOwner(collider))
+                    continue;
+                Projectile projectile = collider.GetComponentInParent<Projectile>();
+                if (projectile != null && !_reflected.Contains(projectile) &&
+                    projectile.TryReflect(_ownerRoot, direction, _damageLayers))
+                {
+                    _reflected.Add(projectile);
+                    reflectedAny = true;
+                }
+            }
+            // Finish reflecting every overlapping projectile before freezing physics.
+            if (reflectedAny && !_reflectionFeedbackPlayed && _screenFeedbackChannel != null)
+            {
+                _reflectionFeedbackPlayed = true;
+                _screenFeedbackChannel.RaiseEvent(new ProjectileReflectedScreenFeedbackRequestedEvent());
+            }
         }
 
         public int Cast(Vector2 center, Vector2 size, float angle, float damageMultiplier = 1f)
@@ -96,7 +145,8 @@ namespace KYM.CombatSystem
             return hits;
         }
 
-        public bool TryHit(Collider2D collider, float damageMultiplier = 1f, Vector2? hitPoint = null)
+        public bool TryHit(Collider2D collider, float damageMultiplier = 1f, Vector2? hitPoint = null,
+            Vector2? hitNormal = null)
         {
             if (!_active || !isActiveAndEnabled || Time.timeScale <= 0f || _damage <= 0f ||
                 damageMultiplier <= 0f || collider == null || IsOwner(collider) ||
@@ -128,6 +178,7 @@ namespace KYM.CombatSystem
             PoolItemSO hitEffect = _hitEffect;
             GameEventChannelSO screenFeedbackChannel = _screenFeedbackChannel;
             EffectCreateEvent effectEvent = null;
+            EffectCreateEvent particleEvent = null;
             if (effectChannel != null && hitEffect != null)
             {
                 float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
@@ -135,12 +186,49 @@ namespace KYM.CombatSystem
                 effectEvent = new EffectCreateEvent(hitEffect, data);
             }
 
+            BossActor boss = collider.GetComponentInParent<BossActor>();
+            if (effectChannel != null && _bossHitParticles != null && boss != null)
+            {
+                Vector2 particlePoint = point;
+                Vector2 normal = hitNormal ?? Vector2.zero;
+                if (normal.sqrMagnitude < 0.0001f)
+                    normal = FindSurfaceNormal(collider, ref particlePoint, -direction.normalized);
+                normal.Normalize();
+                float angle = Mathf.Atan2(normal.y, normal.x) * Mathf.Rad2Deg;
+                Vector3 position = new Vector3(particlePoint.x, particlePoint.y, effectPosition.z);
+                var data = new EffectPlayData(position, Quaternion.Euler(0f, 0f, angle), boss.HitParticleColor);
+                particleEvent = new EffectCreateEvent(_bossHitParticles, data);
+            }
+
             target.TakeDamage(_damage * damageMultiplier, direction.normalized * _knockback);
             if (effectEvent != null && effectChannel != null)
                 effectChannel.RaiseEvent(effectEvent);
+            if (particleEvent != null && effectChannel != null)
+                effectChannel.RaiseEvent(particleEvent);
             if (screenFeedbackChannel != null)
                 screenFeedbackChannel.RaiseEvent(new HitScreenFeedbackRequestedEvent());
             return true;
+        }
+
+        private Vector2 FindSurfaceNormal(Collider2D collider, ref Vector2 point, Vector2 outward)
+        {
+            // OverlapBox provides no contact normal. Cast from outside the bounds back
+            // toward the hit point to recover the collider's actual outward normal.
+            float reach = collider.bounds.extents.magnitude * 2f + 0.1f;
+            Vector2 origin = point + outward * reach;
+            var filter = new ContactFilter2D();
+            filter.SetLayerMask(1 << collider.gameObject.layer);
+            filter.useTriggers = true;
+            _surfaceHits.Clear();
+            Physics2D.Raycast(origin, -outward, filter, _surfaceHits, reach * 2f);
+            foreach (RaycastHit2D hit in _surfaceHits)
+            {
+                if (hit.collider != collider || hit.normal.sqrMagnitude < 0.0001f)
+                    continue;
+                point = hit.point;
+                return hit.normal;
+            }
+            return outward;
         }
 
         private void OnDisable()

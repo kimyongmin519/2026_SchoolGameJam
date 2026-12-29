@@ -68,6 +68,8 @@ namespace KYM.Enemies.Bosses
             if (!_hitTargets.Add(target))
                 return false;
             Vector2 direction = (Vector2)collider.bounds.center - Owner.Body.position;
+            if (direction.sqrMagnitude < 0.0001f)
+                direction = Vector2.up;
             target.TakeDamage(_damage, direction.normalized * _knockback);
             return true;
         }

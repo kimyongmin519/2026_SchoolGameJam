@@ -84,8 +84,8 @@ MonoBehaviour:
   _wallLayers:
     serializedVersion: 2
     m_Bits: 8
-  _effectChannel: {fileID: 0}
-  _despawnEffect: {fileID: 0}
+  _effectChannel: {fileID: 11400000, guid: 8cc75d5a39ac4337a7f1e81f33b0d30a, type: 2}
+  _despawnEffect: {fileID: 11400000, guid: 6462e09aff09a2c4fb33d9e698d4b708, type: 2}
 --- !u!61 &1721172615763792201
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -68,6 +68,31 @@ TestScene의 `FollowCam`에는 `BossPlayerCameraFollow`가 연결되어 있습�
 
 ## 비네트 확장
 
+### 플레이어 피격 / 차징 반사
+
+`ScreenFeedbackManager.prefab`에는 `PPManager`와 `HitStopManager`가 연결되어 있습니다.
+기존 TestScene 인스턴스에도 프리팹을 통해 적용됩니다.
+
+- 플레이어의 실제 `Health.OnDamaged` → `PlayerDamagedScreenFeedbackRequestedEvent`
+  → 빨간 픽셀 비네트(기본 0.35초, 강도 0.7).
+- 차징 공격의 투사체 반사 성공 → `ProjectileReflectedScreenFeedbackRequestedEvent`
+  → 초록 픽셀 비네트(기본 0.28초, 강도 0.65)와 전체 게임 히트 스톱(기본 0.08초).
+- 일반 공격 명중은 기존 쉐이크만 재생합니다. 무적 중 거부된 피해는 빨간 비네트를 재생하지 않습니다.
+- 반사는 겹친 투사체를 모두 처리한 뒤 공격당 한 번 히트 스톱을 요청합니다.
+
+PPManager의 색상, 지속 시간, 강도, `Vertical Pixels`(작을수록 픽셀이 큼),
+`Inner Radius`, `Softness`로 모양을 조절합니다. 화면 비율에 맞춰 사각 픽셀 크기를 유지합니다.
+Canvas 오버레이에 전용 셰이더로 마스크를 그리므로 기존 URP Volume 프로필을 변경하지 않습니다.
+입력을 가로채지 않으며 기본 정렬 순서는 100입니다. HUD와의 앞뒤 관계는 `Sorting Order`로 조절합니다.
+셰이더를 직접 참조하므로 빌드에서 셰이더 검색/포함 설정은 필요하지 않습니다.
+
+연속 요청은 하나의 비네트를 해당 색상으로 재시작하며, 비네트와 히트 스톱 모두 비스케일 시간으로
+만료됩니다. HitStopManager는 정지 전 시간 배율로 복원하며 비활성화 시에도 복원합니다.
+이미 일시 정지 중이면 새로운 히트 스톱을 시작하지 않습니다.
+다른 씬에서도 Player와 두 매니저에 동일한 이벤트 채널을 연결해야 합니다.
+
+### 공용 ScreenFeedback 효과 추가
+
 `ScreenFeedbackEffect`를 상속한 `VignetteFeedbackEffect`를 만들고 `PlayEffect()`에서
 별도의 이벤트 채널 요청을 PP 매니저로 전달합니다. `StopEffect()`에서는 자신의 요청만 취소합니다.
 이를 `ScreenFeedback`과 같은 오브젝트에 붙이면 쉐이크와 함께 실행됩니다.

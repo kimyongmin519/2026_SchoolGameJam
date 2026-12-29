@@ -34,6 +34,20 @@ namespace KYM.CombatSystem
         public Vector2 Direction { get; private set; }
         public bool IsFlying => _launched;
         public LayerMask WallLayers => _wallLayers;
+        public Transform Owner => _owner;
+
+        public bool TryReflect(Transform newOwner, Vector2 direction, LayerMask damageLayers)
+        {
+            if (!_launched || _despawning || !isActiveAndEnabled || newOwner == null ||
+                _owner == newOwner || direction.sqrMagnitude < 0.0001f || Time.timeScale <= 0f)
+                return false;
+            _owner = newOwner;
+            _damageLayers = damageLayers;
+            Direction = direction.normalized;
+            _body.rotation = Mathf.Atan2(Direction.y, Direction.x) * Mathf.Rad2Deg;
+            _body.linearVelocity = Direction * _speed;
+            return true;
+        }
 
         private void Awake()
         {

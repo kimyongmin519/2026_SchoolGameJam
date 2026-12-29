@@ -15,6 +15,7 @@ namespace KYM.Enemies.Bosses
         [SerializeField] private string _transitionAnimation = "Base Layer.SpikeBurst";
         [SerializeField, Min(0.1f)] private float _transitionTimeout = 5f;
         [SerializeField, Min(0.1f)] private float _shakeBlendDuration = 0.8f;
+        [SerializeField, Min(0f)] private float _colorBlendDuration = 1.5f;
         [SerializeField] private GameEventChannelSO _bgmChannel;
         [SerializeField] private SoundClipSO _phaseTwoBgm;
         [SerializeField, Min(0f)] private float _phaseTwoBgmBlendDuration = 1.5f;
@@ -60,6 +61,8 @@ namespace KYM.Enemies.Bosses
                 _elapsed = 0f;
                 _renderer?.SetPhaseTwoShake(0f);
                 _owner.BeginPhaseTransition();
+                _renderer?.SetPhaseTwo(true);
+                _renderer?.SetPhaseTwoColorBlend(0f);
                 if (_bgmChannel != null && _phaseTwoBgm != null)
                     _bgmChannel.RaiseEvent(new PlayBGMEvent(_phaseTwoBgm, _phaseTwoBgmBlendDuration));
                 if (_owner.Health.IsDead || !_owner.isActiveAndEnabled)
@@ -81,6 +84,7 @@ namespace KYM.Enemies.Bosses
             {
                 _elapsed += Mathf.Max(0f, deltaTime);
                 _renderer?.SetPhaseTwoShake(_elapsed / _shakeBlendDuration);
+                _renderer?.SetPhaseTwoColorBlend(_colorBlendDuration > 0f ? _elapsed / _colorBlendDuration : 1f);
                 if (_elapsed >= _transitionTimeout)
                     CancelTransition();
             }
@@ -91,7 +95,10 @@ namespace KYM.Enemies.Bosses
             {
                 _renderer.AnimationFinished -= FinishTransition;
                 if (IsTransitioning)
+                {
                     _renderer.SetPhaseTwoShake(1f);
+                    _renderer.SetPhaseTwoColorBlend(1f);
+                }
             }
             IsTransitioning = false;
         }
@@ -110,6 +117,7 @@ namespace KYM.Enemies.Bosses
         {
             CancelTransition();
             CurrentPhase = 1;
+            _renderer?.SetPhaseTwo(false);
             if (_owner != null && _owner.Health != null)
                 OnHealthChanged(_owner.Health.CurrentHealth, _owner.Health.MaxHealth);
         }

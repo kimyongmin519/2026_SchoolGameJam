@@ -48,6 +48,7 @@ MonoBehaviour:
   _transitionAnimation: SpikeTranstion
   _transitionTimeout: 5
   _shakeBlendDuration: 0.8
+  _colorBlendDuration: 1.5
   _bgmChannel: {fileID: 11400000, guid: a06925dca1e34cfd85c347222bc182be, type: 2}
   _phaseTwoBgm: {fileID: 11400000, guid: f6eeb8492d2e7ae4e9bb9363af0f415d, type: 2}
   _phaseTwoBgmBlendDuration: 1.5
@@ -180,9 +181,7 @@ MonoBehaviour:
   _findPlayerAutomatically: 1
   _targetSearchInterval: 0.5
   _eventChannel: {fileID: 0}
-  _contactDamage: 1
-  _contactKnockback: 7
-  _contactDamageCooldown: 0.5
+  _hitParticleColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!50 &8734881379953107788
 Rigidbody2D:
   serializedVersion: 5
@@ -292,7 +291,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KYM.Enemies.Bosses.BossSpikeBurstSkill
   _minimumRange: 0
   _maximumRange: 2
-  _windup: 0.75
+  _windup: 0.65
   _duration: 0.2
   _cooldown: 3
   _recovery: 0
@@ -301,14 +300,15 @@ MonoBehaviour:
   _maximumFlightTime: 5
   _angleOffset: 0
   _rangeLength: 50
-  _rangeWidth: 0.6
+  _rangeWidth: 0.65
   _animationState: SpikeBurst
+  _phaseTwoAnimationState: SpikeBurst2
   _punch:
     Strength: 0.5
     Duration: 0.2
     Vibrato: 10
     Elasticity: 0.75
-  _secondBurstDelay: 0.75
+  _secondBurstDelay: 0.65
   _secondBurstAngle: 15
 --- !u!1 &5563070987122807982
 GameObject:
@@ -354,6 +354,7 @@ GameObject:
   - component: {fileID: 2344143057548168949}
   - component: {fileID: 8059207048642458760}
   - component: {fileID: 6842015743198374632}
+  - component: {fileID: 6274913381947213062}
   - component: {fileID: 8646553352485546804}
   m_Layer: 0
   m_Name: Visual
@@ -473,11 +474,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KYM.Enemies.Bosses.BossRenderer
   _animator: {fileID: 8059207048642458760}
-  _idleState: Base Layer.SpikeIdle
+  _idleState: Idle
   _stunState: SpikeStun
-  _phaseShakePosition: 0.025
+  _deathState: Base Layer.SpikeDie
+  _deathShatter: {fileID: 6274913381947213062}
+  _phaseTwoIdleState: Idle2
+  _spriteRenderer: {fileID: 2344143057548168949}
+  _phaseTwoColor: {r: 1, g: 0.3160377, b: 0.3160377, a: 1}
+  _phaseShakePosition: 0.035
   _phaseShakeRotation: 1.5
-  _phaseShakeFrequency: 24
+  _phaseShakeFrequency: 50
 --- !u!114 &8646553352485546804
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -560,7 +566,7 @@ MonoBehaviour:
   _chargeSpinSpeed: 3600
   _chargeDistance: 8
   _lockBeforeDash: 0.15
-  _wallStunDuration: 1.5
+  _wallStunDuration: 3
   _wallLayers:
     serializedVersion: 2
     m_Bits: 8
@@ -573,7 +579,7 @@ MonoBehaviour:
     Duration: 0.45
     Vibrato: 6
     Elasticity: 0.6
-  _repeatWarningTime: 0.35
+  _repeatWarningTime: 0.5
   _screenFeedbackChannel: {fileID: 11400000, guid: 37b91319be41493a820856483cb6b7f3, type: 2}
   _impactShake:
     Duration: 0.35
@@ -935,6 +941,23 @@ PrefabInstance:
       addedObject: {fileID: 1086963406880375261}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a83800b6ee417a84abafa08fd7b294ec, type: 3}
+--- !u!114 &6274913381947213062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6026172133139814299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abd2c4e486e548f2b0a6e182bf4cdc1a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::KYM.Enemies.Bosses.BossSpriteShatter
+  _material: {fileID: 2100000, guid: eab07fe6c8971b249b9a034786d424d9, type: 2}
+  _fragmentPixels: 4
+  _duration: 1.1
+  _spread: 0.65
+  _fadeStart: 0.15
 --- !u!4 &7172137008163844893 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 756653456031049830, guid: a83800b6ee417a84abafa08fd7b294ec, type: 3}

@@ -80,7 +80,7 @@ namespace KYM.CombatSystem
             }
 
             AnimatorStateInfo state = _animator.GetCurrentAnimatorStateInfo(_layerIndex);
-            if (state.fullPathHash != _stateHash || state.normalizedTime >= 1f)
+            if ((state.fullPathHash != _stateHash && state.shortNameHash != _stateHash) || state.normalizedTime >= 1f)
                 Stop();
         }
 

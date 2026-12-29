@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: baa32a6bb9a8f294babe1f09391e7de8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KYM.EffectSystem.ScaleWithAlphaEffect1
-  <PoolItem>k__BackingField: {fileID: 11400000, guid: 14373e940d98d044c9650a1a0ccc7095, type: 2}
+  <PoolItem>k__BackingField: {fileID: 11400000, guid: 6462e09aff09a2c4fb33d9e698d4b708, type: 2}
   _startScale: 0.25
-  _endScale: 1.5
-  _duration: 0.5
+  _endScale: 2.5
+  _duration: 0.35
