@@ -22,6 +22,8 @@ namespace PCM.UI
         private HealthModule boundHealth;
         private DashCooldownUI dashCooldown;
         private PlayerDeathUI deathUI;
+        [SerializeField] private InGameTitleStyle titleStyle;
+        public InGameTitleStyle TitleStyle => titleStyle;
         public int SurvivalSeconds => (int)elapsed;
         public UnityEngine.Events.UnityEvent<int> cardSelected = new UnityEngine.Events.UnityEvent<int>();
         double elapsed;
