@@ -29,6 +29,7 @@ namespace PCM.UI
             menu = Instantiate(settingsPrefab);
             SceneManager.MoveGameObjectToScene(menu.gameObject, gameObject.scene);
             menu.BindBoard(ToggleSettings);
+            menu.ApplySavedMixerVolumes();
         }
 
         private void Update()

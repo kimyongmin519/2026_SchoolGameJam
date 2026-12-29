@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5726536921378120774}
+  - component: {fileID: 2100000600}
   m_Layer: 0
   m_Name: System
   m_TagString: Untagged
@@ -236,3 +237,18 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7668756480914495595, guid: 7afeb08b1ef7ee34ea59e6834877892c, type: 3}
   m_PrefabInstance: {fileID: 8115172596450747150}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2100000600
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7502674072759108482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0051ab00a2224d92be822301c1a8b424, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: SoundSystem::GGMLib.SoundSystem.SoundManager
+  poolManager: {fileID: 11400000, guid: a7d8705260bdcf649b37f936989fc070, type: 2}
+  soundItem: {fileID: 11400000, guid: 98f4a80e0b4ad0f4a8382302ca6cdb82, type: 2}
+  <SoundChannel>k__BackingField: {fileID: 11400000, guid: 6d5f88d6eddc7b2479cd0347c0841343, type: 2}

@@ -109,6 +109,8 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   _damage: 5
+  _hitSoundChannel: {fileID: 11400000, guid: 6d5f88d6eddc7b2479cd0347c0841343, type: 2}
+  _hitSound: {fileID: 11400000, guid: 4a1b9a2e13bf4a80beaa346e8b7a50c6, type: 2}
   _knockback: 2
   _effectChannel: {fileID: 11400000, guid: 8cc75d5a39ac4337a7f1e81f33b0d30a, type: 2}
   _bossHitParticles: {fileID: 11400000, guid: 2bb896ef890c417fbcbb0b9c9ab6992a, type: 2}

@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KYM.AudioSystem.BGMManager
   _bgmChannel: {fileID: 11400000, guid: a06925dca1e34cfd85c347222bc182be, type: 2}
-  _outputGroup: {fileID: 24300002, guid: b8d92eb345862c34bb5e647cf885a33b, type: 2}
+  _outputGroup: {fileID: -5881379938445633922, guid: b8d92eb345862c34bb5e647cf885a33b, type: 2}
   _volume: 0.7
   _defaultBlendDuration: 1.5
   _blendCurve:
