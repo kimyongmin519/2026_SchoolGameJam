@@ -53,10 +53,14 @@ namespace PCM
         private WallMaker _wallMaker;
         private Transform boardRoot;
         private bool isRoundOver;
+        [SerializeField] private UI.PauseMenu settingsMenu;
+        private bool settingsOpen;
+        private float previousTimeScale;
 
         private void Awake()
         {
             _board = GetComponent<WordBoard>();
+            if (settingsMenu) settingsMenu.BindBoard(ToggleSettings);
         }
 
         private void OnEnable()
@@ -87,6 +91,7 @@ namespace PCM
         }
         private void OnDisable()
         {
+            if (settingsOpen) ToggleSettings();
             _board.BoardChanged -= Refresh;
             _helper.OnTextChange -= ChangeText;
             _helper.OnTimeChanged -= ShowTime;
@@ -133,6 +138,7 @@ namespace PCM
             conditionText.fontSize = fontSize;
             conditionText.color = _board.BoardData.LetterColor;
             conditionText.text = WordConditionHandler.ConditionString;
+            UI.PauseMenu.SaveBoardSnapshot(_board);
             conditionText.transform.localPosition = new Vector3(
                 0f,
                 _board.Rows * 0.5f + _board.BoardData.BorderWidth * 2f,
@@ -191,6 +197,22 @@ namespace PCM
 
         private void Update()
         {
+            if (settingsMenu)
+            {
+                if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
+                {
+                    settingsMenu.PlayClickSound();
+                    ToggleSettings();
+                    return;
+                }
+                if (settingsMenu.gameObject.activeInHierarchy)
+                {
+                    if (dragging) PaintSelection(false, startCell);
+                    dragging = false;
+                    return;
+                }
+            }
+
             var mouse = Mouse.current;
             if (mouse == null || _coverMaker.IsCovering || isRoundOver) return;
 
@@ -207,7 +229,10 @@ namespace PCM
                 dragging = false;
                 PaintSelection(false, cell);
                 if (straight && _board.SelectLine(startCell, cell, out WordBoard.Cell result))
+                {
+                    UI.PauseMenu.SaveBoardSnapshot(_board, result, startCell, cell);
                     ShowResult($"{result.Power:0.##}점");
+                }
                 else if (resultLabel != null)
                     resultLabel.gameObject.SetActive(false);
             }
@@ -216,6 +241,23 @@ namespace PCM
                 if (!mouse.leftButton.isPressed) dragging = false;
                 PaintSelection(dragging && straight, cell);
             }
+        }
+
+        private void ToggleSettings()
+        {
+            settingsOpen = !settingsOpen;
+            if (settingsOpen)
+            {
+                previousTimeScale = Time.timeScale;
+                Time.timeScale = 0f;
+                if (dragging) PaintSelection(false, startCell);
+                dragging = false;
+            }
+            else
+            {
+                Time.timeScale = previousTimeScale;
+            }
+            settingsMenu.SetOpen(settingsOpen);
         }
 
         private bool TryHit(Vector2 screenPoint, out Vector2Int cell)

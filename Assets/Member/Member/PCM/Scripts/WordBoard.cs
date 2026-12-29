@@ -8,7 +8,7 @@ namespace PCM
 {
     public sealed class WordBoard : MonoBehaviour
     {
-        public enum Rule { Contains, StartsWithInitial, ExactLength, HasFinal, NoFinal, StrokeCountPower }
+        public enum Rule { Contains, StartsWithInitial, ExactLength, HasFinal, NoFinal, StrokeCountPower, EndsWithInitial, AllHaveFinal }
 
         public enum Operation { Multiply, Add, Subtract, Divide }
 
@@ -55,8 +55,6 @@ namespace PCM
         private void Start()
         {
             if (Rows == 0) Rebuild();
-            if (_wordDict == null)
-                _wordDict = new WordDictionary();
         }
 
         public void SetSize(int rowCount, int columnCount)
@@ -68,8 +66,7 @@ namespace PCM
 
         public void Rebuild()
         {
-            WordConditionHandler.SetRulePool(rulePool);
-            WordConditionHandler.DrawRule();
+            _wordDict ??= new WordDictionary();
             board = new string[Mathf.Max(1, rows), Mathf.Max(1, columns)];
             var candidates = new List<Word>();
             var seen = new HashSet<string>(StringComparer.Ordinal);
@@ -112,6 +109,10 @@ namespace PCM
                 for (int column = 0; column < Columns; column++)
                     board[row, column] ??= letters[UnityEngine.Random.Range(0, letters.Count)];
 
+            var validPlacedWords = new List<string>();
+            foreach (string word in placed)
+                if (_wordDict.IsValidWord(word)) validPlacedWords.Add(word);
+            WordConditionHandler.DrawRule(rulePool, validPlacedWords);
             BoardChanged?.Invoke();
         }
 

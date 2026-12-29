@@ -39,6 +39,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d6d63cd104446fba46e1c582298b655, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::PCM.UI.PCMTitleScreen
+  font: {fileID: 12800000, guid: 387b37599b8dac04c941e3de5c2eb395, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

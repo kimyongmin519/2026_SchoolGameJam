@@ -24,6 +24,16 @@ namespace PCM.UI
         private PlayerDeathUI deathUI;
         [SerializeField] private InGameTitleStyle titleStyle;
         public InGameTitleStyle TitleStyle => titleStyle;
+        private TMPro.TMP_FontAsset resultFont;
+        internal TMPro.TMP_FontAsset ResultFont
+        {
+            get
+            {
+                if (!resultFont && titleStyle && titleStyle.EmphasisFont)
+                    resultFont = TMPro.TMP_FontAsset.CreateFontAsset(titleStyle.EmphasisFont);
+                return resultFont;
+            }
+        }
         public int SurvivalSeconds => (int)elapsed;
         public UnityEngine.Events.UnityEvent<int> cardSelected = new UnityEngine.Events.UnityEvent<int>();
         double elapsed;
@@ -35,6 +45,10 @@ namespace PCM.UI
         {
             if (!menuView) menuView = FindAnyObjectByType<PauseMenu>(FindObjectsInactive.Include);
             if (menuView) menuView.Bind(this);
+            var font = ResultFont;
+            if (font)
+                foreach (var label in GetComponentsInChildren<TMPro.TMP_Text>(true))
+                    label.font = font;
             if (health && !healthHearts) health.EnableDamageTrail();
             if (level) levelScale = level.transform.localScale;
             elapsed=0;
@@ -55,6 +69,15 @@ namespace PCM.UI
             BindPlayer(PlayerHudModule.Current);
             if (voice) voice.Bind(source ? source : FindAnyObjectByType<VoiceWeapon>());
         }
+        private void OnDestroy()
+        {
+            if (!resultFont) return;
+            foreach (var atlas in resultFont.atlasTextures)
+                if (atlas) Destroy(atlas);
+            if (resultFont.material) Destroy(resultFont.material);
+            Destroy(resultFont);
+        }
+
         void OnDisable()
         {
             PlayerHudModule.Changed -= BindPlayer;
