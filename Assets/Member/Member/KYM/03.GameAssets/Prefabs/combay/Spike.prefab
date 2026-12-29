@@ -75,8 +75,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KYM.CombatSystem.Projectile
   _speed: 12
-  _damage: 10
-  _knockback: 2
+  _damage: 1
+  _knockback: 0
   _lifetime: 5
   _damageLayers:
     serializedVersion: 2
@@ -84,6 +84,8 @@ MonoBehaviour:
   _wallLayers:
     serializedVersion: 2
     m_Bits: 8
+  _effectChannel: {fileID: 11400000, guid: 8cc75d5a39ac4337a7f1e81f33b0d30a, type: 2}
+  _despawnEffect: {fileID: 11400000, guid: 6462e09aff09a2c4fb33d9e698d4b708, type: 2}
 --- !u!61 &1721172615763792201
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -128,7 +130,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.6, y: 1}
+  m_Size: {x: 1, y: 0.5}
   m_EdgeRadius: 0
 --- !u!1 &6615089347458214183
 GameObject:

@@ -14,7 +14,6 @@ namespace KYM.CombatSystem
     [RequireComponent(typeof(TextWeaponDamageModule))]
     public class TextWeaponModule : MonoBehaviour, IModule
     {
-        [SerializeField] private string _initialText = "김용민";
         [SerializeField] private Font _font;
         [SerializeField] private Color _color = Color.white;
         [SerializeField] private Vector3 _textRotation = new Vector3(0f, 0f, 90f);
@@ -29,11 +28,18 @@ namespace KYM.CombatSystem
         [SerializeField, Min(0.1f)] private float _pickupRadius = 1f;
         [SerializeField, Min(0.1f)] private float _throwMaxDistance = 30f;
         [SerializeField] private LayerMask _wallLayers = 1 << 3;
+        [SerializeField, Min(0.05f)] private float _embeddedTickInterval = 0.5f;
+        [SerializeField, Range(0f, 1f)] private float _embeddedTickDamageMultiplier = 0.2f;
         [Header("Unarmed Weapon")]
         [SerializeField] private AnimParamSO[] _fistAttacks = Array.Empty<AnimParamSO>();
         [SerializeField, Min(0.1f)] private float _fistReach = 0.8f;
         [SerializeField] private Vector2 _fistHitSize = new Vector2(0.65f, 0.65f);
         [SerializeField, Min(0f)] private float _fistDamageMultiplier = 0.6f;
+        [Header("Charged Melee")]
+        [SerializeField] private AnimParamSO _meleeChargeAnimation;
+        [SerializeField] private AnimParamSO _chargedMeleeAnimation;
+        [SerializeField, Min(0.05f)] private float _meleeChargeDuration = 0.25f;
+        [SerializeField, Min(1f)] private float _chargedMeleeDamageMultiplier = 2f;
 
         private TextMesh _textMesh;
         private MeshRenderer _textRenderer;
@@ -45,16 +51,82 @@ namespace KYM.CombatSystem
         private AgentTrigger _attackEvents;
         private bool _initialized;
         private Transform _ownerRoot;
-        private readonly WordWeaponInventory _inventory = new WordWeaponInventory();
+        private WordWeaponInventory Inventory => WordWeaponSession.Inventory;
         private readonly List<ThrownWord> _thrownWords = new List<ThrownWord>();
         private int _nextFist;
         private int _activeFist;
+        private float _meleeChargeStartedAt;
+        private bool _chargedSwing;
+        private bool _meleeHeld;
+        public bool HasMeleeInput => _meleeHeld;
+
+        public bool IsChargingMelee { get; private set; }
+        public bool IsChargedMeleeAttack => IsAttacking && _chargedSwing;
+        public float MeleeChargeNormalized => IsChargingMelee
+            ? Mathf.Clamp01((Time.time - _meleeChargeStartedAt) / _meleeChargeDuration) : 0f;
+
+        public bool TryBeginMeleeCharge()
+        {
+            if (!CanAttack() || Time.timeScale <= 0f || _meleeHeld ||
+                (_renderer.IsPlayingAnimation && !IsAttacking))
+                return false;
+            _meleeChargeStartedAt = Time.time;
+            _meleeHeld = true;
+            return true;
+        }
+
+        private bool StartMeleeChargeAnimation()
+        {
+            if (!CanAttack() || _renderer.IsPlayingAnimation)
+                return false;
+            _restLocalRotation = transform.localRotation;
+            if (!_renderer.TryPlayHeldAnimation(_meleeChargeAnimation, _animationLayer))
+                return false;
+            IsChargingMelee = true;
+            return true;
+        }
+
+        public bool ReleaseMeleeCharge()
+        {
+            if (!_meleeHeld)
+                return false;
+            if (Time.timeScale <= 0f)
+            {
+                CancelAttack();
+                return false;
+            }
+            if (Time.time - _meleeChargeStartedAt < _meleeChargeDuration)
+            {
+                _meleeHeld = false;
+                return TryAttack();
+            }
+            if (!IsChargingMelee && !StartMeleeChargeAnimation())
+            {
+                _meleeHeld = false;
+                return false;
+            }
+            _meleeHeld = false;
+            IsChargingMelee = false;
+            _combo.Configure(1);
+            if (!_combo.TryRequest(out _) ||
+                !_renderer.TryContinueAnimation(_chargedMeleeAnimation, _animationLayer))
+            {
+                CancelAttack();
+                // Playback still belongs to the charge if starting the swing failed.
+                _renderer.CancelAnimationPlayback();
+                return false;
+            }
+            _chargedSwing = true;
+            _damage.BeginAttack();
+            ComboAttackStarted?.Invoke(1);
+            return true;
+        }
 
         public string CurrentText { get; private set; } = string.Empty;
         public bool IsAttacking => _combo.IsAttacking;
         public int CurrentComboStep => _combo.CurrentStep + 1;
         public bool IsComboWindowOpen => _combo.IsComboWindowOpen;
-        public IReadOnlyList<string> Words => _inventory.Words;
+        public IReadOnlyList<string> Words => Inventory.Words;
         public bool IsUnarmed => CurrentText.Length == 0;
         public event Action<string> TextChanged;
         public event Action InventoryChanged;
@@ -74,7 +146,7 @@ namespace KYM.CombatSystem
                 _attackEvents = _renderer.GetComponent<AgentTrigger>();
             _combo.Configure(_comboAttacks.Length);
             CreateText();
-            SetText(_initialText);
+            HandleInventoryChanged();
             if (isActiveAndEnabled)
                 SubscribeAnimationEvents();
         }
@@ -87,6 +159,10 @@ namespace KYM.CombatSystem
 
         private void OnEnable()
         {
+            Inventory.Changed -= HandleInventoryChanged;
+            Inventory.Changed += HandleInventoryChanged;
+            if (_initialized)
+                HandleInventoryChanged();
             SubscribeAnimationEvents();
             if (_eventChannel != null)
                 _eventChannel.AddListener<TextWeaponRequestedEvent>(HandleRequest);
@@ -137,6 +213,7 @@ namespace KYM.CombatSystem
             visual.transform.SetParent(transform, false);
             visual.transform.localRotation = Quaternion.Euler(_textRotation);
             _textMesh = visual.GetComponent<TextMesh>();
+            _textMesh.text = string.Empty;
             _textMesh.richText = false;
             _textMesh.anchor = TextAnchor.MiddleLeft;
             _textMesh.fontSize = 64;
@@ -150,6 +227,7 @@ namespace KYM.CombatSystem
             }
             _textMesh.font = _font;
             _textRenderer = visual.GetComponent<MeshRenderer>();
+            _textRenderer.enabled = false;
             _textRenderer.sharedMaterial = _font.material;
             _textRenderer.sortingOrder = 5;
         }
@@ -159,12 +237,16 @@ namespace KYM.CombatSystem
         {
             if (!_initialized)
                 Initialize(GetComponentInParent<ModuleOwner>());
-            string value = (text ?? string.Empty).Replace('\r', ' ').Replace('\n', ' ').Trim();
-            if (value.Length == 0)
-                _inventory.Clear();
-            else
-                _inventory.Acquire(value);
-            EquipText(_inventory.Current);
+            Inventory.Acquire(text);
+            if (!isActiveAndEnabled)
+                HandleInventoryChanged();
+        }
+
+        private void HandleInventoryChanged()
+        {
+            if (!_initialized || _textMesh == null)
+                return;
+            EquipText(Inventory.Current);
             InventoryChanged?.Invoke();
         }
 
@@ -200,7 +282,7 @@ namespace KYM.CombatSystem
 
         public bool TryAttack()
         {
-            if (!CanAttack() || Time.timeScale <= 0f ||
+            if (!CanAttack() || Time.timeScale <= 0f || (IsAttacking && _chargedSwing) ||
                 (_renderer.IsPlayingAnimation && !IsAttacking))
                 return false;
             if (IsUnarmed)
@@ -270,12 +352,11 @@ namespace KYM.CombatSystem
                 return false;
             var projectile = new GameObject("Thrown Word").AddComponent<ThrownWord>();
             projectile.Initialize(this, _ownerRoot, _textMesh, _damage, direction,
-                _throwSpeed * speedMultiplier, _pickupRadius, _throwMaxDistance, _wallLayers, damageMultiplier);
+                _throwSpeed * speedMultiplier, _pickupRadius, _throwMaxDistance, _wallLayers, damageMultiplier,
+                _embeddedTickInterval, _embeddedTickDamageMultiplier);
             _thrownWords.RemoveAll(word => word == null);
             _thrownWords.Add(projectile);
-            _inventory.TryRemoveCurrent(out _);
-            EquipText(_inventory.Current);
-            InventoryChanged?.Invoke();
+            Inventory.TryRemoveCurrent(out _);
             return true;
         }
 
@@ -286,7 +367,11 @@ namespace KYM.CombatSystem
                 CancelAttack();
                 return;
             }
-            if (Time.timeScale <= 0f || !IsAttacking)
+            if (Time.timeScale <= 0f)
+                return;
+            if (_meleeHeld && !IsChargingMelee && Time.time - _meleeChargeStartedAt >= _meleeChargeDuration)
+                StartMeleeChargeAnimation();
+            if (!IsAttacking)
                 return;
             if (_renderer.TryGetAnimationProgress(out float progress, out _))
             {
@@ -311,6 +396,10 @@ namespace KYM.CombatSystem
 
         private void HandleAnimationFinished(bool completed)
         {
+            if (IsChargingMelee)
+                _meleeHeld = false;
+            IsChargingMelee = false;
+            _chargedSwing = false;
             if (!IsAttacking)
                 return;
             _damage.CancelAttack();
@@ -331,19 +420,31 @@ namespace KYM.CombatSystem
                     return;
                 Vector2 direction = _renderer.FacingDirection;
                 Vector2 center = (Vector2)_ownerRoot.position + direction * _fistReach;
+                if (_chargedSwing)
+                    _damage.ReflectProjectiles(center, _fistHitSize,
+                        Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg, direction);
                 _damage.Cast(center, _fistHitSize,
-                    Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg, _fistDamageMultiplier);
+                    Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg,
+                    _fistDamageMultiplier * (_chargedSwing ? _chargedMeleeDamageMultiplier : 1f));
             }
             else
-                _damage.Cast(_textRenderer);
+            {
+                if (_chargedSwing)
+                    _damage.ReflectProjectiles(_textRenderer, _renderer.FacingDirection);
+                _damage.Cast(_textRenderer, _chargedSwing ? _chargedMeleeDamageMultiplier : 1f);
+            }
         }
 
         public void CancelAttack()
         {
             bool wasAttacking = IsAttacking;
+            bool wasCharging = IsChargingMelee;
+            _meleeHeld = false;
+            IsChargingMelee = false;
+            _chargedSwing = false;
             _combo.Reset();
             _damage?.CancelAttack();
-            if (wasAttacking && _renderer != null)
+            if ((wasAttacking || wasCharging) && _renderer != null)
                 _renderer.CancelAnimationPlayback();
             if (wasAttacking)
                 transform.localRotation = _restLocalRotation;
@@ -351,6 +452,7 @@ namespace KYM.CombatSystem
 
         private void OnDisable()
         {
+            Inventory.Changed -= HandleInventoryChanged;
             CancelAttack();
             UnsubscribeAnimationEvents();
             if (_eventChannel != null)

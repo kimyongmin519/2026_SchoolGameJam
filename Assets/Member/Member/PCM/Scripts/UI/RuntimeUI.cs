@@ -21,6 +21,8 @@ namespace PCM.UI
         [SerializeField] private HealthModule playerHealth;
         private HealthModule boundHealth;
         private DashCooldownUI dashCooldown;
+        private PlayerDeathUI deathUI;
+        public int SurvivalSeconds => (int)elapsed;
         public UnityEngine.Events.UnityEvent<int> cardSelected = new UnityEngine.Events.UnityEvent<int>();
         double elapsed;
         float previousScale;
@@ -47,6 +49,7 @@ namespace PCM.UI
         {
             PlayerHudModule.Changed += BindPlayer;
             dashCooldown = GetComponentInChildren<DashCooldownUI>(true);
+            deathUI = GetComponentInChildren<PlayerDeathUI>(true);
             BindPlayer(PlayerHudModule.Current);
             if (voice) voice.Bind(source ? source : FindAnyObjectByType<VoiceWeapon>());
         }
@@ -69,13 +72,13 @@ namespace PCM.UI
             if(Debug.isDebugBuild && level && experience && keyboard!=null && keyboard.f8Key.wasPressedThisFrame &&
                 int.TryParse(level.text.Replace("LV.", ""),out int current))
                 SetExperience(current+1,experience.progress);
-            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && (!deathUI || !deathUI.IsShowing))
             {
                 if ((pauseIcon.paused || Time.timeScale > 0f) && menuView != null)
                     menuView.PlayClickSound();
                 TogglePause();
             }
-            if (!pauseIcon.paused) elapsed += Time.deltaTime;
+            if (!pauseIcon.paused && (!boundHealth || !boundHealth.IsDead)) elapsed += Time.deltaTime;
             RefreshClock();
         }
         private void BindPlayer(PlayerHudModule player)
@@ -88,6 +91,7 @@ namespace PCM.UI
         {
             if (boundHealth) boundHealth.OnHealthChanged -= UpdatePlayerHealth;
             boundHealth = sourceHealth;
+            if (deathUI) deathUI.Bind(sourceHealth);
             if (!boundHealth) return;
 
             boundHealth.OnHealthChanged += UpdatePlayerHealth;
@@ -134,6 +138,17 @@ namespace PCM.UI
         [ContextMenu("HUD Test/Health -1")]
         void DamagePreview() => ChangeHealth(-1);
 
+        [ContextMenu("HUD Test/Death (Set HP to 0)")]
+        void DeathPreview()
+        {
+            if (!Application.isPlaying)
+            {
+                Debug.LogWarning("Enter Play Mode to run the death animation.", this);
+                return;
+            }
+            ChangeHealth(int.MinValue);
+        }
+
         [ContextMenu("HUD Test/Health +1")]
         void HealPreview() => ChangeHealth(1);
 
@@ -151,10 +166,36 @@ namespace PCM.UI
 
         void ChangeHealth(int delta)
         {
-            if (Application.isPlaying && boundHealth)
+            if (Application.isPlaying)
             {
-                if (delta < 0) boundHealth.TakeDamage(-delta);
-                else boundHealth.Heal(delta);
+                if (!boundHealth) BindPlayer(PlayerHudModule.Current);
+                if (!deathUI) deathUI = GetComponentInChildren<PlayerDeathUI>(true);
+
+                if (boundHealth)
+                {
+                    if (deathUI) deathUI.Bind(boundHealth);
+                    if (delta < 0)
+                    {
+                        float damage = delta == int.MinValue ? boundHealth.CurrentHealth : -(float)delta;
+                        boundHealth.TakeDamage(damage);
+                        if (boundHealth.IsDead && deathUI) deathUI.ShowDeath();
+                    }
+                    else
+                    {
+                        boundHealth.Heal(delta);
+                    }
+                }
+                else if (delta == int.MinValue && deathUI)
+                {
+                    deathUI.Preview();
+                }
+                else
+                {
+                    Debug.LogWarning("HUD Test could not find the player's HealthModule.", this);
+                }
+
+                if (delta < 0 && !deathUI)
+                    Debug.LogWarning("HUD Test could not find Player Death UI under this RuntimeUI.", this);
                 return;
             }
 
@@ -170,7 +211,10 @@ namespace PCM.UI
             int hp = Mathf.RoundToInt(health.progress * max);
             RecordPreview(health);
             if (healthHearts) UnityEditor.Undo.RecordObject(healthHearts, "HUD Test");
-            UpdatePlayerHealth(Mathf.Clamp(hp + delta, 0, max), max);
+            int next = Mathf.Clamp(hp + delta, 0, max);
+            UpdatePlayerHealth(next, max);
+            if (delta < 0 && next == 0)
+                Debug.Log("HUD preview reached 0 HP. Enter Play Mode to see YOU DIED!.", this);
         }
 
         void ChangeProgress(int levels, int percent)

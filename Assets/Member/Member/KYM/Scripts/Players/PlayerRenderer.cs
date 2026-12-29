@@ -18,6 +18,48 @@ namespace KYM.Players
         [SerializeField] private SpriteRenderer[] _handRenderers = System.Array.Empty<SpriteRenderer>();
         [Tooltip("Angle correction for the sprite's forward direction: up = -90, right = 0.")]
         [SerializeField] private float _angleOffset = -90f;
+        [SerializeField, Min(0.02f)] private float _hitBlinkInterval = 0.08f;
+        private SpriteRenderer _bodySprite;
+        private bool _isBlinking;
+        private bool _bodyHiddenBeforeBlink;
+        private float _blinkStartedAt;
+        private float _blinkUntil;
+
+        public void BeginHitBlink(float duration)
+        {
+            if (!isActiveAndEnabled || duration <= 0f)
+                return;
+            if (_bodySprite == null)
+                _bodySprite = GetComponent<SpriteRenderer>();
+            if (_bodySprite == null)
+                return;
+            if (!_isBlinking)
+                _bodyHiddenBeforeBlink = _bodySprite.forceRenderingOff;
+            _isBlinking = true;
+            _blinkStartedAt = Time.time;
+            _blinkUntil = Time.time + duration;
+            UpdateHitBlink();
+        }
+
+        public void StopHitBlink()
+        {
+            if (_isBlinking && _bodySprite != null)
+                _bodySprite.forceRenderingOff = _bodyHiddenBeforeBlink;
+            _isBlinking = false;
+        }
+
+        private void UpdateHitBlink()
+        {
+            if (!_isBlinking)
+                return;
+            if (Time.time >= _blinkUntil || _bodySprite == null)
+            {
+                StopHitBlink();
+                return;
+            }
+            bool hidden = Mathf.FloorToInt((Time.time - _blinkStartedAt) / Mathf.Max(0.02f, _hitBlinkInterval)) % 2 == 0;
+            _bodySprite.forceRenderingOff = _bodyHiddenBeforeBlink || hidden;
+        }
 
         private Vector2 _pointerScreenPosition;
         private bool _hasTarget;
@@ -354,6 +396,7 @@ namespace KYM.Players
 
         private void LateUpdate()
         {
+            UpdateHitBlink();
             UpdateAnimationPlayback();
             PlayIdleAnimation();
             if (!_hasTarget)
@@ -381,6 +424,7 @@ namespace KYM.Players
 
         private void OnDisable()
         {
+            StopHitBlink();
             UnsubscribeAnimationEvents();
             FinishPlayback(false);
             SetHandsHidden(false);

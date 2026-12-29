@@ -48,6 +48,7 @@ MonoBehaviour:
   _transitionAnimation: SpikeTranstion
   _transitionTimeout: 5
   _shakeBlendDuration: 0.8
+  _colorBlendDuration: 1.5
   _bgmChannel: {fileID: 11400000, guid: a06925dca1e34cfd85c347222bc182be, type: 2}
   _phaseTwoBgm: {fileID: 11400000, guid: f6eeb8492d2e7ae4e9bb9363af0f415d, type: 2}
   _phaseTwoBgmBlendDuration: 1.5
@@ -180,9 +181,7 @@ MonoBehaviour:
   _findPlayerAutomatically: 1
   _targetSearchInterval: 0.5
   _eventChannel: {fileID: 0}
-  _contactDamage: 1
-  _contactKnockback: 7
-  _contactDamageCooldown: 0.5
+  _hitParticleColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!50 &8734881379953107788
 Rigidbody2D:
   serializedVersion: 5
@@ -191,11 +190,11 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3010460260957174565}
-  m_BodyType: 0
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 100
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1
@@ -245,7 +244,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 2
+  m_Radius: 1.8
 --- !u!1 &3776546513960925779
 GameObject:
   m_ObjectHideFlags: 0
@@ -292,23 +291,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KYM.Enemies.Bosses.BossSpikeBurstSkill
   _minimumRange: 0
   _maximumRange: 2
-  _windup: 0.75
+  _windup: 0.65
   _duration: 0.2
-  _cooldown: 3
-  _recovery: 0.5
+  _cooldown: 2
+  _recovery: 0
   _spikePrefab: {fileID: 8693795835719073483, guid: 56f614540a9b9c94ebcdd25b41546c13, type: 3}
   _minimumFlightTime: 2
   _maximumFlightTime: 5
   _angleOffset: 0
   _rangeLength: 50
-  _rangeWidth: 0.6
+  _rangeWidth: 0.65
   _animationState: SpikeBurst
+  _phaseTwoAnimationState: SpikeBurst2
   _punch:
     Strength: 0.5
     Duration: 0.2
     Vibrato: 10
     Elasticity: 0.75
-  _secondBurstDelay: 0.75
+  _secondBurstDelay: 0.65
   _secondBurstAngle: 15
 --- !u!1 &5563070987122807982
 GameObject:
@@ -354,6 +354,7 @@ GameObject:
   - component: {fileID: 2344143057548168949}
   - component: {fileID: 8059207048642458760}
   - component: {fileID: 6842015743198374632}
+  - component: {fileID: 6274913381947213062}
   - component: {fileID: 8646553352485546804}
   m_Layer: 0
   m_Name: Visual
@@ -473,11 +474,33 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KYM.Enemies.Bosses.BossRenderer
   _animator: {fileID: 8059207048642458760}
-  _idleState: Base Layer.SpikeIdle
+  _idleState: Idle
   _stunState: SpikeStun
-  _phaseShakePosition: 0.025
+  _deathState: Base Layer.SpikeDie
+  _deathShatter: {fileID: 6274913381947213062}
+  _phaseTwoIdleState: Idle2
+  _spriteRenderer: {fileID: 2344143057548168949}
+  _phaseTwoColor: {r: 1, g: 0.3160377, b: 0.3160377, a: 1}
+  _phaseShakePosition: 0.035
   _phaseShakeRotation: 1.5
-  _phaseShakeFrequency: 24
+  _phaseShakeFrequency: 50
+--- !u!114 &6274913381947213062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6026172133139814299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abd2c4e486e548f2b0a6e182bf4cdc1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KYM.Enemies.Bosses.BossSpriteShatter
+  _material: {fileID: 2100000, guid: eab07fe6c8971b249b9a034786d424d9, type: 2}
+  _fragmentPixels: 4
+  _duration: 1.1
+  _spread: 0.65
+  _fadeStart: 0.15
 --- !u!114 &8646553352485546804
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -544,7 +567,7 @@ MonoBehaviour:
   _cooldown: 7.5
   _recovery: 0.5
   _radius: 2
-  _damage: 10
+  _damage: 1
   _knockback: 3
   _damageLayers:
     serializedVersion: 2
@@ -560,7 +583,7 @@ MonoBehaviour:
   _chargeSpinSpeed: 3600
   _chargeDistance: 8
   _lockBeforeDash: 0.15
-  _wallStunDuration: 1.5
+  _wallStunDuration: 3
   _wallLayers:
     serializedVersion: 2
     m_Bits: 8
@@ -573,7 +596,7 @@ MonoBehaviour:
     Duration: 0.45
     Vibrato: 6
     Elasticity: 0.6
-  _repeatWarningTime: 0.35
+  _repeatWarningTime: 0.5
   _screenFeedbackChannel: {fileID: 11400000, guid: 37b91319be41493a820856483cb6b7f3, type: 2}
   _impactShake:
     Duration: 0.35
@@ -819,13 +842,47 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1886720896778535149, guid: febe83a41c2881049affa58c4799fb6d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2134500857480180461}
   m_SourcePrefab: {fileID: 100100000, guid: febe83a41c2881049affa58c4799fb6d, type: 3}
 --- !u!4 &3469409525856478447 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7849961152157675175, guid: febe83a41c2881049affa58c4799fb6d, type: 3}
   m_PrefabInstance: {fileID: 6689388640070617672}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &5114823838478879397 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1886720896778535149, guid: febe83a41c2881049affa58c4799fb6d, type: 3}
+  m_PrefabInstance: {fileID: 6689388640070617672}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2134500857480180461
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5114823838478879397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99372d198d97438eb468d0b1d10f10a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PCM.UI.BossHudModule
+  displayName: "\uAC00\uC2DC"
+  healthSource: {fileID: 8431920045073342641}
+  preferSceneBoss: 0
+--- !u!114 &8431920045073342641 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3013270018397235961, guid: febe83a41c2881049affa58c4799fb6d, type: 3}
+  m_PrefabInstance: {fileID: 6689388640070617672}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5114823838478879397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e99bf936c1f5d794f8c7c90ddb100c81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GDH.HealthModule
 --- !u!1001 &7568476009625066363
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -878,6 +935,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4685843675942836119, guid: a83800b6ee417a84abafa08fd7b294ec, type: 3}
+      propertyPath: _skills.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4685843675942836119, guid: a83800b6ee417a84abafa08fd7b294ec, type: 3}
+      propertyPath: '_skills.Array.data[0]'
+      value: 
+      objectReference: {fileID: 3247077434273934249}
+    - target: {fileID: 4685843675942836119, guid: a83800b6ee417a84abafa08fd7b294ec, type: 3}
+      propertyPath: '_skills.Array.data[1]'
+      value: 
+      objectReference: {fileID: 4306564372499429458}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

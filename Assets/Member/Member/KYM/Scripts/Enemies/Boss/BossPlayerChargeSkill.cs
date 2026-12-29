@@ -65,6 +65,18 @@ namespace KYM.Enemies.Bosses
         public bool DirectionLocked { get; private set; }
         public Vector2 ChargeDirection => _direction;
 
+        public bool TryContactDamage(Collider2D collider)
+        {
+            if (!TryDamageCollider(collider))
+                return false;
+            if (IsRunning && collider != null && _chargeIndex > 0 && !_waitingForRepeat)
+            {
+                IgnoreTargetCollisions(collider);
+                ShakeImpact();
+            }
+            return true;
+        }
+
         protected override float InitialCooldown => Random.Range(Mathf.Max(0.02f, _minimumFlightTime),
             Mathf.Max(0.02f, _minimumFlightTime, _maximumFlightTime));
         protected override bool ShouldTickCooldown => !IsRunning && isActiveAndEnabled &&
@@ -238,14 +250,8 @@ namespace KYM.Enemies.Bosses
                 if (!IsRunning)
                     return;
                 if (hit.collider != null && hit.distance <= step && hit.distance < wallDistance &&
-                    (_wallLayers.value & (1 << hit.collider.gameObject.layer)) == 0 && TryDamageCollider(hit.collider))
-                {
-                    if (IsRunning && hit.collider != null)
-                    {
-                        IgnoreTargetCollisions(hit.collider);
-                        ShakeImpact();
-                    }
-                }
+                    (_wallLayers.value & (1 << hit.collider.gameObject.layer)) == 0)
+                    TryContactDamage(hit.collider);
             }
             if (!IsRunning)
                 return;
@@ -275,6 +281,7 @@ namespace KYM.Enemies.Bosses
             if (_chargeIndex < _chargeCount && Owner.HasTarget)
             {
                 _waitingForRepeat = true;
+                ResetHitTargets();
                 _repeatElapsed = 0f;
                 DirectionLocked = false;
                 AimAtTarget();

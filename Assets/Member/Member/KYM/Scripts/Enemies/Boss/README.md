@@ -22,7 +22,13 @@ Boss (Boss, Rigidbody2D, Collider2D)
 
 ## FSM과 스킬
 
-`Idle → Move / Skill → Recovery → 다음 행동`으로 전환한다. 사망하면 모든 상태에서 Death로 전환해 스킬과 이동을 중지한다. Death에서 자동으로 파괴하거나 풀로 반환하지 않으므로 사망 연출과 보상은 이벤트 구독자가 처리할 수 있다.
+`Idle → Move / Skill → Recovery → 다음 행동`으로 전환한다. 사망하면 모든 상태에서 Death로 전환해 스킬과 이동을 중지한다. 사망 모션과 스프라이트 파편 연출이 모두 끝나면 보스 루트 오브젝트를 삭제한다. 보상은 기존 사망 이벤트 구독자가 처리할 수 있다.
+
+Death 진입 시 BossRenderer의 **Death State**(기본 `Base Layer.SpikeDie`)를 한 번 재생한다. SpikeBoss에는 기존 `SpikeBoss_Die` 스프라이트 5장을 6fps로 재생하는 SpikeDie 클립과 Animator 상태를 연결했다. 사망 시 펀치·바운스·2페이즈 흔들림도 멈추고, 모션 종료 후에는 Idle로 복귀하지 않고 마지막 스프라이트를 파편으로 분리한다. `RestartBattle()`로 전투를 재시작하면 Animator 속도를 복원하고 Idle로 돌아간다. 다른 보스는 자신의 Animator Controller에 준비한 사망 상태 경로를 Death State에 지정한다.
+
+사망 모션이 끝나면 Visual의 **BossSpriteShatter**가 현재 스프라이트의 메시와 UV를 잘라 원래 그림·색상·좌우 반전·정렬 순서를 유지한 파편을 만든다. 원본 SpriteRenderer를 숨기고 파편이 퍼지며 서서히 투명해진다. **Fragment Pixels**(기본 4)로 조각 크기, **Duration**(기본 1.1초)으로 소멸 시간, **Spread**로 퍼지는 거리, **Fade Start**로 페이드 시작 시점을 조절한다. 텍스처를 CPU로 읽거나 복제하지 않으며 기존 파티클용 투명 머티리얼을 재사용한다. 모든 파편이 사라지면 보스 루트와 임시 메시를 삭제한다. 연출 도중 전투 재시작·비활성화 시에는 파편과 완료 구독을 정리하고 원래 스프라이트 표시 상태를 복원한다. 이전 네모 폭발 프리팹과 풀 등록은 제거했다.
+
+보스의 일반 접촉은 피해를 주지 않는다. 실행 중인 스킬이 `BossPlayerChargeSkill`일 때만 준비·돌진·2타 준비 중 접촉에 해당 스킬의 **Damage / Knockback / Damage Layers**를 적용한다. 이미 접촉한 상태에서 준비를 시작해도 Collision Stay로 판정한다. 각 준비 구간과 각 돌진에서 같은 대상은 한 번만 맞으며, 실제 돌진의 Cast 판정과 접촉 판정은 피해 대상 기록을 공유해 중복 피해를 막는다. 이동·Idle·버스트·회복·스턴·페이즈 전환·사망 중에는 접촉 피해가 없다.
 
 매 선택 시 목록의 다음 순서부터 검사해 활성화·사거리·쿨타임 조건을 만족하는 첫 스킬을 사용한다. 준비된 스킬이 없으면 이동한다. 스킬이 0개인 보스도 이동할 수 있다.
 
@@ -108,8 +114,15 @@ BossRenderer는 효과 수치나 특정 이동 모듈을 보관하지 않는다.
 
 SpikeBoss 프리팹의 Phases 자식에 BossPhaseModule을 추가했다. Phase Two Health Ratio가 기본 0.5이므로 최대 체력의 50% 이하가 되면 한 번만 2페이즈로 진입한다. 진행 중 공격과 예고를 취소하고 FSM PhaseTransition에서 이동을 멈춘 뒤 Transition Animation을 한 사이클 재생한다. 기본값은 현재 존재하는 Base Layer.SpikeBurst이며, 새 클립을 임의 생성하지 않았다. 전용 애니메이션이 준비되면 Animator의 상태 경로로 변경한다. 전환 연출에 문제가 생기더라도 Transition Timeout(기본 5초)이 지나면 AI가 복귀한다. 사망은 전환을 취소하며, Boss.RestartBattle()은 1페이즈로 초기화한다.
 
-2페이즈 스파이크 버스트는 첫 12발을 기존 방향으로 발사하고 Second Burst Delay(기본 0.3초) 뒤 Second Burst Angle(기본 15도)만큼 틀어 다시 12발을 발사한다. 두 번째 발사 전에도 빨간 예고를 표시한다. 한 번의 스킬에 총 24발이며 회복·쿨타임은 연속 발사를 모두 마친 뒤 적용된다.
+2페이즈 스파이크 버스트는 첫 12발을 기존 방향으로 발사한 뒤, 첫 버스트 애니메이션이 한 사이클 끝날 때까지 기다린다. 종료 후 Second Burst Angle(기본 15도)만큼 틀어진 2타 모션과 빨간 공격 예고를 함께 시작하고, 그 시점부터 Second Burst Delay(기본 0.3초)가 지나면 다시 12발을 발사한다. 애니메이션 종료를 기다리는 중에는 스킬이 조기 종료되지 않는다. 애니메이션이 없거나 재생할 수 없으면 대기 없이 2타 예고로 진행한다. 한 번의 스킬에 총 24발이며 2타 후 Duration을 유지한 뒤 회복·쿨타임을 적용한다. 취소 시 애니메이션 완료 구독과 예고를 정리한다.
 
 2페이즈 돌진은 첫 준비 동작과 첫 돌진을 그대로 실행한다. 첫 벽 충돌에서는 스턴 대신 새 플레이어 방향으로 빨간 예고를 띄운다. Repeat Warning Time(기본 0.35초) 뒤 후퇴·준비 회전 없이 시작 속도부터 두 번째 가속 돌진을 시작한다. 첫 예고와 마찬가지로 마지막 Lock Before Dash 동안 방향을 고정한다. 각 돌진은 같은 대상에게 각각 한 번 피해를 줄 수 있고, 충돌 무시도 돌진 사이와 종료 시 복구한다. 두 번째 벽 충돌에서 최종 스턴에 들어간다. 각 충돌의 쉐이크·바운스는 유지한다.
 
 페이즈 전환은 Boss.StateChanged/BossStateChangedEvent의 PhaseTransition으로, 페이즈 변경은 BossPhaseModule.PhaseChanged(int)로 구독할 수 있다. 별도 전투 모듈은 Boss.Phases.CurrentPhase로 현재 페이즈를 조회할 수 있다. BossPhaseModule이 없는 보스는 기존 1페이즈 스킬을 그대로 사용한다.
+
+### 2페이즈 전용 모션과 색상
+
+- Visual의 BossRenderer에서 **Phase Two Idle State**에 2페이즈 Idle 상태 경로를 지정한다. 예: `Base Layer.SpikeIdlePhaseTwo`. 애니메이션 종료·공격 취소·스턴 종료 후에도 이 Idle로 복귀한다.
+- BossSpikeBurstSkill의 **Phase Two Animation State**에 2페이즈 버스트 상태 경로를 지정한다. 두 번의 공격 예고 모두 해당 모션을 사용한다. 각 전용 상태를 비워 두면 기존 Idle State / Animation State를 사용한다. 상태는 연결된 Animator Controller에 준비해야 하며, 코드에서 클립이나 상태를 자동 생성하지 않는다.
+- BossRenderer의 **Sprite Renderer**에 보스 본체를 연결하고 **Phase Two Color**로 목표 색상을 지정한다. Sprite Renderer를 비우면 Visual 자신 또는 자식의 첫 SpriteRenderer를 찾는다. 기본 목표 색은 흰색이므로 원하는 색으로 변경한다.
+- BossPhaseModule의 **Color Blend Duration**(기본 1.5초) 동안 원래 SpriteRenderer 색에서 목표 색으로 서서히 변경한다. 0이면 즉시 변경한다. 전환 애니메이션이 먼저 끝나거나 타임아웃에 도달하면 목표 색으로 확정하며 2페이즈 동안 계속 유지한다. 비활성화 후 다시 활성화해도 색은 유지되고, `Boss.RestartBattle()`로 초기화하면 원래 색상과 1페이즈 Idle로 돌아간다.

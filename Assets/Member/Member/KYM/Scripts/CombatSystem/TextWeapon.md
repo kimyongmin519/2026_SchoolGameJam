@@ -9,7 +9,7 @@
 - `WordWeaponInventory`: 획득 순서와 현재 장착 단어를 관리합니다. 같은 문자열도 별도 무기로 보관합니다.
 - `ThrownWord`: 투척 이동, 피해 판정, 벽 고정 및 근접 회수를 처리합니다.
 - `WordThrowModule`: 우클릭 차징, 애니메이션 재생 및 발사 이벤트를 처리합니다. 텍스트 무기와 같은 오브젝트에 붙입니다.
-- `WordSwingMeshTrail`: 단어 공격 애니메이션 중 텍스트 끝의 이전 위치를 이어 투명 메쉬 트레일을 그립니다.
+- `WordSwingMeshTrail`: 단어 공격의 메쉬 잔상 컴포넌트입니다. 검기 제거 요청에 따라 `TextWeapon.prefab`에서 비활성화했습니다.
 - `PlayerInputReader`: New Input System의 왼쪽 버튼으로 공격, 오른쪽 버튼의 누름·뗌으로 차징·투척을 요청합니다.
 
 `TestScene`의 오른손에 `TextWeapon.prefab`을 연결했습니다. 초기 예시 단어는 `김용민`입니다.
@@ -19,6 +19,18 @@
 Inspector의 `Attack On Injection`을 끄면 주입 후 클릭으로만 공격합니다.
 주입된 단어는 음성이 끝나도 계속 장착되며 빈 문자열을 `SetText`로 전달하면 소지 단어 전체를 비웁니다.
 `Words`로 획득 순서의 소지 목록을 읽고 `InventoryChanged`로 소지 목록 변경을 구독할 수 있습니다.
+
+좌클릭을 누른 뒤 `Melee Charge Duration`(기본 0.25초) 전까지는 애니메이션을 시작하지 않습니다.
+0.25초 전에 놓으면 기존 평타 콤보/주먹 클립으로 공격합니다.
+0.25초 이상 유지하면 전용 `MeleeCharge` 클립으로 준비 자세를 재생하고,
+놓을 때 전용 `ChargedMeleeSwing` 클립으로 차징 공격을 합니다. 두 클립은 각각 편집할 수 있습니다.
+평타 콤보의 기존 입력 구간은 유지하며 차징 공격은 평타 콤보 단계에 포함하지 않습니다.
+차징 공격 피해는 `Charged Melee Damage Multiplier`(기본 2배)를 곱합니다.
+차징 공격의 실제 타격 구간에서 무기 판정과 겹치는 `Projectile`을 조준 방향으로 반사합니다.
+반사 시 `Owner`가 플레이어 루트로, 대상 레이어가 플레이어 무기의 피해 레이어로 바뀝니다.
+기존 속도·피해량·남은 수명은 유지하며, 같은 공격에서 같은 탄을 반복 반사하지 않습니다.
+반사된 탄은 플레이어를 제외하고 기존 발사자인 보스도 공격할 수 있습니다.
+차징 중 단어 교체·입력 비활성화·취소가 발생하면 공격을 실행하지 않습니다.
 
 우클릭을 누르면 `WordCharge` 애니메이션으로 손과 단어를 뒤로 당기며 차징합니다.
 최대 차징 후에도 버튼을 누르는 동안 마지막 준비 자세를 유지합니다.
@@ -34,6 +46,12 @@ Inspector의 `Attack On Injection`을 끄면 주입 후 클릭으로만 공격�
 `WordThrowModule.IsCharging`, `IsThrowing`, `ChargeNormalized`, `StateChanged`, `ChargeChanged`로 UI를 연결할 수 있습니다.
 `TextWeaponModule.TryThrow`는 애니메이션 없는 기본 투척 API이며 플레이어 입력은 차징 모듈로 연결합니다.
 투척한 단어는 소지 목록에서 빠지며 이동 경로의 적마다 한 번씩 피해를 줍니다.
+보스에 맞으면 최초 투척 피해를 한 번 주고 박힌 위치에서 보스의 이동·회전을 따라갑니다.
+회수하기 전까지 `Embedded Tick Interval`(기본 0.5초)마다 평타 피해의
+`Embedded Tick Damage Multiplier`(기본 20%)를 넉백 없이 줍니다. 지속 피해에는 투척 차징 배율을 곱하지 않습니다.
+단어마다 피해가 독립적으로 누적되며 가까이 가서 회수한 단어는 지속 피해를 즉시 중단합니다.
+보스가 죽거나 비활성화되면 지속 피해를 중단하고, 단어는 마지막 월드 위치에 남아 회수할 수 있습니다.
+벽과 보스가 같은 이동 경로에 있으면 가까운 충돌을 우선하며 벽 뒤 보스에는 박히지 않습니다.
 `Wall Layers`의 비트리거 Collider2D에 닿으면 글자 끝이 살짝 박힌 상태로 정지합니다.
 벽 뒤의 대상은 공격하지 않으며, 벽이 없으면 `Throw Max Distance`에서 멈춰 회수할 수 있습니다.
 정지한 단어에 `Pickup Radius` 이내로 접근하면 자동 회수하여 즉시 장착합니다.
@@ -81,10 +99,25 @@ End 이후의 다음 클릭은 항상 첫 타부터 시작합니다. 별도 콤�
 콤보 입력 구간이 열리는 복귀 동작에서는 판정을 중단하고, 다음 타를 시작하면 다시 감지합니다.
 공격 종료·취소·단어 교체·비활성화 시 판정이 종료되고 일시 정지 중에는 검사하지 않습니다.
 자체 시간·각도 기반 스윙은 사용하지 않습니다.
-휘두르는 동안 텍스트 끝의 이동 경로를 메쉬 리본으로 표시하고 공격이 끝나면 0.16초 동안 사라집니다.
+현재 무기를 휘둘러도 검기나 메쉬 잔상을 표시하지 않습니다.
+`Player.prefab`의 `VfxModule`과 `TextWeapon.prefab`의 `WordSwingMeshTrail`을 비활성화했습니다.
+메쉬 잔상을 다시 켜면 텍스트 끝의 이동 경로를 메쉬 리본으로 표시하고 공격이 끝나면 0.16초 동안 사라집니다.
 `Word Swing Mesh Trail`의 `Color`, `Lifetime`, `Minimum Sample Distance`로 모양과 잔상을 조절합니다.
 `Pixel Size`와 `Taper Steps`로 격자 간격과 계단형 꼬리 폭을 조절해 픽셀 트레일 느낌을 맞춥니다.
+프리팹의 `WordSwingMeshTrail` 컴포넌트가 켜져 있어야 애니메이션 이벤트를 수신합니다.
+`Trail Material`은 메쉬 정점 색상과 알파를 직접 출력하는 `WordTrail.mat`을 사용하며 비행 트레일에도 복사합니다.
 트레일 시작·종료는 검 휘두르기 클립의 `TrailStartTrigger`와 `TrailEndTrigger` 애니메이션 이벤트로 조절합니다.
+차징 휘두르기와 투척 동작에도 같은 트레일 이벤트를 사용합니다.
+투척 동작의 트레일은 발사 직전에 종료하고 발사된 단어에 픽셀 메쉬 트레일을 생성합니다.
+비행 트레일은 무기 트레일의 색·수명·픽셀 크기·테이퍼 설정을 복사하며, 벽이나 보스에 박히면 생성을 멈추고 사라집니다.
+
+보스 명중 시 기존 히트 이펙트와 함께 `BossHitSquareBurst` 네모 파티클을 생성합니다.
+각 보스의 `Boss > Hit Particles > Hit Particle Color`에서 파티클 색을 지정합니다.
+`SpikeBoss`는 현재 흰색 스프라이트에 맞춰 흰색으로 지정했습니다.
+근접 공격은 콜라이더 표면의 바깥쪽 노멀을 구하고, 투척은 충돌 판정의 노멀을 그대로 사용합니다.
+`TextWeaponDamageModule > Boss Hit Particles`와 `EffectCreateManager > Effects`에
+`BossHitSquareBurstPool`을 연결했으며, 투척 시에도 이 설정을 복사합니다.
+개수·크기·속도·수명은 `BossHitSquareBurst.prefab`의 Particle System에서 조절합니다.
 
 검증 메뉴: `Tools > KYM > Verify Text Weapon`.
 한글 글리프, 임의 문자열 주입, 길이 제한, 중복·자기 피해 방지, 공격 취소,

@@ -12,6 +12,13 @@ namespace KYM.Enemies.Bosses
         [SerializeField] private Animator _animator;
         [SerializeField] private string _idleState = "Base Layer.SpikeIdle";
         [SerializeField] private string _stunState = "Base Layer.SpikeBurst";
+        [SerializeField] private string _deathState = "Base Layer.SpikeDie";
+        [Header("Death Shatter")]
+        [SerializeField] private BossSpriteShatter _deathShatter;
+        [Header("Phase Two Visuals")]
+        [SerializeField] private string _phaseTwoIdleState;
+        [SerializeField] private SpriteRenderer _spriteRenderer;
+        [SerializeField] private Color _phaseTwoColor = Color.white;
         [Header("Phase Two Shake")]
         [SerializeField, Min(0f)] private float _phaseShakePosition = 0.025f;
         [SerializeField, Min(0f)] private float _phaseShakeRotation = 1.5f;
@@ -27,19 +34,68 @@ namespace KYM.Enemies.Bosses
         private bool _isPlaying;
         private bool _playOnce;
         private bool _loopUntilStopped;
+        private bool _holdOnFinish;
+        private bool _holdingFinalPose;
+        private float _animatorSpeed;
         private bool _phaseTwoShaking;
         private float _phaseShakeBlend;
         private Vector3 _phaseRestPosition;
         private Quaternion _phaseRestRotation;
+        private bool _phaseTwo;
+        private bool _hasOriginalColor;
+        private Color _originalColor;
+        private float _phaseColorBlend;
+        private ModuleOwner _owner;
+        private string IdleState => _phaseTwo && !string.IsNullOrWhiteSpace(_phaseTwoIdleState)
+            ? _phaseTwoIdleState : _idleState;
         public event Action AnimationFinished;
+        public bool IsPlayingAnimation => _isPlaying;
 
         public void Initialize(ModuleOwner owner)
         {
+            _owner = owner;
+            if (_deathShatter == null)
+                _deathShatter = GetComponent<BossSpriteShatter>();
             if (_animator == null)
                 _animator = GetComponent<Animator>();
+            CacheOriginalColor();
         }
 
-        public void Play(string stateName) => TryPlay(stateName);
+        public void Play(string stateName, bool playOnce = false) => TryPlay(stateName, playOnce);
+
+        public void SetPhaseTwo(bool phaseTwo)
+        {
+            _phaseTwo = phaseTwo;
+            SetPhaseTwoColorBlend(phaseTwo ? _phaseColorBlend : 0f);
+            if (!phaseTwo)
+            {
+                StopPhaseTwoShake();
+                Stop();
+            }
+        }
+
+        public void SetPhaseTwoColorBlend(float blend)
+        {
+            CacheOriginalColor();
+            _phaseColorBlend = Mathf.Clamp01(blend);
+            ApplyPhaseColor();
+        }
+
+        private void CacheOriginalColor()
+        {
+            if (_spriteRenderer == null)
+                _spriteRenderer = GetComponentInChildren<SpriteRenderer>(true);
+            if (_spriteRenderer == null || _hasOriginalColor)
+                return;
+            _originalColor = _spriteRenderer.color;
+            _hasOriginalColor = true;
+        }
+
+        private void ApplyPhaseColor()
+        {
+            if (_spriteRenderer != null && _hasOriginalColor)
+                _spriteRenderer.color = Color.Lerp(_originalColor, _phaseTwoColor, _phaseColorBlend);
+        }
 
         public void PlayStun()
         {
@@ -47,12 +103,63 @@ namespace KYM.Enemies.Bosses
                 _loopUntilStopped = true;
         }
 
+        public void PlayDeath()
+        {
+            StopPunch();
+            StopBounce();
+            StopPhaseTwoShake();
+            _loopUntilStopped = false;
+            _isPlaying = false;
+            Play(_deathState, true);
+            _holdOnFinish = true;
+            if (!_isPlaying)
+                StartDeathShatter();
+        }
+
+        private void StartDeathShatter()
+        {
+            CacheOriginalColor();
+            if (_deathShatter == null)
+            {
+                FinishDeath();
+                return;
+            }
+            _deathShatter.Completed -= FinishDeath;
+            _deathShatter.Completed += FinishDeath;
+            _deathShatter.Play(_spriteRenderer);
+        }
+
+        private void FinishDeath()
+        {
+            if (_deathShatter != null)
+                _deathShatter.Completed -= FinishDeath;
+            if (_owner != null)
+                Destroy(_owner.gameObject);
+        }
+
+        private void CancelDeathShatter()
+        {
+            if (_deathShatter == null)
+                return;
+            _deathShatter.Completed -= FinishDeath;
+            _deathShatter.Cancel();
+        }
+
+        private void RestoreAnimatorSpeed()
+        {
+            if (!_holdingFinalPose)
+                return;
+            _holdingFinalPose = false;
+            if (_animator != null)
+                _animator.speed = _animatorSpeed;
+        }
+
         public void StopStun()
         {
             if (!_loopUntilStopped)
                 return;
             _loopUntilStopped = false;
-            Play(_idleState);
+            Play(IdleState);
         }
 
         public void SetPhaseTwoShake(float blend)
@@ -91,9 +198,11 @@ namespace KYM.Enemies.Bosses
                 return false;
             }
 
+            RestoreAnimatorSpeed();
+            _holdOnFinish = false;
             _playingState = state;
             _playOnce = playOnce;
-            _isPlaying = playOnce || state != Animator.StringToHash(_idleState);
+            _isPlaying = playOnce || state != Animator.StringToHash(IdleState);
             _animator.Play(state, 0, 0f);
             return true;
         }
@@ -170,14 +279,20 @@ namespace KYM.Enemies.Bosses
 
         public void Stop()
         {
+            CancelDeathShatter();
+            RestoreAnimatorSpeed();
+            _holdOnFinish = false;
             StopPunch();
             StopBounce();
+            _loopUntilStopped = false;
             _isPlaying = false;
-            Play(_idleState);
+            Play(IdleState);
         }
 
         private void LateUpdate()
         {
+            if (_phaseTwo)
+                ApplyPhaseColor();
             if (_phaseTwoShaking)
             {
                 float time = Time.unscaledTime * _phaseShakeFrequency;
@@ -202,14 +317,26 @@ namespace KYM.Enemies.Bosses
             if ((!state.loop || _playOnce) && state.normalizedTime >= 1f)
             {
                 _isPlaying = false;
-                if (_playingState != Animator.StringToHash(_idleState))
-                    Play(_idleState);
+                if (_holdOnFinish)
+                {
+                    _animatorSpeed = _animator.speed;
+                    _holdingFinalPose = true;
+                    _animator.Play(_playingState, 0, 0.999999f);
+                    _animator.speed = 0f;
+                    _animator.Update(0f);
+                    StartDeathShatter();
+                }
+                else if (_playingState != Animator.StringToHash(IdleState))
+                    Play(IdleState);
                 AnimationFinished?.Invoke();
             }
         }
 
         private void OnDisable()
         {
+            CancelDeathShatter();
+            RestoreAnimatorSpeed();
+            _holdOnFinish = false;
             StopPunch();
             StopBounce();
             _loopUntilStopped = false;

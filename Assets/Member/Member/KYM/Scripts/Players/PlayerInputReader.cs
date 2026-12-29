@@ -19,6 +19,8 @@ namespace KYM.Players
         public event Action<Vector2> MoveChanged;
         public event Action<Vector2> PointerPositionChanged;
         public event Action AttackRequested;
+        public event Action AttackChargeStarted;
+        public event Action AttackCanceled;
         public event Action ThrowRequested;
         public event Action ThrowChargeStarted;
         public event Action ThrowCanceled;
@@ -40,7 +42,8 @@ namespace KYM.Players
             _controls.Player.Move.performed += HandleMove;
             _controls.Player.Move.canceled += HandleMove;
             _pointerPositionAction.performed += HandlePointerPosition;
-            _attackAction.performed += HandleAttack;
+            _attackAction.started += HandleAttackStart;
+            _attackAction.canceled += HandleAttack;
             _throwAction.started += HandleThrowChargeStarted;
             _throwAction.canceled += HandleThrow;
             _dashAction.performed += HandleDash;
@@ -53,6 +56,9 @@ namespace KYM.Players
 
         private void OnDisable()
         {
+            _attackAction.started -= HandleAttackStart;
+            _attackAction.canceled -= HandleAttack;
+            AttackCanceled?.Invoke();
             // Disabling an action also sends canceled; never turn that into a throw.
             _throwAction.started -= HandleThrowChargeStarted;
             _throwAction.canceled -= HandleThrow;
@@ -63,7 +69,6 @@ namespace KYM.Players
             _pointerPositionAction.Disable();
             _attackAction.Disable();
             _throwAction.Disable();
-            _attackAction.performed -= HandleAttack;
             _controls.Player.Move.performed -= HandleMove;
             _controls.Player.Move.canceled -= HandleMove;
             _pointerPositionAction.performed -= HandlePointerPosition;
@@ -91,7 +96,14 @@ namespace KYM.Players
 
         private void HandleAttack(InputAction.CallbackContext context)
         {
+            RefreshPointerPosition();
             AttackRequested?.Invoke();
+        }
+
+        private void HandleAttackStart(InputAction.CallbackContext context)
+        {
+            RefreshPointerPosition();
+            AttackChargeStarted?.Invoke();
         }
 
         private void HandleThrow(InputAction.CallbackContext context)

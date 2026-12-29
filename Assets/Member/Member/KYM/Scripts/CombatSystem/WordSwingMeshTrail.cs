@@ -8,10 +8,12 @@ using UnityEngine.Rendering;
 namespace KYM.CombatSystem
 {
     [DisallowMultipleComponent]
-    [RequireComponent(typeof(TextWeaponModule))]
+    [DefaultExecutionOrder(200)]
     public sealed class WordSwingMeshTrail : MonoBehaviour, IModule
     {
         [SerializeField] private Color _color = new Color(0.72f, 0.9f, 1f, 0.35f);
+        [SerializeField] private Color _chargedColor = new Color(0.05f, 0.2f, 0.85f, 0.7f);
+        [SerializeField] private Material _trailMaterial;
         [SerializeField, Min(0.05f)] private float _lifetime = 0.16f;
         [SerializeField, Min(0.01f)] private float _minimumSampleDistance = 0.035f;
         [SerializeField, Min(0.01f)] private float _pixelSize = 0.08f;
@@ -35,6 +37,9 @@ namespace KYM.CombatSystem
         private Vector3 _lastTip;
         private bool _active;
         private bool _initialized;
+        private ThrownWord _flight;
+        private MeshRenderer _sourceRenderer;
+        private Color _activeColor;
 
         public int SampleCount => _tips.Count;
         public bool IsEmitting => _active;
@@ -45,12 +50,39 @@ namespace KYM.CombatSystem
                 return;
             _initialized = true;
             _weapon = GetComponent<TextWeaponModule>();
+            if (_weapon == null)
+                return;
             _renderer = _weapon.GetComponentInParent<PlayerRenderer>();
             if (_renderer != null)
                 _events = _renderer.GetComponent<AgentTrigger>();
             CreateMeshRenderer();
             if (isActiveAndEnabled)
                 Subscribe();
+        }
+
+        public void InitializeFlight(ThrownWord flight, MeshRenderer source, WordSwingMeshTrail settings)
+        {
+            _initialized = true;
+            _flight = flight;
+            _sourceRenderer = source;
+            if (settings != null)
+            {
+                _color = settings._color;
+                _trailMaterial = settings._trailMaterial;
+                _lifetime = settings._lifetime;
+                _minimumSampleDistance = settings._minimumSampleDistance;
+                _pixelSize = settings._pixelSize;
+                _taperSteps = settings._taperSteps;
+                _sortingOrderOffset = settings._sortingOrderOffset;
+            }
+            _activeColor = _color;
+            CreateMeshRenderer();
+            if (_meshRenderer == null)
+                return;
+            _active = true;
+            _meshRenderer.enabled = true;
+            UpdateTrailSource();
+            AddSample();
         }
 
         private void Start()
@@ -73,10 +105,14 @@ namespace KYM.CombatSystem
             _events.OnTrailStartEvent += Begin;
             _events.OnTrailEndEvent -= Finish;
             _events.OnTrailEndEvent += Finish;
+            _renderer.AnimationPlaybackFinished -= HandlePlaybackFinished;
+            _renderer.AnimationPlaybackFinished += HandlePlaybackFinished;
         }
 
         private void Unsubscribe()
         {
+            if (_renderer != null)
+                _renderer.AnimationPlaybackFinished -= HandlePlaybackFinished;
             if (_events != null)
             {
                 _events.OnTrailStartEvent -= Begin;
@@ -88,7 +124,7 @@ namespace KYM.CombatSystem
         {
             if (_meshRenderer != null)
                 return;
-            Shader shader = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ??
+            Shader shader = _trailMaterial != null ? _trailMaterial.shader : Shader.Find("KYM/Word Trail") ??
                             Shader.Find("Sprites/Default");
             if (shader == null)
             {
@@ -104,7 +140,8 @@ namespace KYM.CombatSystem
             _mesh.MarkDynamic();
             visual.GetComponent<MeshFilter>().sharedMesh = _mesh;
             _meshRenderer = visual.GetComponent<MeshRenderer>();
-            _material = new Material(shader) { name = "Word Swing Trail Material" };
+            _material = _trailMaterial != null ? new Material(_trailMaterial) : new Material(shader);
+            _material.name = "Word Swing Trail Material";
             _meshRenderer.sharedMaterial = _material;
             _meshRenderer.sortingLayerName = "Default";
             _meshRenderer.sortingOrder = 4;
@@ -118,6 +155,7 @@ namespace KYM.CombatSystem
             if (!isActiveAndEnabled || _meshRenderer == null || _weapon == null || _weapon.IsUnarmed)
                 return;
             Clear();
+            _activeColor = _weapon.IsChargedMeleeAttack ? _chargedColor : _color;
             _active = true;
             _meshRenderer.enabled = true;
             UpdateTrailSource();
@@ -126,8 +164,10 @@ namespace KYM.CombatSystem
 
         private void UpdateTrailSource()
         {
-            Transform visual = _weapon.GetComponentInChildren<TextMesh>().transform;
-            Bounds bounds = _weapon.GetComponentInChildren<MeshRenderer>().localBounds;
+            if (_sourceRenderer == null)
+                _sourceRenderer = _weapon.GetComponentInChildren<TextMesh>().GetComponent<MeshRenderer>();
+            Transform visual = _sourceRenderer.transform;
+            Bounds bounds = _sourceRenderer.localBounds;
             _sourceHalfLength = bounds.extents.x * Mathf.Abs(visual.lossyScale.x);
             _sourceHalfWidth = bounds.extents.y * Mathf.Abs(visual.lossyScale.y);
             _trailSource.SetPositionAndRotation(visual.TransformPoint(bounds.center), visual.rotation);
@@ -135,13 +175,18 @@ namespace KYM.CombatSystem
 
         private void LateUpdate()
         {
-            if (_meshRenderer == null || _weapon == null || _renderer == null)
+            if (_meshRenderer == null)
                 return;
-            _meshRenderer.sortingLayerID = _renderer.GetComponentInChildren<SpriteRenderer>() != null
-                ? _renderer.GetComponentInChildren<SpriteRenderer>().sortingLayerID
-                : SortingLayer.NameToID("Default");
-            _meshRenderer.sortingOrder = 5 + _sortingOrderOffset;
-            if (_active && _weapon.IsAttacking && _renderer.IsPlayingAnimation && Time.timeScale > 0f)
+            if (_sourceRenderer != null)
+            {
+                _meshRenderer.sortingLayerID = _sourceRenderer.sortingLayerID;
+                _meshRenderer.sortingOrder = _sourceRenderer.sortingOrder + _sortingOrderOffset;
+            }
+            bool moving = _flight != null ? !_flight.IsStuck :
+                _weapon != null && !_weapon.IsUnarmed && _renderer != null && _renderer.IsPlayingAnimation;
+            if (!moving)
+                Finish();
+            if (_active && moving && Time.timeScale > 0f)
             {
                 UpdateTrailSource();
                 Vector3 tip = _trailSource.TransformPoint(_sourceHalfLength, 0f, 0f);
@@ -216,7 +261,7 @@ namespace KYM.CombatSystem
                 vertices[vertex] = ToTrailLocal(center - side);
                 vertices[vertex + 1] = ToTrailLocal(center + side);
                 float age = Mathf.Clamp01((Time.time - _birthTimes[i]) / Mathf.Max(0.05f, _lifetime));
-                Color color = _color;
+                Color color = _activeColor;
                 color.a *= Mathf.Round(Mathf.Lerp(0.15f, 1f, 1f - age) * 4f) / 4f;
                 colors[vertex] = colors[vertex + 1] = color;
                 if (i >= count - 1)
@@ -247,6 +292,14 @@ namespace KYM.CombatSystem
         private void Finish()
         {
             _active = false;
+        }
+
+        private void HandlePlaybackFinished(bool completed)
+        {
+            if (completed)
+                Finish();
+            else
+                Clear();
         }
 
         public void Clear()

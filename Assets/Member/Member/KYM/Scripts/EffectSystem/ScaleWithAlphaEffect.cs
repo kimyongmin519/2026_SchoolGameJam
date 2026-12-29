@@ -20,6 +20,7 @@ namespace KYM.EffectSystem
         {
             _renderers = GetComponentsInChildren<SpriteRenderer>(true);
             _originalColors = new Color[_renderers.Length];
+
             for (int i = 0; i < _renderers.Length; i++)
                 _originalColors[i] = _renderers[i].color;
 
@@ -42,7 +43,7 @@ namespace KYM.EffectSystem
             foreach (SpriteRenderer spriteRenderer in _renderers)
             {
                 if (spriteRenderer != null)
-                    spriteRenderer.color = data.Color;
+                    spriteRenderer.color = _playColor;
             }
         }
 
@@ -53,16 +54,17 @@ namespace KYM.EffectSystem
 
             _elapsed += Time.deltaTime;
             float progress = Mathf.Clamp01(_elapsed / _duration);
-            transform.localScale = _originalScale * Mathf.Lerp(_startScale, _endScale, progress);
+            float scale = Mathf.Lerp(_startScale, _endScale, progress);
+            transform.localScale = _originalScale * scale;
 
             foreach (SpriteRenderer spriteRenderer in _renderers)
             {
-                if (spriteRenderer != null)
-                {
-                    Color color = _playColor;
-                    color.a *= 1f - progress;
-                    spriteRenderer.color = color;
-                }
+                if (spriteRenderer == null)
+                    continue;
+
+                Color color = _playColor;
+                color.a *= 1f - progress;
+                spriteRenderer.color = color;
             }
 
             if (progress >= 1f)

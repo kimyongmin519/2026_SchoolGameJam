@@ -9,7 +9,7 @@ using static UnityEngine.Rendering.DebugUI.Table;
 
 namespace PCM
 {
-    [RequireComponent(typeof(WordBoard))]
+    [RequireComponent(typeof(WordBoard), typeof(WordBoardHelper))]
     public sealed class WordBoardTextView : MonoBehaviour
     {
         private const int FontResolution = 64;
@@ -28,18 +28,31 @@ namespace PCM
 
         [SerializeField] private FeedbackPlayer impulseFeedback;
 
+        [Header("벽")]
+        [SerializeField] private Color wallColor = Color.black;
+        [Tooltip("단어를 고르거나 시간이 끝난 뒤 벽이 닫히기 전까지 기다리는 시간")]
+        [SerializeField, Min(0f)] private float wallStartDelay = 0.8f;
+        [SerializeField, Min(0.01f)] private float wallCloseDuration = 0.15f;
+        [Tooltip("벽이 닫힌 채로 멈춰 있는 시간")]
+        [SerializeField, Min(0f)] private float wallHoldDuration = 0.2f;
+        [SerializeField, Min(0.01f)] private float wallOpenDuration = 0.3f;
+
         private readonly List<TextMesh> pool = new();
         //private readonly List<>
         private WordBoard _board;
         private WordBoardHelper _helper;
         private Font runtimeFont;
         private TextMesh resultLabel;
+        private TextMesh timeLabel;
         private bool dragging;
         private Vector2Int startCell;
         private SquareMaker _squareMaker;
         private Vector2 cellSpacing;
         private TextMesh conditionText;
         private CoverMaker _coverMaker;
+        private WallMaker _wallMaker;
+        private Transform boardRoot;
+        private bool isRoundOver;
 
         private void Awake()
         {
@@ -51,28 +64,42 @@ namespace PCM
             if (_squareMaker == null)
                 _squareMaker = new SquareMaker();
             if (_helper == null)
-                _helper = new WordBoardHelper();
+                _helper = GetComponent<WordBoardHelper>();
             if (_coverMaker == null)
                 _coverMaker = new CoverMaker(_squareMaker, _board.BoardData, this);
+            if (_wallMaker == null)
+                _wallMaker = new WallMaker(_squareMaker, this);
             _board.BoardChanged += Refresh;
             _helper.OnTextChange += ChangeText;
-            _helper.OnBoardSelected += InitBoard;
+            _helper.OnTimeChanged += ShowTime;
             _board.BoardChanged += FitCover;
             _helper.OnBoardStarted += DropCover;
+            _coverMaker.OnCoverDropped += StartTimer;
+            _board.WordSelected.AddListener(_helper.HandleTextResult);
+            _helper.OnBoardSelected += HandleSelected;
+            _helper.OnBoardTimeEnded += CloseBoard;
             ActivateBoard();
         }
-
+        [ContextMenu("Play")]
+        private void Play()
+        {
+            ActivateBoard();
+        }
         private void OnDisable()
         {
             _board.BoardChanged -= Refresh;
             _helper.OnTextChange -= ChangeText;
-            _helper.OnBoardSelected -= InitBoard;
+            _helper.OnTimeChanged -= ShowTime;
             _board.BoardChanged -= FitCover;
             _helper.OnBoardStarted -= DropCover;
+            _coverMaker.OnCoverDropped -= StartTimer;
+            _board.WordSelected.RemoveListener(_helper.HandleTextResult);
+            _helper.OnBoardSelected -= HandleSelected;
+            _helper.OnBoardTimeEnded -= CloseBoard;
+            _helper.TimerStop();
+            _wallMaker.HideWalls();
             _coverMaker.HideCover();
-            if (resultLabel != null) resultLabel.gameObject.SetActive(false);
-            foreach (TextMesh item in pool)
-                item.gameObject.SetActive(false);
+            HideBoard();
         }
 
         private void OnDestroy()
@@ -81,29 +108,31 @@ namespace PCM
         }
         public void ActivateBoard()
         {
+            isRoundOver = false;
+            _helper.TimerStop();
+            _wallMaker.HideWalls();
+            if (timeLabel != null) timeLabel.gameObject.SetActive(false);
             if (conditionText == null)
                 conditionText = CreateText();
             conditionText.gameObject.SetActive(true);
             _board.Rebuild();
             _coverMaker.ShowCover(coverColor);
             FitCover();
-            _helper.BoardStart(_board.ConditionString);
-        }
-        private void InitBoard()
-        {
-            Refresh();
+            _helper.BoardStart(WordConditionHandler.ConditionString);
         }
         private void ChangeText(string s) => conditionText.text = s;
         private void Refresh()
         {
             if (_squareMaker.SquareSprite == null)
                 _squareMaker.CreateSquareAssets();
+            if (conditionText == null)
+                return;
             conditionText.anchor = TextAnchor.MiddleCenter;
             conditionText.alignment = TextAlignment.Center;
             conditionText.characterSize = characterSize;
             conditionText.fontSize = fontSize;
             conditionText.color = _board.BoardData.LetterColor;
-            conditionText.text = _board.ConditionString;
+            conditionText.text = WordConditionHandler.ConditionString;
             conditionText.transform.localPosition = new Vector3(
                 0f,
                 _board.Rows * 0.5f + _board.BoardData.BorderWidth * 2f,
@@ -115,7 +144,10 @@ namespace PCM
 
             cellSpacing = new Vector2(data.CellSize.x, data.CellSize.y);
 
-            _squareMaker.CreateSquare("Background", _board.transform, Vector2.zero, boardSize + Vector2.one * (data.BorderWidth * 2f),
+            if (boardRoot != null) Destroy(boardRoot.gameObject);
+            boardRoot = new GameObject("Board").transform;
+            boardRoot.SetParent(_board.transform, false);
+            _squareMaker.CreateSquare("Background", boardRoot, Vector2.zero, boardSize + Vector2.one * (data.BorderWidth * 2f),
                data.LineColor, data.SortingOrder);
 
             Vector2 firstCell = new((data.CellSize.x - boardSize.x) * 0.5f, (boardSize.y - data.CellSize.y) * 0.5f);
@@ -160,7 +192,7 @@ namespace PCM
         private void Update()
         {
             var mouse = Mouse.current;
-            if (mouse == null || _coverMaker.IsCovering) return;
+            if (mouse == null || _coverMaker.IsCovering || isRoundOver) return;
 
             bool onBoard = TryHit(mouse.position.ReadValue(), out Vector2Int cell);
             if (mouse.leftButton.wasPressedThisFrame)
@@ -226,6 +258,26 @@ namespace PCM
             resultLabel.gameObject.SetActive(true);
         }
 
+        private void ShowTime(float remainingTime)
+        {
+            if (timeLabel == null)
+            {
+                timeLabel = CreateText();
+                timeLabel.name = "Time Text";
+                timeLabel.anchor = TextAnchor.UpperLeft;
+                timeLabel.color = _board.BoardData.LetterColor;
+            }
+
+            // 판의 오른쪽 위 모서리 옆에 붙인다.
+            BoardDataSO data = _board.BoardData;
+            timeLabel.transform.localPosition = new Vector3(
+                _board.Columns * data.CellSize.x * 0.5f + data.CellSize.x * 0.5f,
+                _board.Rows * data.CellSize.y * 0.5f,
+                0f);
+            timeLabel.text = remainingTime != 0 ? Mathf.CeilToInt(remainingTime).ToString() : "시간 끝 :(";
+            timeLabel.gameObject.SetActive(true);
+        }
+
         private TextMesh CreateText()
         {
             TextMesh item;
@@ -265,7 +317,7 @@ namespace PCM
         private void CreateCell(int x, int y, Vector2 position)
         {
             GameObject cell = new($"Cell ({x}, {y})");
-            cell.transform.SetParent(_board.transform, false);
+            cell.transform.SetParent(boardRoot, false);
             cell.transform.localPosition = position;
 
             BoardDataSO data = _board.BoardData;
@@ -287,6 +339,37 @@ namespace PCM
         private void DropCover()
         {
             _coverMaker.DropCover(impulseFeedback, shakeDuration, coverTiltAngle, coverFallGravity);
+        }
+
+        private void StartTimer()
+        {
+            if (!isRoundOver) _helper.TimerStart();
+        }
+        private void HandleSelected()
+        {
+            conditionText.text = "단어 선택 완료!";
+            CloseBoard();
+        }
+        private void CloseBoard()
+        {
+            if (isRoundOver) return;
+
+            isRoundOver = true;
+            if (dragging) PaintSelection(false, startCell);
+            dragging = false;
+            _wallMaker.CloseAndOpen(Camera.main, wallColor, wallStartDelay, wallCloseDuration, wallHoldDuration,
+                wallOpenDuration, HideBoard);
+        }
+
+        private void HideBoard()
+        {
+            if (boardRoot != null) Destroy(boardRoot.gameObject);
+            boardRoot = null;
+            if (conditionText != null) conditionText.gameObject.SetActive(false);
+            if (resultLabel != null) resultLabel.gameObject.SetActive(false);
+            if (timeLabel != null) timeLabel.gameObject.SetActive(false);
+            foreach (TextMesh item in pool)
+                item.gameObject.SetActive(false);
         }
     }
 }

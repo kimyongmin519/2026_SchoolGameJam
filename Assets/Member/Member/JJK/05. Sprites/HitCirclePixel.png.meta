@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: HitCircle_0
+      name: HitCirclePixel_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 32
-        height: 32
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,20 +130,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 782a7341e2022e646856238e813ac7d0
-      internalID: -614617325
+      spriteID: 22a51741e4380e34d9a2a561aeec6fb1
+      internalID: 1143198159
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HitCircle_1
+      name: HitCirclePixel_1
       rect:
         serializedVersion: 2
-        x: 32
+        x: 48
         y: 0
-        width: 32
-        height: 32
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -152,42 +152,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b813bb99d402d72489ebf4f24c7455d1
-      internalID: -518980706
+      spriteID: 34f593d0d5dd67243b59c7f78e65b759
+      internalID: -2123925595
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HitCircle_2
-      rect:
-        serializedVersion: 2
-        x: 64
-        y: 0
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 77f37b2df6284ae419d2607c68442023
-      internalID: -1317592505
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: HitCircle_3
+      name: HitCirclePixel_2
       rect:
         serializedVersion: 2
         x: 96
         y: 0
-        width: 32
-        height: 32
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -196,20 +174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f0ea0e27c10e2654d87b335af33b96ae
-      internalID: -263203719
+      spriteID: 942ddfd7e85508b4c9e7e72d807993c5
+      internalID: 2017720719
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HitCircle_4
+      name: HitCirclePixel_3
       rect:
         serializedVersion: 2
-        x: 128
+        x: 144
         y: 0
-        width: 32
-        height: 32
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -218,20 +196,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 735e7e2596d071648b517a3fa6d3b6d5
-      internalID: 545492080
+      spriteID: 96000f7d76206044383918961b5d66d7
+      internalID: 463936196
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: HitCircle_5
+      name: HitCirclePixel_4
       rect:
         serializedVersion: 2
-        x: 160
+        x: 192
         y: 0
-        width: 32
-        height: 32
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -240,8 +218,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a1981aa21032aa14689b8e31e684099c
-      internalID: 1301059219
+      spriteID: 8b283c5f78bc39f43b779de567562278
+      internalID: -249406570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HitCirclePixel_5
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 48
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2eea1fe9a9ae434abea87bf3c0a21bd
+      internalID: 1774346919
       vertices: []
       indices: 
       edges: []
@@ -258,14 +258,16 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":1.0},"gridSpriteSize":{"x":48.0,"y":48.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      HitCircle_0: -614617325
-      HitCircle_1: -518980706
-      HitCircle_2: -1317592505
-      HitCircle_3: -263203719
-      HitCircle_4: 545492080
-      HitCircle_5: 1301059219
+      HitCirclePixel_0: 1143198159
+      HitCirclePixel_1: -2123925595
+      HitCirclePixel_2: 2017720719
+      HitCirclePixel_3: 463936196
+      HitCirclePixel_4: -249406570
+      HitCirclePixel_5: 1774346919
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

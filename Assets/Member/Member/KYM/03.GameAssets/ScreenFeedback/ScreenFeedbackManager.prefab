@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 11400001}
   - component: {fileID: 11400002}
   - component: {fileID: 11400003}
+  - component: {fileID: 11400004}
+  - component: {fileID: 11400005}
   m_Layer: 0
   m_Name: ScreenFeedbackManager
   m_TagString: Untagged
@@ -71,6 +73,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9acb06a690c840f7baa84e1e56b13178, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <PoolItem>k__BackingField: {fileID: 11400000, guid: 54e7c9f63bf860a4194a7f474e7317ed, type: 2}
   _screenFeedbackChannel: {fileID: 11400000, guid: 37b91319be41493a820856483cb6b7f3, type: 2}
   _settings:
     Duration: 0.2
@@ -92,3 +95,47 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KYM.ScreenFeedbackSystem.ScreenFeedbackManager
   _screenFeedbackChannel: {fileID: 11400000, guid: 37b91319be41493a820856483cb6b7f3, type: 2}
   _hitFeedback: {fileID: 11400001}
+  _playerDamageShake:
+    Duration: 0.25
+    PositionAmplitude: {x: 0.2, y: 0.2}
+    RotationAmplitude: 1.2
+    Frequency: 28
+    UseUnscaledTime: 1
+--- !u!114 &11400004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d0b88f9a50149d392cc94d2704871c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KYM.ScreenFeedbackSystem.PPManager
+  _screenFeedbackChannel: {fileID: 11400000, guid: 37b91319be41493a820856483cb6b7f3, type: 2}
+  _vignetteShader: {fileID: 4800000, guid: 6eca79064d8b4efdb1d5b36ef03b97b2, type: 3}
+  _damageColor: {r: 1, g: 0.03, b: 0.03, a: 1}
+  _damageDuration: 0.35
+  _damageIntensity: 0.7
+  _reflectionColor: {r: 0.1, g: 1, b: 0.2, a: 1}
+  _reflectionDuration: 0.35
+  _reflectionIntensity: 0.7
+  _verticalPixels: 48
+  _innerRadius: 0.45
+  _softness: 0.5
+  _sortingOrder: 100
+--- !u!114 &11400005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1040d76c0bf4dd5ade711d3a9e947d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KYM.ScreenFeedbackSystem.HitStopManager
+  _screenFeedbackChannel: {fileID: 11400000, guid: 37b91319be41493a820856483cb6b7f3, type: 2}
+  _reflectionDuration: 0.15

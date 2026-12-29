@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4537299110110890049}
   - component: {fileID: 8982386293152368220}
+  - component: {fileID: 8666446165206778743}
   m_Layer: 0
   m_Name: HitCircleEffect
   m_TagString: Untagged
@@ -77,18 +78,34 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 159460997
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -614617325, guid: 8ac7b27f556cf7149909be5ddfcb430b, type: 3}
+  m_Sprite: {fileID: -4016573512407184299, guid: 9f39bffa8b3935a42bddb66db1b29555, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 2, y: 2}
+  m_Size: {x: 0.5, y: 0.5}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &8666446165206778743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7407138658186634173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: baa32a6bb9a8f294babe1f09391e7de8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KYM.EffectSystem.ScaleWithAlphaEffect1
+  <PoolItem>k__BackingField: {fileID: 11400000, guid: 6462e09aff09a2c4fb33d9e698d4b708, type: 2}
+  _startScale: 0.25
+  _endScale: 2.5
+  _duration: 0.35

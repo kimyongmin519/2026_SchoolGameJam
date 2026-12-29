@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using GGMLib.EventSystem;
 using GGMLib.ObjectPool.Runtime;
+using KYM.EffectSystem;
 using UnityEngine;
 
 namespace JJK.Effect
@@ -20,16 +21,34 @@ namespace JJK.Effect
         [SerializeField] private PoolManagerSO effectPoolManager;
         [SerializeField] private List<EffectEntry> effects = new();
 
-        private void Awake() => effectPoolManager.InitializePool(transform);
+        private readonly HashSet<IEffect> _activeEffects = new HashSet<IEffect>();
 
-        private void OnEnable() => effectChannel.AddListener<PlayEffectEvent>(HandlePlayEffect);
+        private void Awake()
+        {
+            if (effectPoolManager != null)
+                effectPoolManager.InitializePool(transform);
+        }
 
-        private void OnDisable() => effectChannel.RemoveListener<PlayEffectEvent>(HandlePlayEffect);
+        private void OnEnable()
+        {
+            if (effectChannel != null)
+                effectChannel.AddListener<PlayEffectEvent>(HandlePlayEffect);
+        }
+
+        private void OnDisable()
+        {
+            if (effectChannel != null)
+                effectChannel.RemoveListener<PlayEffectEvent>(HandlePlayEffect);
+            StopAllEffects();
+        }
 
         private void HandlePlayEffect(PlayEffectEvent evt)
         {
-            PoolItemSO poolItem = effects.Find(entry => entry.type == evt.type).poolItem;
-            AbstractEffect effect = poolItem == null ? null : effectPoolManager.Pop<AbstractEffect>(poolItem);
+            EffectEntry entry = effects.Find(item => item.type == evt.type);
+            PoolItemSO poolItem = entry.poolItem;
+            IEffect effect = poolItem == null || effectPoolManager == null
+                ? null
+                : effectPoolManager.Pop<IEffect>(poolItem);
 
             if (effect == null)
             {
@@ -37,7 +56,31 @@ namespace JJK.Effect
                 return;
             }
 
-            effect.Play(evt.position, evt.direction, evt.color, effectPoolManager);
+            float angle = Mathf.Atan2(evt.direction.y, evt.direction.x) * Mathf.Rad2Deg;
+            var data = new EffectPlayData(evt.position, Quaternion.Euler(0f, 0f, angle), evt.color);
+            _activeEffects.Add(effect);
+            effect.Completed += HandleEffectCompleted;
+            effect.Play(data);
+            if (!effect.IsPlaying)
+                HandleEffectCompleted(effect);
+        }
+
+        private void HandleEffectCompleted(IEffect effect)
+        {
+            if (!_activeEffects.Remove(effect))
+                return;
+
+            effect.Completed -= HandleEffectCompleted;
+            effectPoolManager.Push(effect);
+        }
+
+        private void StopAllEffects()
+        {
+            foreach (IEffect effect in new List<IEffect>(_activeEffects))
+            {
+                effect.Stop();
+                HandleEffectCompleted(effect);
+            }
         }
 
         [ContextMenu("Test Hit Circle (Play Mode)")]

@@ -1,0 +1,9 @@
+# 문자열 인벤토리 연결
+
+- `GDH New Test Scene`의 `BoardView > WordBoard > Word Selected`에 같은 오브젝트의 `WordInventoryReceiver.AcquireSelectedWord(string, float)`를 Dynamic으로 연결했다.
+- 선택한 문자열은 `WordWeaponSession.Inventory`에 획득 순서대로 추가되고, 마지막에 얻은 문자열을 장착한다. 같은 문자열도 기존처럼 별도 항목으로 추가한다. 현재는 문자열만 저장하며 WordBoard의 power 값은 사용하지 않는다.
+- `TextWeaponModule.Words`로 소지 목록을 읽고 `InventoryChanged`로 변경 알림을 받는다. 무기 모듈은 씬을 다시 만들 때도 같은 세션 인벤토리를 사용한다. 빈 문자열 입력은 무시한다.
+- 실행 시작 시 인벤토리는 비어 있다. 씬 이동이나 플레이어 오브젝트의 비활성화/파괴는 인벤토리를 초기화하지 않는다. 디스크에 저장하지 않으므로 게임을 종료하면 사라진다.
+- `PlayerController`는 `Health.OnDeath`에서 자동으로 `WordWeaponSession.GameOver()`를 호출한다.
+- 전체 게임 클리어 처리에서 `KYM.CombatSystem.WordWeaponSession.GameClear()`를 호출한다. Inspector UnityEvent로 연결할 때는 해당 씬의 오브젝트에 `WordInventoryReceiver`를 붙이고 `GameClear()`를 지정한다. 개별 보스 처치에는 연결하지 않는다.
+- 게임 오버/클리어 전 던진 문자열은 초기화 후 회수할 수 없다. 에디터에서 Domain Reload를 끈 경우에도 새 Play 시작 시 초기화한다.

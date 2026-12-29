@@ -3,37 +3,35 @@ using GDH;
 using GGMLib.EventSystem;
 using KYM.Enemies.Bosses;
 using Member.Member.KYM.Scripts.Agents;
-using KYM.Players;
 using UnityEngine;
 
 namespace Member.Member.KYM.Scripts.Enemies.Boss
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Rigidbody2D))]
-    public class Boss : Agent
+    public class Boss : Agent, IDamagable
     {
         [SerializeField] private Transform _target;
         [SerializeField] private bool _findPlayerAutomatically = true;
         [SerializeField, Min(0.1f)] private float _targetSearchInterval = 0.5f;
         [SerializeField] private GameEventChannelSO _eventChannel;
-        [Header("Contact Damage")]
-        [SerializeField, Min(0f)] private float _contactDamage = 1f;
-        [SerializeField, Min(0f)] private float _contactKnockback = 7f;
-        [SerializeField, Min(0f)] private float _contactDamageCooldown = 0.5f;
+        [Header("Hit Particles")]
+        [SerializeField] private Color _hitParticleColor = Color.white;
 
         private BossStateMachine _stateMachine;
         private IDamagable _targetHealth;
         private float _nextTargetSearchTime;
-        private float _nextContactDamageTime;
 
         public event Action<BossStateType> StateChanged;
         public Rigidbody2D Body { get; private set; }
         public HealthModule Health => _healthModule;
+        public bool IsDead => Health == null || Health.IsDead;
         public BossMovementModule Movement { get; private set; }
         public BossSkillModule Skills { get; private set; }
         public BossPhaseModule Phases { get; private set; }
         public float StunRemaining { get; private set; }
         public Transform Target => _target;
+        public Color HitParticleColor => _hitParticleColor;
         public BossStateType CurrentState => _stateMachine?.CurrentState ?? BossStateType.Idle;
         public bool HasTarget => _target != null && _target.gameObject.activeInHierarchy &&
             (!(_targetHealth is UnityEngine.Object healthObject) || healthObject != null) &&
@@ -134,19 +132,22 @@ namespace Member.Member.KYM.Scripts.Enemies.Boss
             _stateMachine.Change(BossStateType.Stun);
         }
 
-        private void OnCollisionEnter2D(Collision2D collision)
+        public void TakeDamage(float damage, Vector2 knockback = default)
         {
-            if (Time.time < _nextContactDamageTime || _contactDamage <= 0f || collision == null)
-                return;
-            PlayerController player = collision.collider.GetComponentInParent<PlayerController>();
-            if (player == null || player.Health == null || player.Health.IsDead)
-                return;
+            // Bosses keep their movement state when hit; only health consumes the damage.
+            Health?.TakeDamage(damage, Vector2.zero);
+        }
 
-            Vector2 direction = (Vector2)player.transform.position - Body.position;
-            if (direction.sqrMagnitude < 0.0001f)
-                direction = Vector2.up;
-            player.Health.TakeDamage(_contactDamage, direction.normalized * _contactKnockback);
-            _nextContactDamageTime = Time.time + _contactDamageCooldown;
+        private void OnCollisionEnter2D(Collision2D collision) => TryChargeContact(collision);
+
+        private void OnCollisionStay2D(Collision2D collision) => TryChargeContact(collision);
+
+        private void TryChargeContact(Collision2D collision)
+        {
+            if (!isActiveAndEnabled || IsDead || collision == null || CurrentState != BossStateType.Skill)
+                return;
+            if (Skills.Current is BossPlayerChargeSkill charge && charge.IsRunning)
+                charge.TryContactDamage(collision.collider);
         }
 
         internal void TickStun(float deltaTime)
