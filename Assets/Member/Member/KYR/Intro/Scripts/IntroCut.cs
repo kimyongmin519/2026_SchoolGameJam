@@ -14,9 +14,5 @@ namespace KYR
         public bool centerText;
         [Min(1f), Tooltip("이 컷이 나오는 시간(초). 글자가 다 안 나왔으면 자동으로 늘어납니다.")]
         public float duration = 5.3f;
-        [Min(0f), Tooltip("0보다 크면 세로로 긴 그림을 이 시간(초) 동안 아래에서 위로 훑습니다.")]
-        public float scrollTime;
-        [Min(0f), Tooltip("훑기 시작하기 전에 멈춰 있는 시간(초).")]
-        public float scrollDelay;
     }
 }
