@@ -50,6 +50,7 @@ namespace KYM.Enemies.Bosses
             ? _phaseTwoIdleState : _idleState;
         public event Action AnimationFinished;
         public bool IsPlayingAnimation => _isPlaying;
+        public bool IsPhaseShakeSuspended { get; set; }
 
         public void Initialize(ModuleOwner owner)
         {
@@ -293,7 +294,7 @@ namespace KYM.Enemies.Bosses
         {
             if (_phaseTwo)
                 ApplyPhaseColor();
-            if (_phaseTwoShaking)
+            if (_phaseTwoShaking && !IsPhaseShakeSuspended)
             {
                 float time = Time.unscaledTime * _phaseShakeFrequency;
                 float strength = Mathf.Lerp(0.2f, 1f, _phaseShakeBlend);

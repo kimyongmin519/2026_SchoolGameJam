@@ -17,6 +17,7 @@ namespace KYM.Enemies.Bosses
         private Boss _boss;
         private Vector2 _appliedOffset;
         private float _phase;
+        public bool IsSuspended { get; set; }
 
         private void Awake()
         {
@@ -32,7 +33,7 @@ namespace KYM.Enemies.Bosses
 
         private void FixedUpdate()
         {
-            if (!_body.simulated || (_boss != null && (!_boss.isActiveAndEnabled || _boss.IsDead)))
+            if (IsSuspended || !_body.simulated || (_boss != null && (!_boss.isActiveAndEnabled || _boss.IsDead)))
                 return;
 
             _phase = Mathf.Repeat(_phase + Time.fixedDeltaTime * Mathf.PI * 2f / Mathf.Max(0.1f, _period),

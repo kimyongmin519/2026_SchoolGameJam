@@ -17,7 +17,15 @@ namespace Member.Member.KYM.Scripts.Enemies.Boss
         [Header("휘두르기")]
         [Tooltip("선택 사항. 나중에 비주얼 프리팹을 연결할 수 있습니다. 기본은 사각형입니다.")]
         [SerializeField] private GameObject _swingVisualPrefab;
+        [Tooltip("너드의 부착 지점입니다. 미지정 시 보스 루트를 사용합니다.")]
+        [SerializeField] private Transform _swingAnchor;
+        [SerializeField] private Vector3 _swingAnchorOffset;
+        [Tooltip("스프라이트 영역 안의 회전축입니다. (0, 0.5)는 전완의 왼쪽 끝 중앙입니다.")]
+        [SerializeField] private Vector2 _visualPivot = new Vector2(0f, 0.5f);
+        [SerializeField] private bool _fitVisualToArea = true;
+        [SerializeField, Min(0f)] private float _reachPadding = 0.5f;
         [SerializeField, Min(0.05f)] private float _swingDuration = 0.6f;
+        [SerializeField] private AnimationCurve _swingEasing = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
         [SerializeField] private float _startAngle = -80f;
         [SerializeField] private float _endAngle = 80f;
         [SerializeField, Range(0f, 1f)] private float _hitProgress = 0.5f;
@@ -34,6 +42,8 @@ namespace Member.Member.KYM.Scripts.Enemies.Boss
         private AttackRangeIndicatorModule _indicator;
         private Rect _half;
         private GameObject _swing;
+        private GameObject _swingPivot;
+        private float _swingProgress;
         private Sprite _placeholderSprite;
         private float _swingElapsed;
         private bool _hit;
@@ -61,11 +71,15 @@ namespace Member.Member.KYM.Scripts.Enemies.Boss
         protected override void OnExecute()
         {
             _indicator.Hide();
-            Vector3 position = new Vector3(_half.center.x, _half.center.y, Owner.transform.position.z);
+            _swingPivot = new GameObject("Attached Forearm Pivot");
+            _swingPivot.transform.SetParent(Owner.transform, true);
+            UpdateSwing(0f);
             _swing = _swingVisualPrefab != null
-                ? Instantiate(_swingVisualPrefab, position, Quaternion.identity)
+                ? Instantiate(_swingVisualPrefab, _swingPivot.transform, false)
                 : new GameObject("Half Arena Swing");
-            _swing.transform.position = position;
+            _swing.transform.SetParent(_swingPivot.transform, false);
+            _swing.transform.localPosition = Vector3.zero;
+            _swing.transform.localRotation = Quaternion.identity;
             _swing.SetActive(true);
             if (_swingVisualPrefab == null)
             {
@@ -77,7 +91,37 @@ namespace Member.Member.KYM.Scripts.Enemies.Boss
                 visual.sortingOrder = 6;
                 _swing.transform.localScale = new Vector3(_half.width, _half.height * 0.25f, 1f);
             }
+            AlignForearmPivot();
             UpdateSwing(0f);
+        }
+
+        private void AlignForearmPivot()
+        {
+            SpriteRenderer visual = _swing.GetComponentInChildren<SpriteRenderer>();
+            if (visual == null || visual.sprite == null)
+                return;
+            Bounds bounds = visual.sprite.bounds;
+            Vector3 localPivot = new Vector3(
+                Mathf.LerpUnclamped(bounds.min.x, bounds.max.x, _visualPivot.x),
+                Mathf.LerpUnclamped(bounds.min.y, bounds.max.y, _visualPivot.y), 0f);
+            if (_fitVisualToArea)
+            {
+                Vector2 anchor = _swingPivot.transform.position;
+                float reach = 0f;
+                for (int i = 0; i < 4; i++)
+                {
+                    Vector2 corner = new Vector2(i % 2 == 0 ? _half.xMin : _half.xMax,
+                        i / 2 == 0 ? _half.yMin : _half.yMax);
+                    reach = Mathf.Max(reach, Vector2.Distance(anchor, corner));
+                }
+                Vector3 tip = new Vector3(bounds.max.x, localPivot.y, 0f);
+                float currentReach = Vector3.Distance(visual.transform.TransformPoint(localPivot),
+                    visual.transform.TransformPoint(tip));
+                if (currentReach > 0.0001f)
+                    _swing.transform.localScale *= Mathf.Max(1f, (reach + _reachPadding) / currentReach);
+            }
+            // Move the cut end onto the attachment, independent of the sprite's imported pivot.
+            _swing.transform.position += _swingPivot.transform.position - visual.transform.TransformPoint(localPivot);
         }
 
         protected override void OnPatternTick(float deltaTime)
@@ -96,9 +140,27 @@ namespace Member.Member.KYM.Scripts.Enemies.Boss
 
         private void UpdateSwing(float progress)
         {
-            if (_swing != null)
-                _swing.transform.rotation = Quaternion.Euler(0f, 0f,
-                    Mathf.Lerp(_startAngle, _endAngle, Mathf.SmoothStep(0f, 1f, progress)) * (_right ? -1f : 1f));
+            _swingProgress = progress;
+            if (_swingPivot == null || Owner == null)
+                return;
+            Transform anchor = _swingAnchor != null ? _swingAnchor : Owner.transform;
+            _swingPivot.transform.position = anchor.TransformPoint(_swingAnchorOffset);
+            Vector3 parentScale = Owner.transform.lossyScale;
+            _swingPivot.transform.localScale = new Vector3(
+                1f / Mathf.Max(0.0001f, Mathf.Abs(parentScale.x)),
+                (_right ? 1f : -1f) / Mathf.Max(0.0001f, Mathf.Abs(parentScale.y)),
+                1f / Mathf.Max(0.0001f, Mathf.Abs(parentScale.z)));
+            float eased = progress <= 0f ? 0f : progress >= 1f ? 1f :
+                _swingEasing != null ? _swingEasing.Evaluate(progress) : progress;
+            float angle = Mathf.LerpUnclamped(_startAngle, _endAngle, eased);
+            // Both directions sweep the same way while remaining on their chosen half.
+            _swingPivot.transform.rotation = Quaternion.Euler(0f, 0f, _right ? -angle : 180f + angle);
+        }
+
+        private void LateUpdate()
+        {
+            if (IsRunning && _swingPivot != null)
+                UpdateSwing(_swingProgress);
         }
 
         private void ApplyHalfDamage()
@@ -138,8 +200,11 @@ namespace Member.Member.KYM.Scripts.Enemies.Boss
             if (_swing != null)
             {
                 _swing.SetActive(false);
-                Destroy(_swing);
             }
+            if (_swingPivot != null)
+                Destroy(_swingPivot);
+            _swing = null;
+            _swingPivot = null;
             if (_placeholderSprite != null)
                 Destroy(_placeholderSprite);
         }

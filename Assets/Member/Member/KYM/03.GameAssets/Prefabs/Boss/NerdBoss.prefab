@@ -1,5 +1,168 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &390101
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 390102}
+  - component: {fileID: 390103}
+  m_Layer: 0
+  m_Name: Phase Two Clap
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &390102
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 390101}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6866819741935381831}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &390103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 390101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf560aaa3c6247e6a28b6c00b700ea2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KYM.Enemies.Bosses.BossClapSkill
+  _minimumRange: 0
+  _maximumRange: 100
+  _windup: 0
+  _duration: 0
+  _cooldown: 12
+  _recovery: 0.2
+  _bodyAnimationState: Idle2
+  _leftShortArm: {fileID: 8534808749720390812}
+  _rightShortArm: {fileID: 3269551678570186053}
+  _leftLongArmSprite: {fileID: -5241291705561067677, guid: c32cda69fd062454cada4c20a063ad6e, type: 3}
+  _rightLongArmSprite: {fileID: -1486290211, guid: c32cda69fd062454cada4c20a063ad6e, type: 3}
+  _leftClapSprite: {fileID: -1245897741, guid: 5b57a90c9a240274cb14b34818c8d506, type: 3}
+  _rightClapSprite: {fileID: 5952707229265852495, guid: 5b57a90c9a240274cb14b34818c8d506, type: 3}
+  _armWorldScale: 2.5
+  _armMaterial: {fileID: 2100000, guid: 946e9c752d1f4b6b99606ab9f55edc56, type: 2}
+  _outlinePixels: 3
+  _longArmSortingLayer: Boss
+  _longArmSortingOrder: -1
+  _clapSortingLayer: Effect
+  _clapSortingOrder: 10
+  _arenaCamera: {fileID: 0}
+  _offscreenMargin: 1
+  _extensionDuration: 1
+  _waitDuration: 0.5
+  _warningDuration: 0.5
+  _closingDuration: 0.125
+  _holdDuration: 0.3
+  _retractionDuration: 0.5
+  _extensionEasing:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 3
+      outSlope: 3
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _closingEasing:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _retractionEasing:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 3
+      outSlope: 3
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _bandHeight: 2
+  _damage: 1
+  _knockback: 5
+  _damagingHoldDuration: 0.05
+  _damageLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  _hitTriggers: 1
+  _soundChannel: {fileID: 11400000, guid: 6d5f88d6eddc7b2479cd0347c0841343, type: 2}
+  _clapSound: {fileID: 11400000, guid: 9b51ae034407897428b37622cce8e608, type: 2}
+  _screenFeedbackChannel: {fileID: 11400000, guid: 37b91319be41493a820856483cb6b7f3, type: 2}
+  _impactShake:
+    Duration: 0.1
+    PositionAmplitude: {x: 0.15, y: 0.15}
+    RotationAmplitude: 1.5
+    Frequency: 30
+    UseUnscaledTime: 0
+  _effectChannel: {fileID: 11400000, guid: 8cc75d5a39ac4337a7f1e81f33b0d30a, type: 2}
+  _impactEffect: {fileID: 11400000, guid: 2bb896ef890c417fbcbb0b9c9ab6992a, type: 2}
 --- !u!1 &629127571117120407
 GameObject:
   m_ObjectHideFlags: 0
@@ -288,6 +451,7 @@ Transform:
   - {fileID: 929848643106514876}
   - {fileID: 8976719849677301121}
   - {fileID: 4169077341618860459}
+  - {fileID: 5706102178266949278}
   m_Father: {fileID: 3857753810158942961}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &6348215797038425374
@@ -484,16 +648,46 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KYM.Enemies.Bosses.BossHalfArenaSweepSkill
   _minimumRange: 0
-  _maximumRange: 30
+  _maximumRange: 100
   _windup: 0.4
   _duration: 0.2
-  _cooldown: 15
+  _cooldown: 7
   _recovery: 0.5
   _preparationState: Idle
+  _phaseTwoPreparationState: 
   _leftPreparationState: NerdLeft
   _rightPreparationState: NerdRight
   _swingVisualPrefab: {fileID: 4559792198417634065, guid: 794158273d828b847822acc7383cabb8, type: 3}
-  _swingDuration: 0.6
+  _swingAnchor: {fileID: 0}
+  _swingAnchorOffset: {x: 0, y: 0, z: 0}
+  _visualPivot: {x: 0, y: 0.5}
+  _fitVisualToArea: 1
+  _reachPadding: 0.5
+  _swingDuration: 0.25
+  _swingEasing:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   _startAngle: -80
   _endAngle: 80
   _hitProgress: 0.5
@@ -657,7 +851,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KYM.Enemies.Bosses.BossArenaModule
   _center: {x: 0, y: 0}
-  _size: {x: 18, y: 10}
+  _size: {x: 24.4, y: 13.5}
 --- !u!1 &4796285859700666435
 GameObject:
   m_ObjectHideFlags: 0
@@ -741,6 +935,7 @@ MonoBehaviour:
   _cooldown: 3
   _recovery: 0.5
   _preparationState: NerdSpeak
+  _phaseTwoPreparationState: NerdSpeak2
   _projectilePrefab: {fileID: 1728107210579727256, guid: c427ca3f33668394f981cc56cb89a582, type: 3}
   _firePoint: {fileID: 1507557900621993729}
   _wallBounces: -1
@@ -930,6 +1125,79 @@ MonoBehaviour:
   healthSource: {fileID: 0}
   preferSceneBoss: 0
   phaseBoundaries: []
+--- !u!1 &6922098784587721663
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5706102178266949278}
+  - component: {fileID: 738500887144509967}
+  m_Layer: 0
+  m_Name: AttackRangeIndicatorModule
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5706102178266949278
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6922098784587721663}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -2.075274, y: -0.47593233, z: 0}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2818186195830201787}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &738500887144509967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6922098784587721663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d13d1d5332fca44e9b53325cc82b645, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KYM.CombatSystem.AttackRangeIndicatorModule
+  _color: {r: 1, g: 0, b: 0, a: 1}
+  _opacity: 0.35
+  _revealDuration: 0.25
+  _easing:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _sortingLayer: Background
+  _sortingOrder: 5
 --- !u!1 &7178272743169648580
 GameObject:
   m_ObjectHideFlags: 0
@@ -1089,6 +1357,7 @@ MonoBehaviour:
   _cooldown: 30
   _recovery: 0.5
   _preparationState: NerdThinkinganim
+  _phaseTwoPreparationState: NerdThinkinganim2
   _projectilePrefab: {fileID: 1977596099081094916, guid: 328190dc8459ee2418dff4fac5cf1274, type: 3}
   _words:
   - "\uC544 \uADF8\uAC70 \uADF8\uB7FF\uAC8C \uD558\uB294\uAC70 \uC544\uB2CC\uB370;;;"
@@ -1334,7 +1603,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4685843675942836119, guid: a83800b6ee417a84abafa08fd7b294ec, type: 3}
       propertyPath: _skills.Array.size
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 4685843675942836119, guid: a83800b6ee417a84abafa08fd7b294ec, type: 3}
       propertyPath: '_skills.Array.data[0]'
@@ -1348,6 +1617,10 @@ PrefabInstance:
       propertyPath: '_skills.Array.data[2]'
       value: 
       objectReference: {fileID: 7996668982401059519}
+    - target: {fileID: 4685843675942836119, guid: a83800b6ee417a84abafa08fd7b294ec, type: 3}
+      propertyPath: '_skills.Array.data[3]'
+      value: 
+      objectReference: {fileID: 390103}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -1360,6 +1633,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 756653456031049830, guid: a83800b6ee417a84abafa08fd7b294ec, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2110014453257390066}
+    - targetCorrespondingSourceObject: {fileID: 756653456031049830, guid: a83800b6ee417a84abafa08fd7b294ec, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 390102}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a83800b6ee417a84abafa08fd7b294ec, type: 3}
 --- !u!4 &6866819741935381831 stripped

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using GGMLib.AnimateSystem;
 using GGMLib.EventSystem;
 using GGMLib.ModuleSystems;
+using GGMLib.SoundSystem;
 using KYM.Players;
 using Member.Member.KYM.Scripts.Agents;
 using UnityEngine;
@@ -90,6 +91,28 @@ namespace KYM.CombatSystem
             }
         }
 
+        [Header("사운드")]
+        [SerializeField] private GameEventChannelSO soundChannel;
+        [Tooltip("일반 단어 공격을 휘두를 때 재생합니다.")]
+        [SerializeField] private SoundClipSO swingSound;
+        [Tooltip("차징 애니메이션이 시작될 때 한 번 재생합니다. Loop를 끈 효과음을 사용합니다.")]
+        [SerializeField] private SoundClipSO _chargeSound;
+        [Tooltip("차징 완료 후 공격을 휘두를 때 재생합니다.")]
+        [SerializeField] private SoundClipSO _chargedSwingSound;
+        [Tooltip("단어 근접 공격이 적중할 때 재생합니다.")]
+        [SerializeField] private SoundClipSO slapSound;
+        [SerializeField] private SoundClipSO _fistSwingSound;
+        [SerializeField] private SoundClipSO _fistHitSound;
+        [SerializeField] private SoundClipSO _throwSound;
+        [SerializeField] private SoundClipSO _thrownBossHitSound;
+        [SerializeField] private SoundClipSO _thrownWallHitSound;
+
+        private void PlaySound(SoundClipSO clip)
+        {
+            if (soundChannel != null && clip != null)
+                soundChannel.RaiseEvent(new PlaySoundEvent().Init(transform.position, clip));
+        }
+
         public bool TryBeginMeleeCharge()
         {
             if (!CanAttack() || Time.timeScale <= 0f || _meleeHeld)
@@ -128,6 +151,7 @@ namespace KYM.CombatSystem
             if (!_renderer.TryPlayHeldAnimation(_meleeChargeAnimation, _animationLayer))
                 return false;
             IsChargingMelee = true;
+            PlaySound(_chargeSound);
             return true;
         }
 
@@ -167,6 +191,7 @@ namespace KYM.CombatSystem
             }
             _chargedSwing = true;
             _damage.BeginAttack();
+            PlaySound(_chargedSwingSound);
             ComboAttackStarted?.Invoke(1);
             return true;
         }
@@ -387,6 +412,7 @@ namespace KYM.CombatSystem
                 return false;
             }
             _damage.BeginAttack();
+            PlaySound(swingSound);
             ComboAttackStarted?.Invoke(step + 1);
             return true;
         }
@@ -416,6 +442,7 @@ namespace KYM.CombatSystem
             }
             _nextFist = 1 - _activeFist;
             _damage.BeginAttack();
+            PlaySound(_fistSwingSound);
             ComboAttackStarted?.Invoke(_activeFist + 1);
             return true;
         }
@@ -438,10 +465,12 @@ namespace KYM.CombatSystem
             var projectile = new GameObject("Thrown Word").AddComponent<ThrownWord>();
             projectile.Initialize(this, _ownerRoot, _textMesh, _damage, direction,
                 _throwSpeed * speedMultiplier, _pickupRadius, _throwMaxDistance, _wallLayers, damageMultiplier,
-                _embeddedTickInterval, _embeddedTickDamageMultiplier);
+                _embeddedTickInterval, _embeddedTickDamageMultiplier,
+                soundChannel, _thrownBossHitSound, _thrownWallHitSound);
             _thrownWords.RemoveAll(word => word == null);
             _thrownWords.Add(projectile);
             Inventory.TryRemoveCurrent(out _);
+            PlaySound(_throwSound);
             return true;
         }
 
@@ -507,15 +536,19 @@ namespace KYM.CombatSystem
                 if (_chargedSwing)
                     _damage.ReflectProjectiles(center, _fistHitSize,
                         Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg, direction);
-                _damage.Cast(center, _fistHitSize,
+                int hits = _damage.Cast(center, _fistHitSize,
                     Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg,
                     _fistDamageMultiplier * (_chargedSwing ? _chargedMeleeDamageMultiplier : 1f));
+                if (hits > 0)
+                    PlaySound(_fistHitSound);
             }
             else
             {
                 if (_chargedSwing)
                     _damage.ReflectProjectiles(_textRenderer, _renderer.FacingDirection);
-                _damage.Cast(_textRenderer, _chargedSwing ? _chargedMeleeDamageMultiplier : 1f);
+                int hits = _damage.Cast(_textRenderer, _chargedSwing ? _chargedMeleeDamageMultiplier : 1f);
+                if (hits > 0)
+                    PlaySound(slapSound);
             }
         }
 
