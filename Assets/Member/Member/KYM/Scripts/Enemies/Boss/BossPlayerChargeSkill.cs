@@ -31,6 +31,8 @@ namespace KYM.Enemies.Bosses
         [SerializeField, Min(0.02f)] private float _maximumFlightTime = 7f;
         [SerializeField] private BossScaleMotionSettings _impactBounce = BossScaleMotionSettings.Impact;
         [Header("2페이즈 연속 돌진")]
+        [Tooltip("첫 돌진을 포함한 2페이즈의 총 돌진 횟수입니다.")]
+        [SerializeField, Min(1)] private int _phaseTwoChargeCount = 3;
         [SerializeField, Min(0.01f)] private float _repeatWarningTime = 0.35f;
 
         [Header("돌진 충돌 카메라 쉐이크")]
@@ -91,7 +93,8 @@ namespace KYM.Enemies.Bosses
         protected override void OnStarted()
         {
             base.OnStarted();
-            _chargeCount = Owner.Phases != null && Owner.Phases.CurrentPhase >= 2 ? 2 : 1;
+            _chargeCount = Owner.Phases != null && Owner.Phases.CurrentPhase >= 2
+                ? Mathf.Max(1, _phaseTwoChargeCount) : 1;
             _chargeIndex = 0;
             _waitingForRepeat = false;
             _previousWindupElapsed = 0f;

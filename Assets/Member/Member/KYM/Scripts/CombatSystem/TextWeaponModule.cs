@@ -14,6 +14,11 @@ namespace KYM.CombatSystem
     [RequireComponent(typeof(TextWeaponDamageModule))]
     public class TextWeaponModule : MonoBehaviour, IModule
     {
+        [Header("Test Weapon")]
+        [Tooltip("테스트용: 실행당 한 번, 인벤토리가 비어 있을 때 기본 단어를 지급합니다.")]
+        [SerializeField] private bool _grantTestWord;
+        [SerializeField] private string _testWord = "김용민";
+        [Header("Text Visual")]
         [SerializeField] private Font _font;
         [SerializeField] private Color _color = Color.white;
         [SerializeField] private Vector3 _textRotation = new Vector3(0f, 0f, 90f);
@@ -146,6 +151,8 @@ namespace KYM.CombatSystem
                 _attackEvents = _renderer.GetComponent<AgentTrigger>();
             _combo.Configure(_comboAttacks.Length);
             CreateText();
+            if (_grantTestWord)
+                WordWeaponSession.GrantTestWordIfEmpty(_testWord);
             HandleInventoryChanged();
             if (isActiveAndEnabled)
                 SubscribeAnimationEvents();
