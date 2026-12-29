@@ -123,7 +123,6 @@ namespace PCM.UI
         public void BindBoard(UnityEngine.Events.UnityAction toggle)
         {
             Bind(toggle);
-            ApplySavedMixerVolumes();
             CreateStandaloneShortcut();
         }
 

@@ -73,6 +73,11 @@ namespace PCM
             if (settingsMenu) settingsMenu.BindBoard(ToggleSettings);
         }
 
+        private void Start()
+        {
+            if (settingsMenu) settingsMenu.ApplySavedMixerVolumes();
+        }
+
         private void OnEnable()
         {
             if (_squareMaker == null)

@@ -725,6 +725,7 @@ GameObject:
   - component: {fileID: 1896775795}
   - component: {fileID: 1896775796}
   - component: {fileID: 1896775797}
+  - component: {fileID: 2100000600}
   m_Layer: 0
   m_Name: BoardView
   m_TagString: Untagged
@@ -1260,6 +1261,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13ef9e0979ad4818a84a859bf024ae72, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::PCM.UI.PauseMenu
+--- !u!114 &2100000600
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1896775791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0051ab00a2224d92be822301c1a8b424, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: SoundSystem::GGMLib.SoundSystem.SoundManager
+  poolManager: {fileID: 11400000, guid: a7d8705260bdcf649b37f936989fc070, type: 2}
+  soundItem: {fileID: 11400000, guid: 98f4a80e0b4ad0f4a8382302ca6cdb82, type: 2}
+  <SoundChannel>k__BackingField: {fileID: 11400000, guid: 6d5f88d6eddc7b2479cd0347c0841343, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

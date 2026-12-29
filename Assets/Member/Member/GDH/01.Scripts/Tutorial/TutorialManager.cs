@@ -132,13 +132,17 @@ namespace GDH
 
             guide.Show("", finishGuide);
             while (!IsSpacePressed()) yield return null;
+            PlayerPrefs.SetInt("Tutorial", 1);
             SceneLoader.Load(nextScene);
         }
 
         private void Update()
         {
             if (Keyboard.current != null && Keyboard.current.backspaceKey.wasPressedThisFrame)
+            {
+                PlayerPrefs.SetInt("Tutorial", 1);
                 SceneLoader.Load(nextScene);
+            }
         }
 
         private IEnumerator PlayBoard(TutorialBoardSO board)

@@ -285,5 +285,13 @@ namespace KYM.CombatSystem
             _inventory.AcquireWord(_text, _wordPower);
             Destroy(gameObject);
         }
+
+        private void OnDestroy()
+        {
+            if (_collected || _sessionRevision != WordWeaponSession.Revision)
+                return;
+            _collected = true;
+            WordWeaponSession.Inventory.Acquire(_text, _wordPower);
+        }
     }
 }
