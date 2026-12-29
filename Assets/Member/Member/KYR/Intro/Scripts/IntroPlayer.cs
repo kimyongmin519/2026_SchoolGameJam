@@ -2,6 +2,7 @@ using System.Collections;
 using JJK.SceneLoad;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace KYR
@@ -9,6 +10,8 @@ namespace KYR
     [RequireComponent(typeof(AudioSource))]
     public sealed class IntroPlayer : MonoBehaviour
     {
+        private const string TitleScene = "Assets/Member/Member/JJK/01. Scenes/Title.unity";
+        private const string SeenKey = "KYR.IntroSeen";
         private const float FadeInTime = 0.47f;
         private const int FadeInSteps = 7;
         private const float FadeOutTime = 0.33f;
@@ -24,25 +27,52 @@ namespace KYR
         [SerializeField, Min(0.01f)] private float letterTime = 0.1f;
         [SerializeField, Min(0f)] private float punctuationPause = 0.35f;
 
+        [Header("ESC 꾹 눌러서 스킵")]
+        [SerializeField, Min(0.1f)] private float skipHoldTime = 1f;
+        [SerializeField, Min(0.01f)] private float skipReleaseTime = 0.2f;
+        [SerializeField, Range(0f, 1f)] private float skipHintAlpha = 0.4f;
+
         [Header("효과음")]
         [SerializeField] private AudioClip typeSound;
 
         [Header("화면 연결 ")]
         [SerializeField] private RawImage picture;
         [SerializeField] private IntroText caption;
+        [SerializeField] private Text skipHint;
+        [SerializeField] private IntroRing skipRing;
 
         private AudioSource audioSource;
         private int shownLetters;
+        private float skipProgress;
 
         public int CurrentCut { get; private set; } = -1;
 
         private static bool SkipPressed => Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
+        private static bool SkipHeld => Keyboard.current != null && Keyboard.current.escapeKey.isPressed;
 
         private void Awake()
         {
             audioSource = GetComponent<AudioSource>();
             picture.enabled = false;
             caption.Show(string.Empty, TextAnchor.UpperLeft);
+            ShowSkipProgress(0f);
+
+            if (PlayerPrefs.GetInt(SeenKey, 0) == 0) return;
+            enabled = false;
+            audioSource.enabled = false;
+            skipHint.enabled = false;
+            skipRing.enabled = false;
+            SceneManager.LoadScene(TitleScene);
+        }
+
+        private void Update()
+        {
+            float step = Mathf.Min(Time.unscaledDeltaTime, MaxFrameTime);
+            skipProgress = Mathf.Clamp01(skipProgress + (SkipHeld ? step / skipHoldTime : -step / skipReleaseTime));
+            ShowSkipProgress(skipProgress);
+            if (skipProgress < 1f) return;
+            StopAllCoroutines();
+            Finish();
         }
 
         private IEnumerator Start()
@@ -57,7 +87,30 @@ namespace KYR
 
             picture.enabled = false;
             caption.Show(string.Empty, TextAnchor.UpperLeft);
-            SceneLoader.Load("Assets/Member/Member/JJK/01. Scenes/Title.unity");
+            Finish();
+        }
+
+        private void Finish()
+        {
+            enabled = false;
+            PlayerPrefs.SetInt(SeenKey, 1);
+            PlayerPrefs.Save();
+            SceneLoader.Load(TitleScene);
+        }
+
+        private void ShowSkipProgress(float progress)
+        {
+            Color color = skipHint.color;
+            color.a = Mathf.Lerp(skipHintAlpha, 1f, progress);
+            skipHint.color = color;
+            skipRing.SetFill(progress);
+        }
+
+        [ContextMenu("인트로 본 기록 지우기")]
+        private void ForgetSeen()
+        {
+            PlayerPrefs.DeleteKey(SeenKey);
+            PlayerPrefs.Save();
         }
 
         private IEnumerator PlayCut(IntroCut cut)
