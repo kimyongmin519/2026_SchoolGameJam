@@ -7,6 +7,8 @@ using GGMLib.EventSystem;
 using GGMLib.SoundSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.EventSystems;
+using JJK.SceneLoad;
+using PCM.UI.Components;
 
 namespace PCM.UI
 {
@@ -41,7 +43,11 @@ namespace PCM.UI
             new Color32(34,139,211,255), new Color32(235,96,43,255),
             new Color32(160,76,205,255), new Color32(13,154,124,255)
         };
+        private static PauseMenu openMenu;
+        public static bool IsOpen => openMenu != null;
+
         private UnityEngine.Events.UnityAction togglePause;
+        private GameObject shortcutCanvas;
         [SerializeField] private RectTransform collection;
         [SerializeField] private Font boardPreviewFont;
         private const string BoardSnapshotKey = "PCM.WordBoard.Snapshot";
@@ -111,12 +117,51 @@ namespace PCM.UI
         public void Bind(RuntimeUI hud)
         {
             Bind(hud.TogglePause);
+            if (hud.pauseIcon && !hud.pauseIcon.isActiveAndEnabled) CreateStandaloneShortcut();
         }
 
         public void BindBoard(UnityEngine.Events.UnityAction toggle)
         {
             Bind(toggle);
             ApplySavedMixerVolumes();
+            CreateStandaloneShortcut();
+        }
+
+        private void CreateStandaloneShortcut()
+        {
+            shortcutCanvas = new GameObject("Settings Shortcut Canvas", typeof(Canvas), typeof(CanvasScaler),
+                typeof(GraphicRaycaster));
+            SceneManager.MoveGameObjectToScene(shortcutCanvas, gameObject.scene);
+            var canvas = shortcutCanvas.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = GetComponent<Canvas>().sortingOrder - 1;
+
+            var scaler = shortcutCanvas.GetComponent<CanvasScaler>();
+            var settingsScaler = GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = settingsScaler.uiScaleMode;
+            scaler.referenceResolution = settingsScaler.referenceResolution;
+            scaler.screenMatchMode = settingsScaler.screenMatchMode;
+            scaler.matchWidthOrHeight = settingsScaler.matchWidthOrHeight;
+
+            var shortcut = new GameObject("Pause", typeof(RectTransform), typeof(HudInk), typeof(Button));
+            var rect = (RectTransform)shortcut.transform;
+            rect.SetParent(shortcutCanvas.transform, false);
+            rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one;
+            rect.anchoredPosition = new Vector2(-32f, -32f);
+            rect.sizeDelta = new Vector2(60f, 60f);
+
+            var ink = shortcut.GetComponent<HudInk>();
+            ink.kind = HudInk.Kind.Pause;
+            ink.SetVerticesDirty();
+            var button = shortcut.GetComponent<Button>();
+            button.targetGraphic = ink;
+            button.transition = Selectable.Transition.None;
+            button.onClick.AddListener(() =>
+            {
+                if (IsOpen || SceneLoader.IsLoading || Time.timeScale <= 0f) return;
+                togglePause();
+                if (IsOpen) PlayClickSound();
+            });
         }
 
         private void Bind(UnityEngine.Events.UnityAction toggle)
@@ -223,6 +268,9 @@ namespace PCM.UI
 
         public void SetOpen(bool show)
         {
+            if (show) openMenu = this;
+            else if (openMenu == this) openMenu = null;
+            if (shortcutCanvas) shortcutCanvas.SetActive(!show);
             opening?.Kill();
             input.interactable=show;
             if(show)
@@ -270,6 +318,15 @@ namespace PCM.UI
 
             latestBoard = snapshot;
             PlayerPrefs.SetString(BoardSnapshotKey, JsonUtility.ToJson(snapshot));
+            PlayerPrefs.Save();
+        }
+
+        public static void ClearBoardSnapshot()
+        {
+            latestBoard = null;
+            if (!PlayerPrefs.HasKey(BoardSnapshotKey)) return;
+
+            PlayerPrefs.DeleteKey(BoardSnapshotKey);
             PlayerPrefs.Save();
         }
 
@@ -352,6 +409,7 @@ namespace PCM.UI
 
         void OnDisable()
         {
+            if (openMenu == this) openMenu = null;
             opening?.Kill();
             fade?.Kill();
             foreach(var tween in reveals)tween?.Kill();
@@ -365,6 +423,7 @@ namespace PCM.UI
 
         void OnDestroy()
         {
+            if (shortcutCanvas) Destroy(shortcutCanvas);
             opening?.Kill();
             if(ownFont && font)Destroy(font);
         }
@@ -416,7 +475,7 @@ namespace PCM.UI
             previewGlyph.text=symbols[slot].text;
             previewGlyph.color=symbols[slot].color;
             itemName.text=labels[slot].text;
-            status.text="NO. "+numbers[slot].text+"     /     "+(data.entries[selected].obtained ? "해금 완료" : "미해금");
+            status.text="번호 "+numbers[slot].text+"     /     "+(data.entries[selected].obtained ? "해금 완료" : "미해금");
             detail.alpha=animate ? 0 : 1;
             if(animate)fade=DOTween.To(()=>detail.alpha,v=>detail.alpha=v,1,.15f).SetUpdate(true);
         }

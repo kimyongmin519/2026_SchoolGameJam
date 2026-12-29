@@ -137,7 +137,7 @@ namespace GDH
 
         private void Update()
         {
-            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            if (Keyboard.current != null && Keyboard.current.backspaceKey.wasPressedThisFrame)
                 SceneLoader.Load(nextScene);
         }
 

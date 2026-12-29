@@ -25,12 +25,13 @@ namespace JJK.Progress
         private void HandleRoundFinished(bool selectedWord)
         {
             if (_leaving) return;
-            if (!selectedWord)
-            {
-                // 단어를 얻지 못하면 새 판을 보여 주고 다시 고른다.
-                _view.ActivateBoard();
-                return;
-            }
+
+            //if (!selectedWord)
+            //{
+            //    // 단어를 얻지 못하면 새 판을 보여 주고 다시 고른다.
+            //    _view.ActivateBoard();
+            //    return;
+            //}
 
             _leaving = true;
             StartCoroutine(EnterBoss());

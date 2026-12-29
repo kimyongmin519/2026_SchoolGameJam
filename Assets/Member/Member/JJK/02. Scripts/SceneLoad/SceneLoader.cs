@@ -1,5 +1,6 @@
 using System.Collections;
 using DG.Tweening;
+using PCM.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -46,6 +47,9 @@ namespace JJK.SceneLoad
         private IEnumerator LoadRoutine(string sceneName)
         {
             _loading = true;
+            while (PauseMenu.IsOpen)
+                yield return null;
+
             canvas.enabled = true;
 
             yield return MoveIris(1f, 0f, closeDuration, Ease.InCubic);

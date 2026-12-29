@@ -774,11 +774,12 @@ MonoBehaviour:
   coverFallGravity: 98
   shakeDuration: 0.25
   impulseFeedback: {fileID: 576925211}
-  wallColor: {r: 0, g: 0, b: 0, a: 1}
+  wallColor: {r: 0, g: 0, b: 0, a: 0}
   wallStartDelay: 1.5
   wallCloseDuration: 0.2
   wallHoldDuration: 0.5
   wallOpenDuration: 1.5
+  settingsMenu: {fileID: 2100000002}
 --- !u!114 &1896775794
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1230,6 +1231,35 @@ MonoBehaviour:
     FrequencyGain: 1
     Duration: 1
     m_NoiseOffsets: {x: 0, y: 0, z: 0}
+--- !u!1001 &2100000000
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 24633ff6b287d0c42b57a1e6598a867b, type: 3}
+--- !u!224 &2100000001 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 1951863258088182014, guid: 24633ff6b287d0c42b57a1e6598a867b, type: 3}
+  m_PrefabInstance: {fileID: 2100000000}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2100000002 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 965593820463998579, guid: 24633ff6b287d0c42b57a1e6598a867b, type: 3}
+  m_PrefabInstance: {fileID: 2100000000}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13ef9e0979ad4818a84a859bf024ae72, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PCM.UI.PauseMenu
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1242,3 +1272,4 @@ SceneRoots:
   - {fileID: 2010183869}
   - {fileID: 2070462787}
   - {fileID: 1809628874}
+  - {fileID: 2100000001}

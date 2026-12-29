@@ -2278,7 +2278,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.1
-  m_Text: "Esc \uAC74\uB108\uB6F0\uAE30"
+  m_Text: "Backspace \uAC74\uB108\uB6F0\uAE30"
 --- !u!222 &1541404044
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2662,24 +2662,6 @@ MonoBehaviour:
   visual: {fileID: 2079943643}
   shakeDuration: 0.25
   shakeAngle: 12
---- !u!114 &2021249383
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2021249378}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e7b958d62615492283c6827e1df7d2c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GDH.TutorialShooter
-  projectilePrefab: {fileID: 1977596099081094916, guid: 328190dc8459ee2418dff4fac5cf1274, type: 3}
-  word: "\uD0C4\uD658"
-  speed: 4
-  interval: 2
-  minDistance: 4
-  maxDistance: 13
 --- !u!4 &2021249380
 Transform:
   m_ObjectHideFlags: 0
@@ -2759,6 +2741,24 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.6, y: 1.6}
   m_EdgeRadius: 0
+--- !u!114 &2021249383
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2021249378}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7b958d62615492283c6827e1df7d2c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GDH.TutorialShooter
+  projectilePrefab: {fileID: 1977596099081094916, guid: 328190dc8459ee2418dff4fac5cf1274, type: 3}
+  word: "\uD0C4\uD658"
+  speed: 4
+  interval: 2
+  minDistance: 4
+  maxDistance: 13
 --- !u!1 &2043587059
 GameObject:
   m_ObjectHideFlags: 0

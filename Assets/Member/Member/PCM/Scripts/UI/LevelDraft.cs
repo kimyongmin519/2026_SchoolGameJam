@@ -75,7 +75,7 @@ namespace PCM.UI
                     if(entries[i]!=null && entries[i].obtained)pool.Add(i);
             count=Mathf.Min(pool.Count,cards.Length);
             if(count==0){Cancel();return;}
-            heading.text="LV. "+pending.Dequeue().ToString("00")+"     /     하나를 선택하세요";
+            heading.text="레벨 "+pending.Dequeue().ToString("00")+"     /     하나를 선택하세요";
             remaining=count;
             Accepting=false;
             dim?.Kill();

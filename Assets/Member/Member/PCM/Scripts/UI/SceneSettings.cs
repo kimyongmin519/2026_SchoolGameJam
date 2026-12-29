@@ -1,3 +1,4 @@
+using JJK.SceneLoad;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -33,13 +34,14 @@ namespace PCM.UI
         private void Update()
         {
             if (!menu || Keyboard.current?.escapeKey.wasPressedThisFrame != true) return;
+            if (!isOpen && (SceneLoader.IsLoading || Time.timeScale <= 0f)) return;
             menu.PlayClickSound();
             ToggleSettings();
         }
 
         private void ToggleSettings()
         {
-            if (!isOpen && Time.timeScale <= 0f) return;
+            if (!isOpen && (SceneLoader.IsLoading || Time.timeScale <= 0f)) return;
 
             isOpen = !isOpen;
             if (isOpen)

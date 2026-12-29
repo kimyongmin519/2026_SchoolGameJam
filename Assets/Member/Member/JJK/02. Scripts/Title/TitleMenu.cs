@@ -42,6 +42,8 @@ namespace JJK.Title
 
         private void Awake()
         {
+            PauseMenu.ClearBoardSnapshot();
+
             foreach (TitleMenuItem item in GetComponentsInChildren<TitleMenuItem>(true))
                 item.Selected += HandleSelected;
 
