@@ -9,13 +9,13 @@ namespace KYM.CombatSystem
 {
     internal static class PlayerDamageFeedback
     {
-        internal static event Action<Scene, Vector3, float> Applied;
+        internal static event Action<Scene, Vector3, Vector2, float> Applied;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Reset() => Applied = null;
 
         internal static void Apply(IDamagable target, Transform attacker, float damage,
-            Vector2 knockback, Vector3 hitPoint)
+            Vector2 knockback, Vector3 hitPoint, Vector2 hitNormal)
         {
             if (target == null) return;
 
@@ -46,7 +46,7 @@ namespace KYM.CombatSystem
             target.TakeDamage(damage, knockback);
             float applied = previous - health.CurrentHealth;
             if (applied > 0f)
-                publish(scene, hitPoint, applied);
+                publish(scene, hitPoint, hitNormal, applied);
         }
     }
 }

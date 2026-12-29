@@ -17,6 +17,7 @@ namespace KYM.CombatSystem
         [SerializeField, Min(0f)] internal float _randomRotationRange = 8f;
         [SerializeField] internal Vector2 _randomPositionRange = new Vector2(.17f, .09f);
         [SerializeField, Min(.01f)] internal float _duration = .65f;
+        [SerializeField, Min(0f)] internal float _normalPopDistance = .85f;
         [SerializeField, Min(0f)] internal float _riseDistance = .82f;
         [SerializeField, Min(1f)] internal float _popScale = 1.25f;
         [SerializeField] internal AnimationCurve _animationCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
