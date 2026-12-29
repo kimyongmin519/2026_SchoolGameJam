@@ -16,6 +16,7 @@ namespace GDH
         private SpriteRenderer _cover;
         private Coroutine _coverFall;
 
+        public event System.Action OnCoverDropped;
         public bool IsCovering { get; private set; }
         public int SortingOrder => _cover.sortingOrder;
         public CoverMaker(SquareMaker squareMaker, BoardDataSO so, MonoBehaviour owner)
@@ -81,6 +82,7 @@ namespace GDH
             }
 
             HideCover();
+            OnCoverDropped?.Invoke();
         }
         private SpriteRenderer CreateCover(Color color)
         {
