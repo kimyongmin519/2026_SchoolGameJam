@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using GDH;
 using GGMLib.ModuleSystems;
+using GGMLib.EventSystem;
+using GGMLib.ObjectPool.Runtime;
+using KYM.EffectSystem;
 using UnityEngine;
 using UnityEngine.Scripting.APIUpdating;
 
@@ -17,15 +20,20 @@ namespace KYM.CombatSystem
         [SerializeField, Min(0.02f)] private float _lifetime = 5f;
         [SerializeField] private LayerMask _damageLayers = ~0;
         [SerializeField] private LayerMask _wallLayers;
+        [Header("소멸 이펙트")]
+        [SerializeField] private GameEventChannelSO _effectChannel;
+        [SerializeField] private PoolItemSO _despawnEffect;
 
         private readonly List<RaycastHit2D> _hits = new List<RaycastHit2D>();
         private Rigidbody2D _body;
         private Transform _owner;
         private float _remaining;
         private bool _launched;
+        private bool _despawning;
 
         public Vector2 Direction { get; private set; }
         public bool IsFlying => _launched;
+        public LayerMask WallLayers => _wallLayers;
 
         private void Awake()
         {
@@ -59,6 +67,7 @@ namespace KYM.CombatSystem
             Direction = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector2.right;
             _body.rotation = Mathf.Atan2(Direction.y, Direction.x) * Mathf.Rad2Deg;
             _remaining = _lifetime;
+            _despawning = false;
             _launched = true;
             _body.linearVelocity = Direction * _speed;
         }
@@ -86,16 +95,18 @@ namespace KYM.CombatSystem
             _body.Cast(Direction, filter, _hits, _speed * Mathf.Max(0f, deltaTime));
             Collider2D closest = null;
             float distance = float.PositiveInfinity;
+            Vector2 impactPoint = _body.position;
             foreach (RaycastHit2D hit in _hits)
             {
                 if (hit.distance < distance && IsHitCandidate(hit.collider))
                 {
                     closest = hit.collider;
                     distance = hit.distance;
+                    impactPoint = hit.point;
                 }
             }
             if (closest != null)
-                Hit(closest);
+                Hit(closest, impactPoint);
         }
 
         private bool IsHitCandidate(Collider2D collider)
@@ -127,24 +138,49 @@ namespace KYM.CombatSystem
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (_launched && IsHitCandidate(other))
-                Hit(other);
+                Hit(other, other.ClosestPoint(_body.position));
         }
 
-        private void Hit(Collider2D collider)
+        private void Hit(Collider2D collider, Vector2 hitPoint)
         {
+            if (!_launched || _despawning)
+                return;
+            Vector3 effectPosition = new Vector3(hitPoint.x, hitPoint.y, transform.position.z);
+            GameEventChannelSO effectChannel = _effectChannel;
+            PoolItemSO despawnEffect = _despawnEffect;
+            IDamagable target = (_wallLayers.value & (1 << collider.gameObject.layer)) == 0
+                ? FindTarget(collider)
+                : null;
+            float damage = _damage;
+            Vector2 knockback = Direction * _knockback;
             // Mark consumed before damage callbacks, which may cause more trigger callbacks.
             _launched = false;
             _body.linearVelocity = Vector2.zero;
-            if ((_wallLayers.value & (1 << collider.gameObject.layer)) == 0)
-                FindTarget(collider)?.TakeDamage(_damage, Direction * _knockback);
-            Despawn();
+            target?.TakeDamage(damage, knockback);
+            DespawnAt(effectPosition, effectChannel, despawnEffect);
         }
 
         private void Despawn()
         {
+            DespawnAt(transform.position, _effectChannel, _despawnEffect);
+        }
+
+        private void DespawnAt(Vector3 position, GameEventChannelSO effectChannel, PoolItemSO effect)
+        {
+            if (_despawning)
+                return;
+            _despawning = true;
             _launched = false;
             if (_body != null)
                 _body.linearVelocity = Vector2.zero;
+            if (effectChannel != null && effect != null)
+            {
+                float angle = Mathf.Atan2(Direction.y, Direction.x) * Mathf.Rad2Deg;
+                var data = new EffectPlayData(position, Quaternion.Euler(0f, 0f, angle), Color.white);
+                effectChannel.RaiseEvent(new EffectCreateEvent(effect, data));
+            }
+            if (this == null)
+                return;
             gameObject.SetActive(false);
             if (Application.isPlaying)
                 Destroy(gameObject);
