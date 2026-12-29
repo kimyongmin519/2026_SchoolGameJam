@@ -8,7 +8,7 @@ namespace PCM.UI.Components
         {
             if (e.button != PointerEventData.InputButton.Left) return;
             var hud = GetComponentInParent<RuntimeUI>();
-            if (hud == null) return;
+            if (hud == null || !hud.CanTogglePause) return;
             if (hud.menuView != null) hud.menuView.PlayClickSound();
             hud.TogglePause();
         }

@@ -1,5 +1,6 @@
 using System;
 using DG.Tweening;
+using PCM.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -65,7 +66,7 @@ namespace JJK.Progress
 
         private void Update()
         {
-            if (_sequence != null)
+            if (_sequence != null && !PauseMenu.IsOpen)
                 _sequence.ManualUpdate(0f, Mathf.Min(Time.unscaledDeltaTime, MaxStep));
         }
 

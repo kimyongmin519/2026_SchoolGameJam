@@ -229,7 +229,7 @@ namespace PCM
             {
                 if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
                 {
-                    if (SceneLoader.IsLoading || _wallMaker.IsTransitioning) return;
+                    if (!settingsOpen && (SceneLoader.IsLoading || _wallMaker.IsTransitioning)) return;
 
                     settingsMenu.PlayClickSound();
                     ToggleSettings();
@@ -275,6 +275,8 @@ namespace PCM
 
         private void ToggleSettings()
         {
+            if (!settingsOpen && (SceneLoader.IsLoading || _wallMaker.IsTransitioning)) return;
+
             settingsOpen = !settingsOpen;
             if (settingsOpen)
             {

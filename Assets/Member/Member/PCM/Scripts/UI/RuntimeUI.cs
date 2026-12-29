@@ -1,4 +1,5 @@
 using GDH;
+using JJK.SceneLoad;
 using UnityEngine;
 using UnityEngine.UI;
 using PCM.UI.Components;
@@ -97,9 +98,9 @@ namespace PCM.UI
             if(Debug.isDebugBuild && level && experience && keyboard!=null && keyboard.f8Key.wasPressedThisFrame &&
                 int.TryParse(level.text.Replace("레벨 ", ""),out int current))
                 SetExperience(current+1,experience.progress);
-            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && (!deathUI || !deathUI.IsShowing))
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && CanTogglePause)
             {
-                if ((pauseIcon.paused || Time.timeScale > 0f) && menuView != null)
+                if (menuView != null)
                     menuView.PlayClickSound();
                 TogglePause();
             }
@@ -272,9 +273,12 @@ namespace PCM.UI
             radar.contacts=normalizedPositions ?? System.Array.Empty<Vector2>();
             radar.SetVerticesDirty();
         }
+        internal bool CanTogglePause => pauseIcon && (pauseIcon.paused ||
+            (menuView && !SceneLoader.IsLoading && Time.timeScale > 0f && (!deathUI || !deathUI.IsShowing)));
+
         public void TogglePause()
         {
-            if(!pauseIcon.paused && Time.timeScale==0)return;
+            if (!CanTogglePause) return;
             if(!pauseIcon.paused)previousScale=Time.timeScale;
             pauseIcon.paused=!pauseIcon.paused;
             Time.timeScale=pauseIcon.paused?0:previousScale;

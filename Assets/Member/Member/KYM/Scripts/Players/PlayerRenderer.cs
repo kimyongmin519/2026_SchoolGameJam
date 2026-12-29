@@ -4,6 +4,7 @@ using GGMLib.AnimateSystem;
 using GGMLib.ModuleSystems;
 using Member.Member.KYM.Scripts.Agents;
 using UnityEngine;
+using PCM.UI;
 
 namespace KYM.Players
 {
@@ -399,7 +400,7 @@ namespace KYM.Players
             UpdateHitBlink();
             UpdateAnimationPlayback();
             PlayIdleAnimation();
-            if (!_hasTarget)
+            if (!_hasTarget || PauseMenu.IsOpen)
                 return;
 
             if (_worldCamera == null)
