@@ -57,6 +57,7 @@ namespace KYM.CombatSystem
         private bool _initialized;
         private Transform _ownerRoot;
         private WordWeaponInventory Inventory => WordWeaponSession.Inventory;
+        internal float? CurrentPower => Inventory.CurrentPower;
         private readonly List<ThrownWord> _thrownWords = new List<ThrownWord>();
         private int _nextFist;
         private int _activeFist;
@@ -255,11 +256,13 @@ namespace KYM.CombatSystem
         }
 
         // Connect UnityEvent<string> or another injection source here.
-        public void SetText(string text)
+        public void SetText(string text) => AcquireWord(text, null);
+
+        internal void AcquireWord(string text, float? power)
         {
             if (!_initialized)
                 Initialize(GetComponentInParent<ModuleOwner>());
-            Inventory.Acquire(text);
+            Inventory.Acquire(text, power);
             if (!isActiveAndEnabled)
                 HandleInventoryChanged();
         }
@@ -268,6 +271,7 @@ namespace KYM.CombatSystem
         {
             if (!_initialized || _textMesh == null)
                 return;
+            _damage.WordPower = CurrentPower;
             EquipText(Inventory.Current);
             InventoryChanged?.Invoke();
         }
