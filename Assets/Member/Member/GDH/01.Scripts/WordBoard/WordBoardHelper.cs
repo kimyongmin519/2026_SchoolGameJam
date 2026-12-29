@@ -44,6 +44,7 @@ namespace GDH
         public void HandleTextResult(string word, float power)
         {
             TimerStop();
+            soundPlayer.PlaySound("Success");
             OnBoardSelected?.Invoke();
         }
         private IEnumerator RunTimer()
@@ -65,9 +66,10 @@ namespace GDH
             RemainingTime = 0f;
             OnTimeChanged?.Invoke(RemainingTime);
             _timer = null;
+            soundPlayer.PlaySound("TimeOut");
             OnBoardTimeEnded?.Invoke();
         }
-        private const int interval = 20;
+        private const int interval = 25;
         private async Task BoardStarterAsync()
         {
             float time = UnityEngine.Random.Range(500/interval, 3000/interval) * interval;

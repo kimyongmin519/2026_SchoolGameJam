@@ -12,6 +12,7 @@ namespace GDH
         // 가운데와 화면 가장자리에 틈이 보이지 않도록 벽을 화면 절반보다 조금 크게 만든다.
         private const float SizeMargin = 1.05f;
 
+        private GDHSoundPlayer soundPlayer;
         private SquareMaker _squareMaker;
         private MonoBehaviour _owner;
         private Transform _leftWall;
@@ -22,6 +23,7 @@ namespace GDH
         {
             _squareMaker = squareMaker;
             _owner = owner;
+            soundPlayer = owner.GetComponentInChildren<GDHSoundPlayer>();
         }
 
         /// <param name="startDelay">벽이 움직이기 전에 기다리는 시간</param>
@@ -62,11 +64,15 @@ namespace GDH
             _leftWall.gameObject.SetActive(true);
             _rightWall.gameObject.SetActive(true);
 
+            soundPlayer.PlaySound("WallSlide");
             yield return SlideWalls(openedX, closedX, depth, closeDuration);
             onClosed?.Invoke();
+            soundPlayer.PlaySound("WallSlam");
             yield return new WaitForSeconds(holdDuration);
+            soundPlayer.PlaySound("WallOpen");
             yield return SlideWalls(closedX, openedX, depth, openDuration);
 
+            soundPlayer.StopSound();
             OnWallEventEnd?.Invoke();
             HideWalls();
         }
