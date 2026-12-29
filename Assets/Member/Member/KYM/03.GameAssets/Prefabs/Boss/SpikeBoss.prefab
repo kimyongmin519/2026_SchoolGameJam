@@ -195,7 +195,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 100
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1
@@ -245,7 +245,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 2
+  m_Radius: 1.75
 --- !u!1 &3776546513960925779
 GameObject:
   m_ObjectHideFlags: 0
@@ -295,7 +295,7 @@ MonoBehaviour:
   _windup: 0.75
   _duration: 0.2
   _cooldown: 3
-  _recovery: 0.5
+  _recovery: 0
   _spikePrefab: {fileID: 8693795835719073483, guid: 56f614540a9b9c94ebcdd25b41546c13, type: 3}
   _minimumFlightTime: 2
   _maximumFlightTime: 5
@@ -819,13 +819,47 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1886720896778535149, guid: febe83a41c2881049affa58c4799fb6d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2134500857480180461}
   m_SourcePrefab: {fileID: 100100000, guid: febe83a41c2881049affa58c4799fb6d, type: 3}
 --- !u!4 &3469409525856478447 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7849961152157675175, guid: febe83a41c2881049affa58c4799fb6d, type: 3}
   m_PrefabInstance: {fileID: 6689388640070617672}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &5114823838478879397 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1886720896778535149, guid: febe83a41c2881049affa58c4799fb6d, type: 3}
+  m_PrefabInstance: {fileID: 6689388640070617672}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2134500857480180461
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5114823838478879397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99372d198d97438eb468d0b1d10f10a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PCM.UI.BossHudModule
+  displayName: "\uAC00\uC2DC"
+  healthSource: {fileID: 8431920045073342641}
+  preferSceneBoss: 0
+--- !u!114 &8431920045073342641 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3013270018397235961, guid: febe83a41c2881049affa58c4799fb6d, type: 3}
+  m_PrefabInstance: {fileID: 6689388640070617672}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5114823838478879397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e99bf936c1f5d794f8c7c90ddb100c81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GDH.HealthModule
 --- !u!1001 &7568476009625066363
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -878,6 +912,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4685843675942836119, guid: a83800b6ee417a84abafa08fd7b294ec, type: 3}
+      propertyPath: _skills.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4685843675942836119, guid: a83800b6ee417a84abafa08fd7b294ec, type: 3}
+      propertyPath: '_skills.Array.data[0]'
+      value: 
+      objectReference: {fileID: 3247077434273934249}
+    - target: {fileID: 4685843675942836119, guid: a83800b6ee417a84abafa08fd7b294ec, type: 3}
+      propertyPath: '_skills.Array.data[1]'
+      value: 
+      objectReference: {fileID: 4306564372499429458}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

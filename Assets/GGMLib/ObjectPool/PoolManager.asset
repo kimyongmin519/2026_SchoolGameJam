@@ -15,8 +15,3 @@ MonoBehaviour:
   itemList:
   - {fileID: 11400000, guid: 98f4a80e0b4ad0f4a8382302ca6cdb82, type: 2}
   - {fileID: 11400000, guid: 54e7c9f63bf860a4194a7f474e7317ed, type: 2}
-  - {fileID: 11400000, guid: f8647d583bd4f7840b96cfa7e37f03c0, type: 2}
-  - {fileID: 11400000, guid: 51b7097dcd77cbc46aee54ec63eb33e6, type: 2}
-  - {fileID: 11400000, guid: 6d0697d0dd4b0a04b89e604e1929570d, type: 2}
-  - {fileID: 11400000, guid: 5b52f1cf90b0e124ba72331f9a9ef96c, type: 2}
-  - {fileID: 11400000, guid: 0667386122090eb4296e48f4cd5b90eb, type: 2}
