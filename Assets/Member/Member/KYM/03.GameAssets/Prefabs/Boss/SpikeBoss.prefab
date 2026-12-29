@@ -577,7 +577,7 @@ MonoBehaviour:
   _retreatSpeed: 0.6
   _startSpinSpeed: 90
   _maximumSpinSpeed: 3600
-  _chargeSpeed: 25
+  _chargeSpeed: 30
   _startChargeSpeed: 2
   _accelerationTime: 0.6
   _chargeSpinSpeed: 3600
@@ -596,6 +596,7 @@ MonoBehaviour:
     Duration: 0.45
     Vibrato: 6
     Elasticity: 0.6
+  _phaseTwoChargeCount: 3
   _repeatWarningTime: 0.5
   _screenFeedbackChannel: {fileID: 11400000, guid: 37b91319be41493a820856483cb6b7f3, type: 2}
   _impactShake:
@@ -872,6 +873,7 @@ MonoBehaviour:
   displayName: "\uAC00\uC2DC"
   healthSource: {fileID: 8431920045073342641}
   preferSceneBoss: 0
+  phaseBoundaries: []
 --- !u!114 &8431920045073342641 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3013270018397235961, guid: febe83a41c2881049affa58c4799fb6d, type: 3}

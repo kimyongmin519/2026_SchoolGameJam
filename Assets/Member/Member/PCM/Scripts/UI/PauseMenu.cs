@@ -6,6 +6,7 @@ using UnityEngine.Audio;
 using GGMLib.EventSystem;
 using GGMLib.SoundSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
 
 namespace PCM.UI
 {
@@ -101,7 +102,20 @@ namespace PCM.UI
                 ownFont=font!=null;
                 if(!font)font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             }
-            foreach(var label in GetComponentsInChildren<Text>(true)) label.font=font;
+            var style = hud.TitleStyle;
+            foreach (var label in GetComponentsInChildren<Text>(true))
+            {
+                label.font = font;
+                if (!style || !style.EmphasisFont || label.text != "PAUSED") continue;
+                style.ApplyEmphasis(label);
+                label.color = Color.Lerp(style.SettingsColor, Color.white, .35f);
+            }
+            if (style)
+            {
+                style.StyleButton(resume, style.SettingsColor, alwaysShow: true);
+                style.StyleButton(title, style.SettingsColor);
+                style.StyleButton(close, style.SettingsColor);
+            }
             for(int i=0;i<cards.Length;i++)
             {
                 int slot=i;
@@ -197,6 +211,14 @@ namespace PCM.UI
             }
             else if(dirty){PlayerPrefs.Save();dirty=false;}
             input.blocksRaycasts=show;
+            if (owner && owner.TitleStyle && EventSystem.current)
+            {
+                if (show && resume && resume.IsInteractable())
+                    EventSystem.current.SetSelectedGameObject(resume.gameObject);
+                else if (!show && EventSystem.current.currentSelectedGameObject &&
+                         EventSystem.current.currentSelectedGameObject.transform.IsChildOf(transform))
+                    EventSystem.current.SetSelectedGameObject(null);
+            }
             if(!gameObject.activeInHierarchy)return;
             opening=shutter.DOSizeDelta(new Vector2(show ? 1660 : 0,1080),show ? .25f : .2f)
                 .SetEase(show ? Ease.OutCubic : Ease.InCubic).SetUpdate(true)
