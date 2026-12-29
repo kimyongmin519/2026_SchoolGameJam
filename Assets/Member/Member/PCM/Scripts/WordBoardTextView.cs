@@ -19,6 +19,7 @@ namespace PCM
         [SerializeField, Min(1)] private int fontSize = 48;
 
         private readonly List<TextMesh> pool = new();
+        //private readonly List<>
         private WordBoard board;
         private Font runtimeFont;
         private TextMesh resultLabel;
@@ -73,8 +74,8 @@ namespace PCM
             {
                 for (int x = 0; x < board.Columns; x++)
                 {
-                    Vector2 position = firstCell + new Vector2(x * data.CellSize.x, -y * data.CellSize.y);
-                    CreateCell(x, y, position);
+                    //Vector2 position = firstCell + new Vector2(x * data.CellSize.x, -y * data.CellSize.y);
+                    //CreateCell(x, y, position);
                 }
             }
             dragging = false;
@@ -85,6 +86,9 @@ namespace PCM
                 for (int column = 0; column < board.Columns; column++)
                 {
                     if (!board.TryGetLetter(row, column, out string letter)) continue;
+
+                    Vector2 position = firstCell + new Vector2(column * data.CellSize.x, -row * data.CellSize.y);
+                    CreateCell(column, row, position);
 
                     if (used == pool.Count) pool.Add(CreateText());
                     TextMesh item = pool[used++];

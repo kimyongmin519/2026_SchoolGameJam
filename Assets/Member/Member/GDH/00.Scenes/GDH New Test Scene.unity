@@ -408,7 +408,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PCM.WordBoardTextView
   textPrefab: {fileID: 0}
-  font: {fileID: 12800000, guid: 6a5b632f945e60e4ea7ce37c52fb5044, type: 3}
+  font: {fileID: 12800000, guid: 387b37599b8dac04c941e3de5c2eb395, type: 3}
   characterSize: 0.15
   fontSize: 48
 --- !u!114 &1896775794
