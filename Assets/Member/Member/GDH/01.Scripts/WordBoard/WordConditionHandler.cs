@@ -1,5 +1,6 @@
 using PCM;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using static PCM.WordBoard;
 
@@ -8,69 +9,94 @@ public static class WordConditionHandler
     public static Rule ActiveRule => rule;
     public static Operation ActiveOperation { get; private set; }
     public static float BonusMultiplier => ActiveOperation == Operation.Multiply ? Operand : 1f;
-    public static float Operand => bonusMultiplier;
+    public static float Operand => operand;
     public static string ConditionString { get; private set; }
 
-    private static WordBoardRule[] rulePool = Array.Empty<WordBoardRule>();
-
+    private const int StrokeThreshold = 12;
     private static Rule rule;
-
-    private static float bonusMultiplier;
+    private static float operand;
     private static string requiredText;
     private static int requiredLength;
 
-    public static void SetRulePool(WordBoardRule[] pool)
+    public static void DrawRule(WordBoardRule[] pool, IReadOnlyList<string> placedWords)
     {
-        rulePool = pool;
-    }
-    public static void DrawRule()
-    {
-        if (rulePool == null) return;
+        ApplyRule(Rule.Contains, "", 1f, 1);
+        ConditionString = "ê¸°ë³¸ ìœ„ë ¥";
+        if (pool == null || placedWords.Count == 0) return;
 
-        WordBoardRule chosen = null;
-        int validCount = 0;
-        foreach (WordBoardRule candidate in rulePool)
+        var lengths = new HashSet<int>();
+        foreach (string word in placedWords)
+            lengths.Add(new System.Globalization.StringInfo(word).LengthInTextElements);
+
+        int eligibleRules = 0;
+        foreach (WordBoardRule asset in pool)
         {
-            if (candidate == null) continue;
-            if (UnityEngine.Random.Range(0, ++validCount) == 0)
-                chosen = candidate;
+            if (asset == null) continue;
+
+            int eligibleOptions = 0;
+            var selected = (text: "", length: 1, matches: 0);
+
+            void Consider(string text, int length)
+            {
+                int matches = 0;
+                foreach (string word in placedWords)
+                    if (MatchesRule(asset.Rule, word, text, length)) matches++;
+
+                if (matches > 0 && UnityEngine.Random.Range(0, ++eligibleOptions) == 0)
+                    selected = (text, length, matches);
+            }
+
+            switch (asset.Rule)
+            {
+                case Rule.Contains:
+                    foreach (char letter in Initials + Vowels)
+                        Consider(letter.ToString(), 1);
+                    break;
+                case Rule.StartsWithInitial:
+                case Rule.EndsWithInitial:
+                    foreach (char letter in Initials)
+                        Consider(letter.ToString(), 1);
+                    break;
+                case Rule.ExactLength:
+                    foreach (int length in lengths)
+                        Consider("", length);
+                    break;
+                default:
+                    Consider("", 1);
+                    break;
+            }
+
+            if (eligibleOptions == 0 || UnityEngine.Random.Range(0, ++eligibleRules) != 0)
+                continue;
+
+            float rarity = placedWords.Count == 1
+                ? 0f
+                : (float)(placedWords.Count - selected.matches) / (placedWords.Count - 1);
+            int reward = Mathf.RoundToInt(Mathf.Lerp(asset.MinimumBonus, asset.MaximumBonus, rarity));
+            ApplyRule(asset.Rule, selected.text, reward, selected.length, Operation.Add);
         }
 
-        if (chosen == null)
+        if (eligibleRules == 0) return;
+        string condition = rule switch
         {
-            Debug.Log("[WordBoard] Rule Pool¿¡ Á¶°Ç ¿¡¼ÂÀÌ ¾ø¾î ÇöÀç ±ÔÄ¢À» À¯ÁöÇÕ´Ï´Ù.");
-            return;
-        }
-
-        var operation = WordBoardRuleValues.Pick(WordBoardRuleValues.Operations);
-        ApplyRule(chosen.Rule, WordBoardRuleValues.DrawText(chosen.Rule),
-            WordBoardRuleValues.Pick(WordBoardRuleValues.Operands),
-            WordBoardRuleValues.Pick(WordBoardRuleValues.Lengths), operation);
-
-        string condition = ActiveRule switch
-        {
-            Rule.Contains => $"'{requiredText}' Æ÷ÇÔ",
-            Rule.StartsWithInitial => $"Ã¹ ±ÛÀÚ ÃÊ¼º '{requiredText}'",
-            Rule.ExactLength => $"{requiredLength}±ÛÀÚ",
-            Rule.HasFinal => "¸¶Áö¸· ±ÛÀÚ¿¡ ¹ÞÄ§ ÀÖÀ½",
-            Rule.NoFinal => "¸¶Áö¸· ±ÛÀÚ¿¡ ¹ÞÄ§ ¾øÀ½",
-            Rule.StrokeCountPower => "ÇÑ±Û È¹¼ö ±âÁØ",
-            _ => ActiveRule.ToString()
+            Rule.Contains => $"'{requiredText}' í¬í•¨",
+            Rule.StartsWithInitial => $"ì²« ê¸€ìž ì´ˆì„± '{requiredText}'",
+            Rule.EndsWithInitial => $"ë§ˆì§€ë§‰ ê¸€ìž ì´ˆì„± '{requiredText}'",
+            Rule.ExactLength => $"{requiredLength}ê¸€ìž",
+            Rule.HasFinal => "ë§ˆì§€ë§‰ ê¸€ìžì— ë°›ì¹¨ ìžˆìŒ",
+            Rule.NoFinal => "ë§ˆì§€ë§‰ ê¸€ìžì— ë°›ì¹¨ ì—†ìŒ",
+            Rule.AllHaveFinal => "ë‘ ê¸€ìž ì´ìƒ, ëª¨ë“  ê¸€ìžì— ë°›ì¹¨ ìžˆìŒ",
+            Rule.StrokeCountPower => $"í•œê¸€ íšìˆ˜ í•© {StrokeThreshold}íš ì´ìƒ",
+            _ => rule.ToString()
         };
-        string symbol = ActiveOperation switch
-        {
-            Operation.Add => "+",
-            Operation.Subtract => "-",
-            Operation.Divide => "¡À",
-            _ => "¡¿"
-        };
-        ConditionString = condition + ": " + $"{symbol}{Operand}";
-        Debug.Log($"[WordBoard] {chosen.name} | {condition} | À§·Â {symbol}{Operand}");
+        ConditionString = $"{condition} (+{Operand})";
     }
+
     public static void SetCondition(string contains, float multiplier)
     {
         SetRule(Rule.Contains, contains, multiplier);
     }
+
     public static void SetRule(Rule nextRule, string contains, float multiplier, int length = 2)
     {
         ApplyRule(nextRule, contains, multiplier, length);
@@ -82,8 +108,9 @@ public static class WordConditionHandler
         rule = nextRule;
         requiredLength = Mathf.Max(1, length);
         requiredText = (contains ?? "").Trim().Normalize();
-        bonusMultiplier = Mathf.Max(0f, multiplier);
+        operand = Mathf.Max(0f, multiplier);
     }
+
     public static Cell Evaluate(string text, float power)
     {
         Word word;
@@ -91,45 +118,46 @@ public static class WordConditionHandler
         word.basePower = power;
         return Evaluate(word);
     }
+
     public static Cell Evaluate(Word word)
     {
-        string value = word.text.Normalize();
-        string condition = (requiredText ?? "").Trim().Normalize();
-        if (rule == Rule.StrokeCountPower)
-            return new Cell(word, BonusMultiplier, ApplyOperation(CountHangulStrokes(value)));
+        bool matches = MatchesRule(rule, word.text.Normalize(), requiredText ?? "", requiredLength);
+        float power = matches
+            ? ActiveOperation == Operation.Add ? word.basePower + Operand : word.basePower * Operand
+            : word.basePower;
+        return new Cell(word, matches ? BonusMultiplier : 1f, power);
+    }
 
-        bool matches = rule switch
+    private static bool MatchesRule(Rule rule, string value, string text, int length)
+    {
+        return rule switch
         {
-            Rule.Contains => MatchesText(value, condition),
-            Rule.StartsWithInitial => condition.Length == 1 && value.Length > 0 &&
-                value[0] >= '°¡' && value[0] <= 'ÆR' &&
-                Initials[(value[0] - '°¡') / 588] == condition[0],
-            Rule.ExactLength => new System.Globalization.StringInfo(value).LengthInTextElements == requiredLength,
-            Rule.HasFinal => HasLastFinal(value, true),
-            Rule.NoFinal => HasLastFinal(value, false),
+            Rule.Contains => MatchesText(value, text),
+            Rule.StartsWithInitial => value.Length > 0 && HasInitial(value[0], text),
+            Rule.EndsWithInitial => value.Length > 0 && HasInitial(value[value.Length - 1], text),
+            Rule.ExactLength => new System.Globalization.StringInfo(value).LengthInTextElements == length,
+            Rule.HasFinal => value.Length > 0 && HasFinal(value[value.Length - 1], true),
+            Rule.NoFinal => value.Length > 0 && HasFinal(value[value.Length - 1], false),
+            Rule.AllHaveFinal => value.Length >= 2 && Array.TrueForAll(value.ToCharArray(), letter => HasFinal(letter, true)),
+            Rule.StrokeCountPower => CountHangulStrokes(value) >= StrokeThreshold,
             _ => false
         };
-        return new Cell(word, matches ? BonusMultiplier : 1f,
-            matches ? ApplyOperation(word.basePower) : word.basePower);
-    }
-    private static float ApplyOperation(float power)
-    {
-        return ActiveOperation switch
-        {
-            Operation.Add => power + Operand,
-            Operation.Subtract => Mathf.Max(0f, power - Operand),
-            Operation.Divide => power / Operand,
-            _ => power * Operand
-        };
     }
 
-    private const string Initials = "¤¡¤¢¤¤¤§¤¨¤©¤±¤²¤³¤µ¤¶¤·¤¸¤¹¤º¤»¤¼¤½¤¾";
-    private const string Vowels = "¤¿¤À¤Á¤Â¤Ã¤Ä¤Å¤Æ¤Ç¤È¤É¤Ê¤Ë¤Ì¤Í¤Î¤Ï¤Ð¤Ñ¤Ò¤Ó";
+    private static bool HasInitial(char letter, string text) =>
+        text.Length == 1 && letter >= 'ê°€' && letter <= 'íž£' &&
+        Initials[(letter - 'ê°€') / 588] == text[0];
+
+    private static bool HasFinal(char letter, bool hasFinal) =>
+        letter >= 'ê°€' && letter <= 'íž£' && ((letter - 'ê°€') % 28 != 0) == hasFinal;
+
+    private const string Initials = "ã„±ã„²ã„´ã„·ã„¸ã„¹ã…ã…‚ã…ƒã……ã…†ã…‡ã…ˆã…‰ã…Šã…‹ã…Œã…ã…Ž";
+    private const string Vowels = "ã…ã…ã…‘ã…’ã…“ã…”ã…•ã…–ã…—ã…˜ã…™ã…šã…›ã…œã…ã…žã…Ÿã… ã…¡ã…¢ã…£";
     private static readonly string[] Finals =
     {
-            "", "¤¡", "¤¢", "¤£¤¡¤µ", "¤¤", "¤¥¤¤¤¸", "¤¦¤¤¤¾", "¤§", "¤©", "¤ª¤©¤¡",
-            "¤«¤©¤±", "¤¬¤©¤²", "¤­¤©¤µ", "¤®¤©¤¼", "¤¯¤©¤½", "¤°¤©¤¾", "¤±", "¤²",
-            "¤´¤²¤µ", "¤µ", "¤¶", "¤·", "¤¸", "¤º", "¤»", "¤¼", "¤½", "¤¾"
+            "", "ã„±", "ã„²", "ã„³ã„±ã……", "ã„´", "ã„µã„´ã…ˆ", "ã„¶ã„´ã…Ž", "ã„·", "ã„¹", "ã„ºã„¹ã„±",
+            "ã„»ã„¹ã…", "ã„¼ã„¹ã…‚", "ã„½ã„¹ã……", "ã„¾ã„¹ã…Œ", "ã„¿ã„¹ã…", "ã…€ã„¹ã…Ž", "ã…", "ã…‚",
+            "ã…„ã…‚ã……", "ã……", "ã…†", "ã…‡", "ã…ˆ", "ã…Š", "ã…‹", "ã…Œ", "ã…", "ã…Ž"
         };
     private static readonly int[] InitialStrokes = { 1, 2, 1, 2, 4, 3, 3, 4, 8, 2, 4, 1, 3, 6, 4, 2, 3, 4, 3 };
     private static readonly int[] VowelStrokes = { 2, 3, 3, 4, 2, 3, 3, 4, 2, 4, 5, 3, 3, 2, 4, 5, 3, 3, 1, 2, 1 };
@@ -142,8 +170,8 @@ public static class WordConditionHandler
         char target = condition[0];
         foreach (char letter in word)
         {
-            int syllable = letter - '°¡';
-            if (syllable < 0 || syllable > 'ÆR' - '°¡') continue;
+            int syllable = letter - 'ê°€';
+            if (syllable < 0 || syllable > 'íž£' - 'ê°€') continue;
             if (Initials[syllable / 588] == target || Vowels[syllable / 28 % 21] == target ||
                 Finals[syllable % 28].IndexOf(target) >= 0)
                 return true;
@@ -151,20 +179,13 @@ public static class WordConditionHandler
         return false;
     }
 
-    private static bool HasLastFinal(string word, bool hasFinal)
-    {
-        if (word.Length == 0) return false;
-        char last = word[word.Length - 1];
-        return last >= '°¡' && last <= 'ÆR' && ((last - '°¡') % 28 != 0) == hasFinal;
-    }
-
     private static int CountHangulStrokes(string word)
     {
         int total = 0;
         foreach (char letter in word)
         {
-            int syllable = letter - '°¡';
-            if (syllable < 0 || syllable > 'ÆR' - '°¡') continue;
+            int syllable = letter - 'ê°€';
+            if (syllable < 0 || syllable > 'íž£' - 'ê°€') continue;
             total += InitialStrokes[syllable / 588] + VowelStrokes[syllable / 28 % 21];
 
             string final = Finals[syllable % 28];

@@ -9,6 +9,7 @@ namespace PCM.UI
     public sealed class PCMTitleScreen : MonoBehaviour
     {
         private const string BattleScene = "Assets/Member/Member/PCM/Scene/PCM Scene.unity";
+        [SerializeField] private Font font;
         private bool loading;
 
         private void Awake()
@@ -68,10 +69,10 @@ namespace PCM.UI
             return rect;
         }
 
-        private static void AddText(RectTransform rect, string label, int size, Color color)
+        private void AddText(RectTransform rect, string label, int size, Color color)
         {
             var text = rect.gameObject.AddComponent<Text>();
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.font = font ? font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             text.text = label;
             text.fontSize = size;
             text.fontStyle = FontStyle.Bold;

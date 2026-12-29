@@ -136,7 +136,8 @@ namespace PCM.UI
         {
             var text = Child(value.Length > 0 ? value : "Result", parent, min, max)
                 .gameObject.AddComponent<TextMeshProUGUI>();
-            if (font) text.font = font;
+            TMP_FontAsset labelFont = hud && hud.ResultFont ? hud.ResultFont : font;
+            if (labelFont) text.font = labelFont;
             text.text = value;
             text.textWrappingMode = TextWrappingModes.NoWrap;
             text.alignment = TextAlignmentOptions.Center;
