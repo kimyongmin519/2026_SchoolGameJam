@@ -50,6 +50,7 @@ namespace PCM
         public int Rows => board.GetLength(0);
         public int Columns => board.GetLength(1);
         public event Action BoardChanged;
+        public UnityEvent<string, float> WordSelected => wordSelected;
 
         private void Start()
         {
