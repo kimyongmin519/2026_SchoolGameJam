@@ -66,6 +66,10 @@ namespace KYM.Enemies.Bosses
         private readonly List<(Collider2D self, Collider2D other)> _ignoredCollisions = new List<(Collider2D, Collider2D)>();
         public bool DirectionLocked { get; private set; }
         public Vector2 ChargeDirection => _direction;
+        public event System.Action WindupStarted;
+        public event System.Action ChargeStarted;
+        public event System.Action ChargeEnded;
+        public event System.Action WallImpacted;
 
         public bool TryContactDamage(Collider2D collider)
         {
@@ -105,6 +109,7 @@ namespace KYM.Enemies.Bosses
             _renderer = Owner.GetModule<BossRenderer>();
             _rangeTargets[0] = GetRangeEnd();
             _indicator?.Show(Owner.Body.position, _rangeTargets, _rangeWidth);
+            WindupStarted?.Invoke();
         }
 
         private void AimAtTarget()
@@ -193,6 +198,7 @@ namespace KYM.Enemies.Bosses
             _chargeStartPosition = Owner.Body.position;
             _bodyColliders = Owner.GetComponentsInChildren<Collider2D>();
             _indicator?.SetRay(0, Owner.Body.position, _chargeRangeEnd);
+            ChargeStarted?.Invoke();
         }
 
         protected override void OnActiveTick(float deltaTime)
@@ -263,6 +269,7 @@ namespace KYM.Enemies.Bosses
                 Owner.Body.position += _direction * Mathf.Max(0f, wallDistance - _wallSkin);
                 Owner.Movement.Stop();
                 ShakeImpact();
+                WallImpacted?.Invoke();
                 Vector2 impactDirection = _direction;
                 FinishLeg(true);
                 if (_renderer != null && Owner != null && Owner.isActiveAndEnabled && !Owner.Health.IsDead)
@@ -279,6 +286,7 @@ namespace KYM.Enemies.Bosses
 
         private void FinishLeg(bool wallImpact)
         {
+            ChargeEnded?.Invoke();
             Owner.Movement.Stop();
             RestoreIgnoredCollisions();
             if (_chargeIndex < _chargeCount && Owner.HasTarget)
@@ -307,6 +315,7 @@ namespace KYM.Enemies.Bosses
 
         protected override void OnStopped(bool cancelled)
         {
+            ChargeEnded?.Invoke();
             RestoreIgnoredCollisions();
             _waitingForRepeat = false;
             _indicator?.Hide();

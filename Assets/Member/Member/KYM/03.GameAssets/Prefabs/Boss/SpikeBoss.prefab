@@ -85,6 +85,7 @@ GameObject:
   - component: {fileID: 2449153690337878599}
   - component: {fileID: 8734881379953107788}
   - component: {fileID: 2833034363869205513}
+  - component: {fileID: 5820417936620415377}
   m_Layer: 6
   m_Name: SpikeBoss
   m_TagString: Untagged
@@ -193,6 +194,27 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 1.8
+--- !u!114 &5820417936620415377
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3010460260957174565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb2daf8b13b8cc449fc4f29d2b3511c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KYR.SpikeBossSound
+  _soundChannel: {fileID: 11400000, guid: 6d5f88d6eddc7b2479cd0347c0841343, type: 2}
+  _wallHit: {fileID: 11400000, guid: e4186ebf3b6267ce96bac1b96e4f3f1d, type: 2}
+  _phaseTwo: {fileID: 11400000, guid: e202c41661777057cdc028b363004c39, type: 2}
+  _spikeFire: {fileID: 11400000, guid: c93a615bed612c54b11be2179196e25b, type: 2}
+  _chargeWindup: {fileID: 11400000, guid: 26f37f0014174759414fd4e6988d0a76, type: 2}
+  _chargeDash: {fileID: 11400000, guid: 7a5567a8e8b0b97eca9473e80d615c74, type: 2}
+  _chargeImpact: {fileID: 11400000, guid: 46ec3ba29e158040b8a0c63e9a78103c, type: 2}
+  _stun: {fileID: 11400000, guid: c9733fcc13e8d3abca4369df6f8ec6fe, type: 2}
+  _stunDelay: 0.4
 --- !u!1 &3776546513960925779
 GameObject:
   m_ObjectHideFlags: 0
