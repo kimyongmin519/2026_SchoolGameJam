@@ -9395,7 +9395,7 @@ GameObject:
   - component: {fileID: 7345588364286240961}
   - component: {fileID: 3564424146864884086}
   m_Layer: 5
-  m_Name: "LV. 02     /     \uD558\uB098\uB97C \uC120\uD0DD\uD558\uC138\uC694"
+  m_Name: Level Prompt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
