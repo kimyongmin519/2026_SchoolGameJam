@@ -1,7 +1,6 @@
 using GDH;
-using System.Collections;
+using GGMLib.CoreLibrary;
 using System.Collections.Generic;
-using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Experimental.GlobalIllumination;
 using UnityEngine.InputSystem;
@@ -14,8 +13,6 @@ namespace PCM
     public sealed class WordBoardTextView : MonoBehaviour
     {
         private const int FontResolution = 64;
-        private const float CoverTiltDuration = 0.25f;
-        private const float CoverFallDistance = 20f;
 
         [SerializeField] private TextMesh textPrefab;
         [SerializeField] private Font font;
@@ -27,11 +24,9 @@ namespace PCM
         [Tooltip("떨어지기 직전에 기울어지는 각도")]
         [SerializeField] private float coverTiltAngle = 12f;
         [SerializeField, Min(1f)] private float coverFallGravity = 30f;
+        [SerializeField] private float shakeDuration = 0.3f;
 
-        [SerializeField, Min(0f)] private float shakeRangeX = 0.3f;
-        [SerializeField, Min(0f)] private float shakeRangeY = 0.3f;
-        [SerializeField, Min(0f)] private float shakeStrength = 0.3f;
-        [SerializeField, Min(0f)] private float shakeDuration = 0.3f;
+        [SerializeField] private FeedbackPlayer impulseFeedback;
 
         private readonly List<TextMesh> pool = new();
         //private readonly List<>
@@ -44,10 +39,7 @@ namespace PCM
         private SquareMaker _squareMaker;
         private Vector2 cellSpacing;
         private TextMesh conditionText;
-        private SpriteRenderer cover;
-        private Coroutine coverFall;
-        private bool isCovering;
-        private CinemachineImpulseSource impulseSource;
+        private CoverMaker _coverMaker;
 
         private void Awake()
         {
@@ -60,6 +52,8 @@ namespace PCM
                 _squareMaker = new SquareMaker();
             if (_helper == null)
                 _helper = new WordBoardHelper();
+            if (_coverMaker == null)
+                _coverMaker = new CoverMaker(_squareMaker, _board.BoardData, this);
             _board.BoardChanged += Refresh;
             _helper.OnTextChange += ChangeText;
             _helper.OnBoardSelected += InitBoard;
@@ -75,7 +69,7 @@ namespace PCM
             _helper.OnBoardSelected -= InitBoard;
             _board.BoardChanged -= FitCover;
             _helper.OnBoardStarted -= DropCover;
-            HideCover();
+            _coverMaker.HideCover();
             if (resultLabel != null) resultLabel.gameObject.SetActive(false);
             foreach (TextMesh item in pool)
                 item.gameObject.SetActive(false);
@@ -91,7 +85,8 @@ namespace PCM
                 conditionText = CreateText();
             conditionText.gameObject.SetActive(true);
             _board.Rebuild();
-            ShowCover();
+            _coverMaker.ShowCover(coverColor);
+            FitCover();
             _helper.BoardStart(_board.ConditionString);
         }
         private void InitBoard()
@@ -165,7 +160,7 @@ namespace PCM
         private void Update()
         {
             var mouse = Mouse.current;
-            if (mouse == null || isCovering) return;
+            if (mouse == null || _coverMaker.IsCovering) return;
 
             bool onBoard = TryHit(mouse.position.ReadValue(), out Vector2Int cell);
             if (mouse.leftButton.wasPressedThisFrame)
@@ -279,113 +274,19 @@ namespace PCM
                 data.SortingOrder + 1);
         }
 
-        private void ShowCover()
-        {
-            HideCover();
-            if (cover == null) cover = CreateCover();
-
-            isCovering = true;
-            cover.transform.localPosition = Vector3.zero;
-            cover.transform.localRotation = Quaternion.identity;
-            cover.gameObject.SetActive(true);
-            FitCover();
-        }
-
-        // 처음에는 판이 만들어지기 전에 가림막이 먼저 생기므로, 판이 바뀔 때마다 크기를 다시 맞춘다.
         private void FitCover()
         {
-            if (!isCovering) return;
-
-            BoardDataSO data = _board.BoardData;
-            Vector2 boardSize = new(_board.Columns * data.CellSize.x, _board.Rows * data.CellSize.y);
-            Vector2 coverSize = boardSize + Vector2.one * (data.BorderWidth * 2f);
-            cover.transform.localScale = new Vector3(coverSize.x - _board.BoardData.BorderWidth * 2, 
-                coverSize.y - _board.BoardData.BorderWidth * 2,
-                1f);
+            if (!_coverMaker.IsCovering) return;
 
             int letterOrder = pool.Count > 0 ? pool[0].GetComponent<MeshRenderer>().sortingOrder : 0;
-            cover.sortingOrder = Mathf.Max(data.SortingOrder + 1, letterOrder) + 1;
+            _coverMaker.FitCover(_board.Columns, _board.Rows, letterOrder);
             // 기울어진 모서리가 막 공개된 조건 글자를 가리지 않게 한다.
-            conditionText.GetComponent<MeshRenderer>().sortingOrder = cover.sortingOrder + 1;
+            conditionText.GetComponent<MeshRenderer>().sortingOrder = _coverMaker.SortingOrder + 1;
         }
 
         private void DropCover()
         {
-            if (!isCovering || coverFall != null) return;
-
-            coverFall = StartCoroutine(FallCover());
-        }
-
-        private IEnumerator FallCover()
-        {
-            ShakeCamera();
-            yield return new WaitForSeconds(shakeDuration);
-            isCovering = false;
-
-            Transform coverTransform = cover.transform;
-            float randomizedAngle = Random.Range(-coverTiltAngle, coverTiltAngle + 1);
-            for (float time = 0f; time < CoverTiltDuration; time += Time.deltaTime)
-            {
-                float angle = Mathf.SmoothStep(0f, randomizedAngle, time / CoverTiltDuration);
-                coverTransform.localRotation = Quaternion.Euler(0f, 0f, angle);
-                yield return null;
-            }
-
-            float speed = 0f;
-            while (coverTransform.localPosition.y > -CoverFallDistance)
-            {
-                speed += coverFallGravity * Time.deltaTime;
-                coverTransform.localPosition += Vector3.down * (speed * Time.deltaTime);
-                coverTransform.Rotate(0f, 0f, randomizedAngle * Time.deltaTime);
-                yield return null;
-            }
-
-            HideCover();
-        }
-        private void ShakeCamera()
-        {
-            if (shakeStrength <= 0f || shakeDuration <= 0f) return;
-            if (impulseSource == null) impulseSource = CreateImpulseSource();
-
-            impulseSource.ImpulseDefinition.ImpulseDuration = shakeDuration;
-            float x = Random.Range(-shakeRangeX, shakeRangeX);
-            float y = Random.Range(-shakeRangeY, shakeRangeY);
-            impulseSource.GenerateImpulseWithVelocity(new Vector3(x, y) * shakeStrength);
-        }
-        private CinemachineImpulseSource CreateImpulseSource()
-        {
-            CinemachineImpulseSource source = gameObject.AddComponent<CinemachineImpulseSource>();
-            source.ImpulseDefinition = new CinemachineImpulseDefinition
-            {
-                ImpulseChannel = 1,
-                ImpulseShape = CinemachineImpulseDefinition.ImpulseShapes.Rumble,
-                // 코드로 만들면 기본값이 신호 에셋이 필요한 Legacy라서 직접 지정해야 한다.
-                ImpulseType = CinemachineImpulseDefinition.ImpulseTypes.Uniform
-            };
-            return source;
-        }
-
-        private void HideCover()
-        {
-            isCovering = false;
-            if (coverFall != null) StopCoroutine(coverFall);
-            coverFall = null;
-            if (cover != null) cover.gameObject.SetActive(false);
-        }
-
-        private SpriteRenderer CreateCover()
-        {
-            if (_squareMaker.SquareSprite == null)
-                _squareMaker.CreateSquareAssets();
-
-            GameObject coverObject = new("Cover");
-            coverObject.transform.SetParent(transform, false);
-
-            SpriteRenderer coverRenderer = coverObject.AddComponent<SpriteRenderer>();
-            coverRenderer.sprite = _squareMaker.SquareSprite;
-            coverRenderer.sharedMaterial = _squareMaker.SquareMaterial;
-            coverRenderer.color = coverColor;
-            return coverRenderer;
+            _coverMaker.DropCover(impulseFeedback, shakeDuration, coverTiltAngle, coverFallGravity);
         }
     }
 }

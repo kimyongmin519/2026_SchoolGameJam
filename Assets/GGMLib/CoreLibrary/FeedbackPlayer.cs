@@ -12,7 +12,6 @@ namespace GGMLib.CoreLibrary
         {
             _feedbacks = GetComponents<AbstractFeedback>();
         }
-
         public void PlayAllFeedbacks()
         {
             foreach (AbstractFeedback feedback in _feedbacks)
@@ -20,7 +19,6 @@ namespace GGMLib.CoreLibrary
                 feedback.CreateFeedback();
             }
         }
-
         public void StopAllFeedbacks()
         {
             foreach (AbstractFeedback feedback in _feedbacks)
