@@ -44,5 +44,13 @@ namespace KYM.CombatSystem
             CurrentStep = -1;
             IsComboWindowOpen = false;
         }
+
+        public void RestoreComboWindow(int step)
+        {
+            if (step < 0 || step >= _count)
+                return;
+            CurrentStep = step;
+            IsComboWindowOpen = true;
+        }
     }
 }

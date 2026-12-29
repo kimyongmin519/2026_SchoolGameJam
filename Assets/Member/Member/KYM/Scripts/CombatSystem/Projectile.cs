@@ -4,8 +4,10 @@ using GGMLib.ModuleSystems;
 using GGMLib.EventSystem;
 using GGMLib.ObjectPool.Runtime;
 using KYM.EffectSystem;
+using KYM.ScreenFeedbackSystem;
 using UnityEngine;
 using UnityEngine.Scripting.APIUpdating;
+using BossActor = Member.Member.KYM.Scripts.Enemies.Boss.Boss;
 
 namespace KYM.CombatSystem
 {
@@ -33,12 +35,31 @@ namespace KYM.CombatSystem
         private bool _launched;
         private bool _despawning;
         private int _bouncesRemaining;
+        private float _currentSpeed;
+        private float _flightAcceleration;
+        private float _maximumFlightSpeed;
+        private float _currentDamage;
+        private GameEventChannelSO _reflectedEffectChannel;
+        private PoolItemSO _reflectedHitEffect;
+        private PoolItemSO _reflectedBossHitParticles;
+        private GameEventChannelSO _reflectedScreenFeedbackChannel;
 
         public Vector2 Direction { get; private set; }
         public bool IsFlying => _launched;
         public LayerMask WallLayers => _wallLayers;
         public Transform Owner => _owner;
         public void SetWallBounces(int count) => _wallBounces = Mathf.Max(-1, count);
+
+        /// <summary>Configure this flight after Launch. Unconfigured projectiles retain constant speed.</summary>
+        public void ConfigureFlight(float initialSpeed, float acceleration, float maximumSpeed, float minimumLifetime)
+        {
+            _currentSpeed = Mathf.Max(0f, initialSpeed);
+            _flightAcceleration = Mathf.Max(0f, acceleration);
+            _maximumFlightSpeed = Mathf.Max(_currentSpeed, maximumSpeed);
+            _remaining = Mathf.Max(_remaining, minimumLifetime);
+            if (_launched && _body != null)
+                _body.linearVelocity = Direction * _currentSpeed;
+        }
 
         public bool TryReflect(Transform newOwner, Vector2 direction, LayerMask damageLayers)
         {
@@ -48,9 +69,20 @@ namespace KYM.CombatSystem
             _owner = newOwner;
             _damageLayers = damageLayers;
             Direction = direction.normalized;
+            _currentSpeed *= 1.5f;
+            _currentDamage = 5f;
             _body.rotation = Mathf.Atan2(Direction.y, Direction.x) * Mathf.Rad2Deg;
-            _body.linearVelocity = Direction * _speed;
+            _body.linearVelocity = Direction * _currentSpeed;
             return true;
+        }
+
+        public void SetReflectedHitEffects(GameEventChannelSO channel, PoolItemSO hitEffect,
+            PoolItemSO bossHitParticles, GameEventChannelSO screenFeedbackChannel)
+        {
+            _reflectedEffectChannel = channel;
+            _reflectedHitEffect = hitEffect;
+            _reflectedBossHitParticles = bossHitParticles;
+            _reflectedScreenFeedbackChannel = screenFeedbackChannel;
         }
 
         private void Awake()
@@ -88,7 +120,15 @@ namespace KYM.CombatSystem
             _bouncesRemaining = _wallBounces;
             _despawning = false;
             _launched = true;
-            _body.linearVelocity = Direction * _speed;
+            _currentSpeed = _speed;
+            _flightAcceleration = 0f;
+            _maximumFlightSpeed = _speed;
+            _currentDamage = _damage;
+            _reflectedEffectChannel = null;
+            _reflectedHitEffect = null;
+            _reflectedBossHitParticles = null;
+            _reflectedScreenFeedbackChannel = null;
+            _body.linearVelocity = Direction * _currentSpeed;
         }
 
         private void FixedUpdate()
@@ -107,11 +147,18 @@ namespace KYM.CombatSystem
                 return;
             }
 
+            if (_flightAcceleration > 0f && _currentSpeed < _maximumFlightSpeed)
+            {
+                _currentSpeed = Mathf.Min(_maximumFlightSpeed,
+                    _currentSpeed + _flightAcceleration * Mathf.Max(0f, deltaTime));
+                _body.linearVelocity = Direction * _currentSpeed;
+            }
+
             var filter = new ContactFilter2D();
             filter.SetLayerMask(_damageLayers.value | _wallLayers.value);
             filter.useTriggers = true;
             _hits.Clear();
-            _body.Cast(Direction, filter, _hits, _speed * Mathf.Max(0f, deltaTime));
+            _body.Cast(Direction, filter, _hits, _currentSpeed * Mathf.Max(0f, deltaTime));
             Collider2D closest = null;
             float distance = float.PositiveInfinity;
             Vector2 impactPoint = _body.position;
@@ -142,7 +189,7 @@ namespace KYM.CombatSystem
                 }
                 _body.position += incoming * Mathf.Max(0f, distance - 0.005f) + separation;
                 _body.rotation = Mathf.Atan2(Direction.y, Direction.x) * Mathf.Rad2Deg;
-                _body.linearVelocity = Direction * _speed;
+                _body.linearVelocity = Direction * _currentSpeed;
                 if (_bouncesRemaining > 0)
                     _bouncesRemaining--;
             }
@@ -199,12 +246,39 @@ namespace KYM.CombatSystem
             IDamagable target = (_wallLayers.value & (1 << collider.gameObject.layer)) == 0
                 ? FindTarget(collider)
                 : null;
-            float damage = _damage;
+            float damage = _currentDamage;
             Vector2 knockback = Direction * _knockback;
+            GameEventChannelSO hitEffectChannel = _reflectedEffectChannel;
+            GameEventChannelSO screenFeedbackChannel = _reflectedScreenFeedbackChannel;
+            bool hitTarget = target != null;
+            EffectCreateEvent hitEffectEvent = null;
+            EffectCreateEvent particleEvent = null;
+            if (target != null && hitEffectChannel != null)
+            {
+                if (_reflectedHitEffect != null)
+                {
+                    float angle = Mathf.Atan2(Direction.y, Direction.x) * Mathf.Rad2Deg;
+                    var data = new EffectPlayData(effectPosition, Quaternion.Euler(0f, 0f, angle), Color.white);
+                    hitEffectEvent = new EffectCreateEvent(_reflectedHitEffect, data);
+                }
+                BossActor boss = collider.GetComponentInParent<BossActor>();
+                if (boss != null && _reflectedBossHitParticles != null)
+                {
+                    float angle = Mathf.Atan2(hitNormal.y, hitNormal.x) * Mathf.Rad2Deg;
+                    var data = new EffectPlayData(effectPosition, Quaternion.Euler(0f, 0f, angle), boss.HitParticleColor);
+                    particleEvent = new EffectCreateEvent(_reflectedBossHitParticles, data);
+                }
+            }
             // Mark consumed before damage callbacks, which may cause more trigger callbacks.
             _launched = false;
             _body.linearVelocity = Vector2.zero;
             PlayerDamageFeedback.Apply(target, _owner, damage, knockback, effectPosition, hitNormal);
+            if (hitEffectEvent != null && hitEffectChannel != null)
+                hitEffectChannel.RaiseEvent(hitEffectEvent);
+            if (particleEvent != null && hitEffectChannel != null)
+                hitEffectChannel.RaiseEvent(particleEvent);
+            if (hitTarget && screenFeedbackChannel != null)
+                screenFeedbackChannel.RaiseEvent(new HitScreenFeedbackRequestedEvent());
             DespawnAt(effectPosition, effectChannel, despawnEffect);
         }
 

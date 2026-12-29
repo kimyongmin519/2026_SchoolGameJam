@@ -71,6 +71,7 @@ MonoBehaviour:
   _meleeChargeAnimation: {fileID: 11400000, guid: 86db60dd3a6746f18efcc61437a02da8, type: 2}
   _chargedMeleeAnimation: {fileID: 11400000, guid: c9e85efcd3734b2d9a26f419abbb9afc, type: 2}
   _meleeChargeDuration: 0.25
+  _meleeHoldThreshold: 0.25
   _chargedMeleeDamageMultiplier: 2
   _embeddedTickInterval: 0.5
   _embeddedTickDamageMultiplier: 0.2

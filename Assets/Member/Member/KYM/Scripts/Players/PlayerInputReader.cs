@@ -16,6 +16,8 @@ namespace KYM.Players
         public Vector2 MoveInput { get; private set; }
         public Vector2 PointerScreenPosition { get; private set; }
         public bool HasPointerPosition { get; private set; }
+        public bool IsAttackHeld => isActiveAndEnabled && _attackAction != null &&
+            _attackAction.enabled && _attackAction.IsPressed();
         public event Action<Vector2> MoveChanged;
         public event Action<Vector2> PointerPositionChanged;
         public event Action AttackRequested;

@@ -43,6 +43,7 @@ namespace KYM.CombatSystem
         [SerializeField] private Vector2 _fistHitSize = new Vector2(0.65f, 0.65f);
         [SerializeField, Min(0f)] private float _fistDamageMultiplier = 0.6f;
         [Header("Charged Melee")]
+        [SerializeField, Min(0.05f)] private float _meleeHoldThreshold = 0.25f;
         [SerializeField] private AnimParamSO _meleeChargeAnimation;
         [SerializeField] private AnimParamSO _chargedMeleeAnimation;
         [SerializeField, Min(0.05f)] private float _meleeChargeDuration = 0.25f;
@@ -71,6 +72,7 @@ namespace KYM.CombatSystem
         private float _meleeChargeStartedAt;
         private bool _chargedSwing;
         private bool _meleeHeld;
+        private int _chargeComboStep = -1;
         public bool HasMeleeInput => _meleeHeld;
 
         public bool IsChargingMelee { get; private set; }
@@ -88,24 +90,38 @@ namespace KYM.CombatSystem
 
         public bool TryBeginMeleeCharge()
         {
-            if (!CanAttack() || Time.timeScale <= 0f || _meleeHeld ||
-                (_renderer.IsPlayingAnimation && !IsAttacking))
+            if (!CanAttack() || Time.timeScale <= 0f || _meleeHeld)
                 return false;
             _meleeChargeStartedAt = Time.time;
             _meleeHeld = true;
-            // Existing swings retain their combo window; idle input charges immediately.
-            if (!IsAttacking && !StartMeleeChargeAnimation())
-            {
-                _meleeHeld = false;
-                return false;
-            }
             return true;
+        }
+
+        public bool EnsureMeleeCharge()
+        {
+            if (!_meleeHeld)
+                return TryBeginMeleeCharge();
+            if (IsChargingMelee && _renderer.IsPlayingAnimation)
+                return true;
+            // Confirm a hold before interrupting an existing combo swing.
+            if (Time.time - _meleeChargeStartedAt < _meleeHoldThreshold)
+                return true;
+            return Time.timeScale > 0f && StartMeleeChargeAnimation();
         }
 
         private bool StartMeleeChargeAnimation()
         {
-            if (!CanAttack() || _renderer.IsPlayingAnimation)
+            if (!CanAttack())
                 return false;
+            float startedAt = _meleeChargeStartedAt;
+            int comboStep = IsComboWindowOpen && !_chargedSwing ? _combo.CurrentStep : -1;
+            // Clear the previous damage window and animation lock before entering charge.
+            CancelAttack();
+            if (_renderer.IsPlayingAnimation)
+                _renderer.CancelAnimationPlayback();
+            _meleeHeld = true;
+            _meleeChargeStartedAt = startedAt;
+            _chargeComboStep = comboStep;
             _restLocalRotation = transform.localRotation;
             if (!_renderer.TryPlayHeldAnimation(_meleeChargeAnimation, _animationLayer))
                 return false;
@@ -130,7 +146,10 @@ namespace KYM.CombatSystem
             if (MeleeChargeNormalized < 1f)
             {
                 // Release the held animation lock before requesting a normal swing.
+                int previousComboStep = _chargeComboStep;
                 CancelAttack();
+                _combo.Configure(_comboAttacks.Length);
+                _combo.RestoreComboWindow(previousComboStep);
                 return TryAttack();
             }
             _meleeHeld = false;
@@ -346,7 +365,7 @@ namespace KYM.CombatSystem
             if (IsUnarmed)
                 return TryFistAttack();
             _combo.Configure(_comboAttacks.Length);
-            bool continuing = IsAttacking;
+            bool continuing = IsAttacking && _renderer.IsPlayingAnimation;
             if (!_combo.TryRequest(out int step))
                 return false;
             if (!continuing)
@@ -496,6 +515,7 @@ namespace KYM.CombatSystem
         {
             bool wasAttacking = IsAttacking;
             bool wasCharging = IsChargingMelee;
+            _chargeComboStep = -1;
             _meleeHeld = false;
             IsChargingMelee = false;
             _chargedSwing = false;

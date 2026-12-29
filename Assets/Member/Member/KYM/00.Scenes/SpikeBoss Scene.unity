@@ -1200,8 +1200,90 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4419593978445230073, guid: e78504893acc6064c8e134f6ac596236, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1732100001}
+    - targetCorrespondingSourceObject: {fileID: 4419593978445230073, guid: e78504893acc6064c8e134f6ac596236, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1732100002}
   m_SourcePrefab: {fileID: 100100000, guid: e78504893acc6064c8e134f6ac596236, type: 3}
+--- !u!1 &1732100000 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4419593978445230073, guid: e78504893acc6064c8e134f6ac596236, type: 3}
+  m_PrefabInstance: {fileID: 5367195359764231517}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1732100001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1732100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52baab0fb5152804fb501692456e2861, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::JJK.BeatZoomSystem.BeatZoom
+  music: {fileID: 0}
+  bpm: 119.98
+  firstBeatTime: 0.15
+  zoomAmount: 0.05
+  zoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.7
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.88
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &1732100002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1732100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b79b901e5f54876a34e5eb0fac2c291, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::KYM.ScreenFeedbackSystem.BGMBeatZoomBinding
+  _bgmManager: {fileID: 0}
 --- !u!1001 &6854856798448226487
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -37,6 +37,7 @@ namespace KYM.AudioSystem
         public bool IsBlending { get; private set; }
         public bool IsPaused { get; private set; }
         public float Volume => _volume;
+        public AudioSource CurrentSource => _currentVoice?.Source;
         public event Action<SoundClipSO> TrackChanged;
 
         private void OnEnable()
