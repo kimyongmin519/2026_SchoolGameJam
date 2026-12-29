@@ -9,6 +9,7 @@
 - `WordWeaponInventory`: 획득 순서와 현재 장착 단어를 관리합니다. 같은 문자열도 별도 무기로 보관합니다.
 - `ThrownWord`: 투척 이동, 피해 판정, 벽 고정 및 근접 회수를 처리합니다.
 - `WordThrowModule`: 우클릭 차징, 애니메이션 재생 및 발사 이벤트를 처리합니다. 텍스트 무기와 같은 오브젝트에 붙입니다.
+- `WordSwingMeshTrail`: 단어 공격 애니메이션 중 텍스트 끝의 이전 위치를 이어 투명 메쉬 트레일을 그립니다.
 - `PlayerInputReader`: New Input System의 왼쪽 버튼으로 공격, 오른쪽 버튼의 누름·뗌으로 차징·투척을 요청합니다.
 
 `TestScene`의 오른손에 `TextWeapon.prefab`을 연결했습니다. 초기 예시 단어는 `김용민`입니다.
@@ -80,6 +81,10 @@ End 이후의 다음 클릭은 항상 첫 타부터 시작합니다. 별도 콤�
 콤보 입력 구간이 열리는 복귀 동작에서는 판정을 중단하고, 다음 타를 시작하면 다시 감지합니다.
 공격 종료·취소·단어 교체·비활성화 시 판정이 종료되고 일시 정지 중에는 검사하지 않습니다.
 자체 시간·각도 기반 스윙은 사용하지 않습니다.
+휘두르는 동안 텍스트 끝의 이동 경로를 메쉬 리본으로 표시하고 공격이 끝나면 0.16초 동안 사라집니다.
+`Word Swing Mesh Trail`의 `Color`, `Lifetime`, `Minimum Sample Distance`로 모양과 잔상을 조절합니다.
+`Pixel Size`와 `Taper Steps`로 격자 간격과 계단형 꼬리 폭을 조절해 픽셀 트레일 느낌을 맞춥니다.
+트레일 시작·종료는 검 휘두르기 클립의 `TrailStartTrigger`와 `TrailEndTrigger` 애니메이션 이벤트로 조절합니다.
 
 검증 메뉴: `Tools > KYM > Verify Text Weapon`.
 한글 글리프, 임의 문자열 주입, 길이 제한, 중복·자기 피해 방지, 공격 취소,

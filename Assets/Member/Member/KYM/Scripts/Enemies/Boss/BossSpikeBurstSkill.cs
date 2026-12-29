@@ -91,6 +91,8 @@ namespace KYM.Enemies.Bosses
             _indicator?.Hide();
             if (_spikePrefab == null)
                 return;
+            if (_shotsFired > 0)
+                _renderer?.Play(_animationState);
             for (int i = 0; i < SpikeCount; i++)
             {
                 Vector2 direction = GetDirection(i);

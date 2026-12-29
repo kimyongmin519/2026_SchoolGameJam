@@ -124,15 +124,22 @@ namespace KYM.CombatSystem
                 direction = transform.right;
             Vector2 point = hitPoint ?? collider.ClosestPoint(transform.position);
             Vector3 effectPosition = new Vector3(point.x, point.y, collider.transform.position.z);
-            target.TakeDamage(_damage * damageMultiplier, direction.normalized * _knockback);
-            if (_effectChannel != null && _hitEffect != null)
+            GameEventChannelSO effectChannel = _effectChannel;
+            PoolItemSO hitEffect = _hitEffect;
+            GameEventChannelSO screenFeedbackChannel = _screenFeedbackChannel;
+            EffectCreateEvent effectEvent = null;
+            if (effectChannel != null && hitEffect != null)
             {
                 float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
                 var data = new EffectPlayData(effectPosition, Quaternion.Euler(0f, 0f, angle), Color.white);
-                _effectChannel.RaiseEvent(new EffectCreateEvent(_hitEffect, data));
+                effectEvent = new EffectCreateEvent(hitEffect, data);
             }
-            if (_screenFeedbackChannel != null)
-                _screenFeedbackChannel.RaiseEvent(new HitScreenFeedbackRequestedEvent());
+
+            target.TakeDamage(_damage * damageMultiplier, direction.normalized * _knockback);
+            if (effectEvent != null && effectChannel != null)
+                effectChannel.RaiseEvent(effectEvent);
+            if (screenFeedbackChannel != null)
+                screenFeedbackChannel.RaiseEvent(new HitScreenFeedbackRequestedEvent());
             return true;
         }
 

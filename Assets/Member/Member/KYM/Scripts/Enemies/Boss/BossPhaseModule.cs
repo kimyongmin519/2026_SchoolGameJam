@@ -1,6 +1,9 @@
 using System;
+using GGMLib.EventSystem;
 using GGMLib.ModuleSystems;
+using GGMLib.SoundSystem;
 using UnityEngine;
+using KYM.AudioSystem;
 using Boss = Member.Member.KYM.Scripts.Enemies.Boss.Boss;
 
 namespace KYM.Enemies.Bosses
@@ -11,6 +14,10 @@ namespace KYM.Enemies.Bosses
         [SerializeField, Range(0.01f, 0.99f)] private float _phaseTwoHealthRatio = 0.5f;
         [SerializeField] private string _transitionAnimation = "Base Layer.SpikeBurst";
         [SerializeField, Min(0.1f)] private float _transitionTimeout = 5f;
+        [SerializeField, Min(0.1f)] private float _shakeBlendDuration = 0.8f;
+        [SerializeField] private GameEventChannelSO _bgmChannel;
+        [SerializeField] private SoundClipSO _phaseTwoBgm;
+        [SerializeField, Min(0f)] private float _phaseTwoBgmBlendDuration = 1.5f;
 
         private Boss _owner;
         private BossRenderer _renderer;
@@ -51,7 +58,10 @@ namespace KYM.Enemies.Bosses
                 CurrentPhase = 2;
                 IsTransitioning = true;
                 _elapsed = 0f;
+                _renderer?.SetPhaseTwoShake(0f);
                 _owner.BeginPhaseTransition();
+                if (_bgmChannel != null && _phaseTwoBgm != null)
+                    _bgmChannel.RaiseEvent(new PlayBGMEvent(_phaseTwoBgm, _phaseTwoBgmBlendDuration));
                 if (_owner.Health.IsDead || !_owner.isActiveAndEnabled)
                 {
                     CancelTransition();
@@ -70,6 +80,7 @@ namespace KYM.Enemies.Bosses
             if (IsTransitioning)
             {
                 _elapsed += Mathf.Max(0f, deltaTime);
+                _renderer?.SetPhaseTwoShake(_elapsed / _shakeBlendDuration);
                 if (_elapsed >= _transitionTimeout)
                     CancelTransition();
             }
@@ -77,7 +88,11 @@ namespace KYM.Enemies.Bosses
         private void FinishTransition()
         {
             if (_renderer != null)
+            {
                 _renderer.AnimationFinished -= FinishTransition;
+                if (IsTransitioning)
+                    _renderer.SetPhaseTwoShake(1f);
+            }
             IsTransitioning = false;
         }
         internal void CancelTransition()
@@ -86,7 +101,10 @@ namespace KYM.Enemies.Bosses
             FinishTransition();
             _pending = false;
             if (wasTransitioning && _renderer != null)
+            {
                 _renderer.Stop();
+                _renderer.StopPhaseTwoShake();
+            }
         }
         public void ResetPhase()
         {

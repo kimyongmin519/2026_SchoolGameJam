@@ -146,20 +146,26 @@ namespace KYM.CombatSystem
             if (!_launched || _despawning)
                 return;
             Vector3 effectPosition = new Vector3(hitPoint.x, hitPoint.y, transform.position.z);
+            GameEventChannelSO effectChannel = _effectChannel;
+            PoolItemSO despawnEffect = _despawnEffect;
+            IDamagable target = (_wallLayers.value & (1 << collider.gameObject.layer)) == 0
+                ? FindTarget(collider)
+                : null;
+            float damage = _damage;
+            Vector2 knockback = Direction * _knockback;
             // Mark consumed before damage callbacks, which may cause more trigger callbacks.
             _launched = false;
             _body.linearVelocity = Vector2.zero;
-            if ((_wallLayers.value & (1 << collider.gameObject.layer)) == 0)
-                FindTarget(collider)?.TakeDamage(_damage, Direction * _knockback);
-            DespawnAt(effectPosition);
+            target?.TakeDamage(damage, knockback);
+            DespawnAt(effectPosition, effectChannel, despawnEffect);
         }
 
         private void Despawn()
         {
-            DespawnAt(transform.position);
+            DespawnAt(transform.position, _effectChannel, _despawnEffect);
         }
 
-        private void DespawnAt(Vector3 position)
+        private void DespawnAt(Vector3 position, GameEventChannelSO effectChannel, PoolItemSO effect)
         {
             if (_despawning)
                 return;
@@ -167,11 +173,11 @@ namespace KYM.CombatSystem
             _launched = false;
             if (_body != null)
                 _body.linearVelocity = Vector2.zero;
-            if (_effectChannel != null && _despawnEffect != null)
+            if (effectChannel != null && effect != null)
             {
                 float angle = Mathf.Atan2(Direction.y, Direction.x) * Mathf.Rad2Deg;
                 var data = new EffectPlayData(position, Quaternion.Euler(0f, 0f, angle), Color.white);
-                _effectChannel.RaiseEvent(new EffectCreateEvent(_despawnEffect, data));
+                effectChannel.RaiseEvent(new EffectCreateEvent(effect, data));
             }
             if (this == null)
                 return;

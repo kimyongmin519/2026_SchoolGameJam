@@ -8,11 +8,14 @@ namespace KYM.Players
     public class PlayerMovementModule : MonoBehaviour, IModule
     {
         [SerializeField, Min(0f)] private float _moveSpeed = 5f;
+        [SerializeField, Min(0.01f)] private float _knockbackDuration = 0.2f;
 
         private Rigidbody2D _body;
         private Vector2 _moveDirection;
         private Vector2 _dashVelocity;
         private float _dashRemaining;
+        private Vector2 _knockbackVelocity;
+        private float _knockbackRemaining;
 
         public bool IsDashing => _dashRemaining > 0f;
         public event Action DashStarted;
@@ -59,10 +62,28 @@ namespace KYM.Players
             DashFinished?.Invoke();
         }
 
+        public void ApplyKnockback(Vector2 velocity)
+        {
+            if (_body == null || velocity.sqrMagnitude <= 0f)
+                return;
+            CancelDash();
+            _knockbackVelocity = velocity;
+            _knockbackRemaining = _knockbackDuration;
+        }
+
         private void FixedUpdate()
         {
             if (_body == null)
                 return;
+
+            if (_knockbackRemaining > 0f)
+            {
+                _body.linearVelocity = _knockbackVelocity;
+                _knockbackRemaining = Mathf.Max(0f, _knockbackRemaining - Time.fixedDeltaTime);
+                if (_knockbackRemaining <= 0f)
+                    _knockbackVelocity = Vector2.zero;
+                return;
+            }
 
             if (IsDashing)
             {

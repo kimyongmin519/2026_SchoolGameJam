@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0331c9cd67247858f734287499502cb, type: 3}
   m_Name: Spike_Phase1
   m_EditorClassIdentifier: SoundSystem::GGMLib.SoundSystem.SoundClipSO
-  audioTypes: 0
-  audioClip: {fileID: 0}
-  loop: 0
+  audioTypes: 1
+  audioClip: {fileID: 8300000, guid: 0c86a1307797d98488518849c266756c, type: 3}
+  loop: 1
   randomizePitch: 0
   randomPitchModifier: 0
-  volume: 1
+  volume: 0.25
   pitch: 1

@@ -3,6 +3,7 @@ using GDH;
 using GGMLib.EventSystem;
 using KYM.Enemies.Bosses;
 using Member.Member.KYM.Scripts.Agents;
+using KYM.Players;
 using UnityEngine;
 
 namespace Member.Member.KYM.Scripts.Enemies.Boss
@@ -15,10 +16,15 @@ namespace Member.Member.KYM.Scripts.Enemies.Boss
         [SerializeField] private bool _findPlayerAutomatically = true;
         [SerializeField, Min(0.1f)] private float _targetSearchInterval = 0.5f;
         [SerializeField] private GameEventChannelSO _eventChannel;
+        [Header("Contact Damage")]
+        [SerializeField, Min(0f)] private float _contactDamage = 1f;
+        [SerializeField, Min(0f)] private float _contactKnockback = 7f;
+        [SerializeField, Min(0f)] private float _contactDamageCooldown = 0.5f;
 
         private BossStateMachine _stateMachine;
         private IDamagable _targetHealth;
         private float _nextTargetSearchTime;
+        private float _nextContactDamageTime;
 
         public event Action<BossStateType> StateChanged;
         public Rigidbody2D Body { get; private set; }
@@ -126,6 +132,21 @@ namespace Member.Member.KYM.Scripts.Enemies.Boss
                 return;
             StunRemaining = Mathf.Max(StunRemaining, duration);
             _stateMachine.Change(BossStateType.Stun);
+        }
+
+        private void OnCollisionEnter2D(Collision2D collision)
+        {
+            if (Time.time < _nextContactDamageTime || _contactDamage <= 0f || collision == null)
+                return;
+            PlayerController player = collision.collider.GetComponentInParent<PlayerController>();
+            if (player == null || player.Health == null || player.Health.IsDead)
+                return;
+
+            Vector2 direction = (Vector2)player.transform.position - Body.position;
+            if (direction.sqrMagnitude < 0.0001f)
+                direction = Vector2.up;
+            player.Health.TakeDamage(_contactDamage, direction.normalized * _contactKnockback);
+            _nextContactDamageTime = Time.time + _contactDamageCooldown;
         }
 
         internal void TickStun(float deltaTime)

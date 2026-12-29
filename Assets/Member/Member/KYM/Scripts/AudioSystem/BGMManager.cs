@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using GGMLib.EventSystem;
+using GGMLib.SoundSystem;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -24,7 +25,7 @@ namespace KYM.AudioSystem
         [SerializeField, Min(0f)] private float _defaultBlendDuration = 1.5f;
         [SerializeField] private AnimationCurve _blendCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
         [SerializeField] private bool _useUnscaledTime = true;
-        [SerializeField] private AudioClip _initialClip;
+        [SerializeField] private SoundClipSO _initialClip;
 
         private readonly List<Voice> _voices = new List<Voice>();
         private GameEventChannelSO _subscribedChannel;
@@ -32,11 +33,11 @@ namespace KYM.AudioSystem
         private float _blendElapsed;
         private float _blendDuration;
         private float _appliedVolume = -1f;
-        public AudioClip CurrentClip { get; private set; }
+        public SoundClipSO CurrentClip { get; private set; }
         public bool IsBlending { get; private set; }
         public bool IsPaused { get; private set; }
         public float Volume => _volume;
-        public event Action<AudioClip> TrackChanged;
+        public event Action<SoundClipSO> TrackChanged;
 
         private void OnEnable()
         {
@@ -53,36 +54,39 @@ namespace KYM.AudioSystem
                 PlayBGM(_initialClip);
         }
 
-        private void OnPlayRequested(PlayBGMEvent evt) => PlayBGM(evt.Clip, evt.BlendDuration, evt.Loop, evt.Volume);
+        private void OnPlayRequested(PlayBGMEvent evt) => PlayBGM(evt.Clip, evt.BlendDuration);
         private void OnStopRequested(StopBGMEvent evt) => StopBGM(evt.BlendDuration);
 
-        /// <summary>Negative duration uses the default; zero switches immediately. Same clip resumes without restarting.</summary>
-        public void PlayBGM(AudioClip clip, float blendDuration = -1f, bool loop = true, float trackVolume = 1f)
+        /// <summary>Negative duration uses the default; zero switches immediately. The same SoundClipSO resumes without restarting.</summary>
+        public void PlayBGM(SoundClipSO clip, float blendDuration = -1f)
         {
-            if (!isActiveAndEnabled || clip == null)
+            if (!isActiveAndEnabled || clip == null || clip.audioClip == null)
                 return;
+            AudioClip audioClip = clip.audioClip;
             Voice selected = null;
             foreach (Voice voice in _voices)
-                if (voice.Source != null && voice.Source.clip == clip)
+                if (voice.Source != null && voice.Source.clip == audioClip)
                 {
                     selected = voice;
                     break;
                 }
             if (selected == _currentVoice && selected != null && (IsBlending || selected.Source.isPlaying || IsPaused || selected.Source.loop))
             {
-                selected.Volume = Mathf.Max(0f, trackVolume);
-                selected.Source.loop = loop;
+                selected.Volume = Mathf.Max(0f, clip.volume);
+                selected.Source.loop = clip.loop;
+                selected.Source.pitch = clip.pitch;
                 ApplyVolume(selected);
                 return;
             }
             if (selected == null)
             {
                 selected = GetFreeVoice();
-                selected.Source.clip = clip;
+                selected.Source.clip = audioClip;
                 selected.Gain = 0f;
             }
-            selected.Volume = Mathf.Max(0f, trackVolume);
-            selected.Source.loop = loop;
+            selected.Volume = Mathf.Max(0f, clip.volume);
+            selected.Source.loop = clip.loop;
+            selected.Source.pitch = clip.pitch;
             selected.Source.outputAudioMixerGroup = _outputGroup;
             ApplyVolume(selected);
             if (!selected.Source.isPlaying && !IsPaused)

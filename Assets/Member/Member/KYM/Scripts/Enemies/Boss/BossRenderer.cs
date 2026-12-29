@@ -11,6 +11,11 @@ namespace KYM.Enemies.Bosses
     {
         [SerializeField] private Animator _animator;
         [SerializeField] private string _idleState = "Base Layer.SpikeIdle";
+        [SerializeField] private string _stunState = "Base Layer.SpikeBurst";
+        [Header("Phase Two Shake")]
+        [SerializeField, Min(0f)] private float _phaseShakePosition = 0.025f;
+        [SerializeField, Min(0f)] private float _phaseShakeRotation = 1.5f;
+        [SerializeField, Min(0.1f)] private float _phaseShakeFrequency = 24f;
 
         private Tween _punch;
         private Tween _bounce;
@@ -21,6 +26,11 @@ namespace KYM.Enemies.Bosses
         private int _playingState;
         private bool _isPlaying;
         private bool _playOnce;
+        private bool _loopUntilStopped;
+        private bool _phaseTwoShaking;
+        private float _phaseShakeBlend;
+        private Vector3 _phaseRestPosition;
+        private Quaternion _phaseRestRotation;
         public event Action AnimationFinished;
 
         public void Initialize(ModuleOwner owner)
@@ -30,6 +40,41 @@ namespace KYM.Enemies.Bosses
         }
 
         public void Play(string stateName) => TryPlay(stateName);
+
+        public void PlayStun()
+        {
+            if (TryPlay(_stunState))
+                _loopUntilStopped = true;
+        }
+
+        public void StopStun()
+        {
+            if (!_loopUntilStopped)
+                return;
+            _loopUntilStopped = false;
+            Play(_idleState);
+        }
+
+        public void SetPhaseTwoShake(float blend)
+        {
+            if (!_phaseTwoShaking)
+            {
+                _phaseRestPosition = transform.localPosition;
+                _phaseRestRotation = transform.localRotation;
+            }
+            _phaseTwoShaking = true;
+            _phaseShakeBlend = Mathf.Clamp01(blend);
+        }
+
+        public void StopPhaseTwoShake()
+        {
+            if (!_phaseTwoShaking)
+                return;
+            _phaseTwoShaking = false;
+            _phaseShakeBlend = 0f;
+            transform.localPosition = _phaseRestPosition;
+            transform.localRotation = _phaseRestRotation;
+        }
 
         public bool TryPlay(string stateName, bool playOnce = false)
         {
@@ -133,6 +178,15 @@ namespace KYM.Enemies.Bosses
 
         private void LateUpdate()
         {
+            if (_phaseTwoShaking)
+            {
+                float time = Time.unscaledTime * _phaseShakeFrequency;
+                float strength = Mathf.Lerp(0.2f, 1f, _phaseShakeBlend);
+                transform.localPosition = _phaseRestPosition + new Vector3(
+                    Mathf.Sin(time * 1.13f), Mathf.Sin(time * 1.71f + 1.2f), 0f) * (_phaseShakePosition * strength);
+                transform.localRotation = _phaseRestRotation * Quaternion.Euler(0f, 0f,
+                    Mathf.Sin(time * 1.37f + 0.4f) * _phaseShakeRotation * strength);
+            }
             if (_bounce != null)
                 UpdateBounceOrientation();
             if (!_isPlaying || !_animator.isActiveAndEnabled || _animator.runtimeAnimatorController == null)
@@ -140,6 +194,11 @@ namespace KYM.Enemies.Bosses
             AnimatorStateInfo state = _animator.GetCurrentAnimatorStateInfo(0);
             if (state.fullPathHash != _playingState && state.shortNameHash != _playingState)
                 return;
+            if (_loopUntilStopped && !state.loop && state.normalizedTime >= 1f)
+            {
+                _animator.Play(_playingState, 0, 0f);
+                return;
+            }
             if ((!state.loop || _playOnce) && state.normalizedTime >= 1f)
             {
                 _isPlaying = false;
@@ -153,6 +212,8 @@ namespace KYM.Enemies.Bosses
         {
             StopPunch();
             StopBounce();
+            _loopUntilStopped = false;
+            StopPhaseTwoShake();
             _isPlaying = false;
         }
     }

@@ -45,8 +45,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KYM.Enemies.Bosses.BossPhaseModule
   _phaseTwoHealthRatio: 0.5
-  _transitionAnimation: Base Layer.SpikeBurst
+  _transitionAnimation: SpikeTranstion
   _transitionTimeout: 5
+  _shakeBlendDuration: 0.8
+  _bgmChannel: {fileID: 11400000, guid: a06925dca1e34cfd85c347222bc182be, type: 2}
+  _phaseTwoBgm: {fileID: 11400000, guid: f6eeb8492d2e7ae4e9bb9363af0f415d, type: 2}
+  _phaseTwoBgmBlendDuration: 1.5
 --- !u!1 &1859405675077871286
 GameObject:
   m_ObjectHideFlags: 0
@@ -176,6 +180,9 @@ MonoBehaviour:
   _findPlayerAutomatically: 1
   _targetSearchInterval: 0.5
   _eventChannel: {fileID: 0}
+  _contactDamage: 1
+  _contactKnockback: 7
+  _contactDamageCooldown: 0.5
 --- !u!50 &8734881379953107788
 Rigidbody2D:
   serializedVersion: 5
@@ -467,6 +474,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KYM.Enemies.Bosses.BossRenderer
   _animator: {fileID: 8059207048642458760}
   _idleState: Base Layer.SpikeIdle
+  _stunState: SpikeStun
+  _phaseShakePosition: 0.025
+  _phaseShakeRotation: 1.5
+  _phaseShakeFrequency: 24
 --- !u!114 &8646553352485546804
 MonoBehaviour:
   m_ObjectHideFlags: 0

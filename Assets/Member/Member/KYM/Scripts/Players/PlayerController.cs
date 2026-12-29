@@ -1,3 +1,4 @@
+using GDH;
 using GGMLib.ModuleSystems;
 using KYM.CombatSystem;
 using UnityEngine;
@@ -15,6 +16,7 @@ namespace KYM.Players
         private WordThrowModule _wordThrow;
 
         public PlayerDashSkill DashSkill { get; private set; }
+        public HealthModule Health { get; private set; }
 
         protected override void Awake()
         {
@@ -26,11 +28,14 @@ namespace KYM.Players
             if (_weapon == null)
                 _weapon = GetComponentInChildren<TextWeaponModule>();
             _wordThrow = GetComponentInChildren<WordThrowModule>();
+            Health = GetModule<HealthModule>();
         }
 
         private void OnEnable()
         {
             _input.MoveChanged += _movement.SetMoveInput;
+            if (Health != null)
+                Health.OnDamaged += OnDamaged;
             _input.PointerPositionChanged += _renderer.SetPointerScreenPosition;
             _input.AttackRequested += UseSkill;
             _input.ThrowRequested += ThrowWord;
@@ -45,6 +50,8 @@ namespace KYM.Players
         private void OnDisable()
         {
             _input.MoveChanged -= _movement.SetMoveInput;
+            if (Health != null)
+                Health.OnDamaged -= OnDamaged;
             _input.AttackRequested -= UseSkill;
             _input.ThrowRequested -= ThrowWord;
             _input.ThrowChargeStarted -= BeginThrowCharge;
@@ -89,6 +96,11 @@ namespace KYM.Players
         private void CancelThrow()
         {
             _wordThrow?.Cancel();
+        }
+
+        private void OnDamaged(float damage, Vector2 knockback)
+        {
+            _movement?.ApplyKnockback(knockback);
         }
     }
 }
