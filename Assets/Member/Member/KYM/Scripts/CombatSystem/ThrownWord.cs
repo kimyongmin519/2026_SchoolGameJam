@@ -192,7 +192,7 @@ namespace KYM.CombatSystem
             if (_tickRemaining > 0f)
                 return;
             _tickRemaining += _tickInterval;
-            _attachedBoss.TakeDamage(_tickDamage, Vector2.zero);
+            PlayerDamageFeedback.Apply(_attachedBoss, _collector, _tickDamage, Vector2.zero, transform.position);
         }
 
         private void TryCollect()
