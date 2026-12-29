@@ -18,6 +18,7 @@ namespace KYM.Players
         private PlayerRenderer _renderer;
         private WordThrowModule _wordThrow;
         private bool _meleePressed;
+        private bool _deathHandled;
 
         public PlayerDashSkill DashSkill { get; private set; }
         public HealthModule Health { get; private set; }
@@ -37,6 +38,11 @@ namespace KYM.Players
 
         private void OnEnable()
         {
+            if (_deathHandled || Health != null && Health.IsDead)
+            {
+                enabled = false;
+                return;
+            }
             _input.MoveChanged += _movement.SetMoveInput;
             if (Health != null)
             {
@@ -83,7 +89,7 @@ namespace KYM.Players
 
         public void UseSkill()
         {
-            if (!isActiveAndEnabled)
+            if (!isActiveAndEnabled || Health != null && Health.IsDead)
                 return;
 
             _weapon?.TryAttack();
@@ -127,13 +133,13 @@ namespace KYM.Players
 
         public void UseDash()
         {
-            if (isActiveAndEnabled)
+            if (isActiveAndEnabled && (Health == null || !Health.IsDead))
                 DashSkill?.TryUse();
         }
 
         public void ThrowWord()
         {
-            if (isActiveAndEnabled && _renderer != null)
+            if (isActiveAndEnabled && (Health == null || !Health.IsDead) && _renderer != null)
                 _wordThrow?.TryThrow(_input.HasPointerPosition
                     ? _renderer.GetAimDirection(_input.PointerScreenPosition)
                     : _renderer.FacingDirection);
@@ -155,8 +161,36 @@ namespace KYM.Players
 
         private void HandleDeath()
         {
+            if (_deathHandled)
+                return;
+            _deathHandled = true;
+
             StopHitBlink();
+            // OnDisable cancels attacks/throws/dashes and removes gameplay input subscriptions.
+            enabled = false;
+            _input.enabled = false;
+            _movement.enabled = false;
+            if (DashSkill != null)
+                DashSkill.enabled = false;
+            if (_wordThrow != null)
+                _wordThrow.enabled = false;
+
+            // Clear the equipped text while its inventory listener is still active.
             WordWeaponSession.GameOver();
+            if (_weapon != null)
+                _weapon.enabled = false;
+
+            Rigidbody2D body = GetComponent<Rigidbody2D>();
+            if (body != null)
+            {
+                body.linearVelocity = Vector2.zero;
+                body.angularVelocity = 0f;
+                body.simulated = false;
+            }
+            foreach (Collider2D collider in GetComponentsInChildren<Collider2D>(true))
+                collider.enabled = false;
+
+            _renderer?.PlayDeath();
         }
 
         private void StopHitBlink()

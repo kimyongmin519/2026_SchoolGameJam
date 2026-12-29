@@ -38,6 +38,8 @@ WordProjectileVisual에서 Font, Color, Height, Maximum Width, 정렬 레이어�
 
 HalfArenaSweep은 `Left Preparation State`와 `Right Preparation State`에 서로 다른 Animator 상태 이름을 지정합니다. 공통 Preparation State 대신 이 두 값을 사용하며 둘 다 지정해야 스킬을 사용할 수 있습니다. 공격 방향을 먼저 선택한 뒤 그 방향의 준비 애니메이션을 재생하므로 예고 영역·애니메이션·피해 방향이 일치합니다. 두 클립 각각에 `AttackEventTrigger`를 넣어 공격 시점을 정합니다.
 
+2페이즈에서는 `Phase Two Left Preparation State`와 `Phase Two Right Preparation State`로 방향별 모션을 따로 지정할 수 있습니다. 비워 둔 방향은 해당 방향의 기본 상태를 사용합니다. 공통 Phase Two Preparation State 대신 이 두 필드를 사용하며, 2페이즈 클립에도 `AttackEventTrigger`가 필요합니다.
+
 NerdBoss의 전투 영역은 실제 벽 안쪽 크기인 24.4×13.5로 설정했습니다. 예고와 피해 판정 모두 이 전체 영역의 왼쪽/오른쪽 절반을 사용하므로 바닥부터 천장까지 덮습니다. 맵을 바꾸면 BossArenaModule의 Center와 Size를 함께 조절합니다.
 
 공격 이벤트에서 예고를 숨기고 Finger를 너드에 부착해 휘두릅니다. Swing Anchor는 부착할 Transform이며 미지정 시 보스 루트를 사용합니다. Swing Anchor Offset은 해당 Transform 기준의 위치 보정입니다. Visual Pivot은 스프라이트 영역 내 정규화한 회전축으로, 기본 (0, 0.5)는 왼쪽 전완 끝 중앙을 뜻합니다. 스프라이트 원본 피벗을 바꾸지 않고 그 지점을 너드에 고정하며 보스 이동을 따라갑니다.

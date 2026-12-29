@@ -14,6 +14,11 @@ namespace Member.Member.KYM.Scripts.Enemies.Boss
         [SerializeField] private string _leftPreparationState;
         [Tooltip("오른쪽 반쪽을 공격할 때 재생할 Animator 상태 이름입니다.")]
         [SerializeField] private string _rightPreparationState;
+        [Header("2페이즈 방향별 준비 애니메이션")]
+        [Tooltip("비워 두면 왼쪽 기본 준비 상태를 사용합니다.")]
+        [SerializeField] private string _phaseTwoLeftPreparationState;
+        [Tooltip("비워 두면 오른쪽 기본 준비 상태를 사용합니다.")]
+        [SerializeField] private string _phaseTwoRightPreparationState;
         [Header("휘두르기")]
         [Tooltip("선택 사항. 나중에 비주얼 프리팹을 연결할 수 있습니다. 기본은 사각형입니다.")]
         [SerializeField] private GameObject _swingVisualPrefab;
@@ -50,9 +55,22 @@ namespace Member.Member.KYM.Scripts.Enemies.Boss
         private bool _right;
 
         protected override float PatternDuration => Mathf.Max(0.05f, _swingDuration);
-        protected override string PreparationState => _right ? _rightPreparationState : _leftPreparationState;
+        protected override string PreparationState => GetPreparationState(_right);
         protected override bool HasPreparationStates =>
-            !string.IsNullOrWhiteSpace(_leftPreparationState) && !string.IsNullOrWhiteSpace(_rightPreparationState);
+            !string.IsNullOrWhiteSpace(GetPreparationState(false)) &&
+            !string.IsNullOrWhiteSpace(GetPreparationState(true));
+
+        private string GetPreparationState(bool right)
+        {
+            if (Owner != null && Owner.Phases != null && Owner.Phases.CurrentPhase >= 2)
+            {
+                string phaseTwoState = right ? _phaseTwoRightPreparationState : _phaseTwoLeftPreparationState;
+                if (!string.IsNullOrWhiteSpace(phaseTwoState))
+                    return phaseTwoState;
+            }
+            return right ? _rightPreparationState : _leftPreparationState;
+        }
+
         protected override bool CanExecute(Boss boss) => base.CanExecute(boss) &&
             boss.GetModule<BossArenaModule>() != null && boss.GetModule<AttackRangeIndicatorModule>() != null;
 

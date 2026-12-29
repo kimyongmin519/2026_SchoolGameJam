@@ -45,6 +45,12 @@ namespace KYM.Enemies.Bosses
             _properties = new MaterialPropertyBlock();
         }
 
+        public void Play(SpriteRenderer source, Material material)
+        {
+            _material = material;
+            Play(source);
+        }
+
         public void Play(SpriteRenderer source)
         {
             Cancel();

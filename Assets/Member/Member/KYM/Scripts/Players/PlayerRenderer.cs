@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using GGMLib.AnimateSystem;
 using GGMLib.ModuleSystems;
+using KYM.Enemies.Bosses;
 using Member.Member.KYM.Scripts.Agents;
 using UnityEngine;
 using PCM.UI;
@@ -20,6 +21,7 @@ namespace KYM.Players
         [Tooltip("Angle correction for the sprite's forward direction: up = -90, right = 0.")]
         [SerializeField] private float _angleOffset = -90f;
         [SerializeField, Min(0.02f)] private float _hitBlinkInterval = 0.08f;
+        [SerializeField] private Material _deathFragmentMaterial;
         private SpriteRenderer _bodySprite;
         private bool _isBlinking;
         private bool _bodyHiddenBeforeBlink;
@@ -421,6 +423,40 @@ namespace KYM.Players
 
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             transform.rotation = Quaternion.Euler(0f, 0f, angle + _angleOffset);
+        }
+
+        public void PlayDeath()
+        {
+            // Finish playback and restore blinking/hand visibility before taking the sprites apart.
+            enabled = false;
+            foreach (Animator animator in GetComponentsInChildren<Animator>(true))
+                animator.enabled = false;
+
+            if (_bodySprite == null)
+                _bodySprite = GetComponent<SpriteRenderer>();
+            ShatterSprite(_bodySprite);
+            foreach (SpriteRenderer hand in _handRenderers)
+                ShatterSprite(hand);
+        }
+
+        private void ShatterSprite(SpriteRenderer source)
+        {
+            if (source == null || !source.gameObject.activeInHierarchy || !source.enabled)
+                return;
+
+            var outline = source.GetComponent<KYM.Graphics.SpritePixelOutline>();
+            if (outline != null)
+                outline.enabled = false;
+            if (_deathFragmentMaterial == null || source.sprite == null)
+            {
+                source.enabled = false;
+                return;
+            }
+
+            var shatter = source.GetComponent<BossSpriteShatter>();
+            if (shatter == null)
+                shatter = source.gameObject.AddComponent<BossSpriteShatter>();
+            shatter.Play(source, _deathFragmentMaterial);
         }
 
         private void OnDisable()
