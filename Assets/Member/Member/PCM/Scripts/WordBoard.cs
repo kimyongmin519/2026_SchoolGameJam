@@ -191,7 +191,7 @@ namespace PCM
         }
 
 
-        private void DrawRule()
+        public void DrawRule()
         {
             if (rulePool == null) return;
 

@@ -22,6 +22,11 @@ Shader "KYR/Map Shards"
         _Spin ("Spin", Range(0, 3)) = 0.5
         _Drift ("Drift", Range(0, 1)) = 0.5
 
+        [Header(Pixel Style)]
+        _PixelsPerUnit ("Pixels Per Unit (0 = Off)", Range(0, 64)) = 0
+        _DitherWidth ("Edge Dither (Pixels)", Range(0, 16)) = 0
+        _FrameRate ("Animation FPS (0 = Smooth)", Range(0, 30)) = 0
+
         [Header(Tile Art)]
         _TextureMix ("Use Sprite Texture Color", Range(0, 1)) = 0
     }
@@ -80,6 +85,9 @@ Shader "KYR/Map Shards"
                 float _Spin;
                 float _Drift;
                 half _TextureMix;
+                float _PixelsPerUnit;
+                float _DitherWidth;
+                float _FrameRate;
             CBUFFER_END
 
             Varyings Vert(Attributes input)
@@ -106,6 +114,16 @@ Shader "KYR/Map Shards"
                 return frac((q.xxyz + q.yzzw) * q.zywx);
             }
 
+            float Bayer4(float2 pixel)
+            {
+                float2 p = fmod(fmod(pixel, 4.0) + 4.0, 4.0);
+                float2 low = fmod(p, 2.0);
+                float2 high = floor(p * 0.5);
+                float fine = 2.0 * low.x + 3.0 * low.y - 4.0 * low.x * low.y;
+                float coarse = 2.0 * high.x + 3.0 * high.y - 4.0 * high.x * high.y;
+                return (4.0 * fine + coarse + 0.5) / 16.0;
+            }
+
             float2 Rotate(float2 p, float angle)
             {
                 float s, c;
@@ -125,10 +143,10 @@ Shader "KYR/Map Shards"
                 return max(side, -p.y) - radius * 0.5;
             }
 
-            half3 ApplyShard(half3 color, float2 gridPosition, float2 cell, float layer, float pixelSize)
+            half3 ApplyShard(half3 color, float2 gridPosition, float2 cell, float layer, float pixelSize, float time, float threshold)
             {
                 float4 cellRandom = Hash4(float3(cell, layer * 17.0 + 3.0));
-                float life = _Time.y * _Speed * lerp(0.6, 1.4, cellRandom.x) + cellRandom.y * 31.0;
+                float life = time * _Speed * lerp(0.6, 1.4, cellRandom.x) + cellRandom.y * 31.0;
                 float generation = floor(life);
                 float age = life - generation;
 
@@ -149,6 +167,7 @@ Shader "KYR/Map Shards"
                     : TriangleDistance(local, radius);
 
                 half mask = saturate(0.5 - distanceToShape / pixelSize);
+                mask = threshold < 0.0 ? mask : step(threshold, mask);
                 mask *= step(cellRandom.z, _Coverage) * step(0.001, radius);
 
                 half pick = randomB.w * 2.0;
@@ -162,20 +181,32 @@ Shader "KYR/Map Shards"
             {
                 half4 sprite = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
                 half3 color = _BaseColor.rgb;
-                float2 worldPixel = fwidth(input.positionWS);
+                float2 positionWS = input.positionWS;
+                float2 worldPixel = fwidth(positionWS);
+                float edgeWidth = max(worldPixel.x, worldPixel.y);
+                float threshold = -1.0;
+                float time = _FrameRate > 0.5 ? floor(_Time.y * _FrameRate) / _FrameRate : _Time.y;
+
+                if (_PixelsPerUnit > 0.5)
+                {
+                    float2 pixel = floor(positionWS * _PixelsPerUnit);
+                    positionWS = (pixel + 0.5) / _PixelsPerUnit;
+                    edgeWidth = max(_DitherWidth, 0.01) / _PixelsPerUnit;
+                    threshold = Bayer4(pixel);
+                }
 
                 for (int layer = 0; layer < LAYER_COUNT; layer++)
                 {
                     float cellSize = max(_CellSize, 0.01) * (1.0 - 0.22 * layer);
-                    float2 gridPosition = input.positionWS / cellSize + layer * float2(5.37, 9.71);
+                    float2 gridPosition = positionWS / cellSize + layer * float2(5.37, 9.71);
                     float2 baseCell = floor(gridPosition);
-                    float pixelSize = max(max(worldPixel.x, worldPixel.y) / cellSize, 0.00001);
+                    float pixelSize = max(edgeWidth / cellSize, 0.00001);
 
                     for (int y = -1; y <= 1; y++)
                     {
                         for (int x = -1; x <= 1; x++)
                         {
-                            color = ApplyShard(color, gridPosition, baseCell + float2(x, y), layer, pixelSize);
+                            color = ApplyShard(color, gridPosition, baseCell + float2(x, y), layer, pixelSize, time, threshold);
                         }
                     }
                 }
