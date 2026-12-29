@@ -32,6 +32,7 @@ Transform:
   - {fileID: 6233701019358645138}
   - {fileID: 8992420846195893285}
   - {fileID: 2295013304267567273}
+  - {fileID: 7771849432515805734}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &346758730459799639
@@ -347,4 +348,34 @@ PrefabInstance:
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5764896518689984399, guid: 72a0ad0c1efb4ef4390b21c48fd46761, type: 3}
   m_PrefabInstance: {fileID: 3227525994327174058}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8315381675566531972
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1305119445010853771}
+    m_Modifications:
+    - target: {fileID: 1279894291514276131, guid: f6e5826ced19ff24fb9e483661610be1, type: 3}
+      propertyPath: m_Name
+      value: BossIntro
+      objectReference: {fileID: 0}
+    - target: {fileID: 2471043913693594234, guid: f6e5826ced19ff24fb9e483661610be1, type: 3}
+      propertyPath: m_Text
+      value: "\uB108\uB4DC"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4245003553850568195, guid: f6e5826ced19ff24fb9e483661610be1, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 6027647521891422667, guid: 01c6869b1dcb3074d9350e492ddae2a3, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f6e5826ced19ff24fb9e483661610be1, type: 3}
+--- !u!224 &7771849432515805734 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 1782594713405261730, guid: f6e5826ced19ff24fb9e483661610be1, type: 3}
+  m_PrefabInstance: {fileID: 8315381675566531972}
   m_PrefabAsset: {fileID: 0}

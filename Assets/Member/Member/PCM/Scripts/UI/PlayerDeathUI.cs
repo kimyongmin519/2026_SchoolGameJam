@@ -7,7 +7,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Events;
-using UnityEngine.SceneManagement;
+using JJK.Progress;
+using JJK.SceneLoad;
 
 namespace PCM.UI
 {
@@ -84,13 +85,18 @@ namespace PCM.UI
 
         public void GoToTitle()
         {
-            string titleScene = hud && hud.menuView ? hud.menuView.TitleScene : "Title";
+            string titleScene = StageProgress.IsBossScene(gameObject.scene.path)
+                ? StageProgress.TitleScene
+                : hud && hud.menuView ? hud.menuView.TitleScene : "Title";
             RunResultAction(onTitle, titleScene);
         }
 
         public void RetryBattle()
         {
-            RunResultAction(onRetry, gameObject.scene.path);
+            string retryScene = StageProgress.IsBossScene(gameObject.scene.path)
+                ? StageProgress.WordChoiceScene
+                : gameObject.scene.path;
+            RunResultAction(onRetry, retryScene);
         }
 
         private void RunResultAction(UnityEvent customAction, string scene)
@@ -111,7 +117,7 @@ namespace PCM.UI
             loadingScene = true;
             SetActionsEnabled(false);
             Time.timeScale = 1f;
-            SceneManager.LoadScene(scene);
+            SceneLoader.Load(scene);
         }
 
         private static RectTransform Child(string childName, Transform parent, Vector2 min, Vector2 max)

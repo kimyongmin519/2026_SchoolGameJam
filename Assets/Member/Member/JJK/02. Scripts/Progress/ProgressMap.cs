@@ -1,3 +1,4 @@
+using System;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
@@ -33,6 +34,10 @@ namespace JJK.Progress
         private Vector2 _pinOffset;
         private Sequence _sequence;
 
+        public event Action PresentationFinished;
+
+        private int PlayableNodeCount => Mathf.Min(nodes.Length, StageProgress.StageCount);
+
         private void Awake()
         {
             _pinOffset = pin.anchoredPosition - nodes[0].rectTransform.anchoredPosition;
@@ -53,6 +58,7 @@ namespace JJK.Progress
 
         private void Start()
         {
+            StageProgress.ShownCount = Mathf.Clamp(StageProgress.ShownCount, 0, StageProgress.ClearedCount);
             ShowImmediately(StageProgress.ShownCount);
             PlayNewClears(startDelay);
         }
@@ -65,40 +71,46 @@ namespace JJK.Progress
 
         private void ShowImmediately(int cleared)
         {
-            int current = Mathf.Min(cleared, nodes.Length - 1);
+            int current = Mathf.Min(cleared, PlayableNodeCount - 1);
 
             for (int i = 0; i < nodes.Length; i++)
-                nodes[i].color = i < cleared ? clearedColor : i == current ? currentColor : lockedColor;
+                nodes[i].color = i < cleared ? clearedColor : i == current && cleared < PlayableNodeCount ? currentColor : lockedColor;
             for (int i = 0; i < _lines.Length; i++)
-                SetLineLength(_lines[i], i < cleared ? GetDistance(i) : 0f);
+                SetLineLength(_lines[i], i < Mathf.Min(cleared, PlayableNodeCount - 1) ? GetDistance(i) : 0f);
 
             pin.anchoredPosition = nodes[current].rectTransform.anchoredPosition + _pinOffset;
             SetRound(current);
+            if (cleared >= PlayableNodeCount) ShowCompleted();
         }
 
         private void PlayNewClears(float delay)
         {
-            int cleared = Mathf.Min(StageProgress.ClearedCount, nodes.Length);
-            if (_sequence != null || StageProgress.ShownCount >= cleared) return;
+            int cleared = Mathf.Min(StageProgress.ClearedCount, PlayableNodeCount);
+            if (_sequence != null) return;
 
             _sequence = DOTween.Sequence().SetUpdate(UpdateType.Manual, true).SetLink(gameObject).AppendInterval(delay);
             for (int i = StageProgress.ShownCount; i < cleared; i++)
                 AppendClear(i);
 
-            // 연출 중에 또 클리어했으면 이어서 재생
             _sequence.OnComplete(() =>
             {
                 _sequence = null;
-                PlayNewClears(0f);
+                StageProgress.ShownCount = cleared;
+                if (StageProgress.ShownCount < Mathf.Min(StageProgress.ClearedCount, PlayableNodeCount))
+                    PlayNewClears(0f);
+                else
+                    PresentationFinished?.Invoke();
             });
-
-            StageProgress.ShownCount = cleared;
         }
 
         private void AppendClear(int index)
         {
             AppendPop(nodes[index], clearedColor);
-            if (index == nodes.Length - 1) return;
+            if (index == PlayableNodeCount - 1)
+            {
+                _sequence.AppendCallback(ShowCompleted);
+                return;
+            }
 
             Image next = nodes[index + 1];
             _sequence.Append(_lines[index]
@@ -123,6 +135,14 @@ namespace JJK.Progress
             => target.sizeDelta = new Vector2(length, line.sizeDelta.y);
 
         private void SetRound(int index) => roundText.text = $"제 {index + 1}라운드";
+
+        private void ShowCompleted() => roundText.text = "준비된 보스 클리어 완료!";
+
+        private void OnDestroy()
+        {
+            _sequence?.Kill();
+            _sequence = null;
+        }
 
         [ContextMenu("다음 라운드 클리어 (Play Mode)")]
         private void ClearForTest()

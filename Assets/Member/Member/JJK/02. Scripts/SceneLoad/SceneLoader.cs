@@ -22,6 +22,8 @@ namespace JJK.SceneLoad
 
         private bool _loading;
 
+        public static bool IsLoading => _instance != null && _instance._loading;
+
         public static void Load(string sceneName)
         {
             if (!Application.CanStreamedLevelBeLoaded(sceneName))
@@ -48,6 +50,7 @@ namespace JJK.SceneLoad
 
             yield return MoveIris(1f, 0f, closeDuration, Ease.InCubic);
             yield return new WaitForSecondsRealtime(holdDuration);
+            Time.timeScale = 1f;
             yield return SceneManager.LoadSceneAsync(sceneName);
             yield return MoveIris(0f, 1f, openDuration, Ease.InCubic);
 

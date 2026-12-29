@@ -3,6 +3,7 @@ using GGMLib.EventSystem;
 using GGMLib.SoundSystem;
 using JJK.Progress;
 using JJK.SceneLoad;
+using KYM.CombatSystem;
 using PCM.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -16,7 +17,7 @@ namespace JJK.Title
         // 띠 무늬의 도트 하나가 차지하는 UI 크기
         private const float DotSize = 4f;
 
-        [SerializeField] private string gameScene = "TestScene";
+        [SerializeField] private string gameScene = StageProgress.ProgressScene;
 
         [Header("메뉴")]
         [SerializeField] private CanvasGroup menuGroup;
@@ -91,6 +92,7 @@ namespace JJK.Title
             // 전환되는 동안 Esc로 설정창이 열리지 않게 함
             settings.enabled = false;
             StageProgress.ResetProgress();
+            WordWeaponSession.GameOver();
             SceneLoader.Load(gameScene);
         }
 

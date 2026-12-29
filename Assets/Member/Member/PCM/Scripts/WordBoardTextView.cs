@@ -19,6 +19,12 @@ namespace PCM
         [SerializeField, Min(0.01f)] private float characterSize = 0.15f;
         [SerializeField, Min(1)] private int fontSize = 48;
 
+        [Header("보드 배경")]
+        [SerializeField] private bool showBoardBackground;
+        [SerializeField] private Color boardBackgroundColor = new(0.14117648f, 0.14117648f, 0.14117648f, 1f);
+        [SerializeField] private Color boardOutlineColor = new(0.45f, 0.45f, 0.45f, 1f);
+        [SerializeField, Min(0f)] private float boardOutlineWidth = 0.04f;
+
         [Header("가림막")]
         [SerializeField] private Color coverColor = new(0.4f, 0.4f, 0.4f);
         [Tooltip("떨어지기 직전에 기울어지는 각도")]
@@ -53,6 +59,9 @@ namespace PCM
         private WallMaker _wallMaker;
         private Transform boardRoot;
         private bool isRoundOver;
+        private bool _selectedWord;
+
+        public event System.Action<bool> RoundFinished;
 
         private void Awake()
         {
@@ -78,6 +87,7 @@ namespace PCM
             _board.WordSelected.AddListener(_helper.HandleTextResult);
             _helper.OnBoardSelected += HandleSelected;
             _helper.OnBoardTimeEnded += CloseBoard;
+            _wallMaker.OnWallEventEnd += HandleRoundFinished;
             ActivateBoard();
         }
         [ContextMenu("Play")]
@@ -96,6 +106,7 @@ namespace PCM
             _board.WordSelected.RemoveListener(_helper.HandleTextResult);
             _helper.OnBoardSelected -= HandleSelected;
             _helper.OnBoardTimeEnded -= CloseBoard;
+            _wallMaker.OnWallEventEnd -= HandleRoundFinished;
             _helper.TimerStop();
             _wallMaker.HideWalls();
             _coverMaker.HideCover();
@@ -109,6 +120,7 @@ namespace PCM
         public void ActivateBoard()
         {
             isRoundOver = false;
+            _selectedWord = false;
             _helper.TimerStop();
             _wallMaker.HideWalls();
             if (timeLabel != null) timeLabel.gameObject.SetActive(false);
@@ -147,8 +159,22 @@ namespace PCM
             if (boardRoot != null) Destroy(boardRoot.gameObject);
             boardRoot = new GameObject("Board").transform;
             boardRoot.SetParent(_board.transform, false);
-            _squareMaker.CreateSquare("Background", boardRoot, Vector2.zero, boardSize + Vector2.one * (data.BorderWidth * 2f),
-               data.LineColor, data.SortingOrder);
+            if (showBoardBackground)
+            {
+                // 가림막과 바깥 크기를 맞추고 외곽선은 판 안쪽에 그린다.
+                float outlineWidth = Mathf.Clamp(boardOutlineWidth, 0f,
+                    Mathf.Min(boardSize.x, boardSize.y) * 0.5f - 0.001f);
+                Vector2 backgroundSize = boardSize - Vector2.one * (outlineWidth * 2f);
+                _squareMaker.CreateSquare("Background Outline", boardRoot, Vector2.zero,
+                    boardSize, boardOutlineColor, data.SortingOrder - 2);
+                _squareMaker.CreateSquare("Background Panel", boardRoot, Vector2.zero,
+                    backgroundSize, boardBackgroundColor, data.SortingOrder - 1);
+            }
+            else
+            {
+                _squareMaker.CreateSquare("Background", boardRoot, Vector2.zero,
+                    boardSize + Vector2.one * (data.BorderWidth * 2f), data.LineColor, data.SortingOrder);
+            }
 
             Vector2 firstCell = new((data.CellSize.x - boardSize.x) * 0.5f, (boardSize.y - data.CellSize.y) * 0.5f);
 
@@ -170,7 +196,8 @@ namespace PCM
                     if (!_board.TryGetLetter(row, column, out string letter)) continue;
 
                     Vector2 position = firstCell + new Vector2(column * data.CellSize.x, -row * data.CellSize.y);
-                    CreateCell(column, row, position);
+                    if (!showBoardBackground)
+                        CreateCell(column, row, position);
 
                     if (used == pool.Count) pool.Add(CreateText());
                     TextMesh item = pool[used++];
@@ -348,6 +375,7 @@ namespace PCM
         }
         private void HandleSelected()
         {
+            _selectedWord = true;
             conditionText.text = "단어 선택 완료!";
             CloseBoard();
         }
@@ -361,6 +389,8 @@ namespace PCM
             _wallMaker.CloseAndOpen(Camera.main, wallColor, wallStartDelay, wallCloseDuration, wallHoldDuration,
                 wallOpenDuration, HideBoard);
         }
+
+        private void HandleRoundFinished() => RoundFinished?.Invoke(_selectedWord);
 
         private void HideBoard()
         {

@@ -145,7 +145,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97b204e90d4944b3940fc1df1118d174, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KYM.CombatSystem.WordProjectileVisual
-  _font: {fileID: 0}
+  _font: {fileID: 12800000, guid: 387b37599b8dac04c941e3de5c2eb395, type: 3}
   _color: {r: 1, g: 1, b: 1, a: 1}
   _height: 0.6
   _maximumWidth: 100

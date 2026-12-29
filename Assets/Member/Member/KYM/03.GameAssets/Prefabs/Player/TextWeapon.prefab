@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c2bf60ae9e1ead7e6d59d1f027b3f23, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  _font: {fileID: 0}
+  _font: {fileID: 12800000, guid: 387b37599b8dac04c941e3de5c2eb395, type: 3}
   _color: {r: 1, g: 1, b: 1, a: 1}
   _chargeShader: {fileID: 4800000, guid: b27af6f1b2c34827ac4976af21775d42, type: 3}
   _chargeColor: {r: 0.05, g: 0.2, b: 0.85, a: 1}

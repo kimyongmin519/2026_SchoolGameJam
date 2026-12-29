@@ -128,6 +128,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 72960442}
+  - component: {fileID: 72960443}
+  - component: {fileID: 72960444}
   m_Layer: 0
   m_Name: Level
   m_TagString: Untagged
@@ -135,6 +137,19 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &72960444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 72960441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7b51227a0ae4ff7af24788440b1b377, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::JJK.BossIntro.BossBattleIntroFlow
+  _intro: {fileID: 809320714900100002}
 --- !u!4 &72960442
 Transform:
   m_ObjectHideFlags: 0
@@ -155,6 +170,18 @@ Transform:
   - {fileID: 876714526}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &72960443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 72960441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36ca77db0bec43ad86be0954fb9d3b9e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::JJK.Progress.BossBattleFlow
 --- !u!1 &86672544
 GameObject:
   m_ObjectHideFlags: 0
@@ -1200,90 +1227,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4419593978445230073, guid: e78504893acc6064c8e134f6ac596236, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1732100001}
-    - targetCorrespondingSourceObject: {fileID: 4419593978445230073, guid: e78504893acc6064c8e134f6ac596236, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1732100002}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e78504893acc6064c8e134f6ac596236, type: 3}
---- !u!1 &1732100000 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4419593978445230073, guid: e78504893acc6064c8e134f6ac596236, type: 3}
-  m_PrefabInstance: {fileID: 5367195359764231517}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1732100001
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1732100000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 52baab0fb5152804fb501692456e2861, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::JJK.BeatZoomSystem.BeatZoom
-  music: {fileID: 0}
-  bpm: 119.98
-  firstBeatTime: 0.15
-  zoomAmount: 0.05
-  zoomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 0.7
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 0.88
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
---- !u!114 &1732100002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1732100000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9b79b901e5f54876a34e5eb0fac2c291, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::KYM.ScreenFeedbackSystem.BGMBeatZoomBinding
-  _bgmManager: {fileID: 0}
 --- !u!1001 &6854856798448226487
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1528,10 +1473,47 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ce73eeae467939b46bc2fa3a2551507b, type: 3}
+--- !u!1001 &809320714900100001
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1279894291514276131, guid: f6e5826ced19ff24fb9e483661610be1, type: 3}
+      propertyPath: m_Name
+      value: BossIntro
+      objectReference: {fileID: 0}
+    - target: {fileID: 2471043913693594234, guid: f6e5826ced19ff24fb9e483661610be1, type: 3}
+      propertyPath: m_Text
+      value: "\uAC00\uC2DC"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4245003553850568195, guid: f6e5826ced19ff24fb9e483661610be1, type: 3}
+      propertyPath: m_Sprite
+      value:
+      objectReference: {fileID: -808112923674609043, guid: 1fb48873929c2f24f89549740e54bcb0, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f6e5826ced19ff24fb9e483661610be1, type: 3}
+--- !u!114 &809320714900100002 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4121866112993818470, guid: f6e5826ced19ff24fb9e483661610be1, type: 3}
+  m_PrefabInstance: {fileID: 809320714900100001}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df6c90b2b11cfb044bf40db1153680db, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::JJK.BossIntro.BossIntro
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 809320714900100001}
   - {fileID: 6854856798448226487}
   - {fileID: 619394802}
   - {fileID: 72960442}

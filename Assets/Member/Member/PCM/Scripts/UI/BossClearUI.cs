@@ -34,6 +34,7 @@ namespace PCM.UI
         private float reveal;
         private float maskWidth;
         public int DefeatedBossCount { get; private set; }
+        public event System.Action PresentationFinished;
 
         private void Awake()
         {
@@ -107,6 +108,7 @@ namespace PCM.UI
                 {
                     sequence = null;
                     Hide();
+                    PresentationFinished?.Invoke();
                 });
             if (titleBand && showTitleBand)
                 sequence.Insert(0f, titleBand.DOFade(style.StartColor.a,

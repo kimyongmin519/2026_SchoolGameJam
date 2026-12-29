@@ -1,3 +1,4 @@
+using System;
 using DG.Tweening;
 using GGMLib.EventSystem;
 using UnityEngine;
@@ -53,6 +54,14 @@ namespace JJK.BossIntro
         private float _nameX;
         private float _portraitX;
 
+        public bool IsPlaying => _sequence != null;
+        public event Action Finished;
+
+        public void Play() => Play(nameText.text, portrait.sprite, bandImage.color);
+
+        public void Play(string bossName, Sprite bossPortrait, Color bandColor)
+            => HandlePlay(new PlayBossIntroEvent(bossName, bossPortrait, bandColor));
+
         private void Awake()
         {
             canvas.enabled = false;
@@ -73,14 +82,17 @@ namespace JJK.BossIntro
         {
             if (_sequence == null) return;
 
-            _elapsed += Mathf.Min(Time.deltaTime, MaxStep);
+            _elapsed += Mathf.Min(Time.unscaledDeltaTime, MaxStep);
             _sequence.Goto(_elapsed);
 
             if (_elapsed >= _sequence.Duration())
+            {
                 Stop();
+                Finished?.Invoke();
+            }
         }
 
-        private void Stop()
+        public void Stop()
         {
             _sequence?.Kill();
             _sequence = null;

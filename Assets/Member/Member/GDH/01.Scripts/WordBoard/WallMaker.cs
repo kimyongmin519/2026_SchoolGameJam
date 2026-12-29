@@ -73,8 +73,9 @@ namespace GDH
             yield return SlideWalls(closedX, openedX, depth, openDuration);
 
             soundPlayer.StopSound();
-            OnWallEventEnd?.Invoke();
+            _moving = null;
             HideWalls();
+            OnWallEventEnd?.Invoke();
         }
 
         private IEnumerator SlideWalls(float from, float to, float depth, float duration)
