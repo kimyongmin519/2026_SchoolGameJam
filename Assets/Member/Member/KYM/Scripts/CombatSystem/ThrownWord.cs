@@ -24,6 +24,8 @@ namespace KYM.CombatSystem
         private float _damageMultiplier;
         private BossActor _attachedBoss;
         private Vector3 _attachmentOffset;
+        private Vector3 _attachmentHitPoint;
+        private Vector3 _attachmentHitNormal;
         private Quaternion _attachmentRotation;
         private float _tickRemaining;
         private float _tickInterval;
@@ -141,6 +143,10 @@ namespace KYM.CombatSystem
                 {
                     _attachedBoss = boss;
                     _attachmentOffset = boss.transform.InverseTransformPoint(transform.position);
+                    _attachmentHitPoint = boss.transform.InverseTransformPoint(
+                        new Vector3(bossPoint.x, bossPoint.y, transform.position.z));
+                    _attachmentHitNormal = boss.transform.InverseTransformDirection(
+                        bossNormal.sqrMagnitude > .0001f ? bossNormal : -_direction);
                     _attachmentRotation = Quaternion.Inverse(boss.transform.rotation) * transform.rotation;
                 }
                 return;
@@ -192,7 +198,9 @@ namespace KYM.CombatSystem
             if (_tickRemaining > 0f)
                 return;
             _tickRemaining += _tickInterval;
-            PlayerDamageFeedback.Apply(_attachedBoss, _collector, _tickDamage, Vector2.zero, transform.position);
+            Transform surface = _attachedBoss.transform;
+            PlayerDamageFeedback.Apply(_attachedBoss, _collector, _tickDamage, Vector2.zero,
+                surface.TransformPoint(_attachmentHitPoint), surface.TransformDirection(_attachmentHitNormal));
         }
 
         private void TryCollect()

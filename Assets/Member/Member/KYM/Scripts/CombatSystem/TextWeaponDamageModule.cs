@@ -186,22 +186,23 @@ namespace KYM.CombatSystem
                 effectEvent = new EffectCreateEvent(hitEffect, data);
             }
 
+            Vector2 surfacePoint = point;
+            Vector2 surfaceNormal = hitNormal ?? Vector2.zero;
+            if (surfaceNormal.sqrMagnitude < .0001f)
+                surfaceNormal = FindSurfaceNormal(collider, ref surfacePoint, -direction.normalized);
+            surfaceNormal.Normalize();
+            var surfacePosition = new Vector3(surfacePoint.x, surfacePoint.y, effectPosition.z);
+
             BossActor boss = collider.GetComponentInParent<BossActor>();
             if (effectChannel != null && _bossHitParticles != null && boss != null)
             {
-                Vector2 particlePoint = point;
-                Vector2 normal = hitNormal ?? Vector2.zero;
-                if (normal.sqrMagnitude < 0.0001f)
-                    normal = FindSurfaceNormal(collider, ref particlePoint, -direction.normalized);
-                normal.Normalize();
-                float angle = Mathf.Atan2(normal.y, normal.x) * Mathf.Rad2Deg;
-                Vector3 position = new Vector3(particlePoint.x, particlePoint.y, effectPosition.z);
-                var data = new EffectPlayData(position, Quaternion.Euler(0f, 0f, angle), boss.HitParticleColor);
+                float angle = Mathf.Atan2(surfaceNormal.y, surfaceNormal.x) * Mathf.Rad2Deg;
+                var data = new EffectPlayData(surfacePosition, Quaternion.Euler(0f, 0f, angle), boss.HitParticleColor);
                 particleEvent = new EffectCreateEvent(_bossHitParticles, data);
             }
 
             PlayerDamageFeedback.Apply(target, _ownerRoot, _damage * damageMultiplier,
-                direction.normalized * _knockback, effectPosition);
+                direction.normalized * _knockback, surfacePosition, surfaceNormal);
             if (effectEvent != null && effectChannel != null)
                 effectChannel.RaiseEvent(effectEvent);
             if (particleEvent != null && effectChannel != null)

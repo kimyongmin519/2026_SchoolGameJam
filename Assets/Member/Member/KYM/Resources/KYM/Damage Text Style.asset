@@ -20,10 +20,11 @@ MonoBehaviour:
   _outlineWidth: 0.26
   _impactSprite: {fileID: 21300000, guid: 30a4ea134aa041058734a64e02c8e318, type: 3}
   _impactScale: 1.05
-  _spawnOffset: {x: 0, y: 0.38}
+  _spawnOffset: {x: 0, y: 0.1}
   _randomRotationRange: 8
-  _randomPositionRange: {x: 0.17, y: 0.09}
+  _randomPositionRange: {x: 0.1, y: 0.05}
   _duration: 0.65
+  _normalPopDistance: 1.5
   _riseDistance: 0.82
   _popScale: 1.25
   _animationCurve:
