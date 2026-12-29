@@ -350,6 +350,128 @@ MonoBehaviour:
   shakeRangeY: 0.65
   shakeStrength: 2
   shakeDuration: 0.5
+--- !u!1 &1252929456
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1252929457}
+  - component: {fileID: 1252929458}
+  m_Layer: 0
+  m_Name: SfxPlayer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1252929457
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1252929456}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1252929458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1252929456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88d6a8fd75ec4304681c80a6f77ed732, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GDH.GDHSoundPlayer
+  soundPlayer: {fileID: 1412522452}
+  clips:
+  - name: Beep
+    clipSO: {fileID: 11400000, guid: c83ca0882ac9e0e4590d11d896bd420b, type: 2}
+  - name: Roll
+    clipSO: {fileID: 11400000, guid: d02604bfa260db64f91a9b40a5eaa399, type: 2}
+  - name: Type
+    clipSO: {fileID: 11400000, guid: 8a070ced0b6c1d64bb9876584717e99b, type: 2}
+  - name: Tick
+    clipSO: {fileID: 11400000, guid: 8a070ced0b6c1d64bb9876584717e99b, type: 2}
+--- !u!1001 &1412522451
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 709458349732807320, guid: 211814db21a634b4f8a06506d87681c0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.07917
+      objectReference: {fileID: 0}
+    - target: {fileID: 709458349732807320, guid: 211814db21a634b4f8a06506d87681c0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.62234
+      objectReference: {fileID: 0}
+    - target: {fileID: 709458349732807320, guid: 211814db21a634b4f8a06506d87681c0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 709458349732807320, guid: 211814db21a634b4f8a06506d87681c0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 709458349732807320, guid: 211814db21a634b4f8a06506d87681c0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 709458349732807320, guid: 211814db21a634b4f8a06506d87681c0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 709458349732807320, guid: 211814db21a634b4f8a06506d87681c0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 709458349732807320, guid: 211814db21a634b4f8a06506d87681c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 709458349732807320, guid: 211814db21a634b4f8a06506d87681c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 709458349732807320, guid: 211814db21a634b4f8a06506d87681c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1783292540032590294, guid: 211814db21a634b4f8a06506d87681c0, type: 3}
+      propertyPath: m_Name
+      value: SoundPlayer
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 211814db21a634b4f8a06506d87681c0, type: 3}
+--- !u!114 &1412522452 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 942293343438763893, guid: 211814db21a634b4f8a06506d87681c0, type: 3}
+  m_PrefabInstance: {fileID: 1412522451}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ba6bac8943040dc8386b3fe10174a0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SoundSystem::GGMLib.SoundSystem.SoundPlayer
 --- !u!1 &1896775791
 GameObject:
   m_ObjectHideFlags: 0
@@ -447,7 +569,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument:
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
   unlistedBasePower: 10
@@ -463,7 +585,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c433a0ab0e187c448bc207451047604, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GDH.WordBoardHelper
-  timeLimit: 5
+  timeLimit: 10.9
+  soundPlayer: {fileID: 1252929458}
 --- !u!114 &1896775796
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -474,7 +597,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f9d09648452f418bafa2987bd363aafe, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KYM.CombatSystem.WordInventoryReceiver
 --- !u!1 &1975609023
 GameObject:
@@ -676,3 +799,5 @@ SceneRoots:
   - {fileID: 1896775792}
   - {fileID: 2115816358}
   - {fileID: 1975609025}
+  - {fileID: 1412522451}
+  - {fileID: 1252929457}
