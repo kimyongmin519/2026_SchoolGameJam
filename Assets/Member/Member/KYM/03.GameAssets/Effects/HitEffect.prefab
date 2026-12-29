@@ -10,7 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 4537299110110890049}
   - component: {fileID: 8982386293152368220}
-  - component: {fileID: 3249278618703449427}
+  - component: {fileID: 3802156882053498390}
+  - component: {fileID: 3614146327987623491}
   m_Layer: 0
   m_Name: HitEffect
   m_TagString: Untagged
@@ -27,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 7407138658186634173}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.28885, y: -4.41182, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -78,22 +79,44 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 159460997
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -614617325, guid: 8ac7b27f556cf7149909be5ddfcb430b, type: 3}
+  m_Sprite: {fileID: -4016573512407184299, guid: 9f39bffa8b3935a42bddb66db1b29555, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 2, y: 2}
+  m_Size: {x: 0.5, y: 0.5}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &3249278618703449427
+--- !u!95 &3802156882053498390
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7407138658186634173}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: ae6fad66475775b4ab634c3a8befeb69, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3614146327987623491
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -102,16 +125,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 7407138658186634173}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 98604f900afbf1e42b534ffc5d36d13d, type: 3}
+  m_Script: {fileID: 11500000, guid: 1e7c9bfdf7594d68a16c858fc3339ee6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::JJK.Effect.FrameEffect
+  m_EditorClassIdentifier: Assembly-CSharp::KYM.CombatSystem.SpriteAnimationEffect
   <PoolItem>k__BackingField: {fileID: 11400000, guid: 54e7c9f63bf860a4194a7f474e7317ed, type: 2}
-  spriteRenderer: {fileID: 8982386293152368220}
-  frames:
-  - {fileID: -614617325, guid: 8ac7b27f556cf7149909be5ddfcb430b, type: 3}
-  - {fileID: -518980706, guid: 8ac7b27f556cf7149909be5ddfcb430b, type: 3}
-  - {fileID: -1317592505, guid: 8ac7b27f556cf7149909be5ddfcb430b, type: 3}
-  - {fileID: -263203719, guid: 8ac7b27f556cf7149909be5ddfcb430b, type: 3}
-  - {fileID: 545492080, guid: 8ac7b27f556cf7149909be5ddfcb430b, type: 3}
-  - {fileID: 1301059219, guid: 8ac7b27f556cf7149909be5ddfcb430b, type: 3}
-  frameTime: 0.05
+  _stateName: HitCircle
+  _layerIndex: 0

@@ -2,6 +2,7 @@ using System;
 using GDH;
 using GGMLib.ModuleSystems;
 using KYM.Enemies.Bosses;
+using Member.Member.KYM.Scripts.Enemies.Boss;
 using UnityEngine;
 
 namespace PCM.UI

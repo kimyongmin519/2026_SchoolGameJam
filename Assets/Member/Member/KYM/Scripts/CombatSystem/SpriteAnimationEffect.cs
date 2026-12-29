@@ -1,10 +1,11 @@
+using KYM.EffectSystem;
 using UnityEngine;
 
 namespace KYM.CombatSystem
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Animator), typeof(SpriteRenderer))]
-    public class SpriteAnimationEffect : MonoBehaviour
+    public class SpriteAnimationEffect : PooledEffect
     {
         [Tooltip("Full path to a non-looping Animator state without outgoing transitions.")]
         [SerializeField] private string _stateName = "Base Layer.SwingEffect";
@@ -12,8 +13,6 @@ namespace KYM.CombatSystem
 
         private Animator _animator;
         private int _stateHash;
-
-        public bool IsPlaying { get; private set; }
 
         public void Play()
         {
@@ -25,18 +24,26 @@ namespace KYM.CombatSystem
             if (!enabled || transform.parent == null || !transform.parent.gameObject.activeInHierarchy)
                 return false;
 
+            if (IsPlaying)
+                Stop();
+
+            gameObject.SetActive(true);
+            base.Play(new EffectPlayData(transform.position, transform.rotation, Color.white));
+            return IsPlaying;
+        }
+
+        protected override void OnPlay(EffectPlayData data)
+        {
             if (_animator == null)
                 _animator = GetComponent<Animator>();
 
-            if (!_animator.enabled || _animator.runtimeAnimatorController == null ||
-                string.IsNullOrWhiteSpace(_stateName) || _layerIndex < 0)
+            if (!_animator.enabled || _layerIndex < 0)
             {
                 Debug.LogWarning("Assign an enabled effect Animator, Controller and valid state/layer.", this);
                 Stop();
-                return false;
+                return;
             }
 
-            gameObject.SetActive(true);
             if (!_animator.isInitialized)
                 _animator.Rebind();
 
@@ -45,22 +52,19 @@ namespace KYM.CombatSystem
             {
                 Debug.LogWarning($"Effect state '{_stateName}' was not found on layer {_layerIndex}.", this);
                 Stop();
-                return false;
+                return;
             }
 
             _animator.Play(_stateHash, _layerIndex, 0f);
             // Apply the first sprite immediately, including on repeated swings.
             _animator.Update(0f);
             AnimatorStateInfo state = _animator.GetCurrentAnimatorStateInfo(_layerIndex);
-            if (state.loop || state.length <= 0f || _animator.GetCurrentAnimatorClipInfo(_layerIndex).Length == 0)
+            if (state.length <= 0f)
             {
                 Debug.LogWarning("Assign a non-looping animation clip to the effect state.", this);
                 Stop();
-                return false;
+                return;
             }
-
-            IsPlaying = true;
-            return true;
         }
 
         private void LateUpdate()
@@ -80,17 +84,9 @@ namespace KYM.CombatSystem
                 Stop();
         }
 
-        public void Stop()
+        protected override void OnStop()
         {
-            IsPlaying = false;
             gameObject.SetActive(false);
-        }
-
-        private void OnDisable()
-        {
-            IsPlaying = false;
-            if (gameObject.activeSelf)
-                gameObject.SetActive(false);
         }
     }
 }

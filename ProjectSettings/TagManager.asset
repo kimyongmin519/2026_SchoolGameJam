@@ -50,6 +50,9 @@ TagManager:
   - name: Boss
     uniqueID: 2842507649
     locked: 0
+  - name: Effect
+    uniqueID: 159460997
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []

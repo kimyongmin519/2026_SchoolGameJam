@@ -10,7 +10,7 @@ namespace Member.Member.KYM.Scripts.Enemies.Boss
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Rigidbody2D))]
-    public class Boss : Agent
+    public class Boss : Agent, IDamagable
     {
         [SerializeField] private Transform _target;
         [SerializeField] private bool _findPlayerAutomatically = true;
@@ -29,6 +29,7 @@ namespace Member.Member.KYM.Scripts.Enemies.Boss
         public event Action<BossStateType> StateChanged;
         public Rigidbody2D Body { get; private set; }
         public HealthModule Health => _healthModule;
+        public bool IsDead => Health == null || Health.IsDead;
         public BossMovementModule Movement { get; private set; }
         public BossSkillModule Skills { get; private set; }
         public BossPhaseModule Phases { get; private set; }
@@ -132,6 +133,12 @@ namespace Member.Member.KYM.Scripts.Enemies.Boss
                 return;
             StunRemaining = Mathf.Max(StunRemaining, duration);
             _stateMachine.Change(BossStateType.Stun);
+        }
+
+        public void TakeDamage(float damage, Vector2 knockback = default)
+        {
+            // Bosses keep their movement state when hit; only health consumes the damage.
+            Health?.TakeDamage(damage, Vector2.zero);
         }
 
         private void OnCollisionEnter2D(Collision2D collision)

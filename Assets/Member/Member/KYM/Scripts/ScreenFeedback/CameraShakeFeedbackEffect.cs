@@ -11,25 +11,23 @@ namespace KYM.ScreenFeedbackSystem
 
         private GameEventChannelSO _playingChannel;
 
-        public override void PlayEffect()
+        protected override void OnPlayFeedback()
         {
-            if (!isActiveAndEnabled)
-                return;
-
             if (_screenFeedbackChannel == null)
             {
                 Debug.LogWarning("Assign a screen feedback event channel to CameraShakeFeedbackEffect.", this);
+                Stop();
                 return;
             }
 
             if (_playingChannel != null && _playingChannel != _screenFeedbackChannel)
-                StopEffect();
+                OnStopFeedback();
 
             _playingChannel = _screenFeedbackChannel;
             _playingChannel.RaiseEvent(new CameraShakeRequestedEvent(this, _settings));
         }
 
-        public override void StopEffect()
+        protected override void OnStopFeedback()
         {
             if (_playingChannel == null)
                 return;
