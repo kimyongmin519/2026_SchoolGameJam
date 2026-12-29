@@ -787,6 +787,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BossIntro
       objectReference: {fileID: 0}
+    - target: {fileID: 1279894291514276131, guid: f6e5826ced19ff24fb9e483661610be1, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1782594713405261730, guid: f6e5826ced19ff24fb9e483661610be1, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -877,15 +881,15 @@ PrefabInstance:
       objectReference: {fileID: -808112923674609043, guid: 1fb48873929c2f24f89549740e54bcb0, type: 3}
     - target: {fileID: 8139897879317680107, guid: f6e5826ced19ff24fb9e483661610be1, type: 3}
       propertyPath: m_Color.b
-      value: 0.21800463
+      value: 0.67058825
       objectReference: {fileID: 0}
     - target: {fileID: 8139897879317680107, guid: f6e5826ced19ff24fb9e483661610be1, type: 3}
       propertyPath: m_Color.g
-      value: 0.6340359
+      value: 0.6301223
       objectReference: {fileID: 0}
     - target: {fileID: 8139897879317680107, guid: f6e5826ced19ff24fb9e483661610be1, type: 3}
       propertyPath: m_Color.r
-      value: 0.6698113
+      value: 0.21960782
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
