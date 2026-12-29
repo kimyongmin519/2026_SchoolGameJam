@@ -30,6 +30,8 @@ namespace Member.Member.KYM.Scripts.Enemies.Boss
         [SerializeField] private bool _fitVisualToArea = true;
         [SerializeField, Min(0f)] private float _reachPadding = 0.5f;
         [SerializeField, Min(0.05f)] private float _swingDuration = 0.6f;
+        [Tooltip("Finger가 투명한 상태에서 원래 색상으로 나타나는 시간입니다. 0이면 즉시 표시합니다.")]
+        [SerializeField, Min(0f)] private float _fadeInDuration = 0.1f;
         [SerializeField] private AnimationCurve _swingEasing = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
         [SerializeField] private float _startAngle = -80f;
         [SerializeField] private float _endAngle = 80f;
@@ -48,6 +50,8 @@ namespace Member.Member.KYM.Scripts.Enemies.Boss
         private Rect _half;
         private GameObject _swing;
         private GameObject _swingPivot;
+        private SpriteRenderer _swingRenderer;
+        private Color _swingColor;
         private float _swingProgress;
         private Sprite _placeholderSprite;
         private float _swingElapsed;
@@ -109,6 +113,12 @@ namespace Member.Member.KYM.Scripts.Enemies.Boss
                 visual.sortingOrder = 6;
                 _swing.transform.localScale = new Vector3(_half.width, _half.height * 0.25f, 1f);
             }
+            _swingRenderer = _swing.GetComponentInChildren<SpriteRenderer>();
+            if (_swingRenderer != null)
+            {
+                _swingColor = _swingRenderer.color;
+                UpdateSwingOpacity();
+            }
             AlignForearmPivot();
             UpdateSwing(0f);
         }
@@ -145,6 +155,7 @@ namespace Member.Member.KYM.Scripts.Enemies.Boss
         protected override void OnPatternTick(float deltaTime)
         {
             _swingElapsed += deltaTime;
+            UpdateSwingOpacity();
             float progress = Mathf.Clamp01(_swingElapsed / PatternDuration);
             UpdateSwing(progress);
             if (!_hit && progress >= _hitProgress)
@@ -154,6 +165,16 @@ namespace Member.Member.KYM.Scripts.Enemies.Boss
             }
             if (progress >= 1f && _swing != null)
                 _swing.SetActive(false);
+        }
+
+        private void UpdateSwingOpacity()
+        {
+            if (_swingRenderer == null)
+                return;
+            float opacity = _fadeInDuration > 0f ? Mathf.Clamp01(_swingElapsed / _fadeInDuration) : 1f;
+            Color color = _swingColor;
+            color.a *= Mathf.SmoothStep(0f, 1f, opacity);
+            _swingRenderer.color = color;
         }
 
         private void UpdateSwing(float progress)
@@ -223,6 +244,7 @@ namespace Member.Member.KYM.Scripts.Enemies.Boss
                 Destroy(_swingPivot);
             _swing = null;
             _swingPivot = null;
+            _swingRenderer = null;
             if (_placeholderSprite != null)
                 Destroy(_placeholderSprite);
         }

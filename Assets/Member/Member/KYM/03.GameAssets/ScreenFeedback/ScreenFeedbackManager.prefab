@@ -95,6 +95,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KYM.ScreenFeedbackSystem.ScreenFeedbackManager
   _screenFeedbackChannel: {fileID: 11400000, guid: 37b91319be41493a820856483cb6b7f3, type: 2}
   _hitFeedback: {fileID: 11400001}
+  _soundChannel: {fileID: 11400000, guid: 6d5f88d6eddc7b2479cd0347c0841343, type: 2}
+  _playerDamageSound: {fileID: 0}
   _playerDamageShake:
     Duration: 0.25
     PositionAmplitude: {x: 0.2, y: 0.2}

@@ -636,6 +636,67 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &759285666
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4325875534140469222, guid: 7afeb08b1ef7ee34ea59e6834877892c, type: 3}
+      propertyPath: _initialClip
+      value: 
+      objectReference: {fileID: 11400000, guid: feaf541d7f1368046851eec8537e7a5f, type: 2}
+    - target: {fileID: 4462812246400198743, guid: 7afeb08b1ef7ee34ea59e6834877892c, type: 3}
+      propertyPath: m_Name
+      value: BgmManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 7668756480914495595, guid: 7afeb08b1ef7ee34ea59e6834877892c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7668756480914495595, guid: 7afeb08b1ef7ee34ea59e6834877892c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7668756480914495595, guid: 7afeb08b1ef7ee34ea59e6834877892c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7668756480914495595, guid: 7afeb08b1ef7ee34ea59e6834877892c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7668756480914495595, guid: 7afeb08b1ef7ee34ea59e6834877892c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7668756480914495595, guid: 7afeb08b1ef7ee34ea59e6834877892c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7668756480914495595, guid: 7afeb08b1ef7ee34ea59e6834877892c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7668756480914495595, guid: 7afeb08b1ef7ee34ea59e6834877892c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7668756480914495595, guid: 7afeb08b1ef7ee34ea59e6834877892c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7668756480914495595, guid: 7afeb08b1ef7ee34ea59e6834877892c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7afeb08b1ef7ee34ea59e6834877892c, type: 3}
 --- !u!1 &1178673201
 GameObject:
   m_ObjectHideFlags: 0
@@ -654,18 +715,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1178673204
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1178673201}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d97612cf8ac46bd90d0ed467da0c1a2, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::JJK.Progress.ProgressSceneFlow
 --- !u!224 &1178673202
 RectTransform:
   m_ObjectHideFlags: 0
@@ -716,6 +765,18 @@ MonoBehaviour:
   popDuration: 0.4
   connectDuration: 0.8
   pinJumpHeight: 90
+--- !u!114 &1178673204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1178673201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d97612cf8ac46bd90d0ed467da0c1a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JJK.Progress.ProgressSceneFlow
 --- !u!1 &1248583513
 GameObject:
   m_ObjectHideFlags: 0
@@ -1401,7 +1462,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 03a87998b3c84ff1828dce69a87b2e73, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PCM.UI.SceneSettings
   settingsPrefab: {fileID: 965593820463998579, guid: 24633ff6b287d0c42b57a1e6598a867b, type: 3}
 --- !u!114 &2100000600
@@ -1414,7 +1475,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0051ab00a2224d92be822301c1a8b424, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: SoundSystem::GGMLib.SoundSystem.SoundManager
   poolManager: {fileID: 11400000, guid: a7d8705260bdcf649b37f936989fc070, type: 2}
   soundItem: {fileID: 11400000, guid: 98f4a80e0b4ad0f4a8382302ca6cdb82, type: 2}
@@ -1428,3 +1489,4 @@ SceneRoots:
   - {fileID: 1631339619}
   - {fileID: 632933622}
   - {fileID: 2100000201}
+  - {fileID: 759285666}

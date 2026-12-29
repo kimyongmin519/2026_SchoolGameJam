@@ -1,4 +1,5 @@
 using GGMLib.EventSystem;
+using GGMLib.SoundSystem;
 using UnityEngine;
 
 namespace KYM.ScreenFeedbackSystem
@@ -8,6 +9,9 @@ namespace KYM.ScreenFeedbackSystem
     {
         [SerializeField] private GameEventChannelSO _screenFeedbackChannel;
         [SerializeField] private ScreenFeedback _hitFeedback;
+        [Header("Player Damage Sound")]
+        [SerializeField] private GameEventChannelSO _soundChannel;
+        [SerializeField] private SoundClipSO _playerDamageSound;
         [Header("Player Damage Shake")]
         [SerializeField] private CameraShakeSettings _playerDamageShake = new CameraShakeSettings
         {
@@ -56,8 +60,12 @@ namespace KYM.ScreenFeedbackSystem
 
         private void HandlePlayerDamaged(PlayerDamagedScreenFeedbackRequestedEvent evt)
         {
-            if (isActiveAndEnabled && _subscribedChannel != null)
+            if (!isActiveAndEnabled)
+                return;
+            if (_subscribedChannel != null)
                 _subscribedChannel.RaiseEvent(new CameraShakeRequestedEvent(this, _playerDamageShake));
+            if (_soundChannel != null && _playerDamageSound != null)
+                _soundChannel.RaiseEvent(new PlaySoundEvent().Init(transform.position, _playerDamageSound));
         }
 
         public void PlayHitFeedback()

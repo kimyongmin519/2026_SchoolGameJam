@@ -58,22 +58,40 @@ namespace JJK.SceneLoad
             yield return new WaitForSecondsRealtime(holdDuration);
             Time.timeScale = 1f;
             BGMManager bgm = null;
-            if (sceneName == StageProgress.ProgressScene || sceneName == StageProgress.WordChoiceScene)
+            if (SceneManager.GetActiveScene().path == StageProgress.ProgressScene &&
+                sceneName == StageProgress.WordChoiceScene)
             {
-                bgm = FindFirstObjectByType<BGMManager>();
-                if (bgm != null)
+                bgm = FindAnyObjectByType<BGMManager>();
+                if (bgm != null && bgm.CurrentClip != null)
                 {
                     bgm.transform.SetParent(null, true);
                     DontDestroyOnLoad(bgm.gameObject);
+                    SceneManager.sceneLoaded += OnWordChoiceLoaded;
                 }
             }
             yield return SceneManager.LoadSceneAsync(sceneName);
-            if (bgm != null)
-                SceneManager.MoveGameObjectToScene(bgm.gameObject, SceneManager.GetActiveScene());
             yield return MoveIris(0f, 1f, openDuration, Ease.InCubic);
 
             canvas.enabled = false;
             _loading = false;
+
+            void OnWordChoiceLoaded(Scene scene, LoadSceneMode mode)
+            {
+                if (scene.path != StageProgress.WordChoiceScene)
+                    return;
+
+                SceneManager.sceneLoaded -= OnWordChoiceLoaded;
+                // WordChoice의 매니저가 Start에서 같은 곡을 다시 재생하기 전에 정리한다.
+                foreach (var root in scene.GetRootGameObjects())
+                {
+                    if (root.TryGetComponent<BGMManager>(out var sceneBgm))
+                    {
+                        sceneBgm.enabled = false;
+                        Destroy(sceneBgm.gameObject);
+                    }
+                }
+                SceneManager.MoveGameObjectToScene(bgm.gameObject, scene);
+            }
         }
 
         // 일시정지(timeScale 0) 중에도 움직이도록 unscaled 시간을 사용

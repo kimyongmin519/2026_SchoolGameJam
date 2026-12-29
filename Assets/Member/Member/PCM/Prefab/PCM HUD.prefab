@@ -2365,6 +2365,15 @@ MonoBehaviour:
   showTitleBand: 1
   bandFadeDuration: 0.12
   bandHeight: 1.14
+  _screenFeedbackChannel: {fileID: 11400000, guid: 37b91319be41493a820856483cb6b7f3, type: 2}
+  _soundChannel: {fileID: 11400000, guid: 6d5f88d6eddc7b2479cd0347c0841343, type: 2}
+  _clearSound: {fileID: 0}
+  _clearShake:
+    Duration: 0.35
+    PositionAmplitude: {x: 0.3, y: 0.3}
+    RotationAmplitude: 1.5
+    Frequency: 25
+    UseUnscaledTime: 1
   dim: {fileID: 7062159349522606930}
   rotated: {fileID: 6873891019522504507}
   wipeMask: {fileID: 7700201760602443365}

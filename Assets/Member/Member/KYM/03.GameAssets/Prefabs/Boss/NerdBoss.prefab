@@ -153,11 +153,11 @@ MonoBehaviour:
     m_Bits: 128
   _hitTriggers: 1
   _soundChannel: {fileID: 11400000, guid: 6d5f88d6eddc7b2479cd0347c0841343, type: 2}
-  _clapSound: {fileID: 11400000, guid: 9b51ae034407897428b37622cce8e608, type: 2}
+  _clapSound: {fileID: 11400000, guid: fea5f10fe97f1fb40bdfb2683ade2939, type: 2}
   _screenFeedbackChannel: {fileID: 11400000, guid: 37b91319be41493a820856483cb6b7f3, type: 2}
   _impactShake:
-    Duration: 0.1
-    PositionAmplitude: {x: 0.15, y: 0.15}
+    Duration: 0.2
+    PositionAmplitude: {x: 0.35, y: 0.35}
     RotationAmplitude: 1.5
     Frequency: 30
     UseUnscaledTime: 0
@@ -666,6 +666,7 @@ MonoBehaviour:
   _fitVisualToArea: 1
   _reachPadding: 0.5
   _swingDuration: 0.25
+  _fadeInDuration: 0.1
   _swingEasing:
     serializedVersion: 2
     m_Curve:
@@ -1017,26 +1018,6 @@ Transform:
   - {fileID: 5435072591264641266}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2100000401
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5443204200463651312}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f1c5ea4d8cc94e938c3cbfdd84314b8c, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::KYM.AudioSystem.NerdBossSound
-  _soundChannel: {fileID: 11400000, guid: 6d5f88d6eddc7b2479cd0347c0841343, type: 2}
-  _bouncingShot: {fileID: 0}
-  _wordBarrageStarted: {fileID: 0}
-  _wordBarrageEvent: {fileID: 0}
-  _areaSweepStarted: {fileID: 0}
-  _areaSweepFirstEvent: {fileID: 0}
-  _areaSweepSecondEvent: {fileID: 0}
-  _clapStarted: {fileID: 0}
 --- !u!114 &4023230763992885067
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1148,6 +1129,26 @@ MonoBehaviour:
   healthSource: {fileID: 0}
   preferSceneBoss: 0
   phaseBoundaries: []
+--- !u!114 &2100000401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5443204200463651312}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1c5ea4d8cc94e938c3cbfdd84314b8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KYM.AudioSystem.NerdBossSound
+  _soundChannel: {fileID: 11400000, guid: 6d5f88d6eddc7b2479cd0347c0841343, type: 2}
+  _bouncingShot: {fileID: 11400000, guid: 3dc5fee5108f8d043b47f22eccfee790, type: 2}
+  _wordBarrageStarted: {fileID: 0}
+  _wordBarrageEvent: {fileID: 0}
+  _areaSweepStarted: {fileID: 11400000, guid: e5233ebae87f33545a3664cf4a6b50cf, type: 2}
+  _areaSweepFirstEvent: {fileID: 11400000, guid: 2fd2f556ba56c4d40b1c44105629d4d4, type: 2}
+  _areaSweepSecondEvent: {fileID: 0}
+  _clapStarted: {fileID: 11400000, guid: 701d589751dee3143a5b9ceabd15949c, type: 2}
 --- !u!1 &6922098784587721663
 GameObject:
   m_ObjectHideFlags: 0
@@ -1396,6 +1397,7 @@ MonoBehaviour:
   _count: 30
   _interval: 0.5
   _verticalPadding: 0.75
+  _concurrentSkillDelay: 0.5
   _spawnCamera: {fileID: 0}
   _spawnOffset: 1
   _initialSpeed: 2

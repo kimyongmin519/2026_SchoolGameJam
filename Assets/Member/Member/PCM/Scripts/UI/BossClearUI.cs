@@ -1,5 +1,8 @@
 using DG.Tweening;
 using GDH;
+using GGMLib.EventSystem;
+using GGMLib.SoundSystem;
+using KYM.ScreenFeedbackSystem;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -19,6 +22,19 @@ namespace PCM.UI
         [SerializeField] private bool showTitleBand = true;
         [SerializeField, Min(.01f)] private float bandFadeDuration = .12f;
         [SerializeField, Range(1f, 2f)] private float bandHeight = 1.14f;
+
+        [Header("Clear Feedback")]
+        [SerializeField] private GameEventChannelSO _screenFeedbackChannel;
+        [SerializeField] private GameEventChannelSO _soundChannel;
+        [SerializeField] private SoundClipSO _clearSound;
+        [SerializeField] private CameraShakeSettings _clearShake = new CameraShakeSettings
+        {
+            Duration = 0.35f,
+            PositionAmplitude = new Vector2(0.3f, 0.3f),
+            RotationAmplitude = 1.5f,
+            Frequency = 25f,
+            UseUnscaledTime = true
+        };
 
         [SerializeField] private RectTransform dim;
         [SerializeField] private RectTransform rotated;
@@ -58,6 +74,8 @@ namespace PCM.UI
 
         private void OnDisable()
         {
+            if (_screenFeedbackChannel != null)
+                _screenFeedbackChannel.RaiseEvent(new CameraShakeStoppedEvent(this));
             BossHudModule.Changed -= Bind;
             Bind(null);
             sequence?.Kill();
@@ -113,6 +131,10 @@ namespace PCM.UI
             if (titleBand && showTitleBand)
                 sequence.Insert(0f, titleBand.DOFade(style.StartColor.a,
                     Mathf.Min(bandFadeDuration, revealDuration)).SetEase(Ease.OutQuad));
+            if (_screenFeedbackChannel != null)
+                _screenFeedbackChannel.RaiseEvent(new CameraShakeRequestedEvent(this, _clearShake));
+            if (_soundChannel != null && _clearSound != null)
+                _soundChannel.RaiseEvent(new PlaySoundEvent().Init(transform.position, _clearSound));
         }
 
         private void OnRectTransformDimensionsChange()
