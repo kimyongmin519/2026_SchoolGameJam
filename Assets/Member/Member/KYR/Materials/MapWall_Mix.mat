@@ -29,7 +29,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _CellSize: 1.2
+    - _CellSize: 5.1
     - _Coverage: 0.9
     - _Drift: 0.5
     - _ShardAlpha: 0.75
