@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace GDH
 {
-    public class WordBoardHelper
+    public class WordBoardHelper : MonoBehaviour
     {
         public Action<string> OnTextChange;
         public Action OnBoardStarted;
@@ -20,6 +20,14 @@ namespace GDH
             _conditionText = conditionText;
             await BoardStarterAsync();
             OnBoardStarted?.Invoke();
+        }
+        //public async void TimerStart()
+        //{
+
+        //}
+        public void HandleTextResult(string word, float power)
+        {
+
         }
         private async Task BoardStarterAsync()
         {

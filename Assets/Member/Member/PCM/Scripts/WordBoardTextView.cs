@@ -51,22 +51,23 @@ namespace PCM
             if (_squareMaker == null)
                 _squareMaker = new SquareMaker();
             if (_helper == null)
-                _helper = new WordBoardHelper();
+                _helper = GetComponent<WordBoardHelper>();
             if (_coverMaker == null)
                 _coverMaker = new CoverMaker(_squareMaker, _board.BoardData, this);
             _board.BoardChanged += Refresh;
             _helper.OnTextChange += ChangeText;
-            _helper.OnBoardSelected += InitBoard;
             _board.BoardChanged += FitCover;
             _helper.OnBoardStarted += DropCover;
+        }
+        [ContextMenu("Play")]
+        private void Play()
+        {
             ActivateBoard();
         }
-
         private void OnDisable()
         {
             _board.BoardChanged -= Refresh;
             _helper.OnTextChange -= ChangeText;
-            _helper.OnBoardSelected -= InitBoard;
             _board.BoardChanged -= FitCover;
             _helper.OnBoardStarted -= DropCover;
             _coverMaker.HideCover();
@@ -87,7 +88,7 @@ namespace PCM
             _board.Rebuild();
             _coverMaker.ShowCover(coverColor);
             FitCover();
-            _helper.BoardStart(_board.ConditionString);
+            _helper.BoardStart(WordConditionHandler.ConditionString);
         }
         private void InitBoard()
         {
@@ -98,12 +99,14 @@ namespace PCM
         {
             if (_squareMaker.SquareSprite == null)
                 _squareMaker.CreateSquareAssets();
+            if (conditionText == null)
+                return;
             conditionText.anchor = TextAnchor.MiddleCenter;
             conditionText.alignment = TextAlignment.Center;
             conditionText.characterSize = characterSize;
             conditionText.fontSize = fontSize;
             conditionText.color = _board.BoardData.LetterColor;
-            conditionText.text = _board.ConditionString;
+            conditionText.text = WordConditionHandler.ConditionString;
             conditionText.transform.localPosition = new Vector3(
                 0f,
                 _board.Rows * 0.5f + _board.BoardData.BorderWidth * 2f,

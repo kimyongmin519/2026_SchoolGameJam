@@ -467,6 +467,7 @@ GameObject:
   - component: {fileID: 1896775792}
   - component: {fileID: 1896775794}
   - component: {fileID: 1896775793}
+  - component: {fileID: 1896775795}
   m_Layer: 0
   m_Name: BoardView
   m_TagString: Untagged
@@ -524,8 +525,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PCM.WordBoard
   <BoardData>k__BackingField: {fileID: 11400000, guid: 9045828887f15134bb9264d732d23429, type: 2}
-  rows: 7
-  columns: 7
+  rows: 8
+  columns: 8
   words: []
   rulePool:
   - {fileID: 11400000, guid: 6e9affe7e89c552429ca563fe0b804d7, type: 2}
@@ -534,14 +535,22 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 36a0f46b9010ef44aa31f7f8da5d16f7, type: 2}
   - {fileID: 11400000, guid: fc912366d4350174ea63150abc727073, type: 2}
   - {fileID: 11400000, guid: f5c16888bee944c4bbb039afe92b0909, type: 2}
-  rule: 0
-  requiredLength: 2
-  requiredText: "\u3145"
-  bonusMultiplier: 2
   wordSelected:
     m_PersistentCalls:
       m_Calls: []
   unlistedBasePower: 10
+--- !u!114 &1896775795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1896775791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c433a0ab0e187c448bc207451047604, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GDH.WordBoardHelper
 --- !u!1 &2115816356
 GameObject:
   m_ObjectHideFlags: 0
