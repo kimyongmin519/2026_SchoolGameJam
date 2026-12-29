@@ -420,7 +420,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\uD55C\uAE00\uB85C \uD328<color=#338029>\uAE30</color>"
+  m_Text: "<color=white>\uD55C\uAE00\uB85C \uD328</color>\uAE30"
 --- !u!114 &121270118
 MonoBehaviour:
   m_ObjectHideFlags: 0

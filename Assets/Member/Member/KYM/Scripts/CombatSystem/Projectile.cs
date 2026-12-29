@@ -198,7 +198,7 @@ namespace KYM.CombatSystem
             // Mark consumed before damage callbacks, which may cause more trigger callbacks.
             _launched = false;
             _body.linearVelocity = Vector2.zero;
-            target?.TakeDamage(damage, knockback);
+            PlayerDamageFeedback.Apply(target, _owner, damage, knockback, effectPosition);
             DespawnAt(effectPosition, effectChannel, despawnEffect);
         }
 

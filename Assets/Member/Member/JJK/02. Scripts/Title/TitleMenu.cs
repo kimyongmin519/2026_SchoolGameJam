@@ -81,7 +81,7 @@ namespace JJK.Title
             band.rectTransform.DOAnchorPosY(y, bandMoveDuration).SetEase(Ease.OutBack).SetUpdate(true).SetTarget(band);
             band.DOColor(item.BandColor, bandMoveDuration).SetUpdate(true).SetTarget(band);
             titleText.DOKill();
-            titleText.DOColor(Color.Lerp(item.BandColor, Color.white, 0.35f), bandMoveDuration).SetUpdate(true);
+            titleText.DOColor(item.BandColor, bandMoveDuration).SetUpdate(true);
             sfx.PlayOneShot(sfx.clip);
         }
 
