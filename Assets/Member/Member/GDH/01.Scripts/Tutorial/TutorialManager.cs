@@ -1,5 +1,6 @@
 using JJK.SceneLoad;
 using KYM.CombatSystem;
+using KYM.Players;
 using System;
 using System.Collections;
 using UnityEngine;
@@ -11,7 +12,7 @@ namespace GDH
     /// <summary>튜토리얼을 순서대로 진행한다. 단어판 단계를 모두 끝내면 고른 단어를 무기로 써 보는 연습이 이어진다.</summary>
     public class TutorialManager : MonoBehaviour
     {
-        private const int PracticeCount = 5;
+        private const int PracticeCount = 7;
 
         [SerializeField] private TutorialGuideUI guide;
         [Tooltip("끝나거나 Esc를 누르면 넘어갈 씬. Build Profiles의 씬 목록에 있어야 한다.")]
@@ -28,29 +29,41 @@ namespace GDH
         [SerializeField] private Transform player;
         [SerializeField] private TextWeaponModule weapon;
         [SerializeField] private TutorialDummy dummy;
+        [SerializeField] private TutorialShooter shooter;
         [SerializeField, Min(0.1f)] private float moveDistance = 3f;
         [SerializeField, Min(1)] private int swingCount = 3;
         [Tooltip("연습을 하나 끝낸 뒤 다음으로 넘어가기까지 기다리는 시간")]
         [SerializeField, Min(0f)] private float practiceDelay = 1.8f;
         [SerializeField] private TutorialGuideText moveGuide;
+        [SerializeField] private TutorialGuideText dashGuide;
         [SerializeField] private TutorialGuideText swingGuide;
         [SerializeField] private TutorialGuideText chargeGuide;
+        [SerializeField] private TutorialGuideText reflectGuide;
         [SerializeField] private TutorialGuideText throwGuide;
         [SerializeField] private TutorialGuideText pickUpGuide;
         [SerializeField] private TutorialGuideText finishGuide;
 
+        private PlayerMovementModule _movement;
+        private HealthModule _playerHealth;
         private TutorialBoardSO _board;
         private Cell _selected;
         private bool _cleared;
         private bool _timeEnded;
         private int _step;
+        private int _dashes;
         private int _swingHits;
         private int _chargeHits;
+        private int _reflections;
         private int _throwHits;
 
         private string Progress => $"{_step} / {boards.Length + PracticeCount}";
 
-        private void Awake() => practiceRoot.SetActive(false);
+        private void Awake()
+        {
+            practiceRoot.SetActive(false);
+            _movement = player.GetComponentInChildren<PlayerMovementModule>(true);
+            _playerHealth = player.GetComponentInChildren<HealthModule>(true);
+        }
 
         private void OnEnable()
         {
@@ -58,6 +71,9 @@ namespace GDH
             boardView.OnWordRejected += HandleWordRejected;
             boardView.OnTimeEnded += HandleTimeEnded;
             dummy.OnHit += HandleDummyHit;
+            shooter.OnReflected += HandleReflected;
+            _movement.DashFinished += HandleDashFinished;
+            _playerHealth.OnDamaged += HandlePlayerDamaged;
         }
 
         private void OnDisable()
@@ -66,6 +82,9 @@ namespace GDH
             boardView.OnWordRejected -= HandleWordRejected;
             boardView.OnTimeEnded -= HandleTimeEnded;
             dummy.OnHit -= HandleDummyHit;
+            shooter.OnReflected -= HandleReflected;
+            _movement.DashFinished -= HandleDashFinished;
+            _playerHealth.OnDamaged -= HandlePlayerDamaged;
         }
 
         // 연습에 쓴 단어가 실제 게임으로 넘어가지 않게 한다.
@@ -89,6 +108,9 @@ namespace GDH
                 return moved >= moveDistance;
             });
 
+            _dashes = 0;
+            yield return PlayPractice(dashGuide, () => dashGuide.Task, () => _dashes > 0);
+
             _swingHits = 0;
             yield return PlayPractice(swingGuide,
                 () => weapon.IsUnarmed ? pickUpGuide.Task : $"{swingGuide.Task} ({_swingHits}/{swingCount})",
@@ -97,6 +119,10 @@ namespace GDH
             _chargeHits = 0;
             yield return PlayPractice(chargeGuide,
                 () => weapon.IsUnarmed ? pickUpGuide.Task : chargeGuide.Task, () => _chargeHits > 0);
+
+            _reflections = 0;
+            shooter.StartShooting(player);
+            yield return PlayPractice(reflectGuide, GetReflectTask, () => _reflections > 0);
 
             _throwHits = 0;
             yield return PlayPractice(throwGuide,
@@ -197,6 +223,23 @@ namespace GDH
         }
 
         private void HandleTimeEnded() => _timeEnded = true;
+
+        private string GetReflectTask()
+        {
+            if (weapon.IsUnarmed) return pickUpGuide.Task;
+            return shooter.IsTargetTooClose ? "허수아비에게서 멀리 떨어지면 탄환이 날아와요." : reflectGuide.Task;
+        }
+
+        private void HandleDashFinished() => _dashes++;
+
+        private void HandleReflected()
+        {
+            _reflections++;
+            shooter.StopShooting();
+        }
+
+        // 연습 중에는 탄환에 계속 맞아도 쓰러지지 않게 한다.
+        private void HandlePlayerDamaged(float damage, Vector2 knockback) => _playerHealth.Heal(damage);
 
         private void HandleDummyHit()
         {
