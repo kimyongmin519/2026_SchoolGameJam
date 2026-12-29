@@ -9,7 +9,7 @@ namespace PCM.UI.Components
     {
         public const float PixelStep = 4f;
 
-        public enum Kind { Face, Heart, Bolt, Gauge, Pause, Radar, Capsule, Weapon, Mic, Wave, Experience, Divider, Fill }
+        public enum Kind { Face, Heart, Bolt, Gauge, Pause, Radar, Capsule, Weapon, Mic, Wave, Experience, Divider, Fill, Dash }
         public Kind kind;
         [Range(0,1)] public float progress = 1;
         public string weapon = "칼";
@@ -130,6 +130,9 @@ namespace PCM.UI.Components
             {
                 case Kind.Face:
                     PixelFrame(Mathf.Min(96f, Mathf.Min(w, h)));
+                    break;
+                case Kind.Dash:
+                    PixelFrame(Mathf.Min(w, h));
                     break;
                 case Kind.Heart:
                     PixelHeart();break;
