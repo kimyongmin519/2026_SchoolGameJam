@@ -18,17 +18,28 @@ namespace GGMLib.ObjectPool.Runtime
 
             foreach (PoolItemSO poolItem in itemList)
             {
-                IPoolable poolable = poolItem.prefab.GetComponent<IPoolable>();
-                Debug.Assert(poolable != null, $"PoolItem은 반드시 IPoolable을 구현해야 합니다. {poolItem}");
-                
-                Pool pool = new Pool(poolable, _rootTrm, poolItem.initCount);
+                if (poolItem == null || _poolDict.ContainsKey(poolItem)) continue;
+                if (poolItem.prefab == null)
+                {
+                    Debug.LogWarning($"Pool prefab is missing for '{poolItem.name}'.", poolItem);
+                    continue;
+                }
+
+                if (!poolItem.prefab.TryGetComponent<IPoolable>(out var poolable))
+                {
+                    Debug.LogWarning($"Pool prefab for '{poolItem.name}' needs an IPoolable component.", poolItem);
+                    continue;
+                }
+
+                Pool pool = new Pool(poolable, _rootTrm, poolItem);
                 _poolDict.Add(poolItem, pool);
             }
         }
 
         public T Pop<T>(PoolItemSO poolItem) where T : IPoolable
         {
-            if (_rootTrm == null)
+            if (poolItem == null) return default;
+            if (_rootTrm == null || _poolDict == null)
             {
                 Debug.LogWarning("풀매니저 초기화가 안된상태입니다. 강제로 만듭니다.");
                 GameObject go = new GameObject("PoolMono");
@@ -44,8 +55,10 @@ namespace GGMLib.ObjectPool.Runtime
 
         public void Push(IPoolable item)
         {
-            Debug.Assert(item != null, "아이템은 널일 수 없습니다.");
-            if(_poolDict.TryGetValue(item.PoolItem, out Pool pool))
+            if (item == null || item.GameObject == null || item.PoolItem == null || _poolDict == null)
+                return;
+
+            if (_poolDict.TryGetValue(item.PoolItem, out Pool pool))
                 pool.Push(item);
         }
     }

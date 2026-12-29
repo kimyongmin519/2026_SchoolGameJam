@@ -6,11 +6,10 @@ namespace KYM.CombatSystem
     internal sealed class MeleeComboSequence
     {
         private int _count;
-        private int _nextStep;
-        private double _deadline = double.NegativeInfinity;
 
         public int CurrentStep { get; private set; } = -1;
         public bool IsAttacking => CurrentStep >= 0;
+        public bool IsComboWindowOpen { get; private set; }
 
         public void Configure(int count)
         {
@@ -21,45 +20,29 @@ namespace KYM.CombatSystem
             Reset();
         }
 
-        // Every attack needs a fresh input while idle; active attacks never buffer another input.
-        public bool TryRequest(double now, out int step)
+        // Only a fresh input inside the recovery window can interrupt an active attack.
+        public bool TryRequest(out int step)
         {
             step = -1;
-            if (_count == 0 || IsAttacking)
+            if (_count == 0 || IsAttacking && !IsComboWindowOpen)
                 return false;
 
-            if (now > _deadline)
-                _nextStep = 0;
-            step = BeginAttack();
+            CurrentStep = IsAttacking ? (CurrentStep + 1) % _count : 0;
+            IsComboWindowOpen = false;
+            step = CurrentStep;
             return true;
         }
 
-        public void Complete(bool completed, double now, double resetDelay)
+        public void OpenComboWindow()
         {
-            if (!IsAttacking)
-                return;
-            if (!completed)
-            {
-                Reset();
-                return;
-            }
-
-            _nextStep = (CurrentStep + 1) % _count;
-            CurrentStep = -1;
-            _deadline = now + Math.Max(0d, resetDelay);
+            if (IsAttacking)
+                IsComboWindowOpen = true;
         }
 
         public void Reset()
         {
             CurrentStep = -1;
-            _nextStep = 0;
-            _deadline = double.NegativeInfinity;
-        }
-
-        private int BeginAttack()
-        {
-            CurrentStep = _nextStep;
-            return CurrentStep;
+            IsComboWindowOpen = false;
         }
     }
 }

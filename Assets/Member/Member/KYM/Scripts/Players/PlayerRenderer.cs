@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using GGMLib.AnimateSystem;
 using GGMLib.ModuleSystems;
-using Member.Member.KYM.Scripts.CoreSystem.Animator;
+using Member.Member.KYM.Scripts.Agents;
 using UnityEngine;
 
 namespace KYM.Players
@@ -36,6 +36,14 @@ namespace KYM.Players
         private AnimParamSO _weaponIdleAnimation;
 
         public bool IsPlayingAnimation { get; private set; }
+        public Vector2 FacingDirection
+        {
+            get
+            {
+                float angle = (transform.eulerAngles.z - _angleOffset) * Mathf.Deg2Rad;
+                return new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+            }
+        }
         public bool HasWeaponIdleAnimation => _weaponIdleAnimation != null && _animator != null &&
             _animator.runtimeAnimatorController != null && !string.IsNullOrWhiteSpace(_weaponIdleAnimation.ParamName) &&
             _animator.HasState(0, Animator.StringToHash(_weaponIdleAnimation.ParamName));
@@ -190,7 +198,19 @@ namespace KYM.Players
 
         public bool TryPlayAnimation(string stateName, int layerIndex = 0)
         {
-            if (!isActiveAndEnabled || IsPlayingAnimation)
+            return TryPlayAnimation(stateName, layerIndex, false);
+        }
+
+        // The caller owns the combo window. Replace playback without an idle pose or end callback.
+        public bool TryContinueAnimation(AnimParamSO animation, int layerIndex = 0)
+        {
+            return animation != null && IsPlayingAnimation &&
+                TryPlayAnimation(animation.ParamName, layerIndex, true);
+        }
+
+        private bool TryPlayAnimation(string stateName, int layerIndex, bool replaceCurrent)
+        {
+            if (!isActiveAndEnabled || (IsPlayingAnimation && !replaceCurrent))
                 return false;
 
             if (_animator == null || !_animator.isActiveAndEnabled ||
