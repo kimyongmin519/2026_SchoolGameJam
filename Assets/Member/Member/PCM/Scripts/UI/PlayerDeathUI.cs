@@ -14,11 +14,8 @@ namespace PCM.UI
     public sealed class PlayerDeathUI : MonoBehaviour
     {
         private static readonly Color32 Ink = new Color32(20, 20, 20, 255);
-        private static readonly Color32 Paper = new Color32(236, 236, 236, 255);
-        private static readonly Color32 White = new Color32(245, 245, 245, 255);
 
         [SerializeField] private TMP_FontAsset font;
-        [SerializeField] private TMP_FontAsset titleFont;
         [SerializeField, Range(.5f, .95f)] private float titleWidth = .90f;
         [SerializeField, Range(.55f, 1f)] private float titleCondensation = .84f;
         [SerializeField, Range(0f, 1f)] private float backgroundAlpha = .65f;
@@ -36,26 +33,27 @@ namespace PCM.UI
         [SerializeField] private RectTransform resultActions;
         [SerializeField] private UnityEvent onTitle = new UnityEvent();
         [SerializeField] private UnityEvent onRetry = new UnityEvent();
-        [SerializeField, Range(4, 48)] private int segmentCount = 36;
-        [SerializeField, Min(1f)] private float cornerStep = 3f;
         [SerializeField, Range(0f, 1f)] private float previewProgress = .475f;
 
         private RuntimeUI hud;
         private BossClearUI bossClear;
         private HealthModule source;
-        private RectTransform titleArea;
-        private TextMeshProUGUI deathTitle;
-        private CanvasGroup results;
-        private Image dim;
-        private TextMeshProUGUI timeLabel;
-        private TextMeshProUGUI bossesLabel;
-        private RectTransform progressPanel;
-        private RectTransform phaseMarkers;
-        private RectTransform progressMarker;
-        private RectTransform[] segmentFills;
-        private TextMeshProUGUI progressLabel;
-        private TextMeshProUGUI percentLabel;
-        private CanvasGroup actionGroup;
+        [SerializeField] private RectTransform titleArea;
+        [SerializeField] private TextMeshProUGUI deathTitle;
+        [SerializeField] private Text pixelDeathTitle;
+        [SerializeField] private Button retryButton;
+        [SerializeField] private Button titleButton;
+        [SerializeField] private CanvasGroup results;
+        [SerializeField] private Image dim;
+        [SerializeField] private TextMeshProUGUI timeLabel;
+        [SerializeField] private TextMeshProUGUI bossesLabel;
+        [SerializeField] private RectTransform progressPanel;
+        [SerializeField] private RectTransform phaseMarkers;
+        [SerializeField] private RectTransform progressMarker;
+        [SerializeField] private RectTransform[] segmentFills;
+        [SerializeField] private TextMeshProUGUI progressLabel;
+        [SerializeField] private TextMeshProUGUI percentLabel;
+        [SerializeField] private CanvasGroup actionGroup;
         private Coroutine animationRoutine;
         private bool shown;
         private bool loadingScene;
@@ -64,105 +62,24 @@ namespace PCM.UI
         private void Awake()
         {
             hud = GetComponentInParent<RuntimeUI>();
-            if (hud) bossClear = hud.GetComponentInChildren<BossClearUI>(true);
-
-            var canvas = gameObject.AddComponent<Canvas>();
-            canvas.overrideSorting = true;
-            canvas.sortingOrder = 130;
-
-            dim = AddImage(Child("Dim Background", transform, Vector2.zero, Vector2.one), Color.clear);
-            titleArea = Child("Death Title", transform, Vector2.zero, Vector2.one);
-            deathTitle = MakeText(titleArea, "YOU DIED!", Vector2.zero, Vector2.one, 120);
-            if (titleFont) deathTitle.font = titleFont;
-            deathTitle.color = White;
-            deathTitle.enableAutoSizing = false;
-            deathTitle.overflowMode = TextOverflowModes.Overflow;
-
-            var area = Child("Run Results", transform, new Vector2(.09f, .11f), new Vector2(.91f, .89f));
-            results = area.gameObject.AddComponent<CanvasGroup>();
-            AddImage(area, Paper);
-            area.gameObject.AddComponent<PixelPanelEffect>().ConfigureAllCorners(cornerStep, 2f);
-
-            var resultHeader = Child("Header", area, new Vector2(0f, .83f), Vector2.one);
-            AddImage(resultHeader, Ink);
-            resultHeader.gameObject.AddComponent<PixelPanelEffect>().ConfigureTopCorners(cornerStep);
-            var resultTitle = MakeText(resultHeader, "DEFEATED", new Vector2(.06f, 0f), new Vector2(.57f, 1f), 60);
-            resultTitle.alignment = TextAlignmentOptions.MidlineLeft;
-            resultTitle.color = White;
-            var resultCaption = MakeText(resultHeader, "BATTLE RESULT", new Vector2(.57f, 0f), new Vector2(.94f, 1f), 30);
-            resultCaption.alignment = TextAlignmentOptions.MidlineRight;
-            resultCaption.color = new Color32(185, 185, 185, 255);
-
-            timeLabel = MakeText(area, "", new Vector2(.06f, .23f), new Vector2(.49f, .30f), 22);
-            bossesLabel = MakeText(area, "", new Vector2(.51f, .23f), new Vector2(.94f, .30f), 22);
-            timeLabel.alignment = TextAlignmentOptions.MidlineLeft;
-            bossesLabel.alignment = TextAlignmentOptions.MidlineRight;
-            timeLabel.color = bossesLabel.color = new Color32(102, 102, 102, 255);
-            var divider = Child("Divider", area, new Vector2(.06f, .21f), new Vector2(.94f, .21f));
-            divider.sizeDelta = new Vector2(0f, 2f);
-            AddImage(divider, Ink);
-
-            progressPanel = Child("Boss Progress", area, new Vector2(.06f, .30f), new Vector2(.94f, .81f));
-            progressLabel = MakeText(progressPanel, "", new Vector2(0f, .65f), new Vector2(.74f, 1f), 38);
-            progressLabel.alignment = TextAlignmentOptions.MidlineLeft;
-            percentLabel = MakeText(progressPanel, "", new Vector2(.74f, .60f), Vector2.one, 100);
-            percentLabel.alignment = TextAlignmentOptions.MidlineRight;
-            var progressRule = Child("Progress Divider", progressPanel, new Vector2(0f, .59f), new Vector2(1f, .59f));
-            progressRule.sizeDelta = new Vector2(0f, 2f);
-            AddImage(progressRule, Ink);
-            BuildProgressBar();
-
-            if (!GetComponent<GraphicRaycaster>()) gameObject.AddComponent<GraphicRaycaster>();
-            if (resultActions)
+            if (hud)
             {
-                resultActions.SetParent(area, false);
-                resultActions.anchorMin = new Vector2(.06f, .05f);
-                resultActions.anchorMax = new Vector2(.94f, .17f);
-                resultActions.offsetMin = resultActions.offsetMax = Vector2.zero;
+                bossClear = hud.GetComponentInChildren<BossClearUI>(true);
             }
-            else
+            if (!dim || !titleArea || !results || !actionGroup || segmentFills == null)
             {
-                resultActions = Child("Result Actions", area, new Vector2(.06f, .05f), new Vector2(.94f, .17f));
-                BuildResultButton("TITLE", resultActions, 0f, .31f, false, GoToTitle);
-                BuildResultButton("RETRY", resultActions, .35f, 1f, true, RetryBattle);
+                Debug.LogError("Assign the Death UI Canvas references on the HUD prefab.", this);
+                enabled = false;
+                return;
             }
-            actionGroup = resultActions.GetComponent<CanvasGroup>();
-            if (!actionGroup) actionGroup = resultActions.gameObject.AddComponent<CanvasGroup>();
+            if (titleButton) titleButton.onClick.AddListener(GoToTitle);
+            if (retryButton) retryButton.onClick.AddListener(RetryBattle);
             Hide();
         }
 
         private void Start()
         {
             if (source && source.IsDead) Play();
-        }
-
-        private void BuildResultButton(string label, Transform parent, float from, float to, bool primary, UnityAction click)
-        {
-            var rect = Child(label, parent, new Vector2(from, 0f), new Vector2(to, 1f));
-            var background = AddImage(rect, primary ? Ink : Color.white);
-            background.raycastTarget = true;
-            rect.gameObject.AddComponent<PixelPanelEffect>().ConfigureAllCorners(cornerStep, 2f);
-            var button = rect.gameObject.AddComponent<Button>();
-            button.targetGraphic = background;
-            button.onClick.AddListener(click);
-            var colors = button.colors;
-            colors.disabledColor = Color.white;
-            button.colors = colors;
-
-            var text = MakeText(rect, label, Vector2.zero, Vector2.one, 40);
-            text.color = primary ? White : Ink;
-            if (primary)
-            {
-                var icon = Child("Play Icon", rect, new Vector2(.34f, .5f), new Vector2(.34f, .5f));
-                icon.sizeDelta = new Vector2(18f, 18f);
-                for (int index = 0; index < 6; index++)
-                {
-                    float inset = index / 12f;
-                    float left = index / 6f;
-                    AddImage(Child("Play Step", icon, new Vector2(left, inset),
-                        new Vector2(left + 1f / 6f, 1f - inset)), White);
-                }
-            }
         }
 
         public void GoToTitle()
@@ -195,35 +112,6 @@ namespace PCM.UI
             SetActionsEnabled(false);
             Time.timeScale = 1f;
             SceneManager.LoadScene(scene);
-        }
-
-        private void BuildProgressBar()
-        {
-            var track = Child("Track", progressPanel, new Vector2(0f, .25f), new Vector2(1f, .36f));
-            segmentFills = new RectTransform[segmentCount];
-            for (int index = 0; index < segmentFills.Length; index++)
-            {
-                float start = (float)index / segmentFills.Length;
-                float end = (float)(index + 1) / segmentFills.Length;
-                var segment = Child("Segment", track, new Vector2(start, 0f), new Vector2(end, 1f));
-                segment.offsetMin = new Vector2(1f, 0f);
-                segment.offsetMax = new Vector2(-1f, 0f);
-                AddImage(segment, new Color32(185, 185, 185, 255));
-                segmentFills[index] = Child("Fill", segment, Vector2.zero, new Vector2(0f, 1f));
-                AddImage(segmentFills[index], Ink);
-            }
-
-            phaseMarkers = Child("Phase Markers", progressPanel, Vector2.zero, Vector2.one);
-            progressMarker = Child("Reached Position", progressPanel, new Vector2(0f, .37f), new Vector2(0f, .37f));
-            progressMarker.sizeDelta = new Vector2(24f, 14f);
-            progressMarker.pivot = new Vector2(.5f, 0f);
-            for (int index = 0; index < 6; index++)
-            {
-                float inset = (5 - index) / 12f;
-                float bottom = index / 6f;
-                AddImage(Child("Pointer Step", progressMarker, new Vector2(inset, bottom),
-                    new Vector2(1f - inset, bottom + 1f / 6f)), Ink);
-            }
         }
 
         private static RectTransform Child(string childName, Transform parent, Vector2 min, Vector2 max)
@@ -260,6 +148,17 @@ namespace PCM.UI
             Rect canvas = ((RectTransform)transform).rect;
             if (canvas.width <= 0f || canvas.height <= 0f) return;
 
+            if (pixelDeathTitle)
+            {
+                pixelDeathTitle.fontSize = 100;
+                Vector2 natural = InGameTitleStyle.Measure(pixelDeathTitle);
+                float horizontalFit = canvas.width * titleWidth / Mathf.Max(1f, natural.x * titleCondensation);
+                float verticalFit = canvas.height * .74f / Mathf.Max(1f, natural.y * titleImpactScale);
+                pixelDeathTitle.fontSize = Mathf.Max(1, Mathf.FloorToInt(100f * Mathf.Min(horizontalFit, verticalFit)));
+                pixelDeathTitle.rectTransform.localScale = new Vector3(titleCondensation, 1f, 1f);
+                return;
+            }
+
             RectTransform rect = deathTitle.rectTransform;
             rect.anchoredPosition = Vector2.zero;
             rect.localScale = new Vector3(titleCondensation, 1f, 1f);
@@ -278,7 +177,7 @@ namespace PCM.UI
 
         private void OnRectTransformDimensionsChange()
         {
-            if (deathTitle && titleArea.gameObject.activeInHierarchy) LayoutTitle();
+            if ((deathTitle || pixelDeathTitle) && titleArea.gameObject.activeInHierarchy) LayoutTitle();
         }
 
         public void Bind(HealthModule health)
@@ -414,6 +313,8 @@ namespace PCM.UI
                 uiInput.AssignDefaultActions();
             }
             SetActionsEnabled(!previewing);
+            if (!previewing && retryButton && EventSystem.current)
+                EventSystem.current.SetSelectedGameObject(retryButton.gameObject);
             animationRoutine = null;
         }
 
