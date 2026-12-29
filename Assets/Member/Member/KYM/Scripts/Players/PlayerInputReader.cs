@@ -22,7 +22,6 @@ namespace KYM.Players
         public event Action AttackChargeStarted;
         public event Action AttackCanceled;
         public event Action ThrowRequested;
-        public event Action ThrowChargeStarted;
         public event Action ThrowCanceled;
         public event Action DashRequested;
 
@@ -44,8 +43,7 @@ namespace KYM.Players
             _pointerPositionAction.performed += HandlePointerPosition;
             _attackAction.started += HandleAttackStart;
             _attackAction.canceled += HandleAttack;
-            _throwAction.started += HandleThrowChargeStarted;
-            _throwAction.canceled += HandleThrow;
+            _throwAction.performed += HandleThrow;
             _dashAction.performed += HandleDash;
             _attackAction.Enable();
             _throwAction.Enable();
@@ -59,9 +57,7 @@ namespace KYM.Players
             _attackAction.started -= HandleAttackStart;
             _attackAction.canceled -= HandleAttack;
             AttackCanceled?.Invoke();
-            // Disabling an action also sends canceled; never turn that into a throw.
-            _throwAction.started -= HandleThrowChargeStarted;
-            _throwAction.canceled -= HandleThrow;
+            _throwAction.performed -= HandleThrow;
             ThrowCanceled?.Invoke();
             _dashAction.Disable();
             _dashAction.performed -= HandleDash;
@@ -110,12 +106,6 @@ namespace KYM.Players
         {
             RefreshPointerPosition();
             ThrowRequested?.Invoke();
-        }
-
-        private void HandleThrowChargeStarted(InputAction.CallbackContext context)
-        {
-            RefreshPointerPosition();
-            ThrowChargeStarted?.Invoke();
         }
 
         private void RefreshPointerPosition()

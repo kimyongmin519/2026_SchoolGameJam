@@ -34,7 +34,7 @@ Material:
     - _Dither: 0.6
     - _FrameRate: 12
     - _PixelsPerUnit: 6
-    - _SmokeAlpha: 0.8
+    - _SmokeAlpha: 0.3
     - _SmokeSize: 5
     - _Softness: 0.85
     - _Speed: 0.15

@@ -1385,6 +1385,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 816484497373350545, guid: ce73eeae467939b46bc2fa3a2551507b, type: 3}
+      propertyPath: _testWord
+      value: "\uD14C\uC2A4\uD2B8 \uBB34\uAE30"
+      objectReference: {fileID: 0}
+    - target: {fileID: 816484497373350545, guid: ce73eeae467939b46bc2fa3a2551507b, type: 3}
+      propertyPath: _maxLength
+      value: 999
+      objectReference: {fileID: 0}
     - target: {fileID: 1189607950895688925, guid: ce73eeae467939b46bc2fa3a2551507b, type: 3}
       propertyPath: m_Name
       value: Player

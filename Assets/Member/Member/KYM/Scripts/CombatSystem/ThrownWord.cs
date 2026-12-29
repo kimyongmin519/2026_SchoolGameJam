@@ -62,6 +62,7 @@ namespace KYM.CombatSystem
             visual.transform.localRotation = Quaternion.identity;
             visual.transform.localScale = source.transform.lossyScale;
             _visual = visual.GetComponent<MeshRenderer>();
+            _visual.SetPropertyBlock(null);
             _damage = gameObject.AddComponent<TextWeaponDamageModule>();
             _damage.CopySettingsFrom(damageSource);
             _damage.BeginAttack();

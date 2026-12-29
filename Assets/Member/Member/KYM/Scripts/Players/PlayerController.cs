@@ -49,7 +49,6 @@ namespace KYM.Players
             _input.AttackChargeStarted += BeginMelee;
             _input.AttackCanceled += CancelMelee;
             _input.ThrowRequested += ThrowWord;
-            _input.ThrowChargeStarted += BeginThrowCharge;
             _input.ThrowCanceled += CancelThrow;
             _input.DashRequested += UseDash;
             _movement.SetMoveInput(_input.MoveInput);
@@ -72,7 +71,6 @@ namespace KYM.Players
             _input.AttackCanceled -= CancelMelee;
             CancelMelee();
             _input.ThrowRequested -= ThrowWord;
-            _input.ThrowChargeStarted -= BeginThrowCharge;
             _input.ThrowCanceled -= CancelThrow;
             CancelThrow();
             _input.DashRequested -= UseDash;
@@ -123,15 +121,9 @@ namespace KYM.Players
         public void ThrowWord()
         {
             if (isActiveAndEnabled && _renderer != null)
-                _wordThrow?.TryRelease(_input.HasPointerPosition
+                _wordThrow?.TryThrow(_input.HasPointerPosition
                     ? _renderer.GetAimDirection(_input.PointerScreenPosition)
                     : _renderer.FacingDirection);
-        }
-
-        public void BeginThrowCharge()
-        {
-            if (isActiveAndEnabled)
-                _wordThrow?.TryBeginCharge();
         }
 
         private void CancelThrow()
