@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: tick
   m_EditorClassIdentifier: SoundSystem::GGMLib.SoundSystem.SoundClipSO
   audioTypes: 0
-  audioClip: {fileID: 8300000, guid: 7ff5bb0717d4c6e479a71537e2f2d643, type: 3}
+  audioClip: {fileID: 8300000, guid: 0169941fcdc2f314c92100f311fbd796, type: 3}
   loop: 0
   randomizePitch: 0
   randomPitchModifier: 0
