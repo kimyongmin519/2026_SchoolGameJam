@@ -1,56 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &880020000000000001
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 880020000000000002}
-  - component: {fileID: 880020000000000003}
-  m_Layer: 0
-  m_Name: MovementDust
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &880020000000000002
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 880020000000000001}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6250148008624092498}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &880020000000000003
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 880020000000000001}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 973093e1f69845da988ed5523f19cda4, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::KYM.Players.PlayerMovementDust
-  _material: {fileID: 2100000, guid: eab07fe6c8971b249b9a034786d424d9, type: 2}
-  _sortingSource: {fileID: 6285796880251455431}
-  _footOffset: {x: 0, y: -0.45}
-  _distancePerParticle: 0.18
-  _color: {r: 0.82, g: 0.73, b: 0.58, a: 0.65}
-  _lifetime: {x: 0.25, y: 0.45}
-  _size: {x: 0.05, y: 0.12}
 --- !u!1 &828414554607365087
 GameObject:
   m_ObjectHideFlags: 0
@@ -146,6 +95,57 @@ MonoBehaviour:
   _lifetime: 0.18
   _width: 0.3
   _color: {r: 1, g: 1, b: 1, a: 0.7}
+--- !u!1 &880020000000000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 880020000000000002}
+  - component: {fileID: 880020000000000003}
+  m_Layer: 0
+  m_Name: MovementDust
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &880020000000000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 880020000000000001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6250148008624092498}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &880020000000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 880020000000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 973093e1f69845da988ed5523f19cda4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KYM.Players.PlayerMovementDust
+  _material: {fileID: 2100000, guid: eab07fe6c8971b249b9a034786d424d9, type: 2}
+  _sortingSource: {fileID: 6285796880251455431}
+  _footOffset: {x: 0, y: -0.45}
+  _distancePerParticle: 0.18
+  _color: {r: 0.82, g: 0.73, b: 0.58, a: 0.65}
+  _lifetime: {x: 0.25, y: 0.45}
+  _size: {x: 0.05, y: 0.12}
 --- !u!1 &1189607950895688925
 GameObject:
   m_ObjectHideFlags: 0
@@ -1082,6 +1082,10 @@ PrefabInstance:
       propertyPath: _fistDamageMultiplier
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 635a1c6fe9bf46be94a470c96a13a4a5, type: 3}
+      propertyPath: _projectileReflectSound
+      value: 
+      objectReference: {fileID: 11400000, guid: fb2f0d05250464b4c8a745d17c4429a4, type: 2}
     - target: {fileID: 11400004, guid: 635a1c6fe9bf46be94a470c96a13a4a5, type: 3}
       propertyPath: _damage
       value: 10

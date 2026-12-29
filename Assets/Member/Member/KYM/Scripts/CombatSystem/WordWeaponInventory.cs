@@ -46,6 +46,16 @@ namespace KYM.CombatSystem
             return true;
         }
 
+        internal void CopyFrom(WordWeaponInventory source)
+        {
+            _words.Clear();
+            _words.AddRange(source._words);
+            _powers.Clear();
+            _powers.AddRange(source._powers);
+            _equippedIndex = source._equippedIndex;
+            Changed?.Invoke();
+        }
+
         public void Clear()
         {
             _words.Clear();

@@ -11,9 +11,11 @@ namespace KYM.Enemies.Bosses
         private MaterialPropertyBlock _armProperties;
         private Bounds _spriteBounds;
         private float _worldScale;
+        private BoxCollider2D _blocker;
+        private bool _hasVisibleWidth;
 
         public static BossClapArmVisual Create(Transform parent, Sprite sprite, float worldScale,
-            string sortingLayer, int order, Material material, int outlinePixels = 1)
+            string sortingLayer, int order, Material material, int outlinePixels = 1, bool blocksPlayer = false)
         {
             if (sprite == null || material == null)
                 return null;
@@ -38,6 +40,17 @@ namespace KYM.Enemies.Bosses
             visual._armProperties.SetColor("_OutlineColor", Color.black);
             visual._armProperties.SetFloat("_OutlineWidth", Mathf.Clamp(outlinePixels, 0, 8));
             visual.BuildMesh(sprite, outlinePixels);
+            if (blocksPlayer)
+            {
+                instance.layer = LayerMask.NameToLayer("Ignore Raycast");
+                var body = instance.AddComponent<Rigidbody2D>();
+                body.bodyType = RigidbodyType2D.Kinematic;
+                visual._blocker = instance.AddComponent<BoxCollider2D>();
+                visual._blocker.enabled = false;
+                int playerMask = LayerMask.GetMask("Player");
+                visual._blocker.includeLayers = playerMask;
+                visual._blocker.excludeLayers = ~playerMask;
+            }
             return visual;
         }
 
@@ -103,6 +116,17 @@ namespace KYM.Enemies.Bosses
                 handPosition.y - _spriteBounds.center.y * _worldScale, worldZ);
             _armProperties.SetVector("_ClipXRange", new Vector4(clipMinX, clipMaxX, 0f, 0f));
             _armRenderer.SetPropertyBlock(_armProperties);
+            if (_blocker != null)
+            {
+                float left = Mathf.Max(_spriteBounds.min.x, (clipMinX - transform.position.x) / _worldScale);
+                float right = Mathf.Min(_spriteBounds.max.x, (clipMaxX - transform.position.x) / _worldScale);
+                _hasVisibleWidth = right > left;
+                if (_hasVisibleWidth)
+                {
+                    _blocker.offset = new Vector2((left + right) * 0.5f, _spriteBounds.center.y);
+                    _blocker.size = new Vector2(right - left, _spriteBounds.size.y);
+                }
+            }
         }
 
         private static float SafeScale(float value) => Mathf.Abs(value) < 0.0001f ? 0.0001f : value;
@@ -111,6 +135,8 @@ namespace KYM.Enemies.Bosses
         {
             if (_armRenderer != null)
                 _armRenderer.enabled = visible && _armMesh != null;
+            if (_blocker != null)
+                _blocker.enabled = visible && _armRenderer.enabled && _hasVisibleWidth;
         }
 
         private void OnDestroy()

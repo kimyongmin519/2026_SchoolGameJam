@@ -2369,9 +2369,9 @@ MonoBehaviour:
   _soundChannel: {fileID: 11400000, guid: 6d5f88d6eddc7b2479cd0347c0841343, type: 2}
   _clearSound: {fileID: 0}
   _clearShake:
-    Duration: 0.35
-    PositionAmplitude: {x: 0.3, y: 0.3}
-    RotationAmplitude: 1.5
+    Duration: 1.1
+    PositionAmplitude: {x: 1.35, y: 1.1}
+    RotationAmplitude: 7
     Frequency: 25
     UseUnscaledTime: 1
   dim: {fileID: 7062159349522606930}
@@ -2846,6 +2846,7 @@ MonoBehaviour:
   dimDuration: 0.1
   titleStart: 0.12
   titleSettleDuration: 0.07
+  _screenFeedbackChannel: {fileID: 11400000, guid: 37b91319be41493a820856483cb6b7f3, type: 2}
   titleImpactScale: 1.18
   titleEnd: 1.15
   resultStart: 1.23

@@ -16,10 +16,14 @@ namespace JJK.Progress
         private string _scenePath;
         private bool _cleared;
         private bool _leaving;
+        private readonly WordWeaponInventory _startingWords = new WordWeaponInventory();
+
+        public void RestoreStartingWords() => WordWeaponSession.Inventory.CopyFrom(_startingWords);
 
         private void Start()
         {
             _scenePath = gameObject.scene.path;
+            _startingWords.CopyFrom(WordWeaponSession.Inventory);
             foreach (Boss boss in FindObjectsByType<Boss>(FindObjectsSortMode.None))
             {
                 if (boss.gameObject.scene != gameObject.scene) continue;
@@ -46,6 +50,10 @@ namespace JJK.Progress
 
         private void HandleBossDeath()
         {
+            foreach (var player in FindObjectsByType<KYM.Players.PlayerController>(FindObjectsSortMode.None))
+                if (player.gameObject.scene == gameObject.scene)
+                    player.Health?.GrantInvulnerabilityUntilReset();
+
             if (_cleared || !StageProgress.TryClearBoss(_scenePath)) return;
             _cleared = true;
 

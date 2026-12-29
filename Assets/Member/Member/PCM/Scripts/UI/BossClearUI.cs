@@ -29,9 +29,9 @@ namespace PCM.UI
         [SerializeField] private SoundClipSO _clearSound;
         [SerializeField] private CameraShakeSettings _clearShake = new CameraShakeSettings
         {
-            Duration = 0.35f,
-            PositionAmplitude = new Vector2(0.3f, 0.3f),
-            RotationAmplitude = 1.5f,
+            Duration = 1.1f,
+            PositionAmplitude = new Vector2(1.35f, 1.1f),
+            RotationAmplitude = 7f,
             Frequency = 25f,
             UseUnscaledTime = true
         };
@@ -118,7 +118,7 @@ namespace PCM.UI
             if (titleBand && showTitleBand) titleBand.color = new Color(style.StartColor.r, style.StartColor.g, style.StartColor.b, 0f);
             sequence = DOTween.Sequence()
                 .Append(DOVirtual.Float(0f, 1f, revealDuration, SetReveal).SetEase(revealEase))
-                .AppendInterval(holdDuration)
+                .AppendInterval(Mathf.Max(holdDuration, HitStopManager.ResultDuration - revealDuration))
                 .Append(group.DOFade(0f, exitDuration).SetEase(exitEase))
                 .SetUpdate(true)
                 .SetLink(gameObject)
@@ -132,7 +132,10 @@ namespace PCM.UI
                 sequence.Insert(0f, titleBand.DOFade(style.StartColor.a,
                     Mathf.Min(bandFadeDuration, revealDuration)).SetEase(Ease.OutQuad));
             if (_screenFeedbackChannel != null)
+            {
+                _screenFeedbackChannel.RaiseEvent(new ResultHitStopRequestedEvent());
                 _screenFeedbackChannel.RaiseEvent(new CameraShakeRequestedEvent(this, _clearShake));
+            }
             if (_soundChannel != null && _clearSound != null)
                 _soundChannel.RaiseEvent(new PlaySoundEvent().Init(transform.position, _clearSound));
         }

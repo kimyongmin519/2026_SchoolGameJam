@@ -106,11 +106,18 @@ namespace KYM.CombatSystem
         [SerializeField] private SoundClipSO _throwSound;
         [SerializeField] private SoundClipSO _thrownBossHitSound;
         [SerializeField] private SoundClipSO _thrownWallHitSound;
+        [Tooltip("투사체 반사 성공 시 공격당 한 번 재생합니다.")]
+        [SerializeField] private SoundClipSO _projectileReflectSound;
 
         private void PlaySound(SoundClipSO clip)
         {
             if (soundChannel != null && clip != null)
                 soundChannel.RaiseEvent(new PlaySoundEvent().Init(transform.position, clip));
+        }
+
+        private void HandleProjectileReflected()
+        {
+            PlaySound(_projectileReflectSound);
         }
 
         public bool TryBeginMeleeCharge()
@@ -247,6 +254,8 @@ namespace KYM.CombatSystem
         private void SubscribeAnimationEvents()
         {
             UnsubscribeAnimationEvents();
+            if (_damage != null)
+                _damage.ProjectileReflected += HandleProjectileReflected;
             if (_renderer != null)
                 _renderer.AnimationPlaybackFinished += HandleAnimationFinished;
             if (_attackEvents != null)
@@ -258,6 +267,8 @@ namespace KYM.CombatSystem
 
         private void UnsubscribeAnimationEvents()
         {
+            if (_damage != null)
+                _damage.ProjectileReflected -= HandleProjectileReflected;
             if (_renderer != null)
                 _renderer.AnimationPlaybackFinished -= HandleAnimationFinished;
             if (_attackEvents != null)

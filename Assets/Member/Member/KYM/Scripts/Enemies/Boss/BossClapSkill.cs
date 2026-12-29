@@ -199,7 +199,8 @@ namespace KYM.Enemies.Bosses
         {
             return BossClapArmVisual.Create(Owner.transform, sprite, Mathf.Max(0.01f, _armWorldScale),
                 incoming ? _clapSortingLayer : _longArmSortingLayer,
-                incoming ? _clapSortingOrder : _longArmSortingOrder, _armMaterial, _outlinePixels);
+                incoming ? _clapSortingOrder : _longArmSortingOrder, _armMaterial, _outlinePixels,
+                blocksPlayer: !incoming);
         }
 
         private void RenderArms()

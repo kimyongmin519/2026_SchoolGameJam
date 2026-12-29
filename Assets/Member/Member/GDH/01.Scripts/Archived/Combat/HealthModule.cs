@@ -28,6 +28,7 @@ namespace GDH
             ResetHealth(maxHealth);
         }
         public void Initialize(ModuleOwner owner) { }
+        public void GrantInvulnerabilityUntilReset() => _invulnerableUntil = float.PositiveInfinity;
         public void ResetHealth(float newMaxHealth)
         {
             maxHealth = Mathf.Max(1f, newMaxHealth);

@@ -34,6 +34,7 @@ namespace KYM.CombatSystem
         private bool _reflectionFeedbackPlayed;
         internal float? WordPower { private get; set; }
         public float BaseDamage => WordPower ?? _damage;
+        public event System.Action ProjectileReflected;
 
         public void Initialize(ModuleOwner owner)
         {
@@ -120,10 +121,12 @@ namespace KYM.CombatSystem
                 }
             }
             // Finish reflecting every overlapping projectile before freezing physics.
-            if (reflectedAny && !_reflectionFeedbackPlayed && _screenFeedbackChannel != null)
+            if (reflectedAny && !_reflectionFeedbackPlayed)
             {
                 _reflectionFeedbackPlayed = true;
-                _screenFeedbackChannel.RaiseEvent(new ProjectileReflectedScreenFeedbackRequestedEvent());
+                ProjectileReflected?.Invoke();
+                if (_screenFeedbackChannel != null)
+                    _screenFeedbackChannel.RaiseEvent(new ProjectileReflectedScreenFeedbackRequestedEvent());
             }
         }
 

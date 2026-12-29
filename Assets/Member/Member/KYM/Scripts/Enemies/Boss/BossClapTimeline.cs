@@ -69,11 +69,11 @@ namespace KYM.Enemies.Bosses
         private static double Progress(double time, double start, double end) =>
             end <= start ? 1d : Math.Max(0d, Math.Min(1d, (time - start) / (end - start)));
 
-        public bool IsDamageActive(double time) => time >= ClosingStartTime && time < DamageEndTime;
+        public bool IsDamageActive(double time) => time == ImpactTime || time > ImpactTime && time < DamageEndTime;
 
         public bool OverlapsDamageWindow(double previousTime, double currentTime) =>
-            DamageEndTime > ClosingStartTime && currentTime > previousTime &&
-            currentTime >= ClosingStartTime && previousTime < DamageEndTime;
+            CrossesImpact(previousTime, currentTime) ||
+            currentTime > previousTime && previousTime >= ImpactTime && previousTime < DamageEndTime;
 
         public bool CrossesImpact(double previousTime, double currentTime) =>
             currentTime > previousTime && previousTime < ImpactTime && currentTime >= ImpactTime;

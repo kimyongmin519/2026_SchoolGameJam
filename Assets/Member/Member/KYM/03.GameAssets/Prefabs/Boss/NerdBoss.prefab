@@ -632,7 +632,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 6460019770847309084}
   m_Father: {fileID: 6866819741935381831}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7996668982401059519
@@ -654,13 +655,13 @@ MonoBehaviour:
   _cooldown: 7
   _recovery: 0.5
   _preparationState: Idle
-  _phaseTwoPreparationState: 
+  _phaseTwoPreparationState: Idle2
   _leftPreparationState: NerdLeft
   _rightPreparationState: NerdRight
   _phaseTwoLeftPreparationState: NerdLeft2
   _phaseTwoRightPreparationState: NerdRight2
   _swingVisualPrefab: {fileID: 4559792198417634065, guid: 794158273d828b847822acc7383cabb8, type: 3}
-  _swingAnchor: {fileID: 0}
+  _swingAnchor: {fileID: 6460019770847309084}
   _swingAnchorOffset: {x: 0, y: 0, z: 0}
   _visualPivot: {x: 0, y: 0.5}
   _fitVisualToArea: 1
@@ -1143,12 +1144,43 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KYM.AudioSystem.NerdBossSound
   _soundChannel: {fileID: 11400000, guid: 6d5f88d6eddc7b2479cd0347c0841343, type: 2}
   _bouncingShot: {fileID: 11400000, guid: 3dc5fee5108f8d043b47f22eccfee790, type: 2}
-  _wordBarrageStarted: {fileID: 0}
-  _wordBarrageEvent: {fileID: 0}
+  _wordBarrageStarted: {fileID: 11400000, guid: 820b88a4819752a45ab5caac16c77d4e, type: 2}
+  _wordBarrageEvent: {fileID: 11400000, guid: 9b3813da281f945499ccb120e2fed8bb, type: 2}
   _areaSweepStarted: {fileID: 11400000, guid: e5233ebae87f33545a3664cf4a6b50cf, type: 2}
   _areaSweepFirstEvent: {fileID: 11400000, guid: 2fd2f556ba56c4d40b1c44105629d4d4, type: 2}
-  _areaSweepSecondEvent: {fileID: 0}
+  _areaSweepSecondEvent: {fileID: 11400000, guid: 142d404bd04143d4aa244df592965f23, type: 2}
   _clapStarted: {fileID: 11400000, guid: 701d589751dee3143a5b9ceabd15949c, type: 2}
+--- !u!1 &6828532382019628626
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6460019770847309084}
+  m_Layer: 0
+  m_Name: SwingAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6460019770847309084
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6828532382019628626}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2110014453257390066}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6922098784587721663
 GameObject:
   m_ObjectHideFlags: 0

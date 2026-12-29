@@ -3,6 +3,8 @@ using System.Collections;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
 using GDH;
+using GGMLib.EventSystem;
+using KYM.ScreenFeedbackSystem;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -16,6 +18,15 @@ namespace PCM.UI
     {
         private static readonly Color32 Ink = new Color32(20, 20, 20, 255);
 
+        [SerializeField] private GameEventChannelSO _screenFeedbackChannel;
+        [SerializeField] private CameraShakeSettings _deathShake = new CameraShakeSettings
+        {
+            Duration = 1.1f,
+            PositionAmplitude = new Vector2(1.35f, 1.1f),
+            RotationAmplitude = 7f,
+            Frequency = 25f,
+            UseUnscaledTime = true
+        };
         [SerializeField] private TMP_FontAsset font;
         [SerializeField, Range(.5f, .95f)] private float titleWidth = .90f;
         [SerializeField, Range(.55f, 1f)] private float titleCondensation = .84f;
@@ -86,10 +97,7 @@ namespace PCM.UI
 
         public void RetryBattle()
         {
-            string retryScene = StageProgress.IsBossScene(gameObject.scene.path)
-                ? StageProgress.WordChoiceScene
-                : gameObject.scene.path;
-            RunResultAction(onRetry, retryScene);
+            RunResultAction(onRetry, gameObject.scene.path);
         }
 
         private void RunResultAction(UnityEvent customAction, string scene)
@@ -108,6 +116,15 @@ namespace PCM.UI
             }
 
             loadingScene = true;
+            if (customAction == onRetry && StageProgress.IsBossScene(scene))
+            {
+                foreach (var battle in FindObjectsByType<BossBattleFlow>(FindObjectsSortMode.None))
+                    if (battle.gameObject.scene == gameObject.scene)
+                    {
+                        battle.RestoreStartingWords();
+                        break;
+                    }
+            }
             SetActionsEnabled(false);
             Time.timeScale = 1f;
             SceneLoader.Load(scene);
@@ -237,6 +254,11 @@ namespace PCM.UI
             if (shown || !isActiveAndEnabled || !dim) return;
             shown = true;
             previewing = preview;
+            if (_screenFeedbackChannel != null)
+            {
+                _screenFeedbackChannel.RaiseEvent(new ResultHitStopRequestedEvent());
+                _screenFeedbackChannel.RaiseEvent(new CameraShakeRequestedEvent(this, _deathShake));
+            }
 
 
             var boss = BossHudModule.Current;
@@ -259,7 +281,7 @@ namespace PCM.UI
             float hideTitleAt = Mathf.Max(titleEnd, titleStart + titleSettleDuration);
             float showResultAt = Mathf.Max(resultStart, hideTitleAt);
             float moveProgressAt = Mathf.Max(progressStart, showResultAt + resultDuration);
-            float unlockAt = Mathf.Max(resultActionsStart, moveProgressAt + progressDuration);
+            float unlockAt = Mathf.Max(HitStopManager.ResultDuration, resultActionsStart, moveProgressAt + progressDuration);
             dim.gameObject.SetActive(true);
 
             // Cap each step so an editor menu or a long frame cannot skip the title.
@@ -389,6 +411,8 @@ namespace PCM.UI
         {
             if (animationRoutine != null) StopCoroutine(animationRoutine);
             animationRoutine = null;
+            if (shown && _screenFeedbackChannel != null)
+                _screenFeedbackChannel.RaiseEvent(new CameraShakeStoppedEvent(this));
             shown = false;
             loadingScene = false;
             previewing = false;

@@ -3,6 +3,8 @@ using UnityEngine;
 
 namespace KYM.ScreenFeedbackSystem
 {
+    public sealed class ResultHitStopRequestedEvent : GameEvent { }
+
     [DisallowMultipleComponent]
     public sealed class HitStopManager : MonoBehaviour
     {
@@ -18,7 +20,10 @@ namespace KYM.ScreenFeedbackSystem
         {
             _subscribedChannel = _screenFeedbackChannel;
             if (_subscribedChannel != null)
+            {
                 _subscribedChannel.AddListener<ProjectileReflectedScreenFeedbackRequestedEvent>(HandleReflection);
+                _subscribedChannel.AddListener<ResultHitStopRequestedEvent>(HandleResult);
+            }
         }
 
         private void HandleReflection(ProjectileReflectedScreenFeedbackRequestedEvent evt)
@@ -26,20 +31,26 @@ namespace KYM.ScreenFeedbackSystem
             PlayHitStop();
         }
 
-        public void PlayHitStop()
+        public const float ResultDuration = 3f;
+
+        private void HandleResult(ResultHitStopRequestedEvent evt) => PlayHitStop(ResultDuration);
+
+        public void PlayHitStop() => PlayHitStop(_reflectionDuration);
+
+        private void PlayHitStop(float duration)
         {
-            if (!isActiveAndEnabled || _reflectionDuration <= 0f)
+            if (!isActiveAndEnabled || duration <= 0f)
                 return;
             if (_isStopping)
             {
-                _remaining = Mathf.Max(_remaining, _reflectionDuration);
+                _remaining = Mathf.Max(_remaining, duration);
                 return;
             }
             // Never take ownership of a pause that was already active.
             if (Time.timeScale <= 0f)
                 return;
             _previousTimeScale = Time.timeScale;
-            _remaining = _reflectionDuration;
+            _remaining = duration;
             _isStopping = true;
             Time.timeScale = 0f;
         }
@@ -66,7 +77,10 @@ namespace KYM.ScreenFeedbackSystem
         private void OnDisable()
         {
             if (_subscribedChannel != null)
+            {
                 _subscribedChannel.RemoveListener<ProjectileReflectedScreenFeedbackRequestedEvent>(HandleReflection);
+                _subscribedChannel.RemoveListener<ResultHitStopRequestedEvent>(HandleResult);
+            }
             _subscribedChannel = null;
             StopHitStop();
         }
