@@ -20,7 +20,8 @@ namespace PCM
 
         private readonly List<TextMesh> pool = new();
         //private readonly List<>
-        private WordBoard board;
+        private WordBoard _board;
+        private WordBoardHelper _helper;
         private Font runtimeFont;
         private TextMesh resultLabel;
         private bool dragging;
@@ -31,20 +32,26 @@ namespace PCM
 
         private void Awake()
         {
-            board = GetComponent<WordBoard>();
+            _board = GetComponent<WordBoard>();
         }
 
         private void OnEnable()
         {
             if (_squareMaker == null)
                 _squareMaker = new SquareMaker();
-            board.BoardChanged += Refresh;
-            Refresh();
+            if (_helper == null)
+                _helper = new WordBoardHelper();
+            _board.BoardChanged += Refresh;
+            _helper.OnTextChange += ChangeText;
+            _helper.OnBoardSelected += InitBoard;
+            ActivateBoard();
         }
 
         private void OnDisable()
         {
-            board.BoardChanged -= Refresh;
+            _board.BoardChanged -= Refresh;
+            _helper.OnTextChange -= ChangeText;
+            _helper.OnBoardSelected -= InitBoard;
             if (resultLabel != null) resultLabel.gameObject.SetActive(false);
             foreach (TextMesh item in pool)
                 item.gameObject.SetActive(false);
@@ -54,25 +61,50 @@ namespace PCM
         {
             if (runtimeFont != null) Destroy(runtimeFont);
         }
-
+        public void ActivateBoard()
+        {
+            if (conditionText == null)
+                conditionText = CreateText();
+            conditionText.gameObject.SetActive(true);
+            _board.DrawRule();
+            _helper.BoardStart(_board.ConditionString);
+        }
+        private void InitBoard()
+        {
+            Refresh();
+            if (_board.Rows == 0)
+                _board.Rebuild();
+        }
+        private void ChangeText(string s) => conditionText.text = s;
         private void Refresh()
         {
             if (_squareMaker.SquareSprite == null)
                 _squareMaker.CreateSquareAssets();
+            conditionText.anchor = TextAnchor.MiddleCenter;
+            conditionText.alignment = TextAlignment.Center;
+            conditionText.characterSize = characterSize;
+            conditionText.fontSize = fontSize;
+            conditionText.color = _board.BoardData.LetterColor;
+            conditionText.text = _board.ConditionString;
+            conditionText.transform.localPosition = new Vector3(
+                0f,
+                _board.Rows * 0.5f + _board.BoardData.BorderWidth * 2f,
+                0f
+                );
 
-            Vector2 boardSize = new(board.Columns * board.BoardData.CellSize.x, board.Rows * board.BoardData.CellSize.y);
-            BoardDataSO data = board.BoardData;
+            Vector2 boardSize = new(_board.Columns * _board.BoardData.CellSize.x, _board.Rows * _board.BoardData.CellSize.y);
+            BoardDataSO data = _board.BoardData;
 
             cellSpacing = new Vector2(data.CellSize.x, data.CellSize.y);
 
-            _squareMaker.CreateSquare("Background", board.transform, Vector2.zero, boardSize + Vector2.one * (data.BorderWidth * 2f),
+            _squareMaker.CreateSquare("Background", _board.transform, Vector2.zero, boardSize + Vector2.one * (data.BorderWidth * 2f),
                data.LineColor, data.SortingOrder);
 
             Vector2 firstCell = new((data.CellSize.x - boardSize.x) * 0.5f, (boardSize.y - data.CellSize.y) * 0.5f);
 
-            for (int y = 0; y < board.Rows; y++)
+            for (int y = 0; y < _board.Rows; y++)
             {
-                for (int x = 0; x < board.Columns; x++)
+                for (int x = 0; x < _board.Columns; x++)
                 {
                     //Vector2 position = firstCell + new Vector2(x * data.CellSize.x, -y * data.CellSize.y);
                     //CreateCell(x, y, position);
@@ -81,11 +113,11 @@ namespace PCM
             dragging = false;
             if (resultLabel != null) resultLabel.gameObject.SetActive(false);
             int used = 0;
-            for (int row = 0; row < board.Rows; row++)
+            for (int row = 0; row < _board.Rows; row++)
             {
-                for (int column = 0; column < board.Columns; column++)
+                for (int column = 0; column < _board.Columns; column++)
                 {
-                    if (!board.TryGetLetter(row, column, out string letter)) continue;
+                    if (!_board.TryGetLetter(row, column, out string letter)) continue;
 
                     Vector2 position = firstCell + new Vector2(column * data.CellSize.x, -row * data.CellSize.y);
                     CreateCell(column, row, position);
@@ -98,25 +130,11 @@ namespace PCM
                     item.color = data.LetterColor;
                     item.gameObject.SetActive(true);
                     item.transform.localPosition = new Vector3(
-                        (column - (board.Columns - 1) * 0.5f) * cellSpacing.x,
-                        ((board.Rows - 1) * 0.5f - row) * cellSpacing.y,
+                        (column - (_board.Columns - 1) * 0.5f) * cellSpacing.x,
+                        ((_board.Rows - 1) * 0.5f - row) * cellSpacing.y,
                         0f);
                 }
             }
-            if(conditionText == null)
-                conditionText = CreateText();
-            conditionText.anchor = TextAnchor.MiddleCenter;
-            conditionText.alignment = TextAlignment.Center;
-            conditionText.characterSize = characterSize;
-            conditionText.fontSize = fontSize;
-            conditionText.color = board.BoardData.LetterColor;
-            conditionText.text = board.ConditionString;
-            conditionText.transform.localPosition = new Vector3(
-                0f,
-                board.Rows * 0.5f + board.BoardData.BorderWidth * 2f,
-                0f
-                );
-            conditionText.gameObject.SetActive(true);
             for (int i = used; i < pool.Count; i++)
                 pool[i].gameObject.SetActive(false);
         }
@@ -138,7 +156,7 @@ namespace PCM
             {
                 dragging = false;
                 PaintSelection(false, cell);
-                if (straight && board.SelectLine(startCell, cell, out WordBoard.Cell result))
+                if (straight && _board.SelectLine(startCell, cell, out WordBoard.Cell result))
                     ShowResult($"{result.Power:0.##}점");
                 else if (resultLabel != null)
                     resultLabel.gameObject.SetActive(false);
@@ -160,20 +178,20 @@ namespace PCM
             if (!plane.Raycast(ray, out float distance)) return false;
 
             Vector3 local = transform.InverseTransformPoint(ray.GetPoint(distance));
-            cell.x = Mathf.FloorToInt(local.x / cellSpacing.x + board.Columns * 0.5f);
-            cell.y = Mathf.FloorToInt(-local.y / cellSpacing.y + board.Rows * 0.5f);
-            return board.TryGetLetter(cell.y, cell.x, out _);
+            cell.x = Mathf.FloorToInt(local.x / cellSpacing.x + _board.Columns * 0.5f);
+            cell.y = Mathf.FloorToInt(-local.y / cellSpacing.y + _board.Rows * 0.5f);
+            return _board.TryGetLetter(cell.y, cell.x, out _);
         }
 
         private void PaintSelection(bool visible, Vector2Int end)
         {
-            for (int row = 0; row < board.Rows; row++)
-                for (int column = 0; column < board.Columns; column++)
+            for (int row = 0; row < _board.Rows; row++)
+                for (int column = 0; column < _board.Columns; column++)
                 {
                     bool inside = visible &&
                         column >= Mathf.Min(startCell.x, end.x) && column <= Mathf.Max(startCell.x, end.x) &&
                         row >= Mathf.Min(startCell.y, end.y) && row <= Mathf.Max(startCell.y, end.y);
-                    pool[row * board.Columns + column].color = inside ? board.BoardData.SelectedColor : board.BoardData.LetterColor;
+                    pool[row * _board.Columns + column].color = inside ? _board.BoardData.SelectedColor : _board.BoardData.LetterColor;
                 }
         }
 
@@ -185,7 +203,7 @@ namespace PCM
                 resultLabel.name = "Word Result";
             }
             resultLabel.transform.localPosition =
-                new Vector3(0f, -(board.Rows * 0.5f + board.BoardData.BorderWidth * 2f), 0f);
+                new Vector3(0f, -(_board.Rows * 0.5f + _board.BoardData.BorderWidth * 2f), 0f);
             resultLabel.text = message;
             resultLabel.gameObject.SetActive(true);
         }
@@ -229,10 +247,10 @@ namespace PCM
         private void CreateCell(int x, int y, Vector2 position)
         {
             GameObject cell = new($"Cell ({x}, {y})");
-            cell.transform.SetParent(board.transform, false);
+            cell.transform.SetParent(_board.transform, false);
             cell.transform.localPosition = position;
 
-            BoardDataSO data = board.BoardData;
+            BoardDataSO data = _board.BoardData;
 
             _squareMaker.CreateSquare("Square", cell.transform, Vector2.zero, data.CellSize - Vector2.one * data.LineWidth, data.CellColor,
                 data.SortingOrder + 1);
