@@ -1198,6 +1198,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: 5a4263c498604376a51a96c3bc691788, type: 3}
   m_PrefabInstance: {fileID: 2200000100}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1132505405
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1132505406}
+  m_Layer: 0
+  m_Name: Word Trail Length Source
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1132505406
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1132505405}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1159032064 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7668756480914495595, guid: 7afeb08b1ef7ee34ea59e6834877892c, type: 3}
@@ -1900,10 +1931,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeBoss
       objectReference: {fileID: 0}
-    - target: {fileID: 3247077434273934249, guid: 0b89e16bd37be914f8d6c3e289f48bca, type: 3}
-      propertyPath: _cooldown
-      value: 2
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2057,3 +2084,4 @@ SceneRoots:
   - {fileID: 2013680870}
   - {fileID: 86672547}
   - {fileID: 155730759}
+  - {fileID: 1132505406}

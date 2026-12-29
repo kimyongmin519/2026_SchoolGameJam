@@ -41,7 +41,7 @@ namespace KYM.Players
             if (Health != null)
             {
                 Health.OnDamaged += OnDamaged;
-                Health.OnDeath += StopHitBlink;
+                Health.OnDeath += HandleDeath;
                 Health.OnHealthChanged += HandleHealthChanged;
             }
             _input.PointerPositionChanged += _renderer.SetPointerScreenPosition;
@@ -63,7 +63,7 @@ namespace KYM.Players
             if (Health != null)
             {
                 Health.OnDamaged -= OnDamaged;
-                Health.OnDeath -= StopHitBlink;
+                Health.OnDeath -= HandleDeath;
                 Health.OnHealthChanged -= HandleHealthChanged;
             }
             StopHitBlink();
@@ -146,6 +146,12 @@ namespace KYM.Players
                 _screenFeedbackChannel.RaiseEvent(new PlayerDamagedScreenFeedbackRequestedEvent());
             if (Health != null && !Health.IsDead)
                 _renderer?.BeginHitBlink(Health.InvulnerabilityRemaining);
+        }
+
+        private void HandleDeath()
+        {
+            StopHitBlink();
+            WordWeaponSession.GameOver();
         }
 
         private void StopHitBlink()

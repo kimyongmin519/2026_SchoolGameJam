@@ -906,10 +906,6 @@ PrefabInstance:
       value: -90
       objectReference: {fileID: 0}
     - target: {fileID: 11400001, guid: 635a1c6fe9bf46be94a470c96a13a4a5, type: 3}
-      propertyPath: _initialText
-      value: "\u3141\u3134\u3147\u3141\u3147\u3134\u3141\u3147"
-      objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 635a1c6fe9bf46be94a470c96a13a4a5, type: 3}
       propertyPath: _comboResetDelay
       value: 0.3
       objectReference: {fileID: 0}

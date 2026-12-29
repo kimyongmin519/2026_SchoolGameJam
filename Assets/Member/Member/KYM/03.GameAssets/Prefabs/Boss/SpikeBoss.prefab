@@ -190,7 +190,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3010460260957174565}
-  m_BodyType: 0
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -244,7 +244,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 1.75
+  m_Radius: 1.8
 --- !u!1 &3776546513960925779
 GameObject:
   m_ObjectHideFlags: 0
@@ -293,7 +293,7 @@ MonoBehaviour:
   _maximumRange: 2
   _windup: 0.65
   _duration: 0.2
-  _cooldown: 3
+  _cooldown: 2
   _recovery: 0
   _spikePrefab: {fileID: 8693795835719073483, guid: 56f614540a9b9c94ebcdd25b41546c13, type: 3}
   _minimumFlightTime: 2
@@ -484,6 +484,23 @@ MonoBehaviour:
   _phaseShakePosition: 0.035
   _phaseShakeRotation: 1.5
   _phaseShakeFrequency: 50
+--- !u!114 &6274913381947213062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6026172133139814299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abd2c4e486e548f2b0a6e182bf4cdc1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KYM.Enemies.Bosses.BossSpriteShatter
+  _material: {fileID: 2100000, guid: eab07fe6c8971b249b9a034786d424d9, type: 2}
+  _fragmentPixels: 4
+  _duration: 1.1
+  _spread: 0.65
+  _fadeStart: 0.15
 --- !u!114 &8646553352485546804
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -550,7 +567,7 @@ MonoBehaviour:
   _cooldown: 7.5
   _recovery: 0.5
   _radius: 2
-  _damage: 10
+  _damage: 1
   _knockback: 3
   _damageLayers:
     serializedVersion: 2
@@ -941,23 +958,6 @@ PrefabInstance:
       addedObject: {fileID: 1086963406880375261}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a83800b6ee417a84abafa08fd7b294ec, type: 3}
---- !u!114 &6274913381947213062
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6026172133139814299}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: abd2c4e486e548f2b0a6e182bf4cdc1a, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::KYM.Enemies.Bosses.BossSpriteShatter
-  _material: {fileID: 2100000, guid: eab07fe6c8971b249b9a034786d424d9, type: 2}
-  _fragmentPixels: 4
-  _duration: 1.1
-  _spread: 0.65
-  _fadeStart: 0.15
 --- !u!4 &7172137008163844893 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 756653456031049830, guid: a83800b6ee417a84abafa08fd7b294ec, type: 3}
