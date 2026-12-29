@@ -45,8 +45,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8cb0acfe2a644a988756035389802e72, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &11400001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57,8 +57,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4bca7ac2a68c428d92e552ec2e2869ea, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &11400002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69,12 +69,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9acb06a690c840f7baa84e1e56b13178, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   _screenFeedbackChannel: {fileID: 11400000, guid: 37b91319be41493a820856483cb6b7f3, type: 2}
   _settings:
     Duration: 0.2
-    PositionAmplitude: {x: 0.12, y: 0.12}
+    PositionAmplitude: {x: 0.35, y: 0.35}
     RotationAmplitude: 1
     Frequency: 25
     UseUnscaledTime: 1
@@ -88,8 +88,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ae3e4923bfdf4ab3b3083c0a9db5badd, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KYM.ScreenFeedbackSystem.ScreenFeedbackManager
   _screenFeedbackChannel: {fileID: 11400000, guid: 37b91319be41493a820856483cb6b7f3, type: 2}
   _hitFeedback: {fileID: 11400001}
-

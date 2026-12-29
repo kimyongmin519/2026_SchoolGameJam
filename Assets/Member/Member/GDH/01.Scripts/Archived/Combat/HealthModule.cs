@@ -1,6 +1,7 @@
 using System;
 using GGMLib.ModuleSystems;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace GDH
 {
@@ -12,6 +13,7 @@ namespace GDH
 
         public event Action<float, float> OnHealthChanged;
         public event Action<float, Vector2> OnDamaged;
+        public UnityEvent OnDamagedEvent;
         public event Action OnDeath;
         public float MaxHealth => maxHealth;
         public float CurrentHealth { get; private set; }
@@ -37,6 +39,7 @@ namespace GDH
 
             OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
             OnDamaged?.Invoke(damage, knockback);
+            OnDamagedEvent?.Invoke();
 
             if (IsDead) OnDeath?.Invoke();
         }

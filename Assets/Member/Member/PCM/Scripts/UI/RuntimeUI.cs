@@ -14,6 +14,7 @@ namespace PCM.UI
         [field: SerializeField, UnityEngine.Serialization.FormerlySerializedAs("voice")] public VoiceUIContainer voice { get; set; }
 
         public HudInk radar, pauseIcon;
+        [SerializeField] private HudInk healthHearts;
         public ProgressBarUI health, stamina, experience;
         public Text timer, level;
         public PauseMenu menuView;
@@ -30,7 +31,7 @@ namespace PCM.UI
         {
             if (!menuView) menuView = FindAnyObjectByType<PauseMenu>(FindObjectsInactive.Include);
             if (menuView) menuView.Bind(this);
-            if (health) health.EnableDamageTrail();
+            if (health && !healthHearts) health.EnableDamageTrail();
             if (level) levelScale = level.transform.localScale;
             elapsed=0;
             SetContacts(null);
@@ -79,7 +80,7 @@ namespace PCM.UI
         }
         private void BindPlayer(PlayerHudModule player)
         {
-            BindPlayerHealth(player ? player.Health : playerHealth);
+            BindPlayerHealth(player && player.Health ? player.Health : playerHealth);
             if (dashCooldown) dashCooldown.Bind(player ? player.Dash : null);
         }
 
@@ -96,6 +97,8 @@ namespace PCM.UI
 
         private void UpdatePlayerHealth(float current, float maximum)
         {
+            if (healthHearts)
+                healthHearts.SetHearts(Mathf.CeilToInt(current), Mathf.CeilToInt(maximum));
             if (!health) return;
             health.SetProgress(maximum > 0f ? current / maximum : 0f);
             string label = $"{current:0.##}/{maximum:0.##}";
@@ -128,11 +131,11 @@ namespace PCM.UI
             experience.SetProgress(fraction);
         }
 #if UNITY_EDITOR
-        [ContextMenu("HUD Test/Health -10")]
-        void DamagePreview() => ChangeHealth(-10);
+        [ContextMenu("HUD Test/Health -1")]
+        void DamagePreview() => ChangeHealth(-1);
 
-        [ContextMenu("HUD Test/Health +10")]
-        void HealPreview() => ChangeHealth(10);
+        [ContextMenu("HUD Test/Health +1")]
+        void HealPreview() => ChangeHealth(1);
 
         [ContextMenu("HUD Test/Level -1")]
         void LevelDownPreview() => ChangeProgress(-1, 0);
@@ -148,6 +151,13 @@ namespace PCM.UI
 
         void ChangeHealth(int delta)
         {
+            if (Application.isPlaying && boundHealth)
+            {
+                if (delta < 0) boundHealth.TakeDamage(-delta);
+                else boundHealth.Heal(delta);
+                return;
+            }
+
             if (!health) return;
             int max = 100;
             if (health.normal)
@@ -159,7 +169,8 @@ namespace PCM.UI
             }
             int hp = Mathf.RoundToInt(health.progress * max);
             RecordPreview(health);
-            health.SetValue(Mathf.Clamp(hp + delta, 0, max), max);
+            if (healthHearts) UnityEditor.Undo.RecordObject(healthHearts, "HUD Test");
+            UpdatePlayerHealth(Mathf.Clamp(hp + delta, 0, max), max);
         }
 
         void ChangeProgress(int levels, int percent)

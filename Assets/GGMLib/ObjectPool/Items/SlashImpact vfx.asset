@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: SlashImpact vfx
   m_EditorClassIdentifier: ObjectPool_Runtime_assembly::GGMLib.ObjectPool.Runtime.PoolItemSO
   itemName: SlashImpact vfx
-  prefab: {fileID: 628292902066992724, guid: c6b4901e41100224e98ea0a60c9d0ac9, type: 3}
+  prefab: {fileID: 7407138658186634173, guid: 201a5b28800d41e4f93a21a368b48e1b, type: 3}
   initCount: 10
