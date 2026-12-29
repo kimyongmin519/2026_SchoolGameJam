@@ -415,10 +415,10 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 387b37599b8dac04c941e3de5c2eb395, type: 3}
-    m_FontSize: 66
+    m_FontSize: 44
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 4
     m_MaxSize: 66
     m_Alignment: 0
     m_AlignByGeometry: 0
@@ -426,7 +426,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\uC81C1\uB77C\uC6B4\uB4DC"
+  m_Text: "\uC81C 1\uB77C\uC6B4\uB4DC"
 --- !u!114 &551598925
 MonoBehaviour:
   m_ObjectHideFlags: 0
