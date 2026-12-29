@@ -44,6 +44,7 @@ namespace PCM
         [SerializeField, Min(0f)] private float bonusMultiplier = 2f;
         [SerializeField] private UnityEvent<string, float> wordSelected = new();
 
+        private WordDictionary _wordDict;
         private string[,] board = new string[0, 0];
         private string _conditionString;
         private readonly Dictionary<string, Word> playable = new(StringComparer.Ordinal);
@@ -51,6 +52,7 @@ namespace PCM
         [SerializeField, Min(0f)] private float unlistedBasePower = 10f;
 
         private const string FallbackLetters = "가나다라마바사아자차카타파하";
+
         public int Rows => board.GetLength(0);
         public int Columns => board.GetLength(1);
         public Rule ActiveRule => rule;
@@ -65,6 +67,8 @@ namespace PCM
         private void Start()
         {
             if (Rows == 0) Rebuild();
+            if (_wordDict == null)
+                _wordDict = new WordDictionary();
         }
 
         public void SetSize(int rowCount, int columnCount)
@@ -116,8 +120,8 @@ namespace PCM
             previousWords.UnionWith(placed);
             if (letters.Count == 0) letters.AddRange(SplitLetters(FallbackLetters));
             for (int row = 0; row < Rows; row++)
-            for (int column = 0; column < Columns; column++)
-                board[row, column] ??= letters[UnityEngine.Random.Range(0, letters.Count)];
+                for (int column = 0; column < Columns; column++)
+                    board[row, column] ??= letters[UnityEngine.Random.Range(0, letters.Count)];
 
             BoardChanged?.Invoke();
         }
@@ -163,12 +167,12 @@ namespace PCM
             string[] letters = SplitLetters(word);
             var starts = new List<(int row, int column, int dy, int dx)>();
             for (int row = 0; row < Rows; row++)
-            for (int column = 0; column < Columns; column++)
-            {
-                if (CanPlace(row, column, 0, 1, letters.Length)) starts.Add((row, column, 0, 1));
-                if (letters.Length > 1 && CanPlace(row, column, 1, 0, letters.Length))
-                    starts.Add((row, column, 1, 0));
-            }
+                for (int column = 0; column < Columns; column++)
+                {
+                    if (CanPlace(row, column, 0, 1, letters.Length)) starts.Add((row, column, 0, 1));
+                    if (letters.Length > 1 && CanPlace(row, column, 1, 0, letters.Length))
+                        starts.Add((row, column, 1, 0));
+                }
 
             if (starts.Count == 0) return false;
             var start = starts[UnityEngine.Random.Range(0, starts.Count)];
@@ -275,9 +279,11 @@ namespace PCM
             var text = new System.Text.StringBuilder();
             for (int i = 0; i < count; i++) text.Append(board[start.y + i * dy, start.x + i * dx]);
             string selectedText = text.ToString();
+
+            if (!_wordDict.IsValidWord(selectedText))                    // <--------- Real word chcek
+                return false;
             if (!playable.TryGetValue(selectedText, out Word word))
                 word = new Word { text = selectedText, basePower = unlistedBasePower };
-
             result = Evaluate(word);
             wordSelected.Invoke(word.text, result.Power);
             return true;
@@ -325,8 +331,8 @@ namespace PCM
             "ㄻㄹㅁ", "ㄼㄹㅂ", "ㄽㄹㅅ", "ㄾㄹㅌ", "ㄿㄹㅍ", "ㅀㄹㅎ", "ㅁ", "ㅂ",
             "ㅄㅂㅅ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"
         };
-        private static readonly int[] InitialStrokes = { 1,2,1,2,4,3,3,4,8,2,4,1,3,6,4,2,3,4,3 };
-        private static readonly int[] VowelStrokes = { 2,3,3,4,2,3,3,4,2,4,5,3,3,2,4,5,3,3,1,2,1 };
+        private static readonly int[] InitialStrokes = { 1, 2, 1, 2, 4, 3, 3, 4, 8, 2, 4, 1, 3, 6, 4, 2, 3, 4, 3 };
+        private static readonly int[] VowelStrokes = { 2, 3, 3, 4, 2, 3, 3, 4, 2, 4, 5, 3, 3, 2, 4, 5, 3, 3, 1, 2, 1 };
 
         private static bool MatchesText(string word, string condition)
         {
