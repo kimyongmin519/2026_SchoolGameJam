@@ -1,10 +1,11 @@
 using System;
 using GDH;
 using GGMLib.EventSystem;
+using KYM.Enemies.Bosses;
 using Member.Member.KYM.Scripts.Agents;
 using UnityEngine;
 
-namespace KYM.Enemies.Bosses
+namespace Member.Member.KYM.Scripts.Enemies.Boss
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Rigidbody2D))]
@@ -24,6 +25,8 @@ namespace KYM.Enemies.Bosses
         public HealthModule Health => _healthModule;
         public BossMovementModule Movement { get; private set; }
         public BossSkillModule Skills { get; private set; }
+        public BossPhaseModule Phases { get; private set; }
+        public float StunRemaining { get; private set; }
         public Transform Target => _target;
         public BossStateType CurrentState => _stateMachine?.CurrentState ?? BossStateType.Idle;
         public bool HasTarget => _target != null && _target.gameObject.activeInHierarchy &&
@@ -40,6 +43,7 @@ namespace KYM.Enemies.Bosses
             Body.freezeRotation = true;
             Movement = GetModule<BossMovementModule>();
             Skills = GetModule<BossSkillModule>();
+            Phases = GetModule<BossPhaseModule>();
             _stateMachine = new BossStateMachine(this);
             SetTarget(_target);
 
@@ -55,6 +59,7 @@ namespace KYM.Enemies.Bosses
             if (_stateMachine == null || Health == null || Movement == null || Skills == null)
                 return;
             Health.OnDeath += OnDeath;
+            StunRemaining = 0f;
             _nextTargetSearchTime = 0f;
             _stateMachine.Start(Health.IsDead ? BossStateType.Death : BossStateType.Idle);
         }
@@ -64,6 +69,7 @@ namespace KYM.Enemies.Bosses
             if (Health != null)
                 Health.OnDeath -= OnDeath;
             _stateMachine?.Stop();
+            Phases?.CancelTransition();
             Skills?.CancelCurrent();
             Movement?.Stop();
         }
@@ -81,7 +87,11 @@ namespace KYM.Enemies.Bosses
                 GameObject player = GameObject.FindGameObjectWithTag("Player");
                 SetTarget(player != null ? player.transform : null);
             }
-            Skills.TickCooldowns(Time.fixedDeltaTime);
+            Phases?.Tick(Time.fixedDeltaTime);
+            if (!isActiveAndEnabled || Health.IsDead)
+                return;
+            if (Phases == null || !Phases.IsTransitioning)
+                Skills.TickCooldowns(Time.fixedDeltaTime);
             _stateMachine.Tick(Time.fixedDeltaTime);
         }
 
@@ -97,13 +107,36 @@ namespace KYM.Enemies.Bosses
             if (!isActiveAndEnabled || Health == null || Health.IsDead)
                 return;
             Skills.CancelCurrent();
+            Phases?.ResetPhase();
             Skills.ResetCooldowns();
+            StunRemaining = 0f;
             _stateMachine.Start(BossStateType.Idle);
         }
 
         private void OnDeath()
         {
+            StunRemaining = 0f;
+            Phases?.CancelTransition();
             _stateMachine.Change(BossStateType.Death);
+        }
+
+        public void Stun(float duration)
+        {
+            if (!isActiveAndEnabled || Health == null || Health.IsDead || duration <= 0f || (Phases != null && Phases.IsTransitioning))
+                return;
+            StunRemaining = Mathf.Max(StunRemaining, duration);
+            _stateMachine.Change(BossStateType.Stun);
+        }
+
+        internal void TickStun(float deltaTime)
+        {
+            StunRemaining = Mathf.Max(0f, StunRemaining - Mathf.Max(0f, deltaTime));
+        }
+
+        internal void BeginPhaseTransition()
+        {
+            StunRemaining = 0f;
+            _stateMachine.Change(BossStateType.PhaseTransition);
         }
 
         internal void NotifyStateChanged(BossStateType state)

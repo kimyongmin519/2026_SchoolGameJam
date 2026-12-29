@@ -9,33 +9,41 @@ namespace KYM.Players
     {
         [SerializeField, Min(0f)] private float _moveSpeed = 5f;
 
-        private Transform _ownerTransform;
+        private Rigidbody2D _body;
         private Vector2 _moveDirection;
         private Vector2 _dashVelocity;
         private float _dashRemaining;
 
         public bool IsDashing => _dashRemaining > 0f;
+        public event Action DashStarted;
         public event Action DashFinished;
 
         public void Initialize(ModuleOwner owner)
         {
-            _ownerTransform = owner.transform;
+            _body = owner.GetComponent<Rigidbody2D>();
+            if (_body == null)
+                _body = owner.gameObject.AddComponent<Rigidbody2D>();
+            _body.gravityScale = 0f;
+            _body.constraints |= RigidbodyConstraints2D.FreezeRotation;
         }
 
         public void SetMoveInput(Vector2 input)
         {
             // Keep diagonal movement at the same speed as horizontal/vertical movement.
             _moveDirection = Vector2.ClampMagnitude(input, 1f);
+            if (_body != null && !IsDashing && _moveDirection == Vector2.zero)
+                _body.linearVelocity = Vector2.zero;
         }
 
         public bool TryStartDash(Vector2 direction, float distance, float duration)
         {
-            if (!isActiveAndEnabled || _ownerTransform == null || IsDashing ||
+            if (!isActiveAndEnabled || _body == null || IsDashing ||
                 direction.sqrMagnitude <= 0f || distance <= 0f || duration <= 0f)
                 return false;
 
             _dashVelocity = direction.normalized * (distance / duration);
             _dashRemaining = duration;
+            DashStarted?.Invoke();
             return true;
         }
 
@@ -46,19 +54,21 @@ namespace KYM.Players
 
             _dashRemaining = 0f;
             _dashVelocity = Vector2.zero;
+            if (_body != null)
+                _body.linearVelocity = Vector2.zero;
             DashFinished?.Invoke();
         }
 
-        private void Update()
+        private void FixedUpdate()
         {
-            if (_ownerTransform == null)
+            if (_body == null)
                 return;
 
             if (IsDashing)
             {
-                // Clamp the final step so low frame rates cannot extend the dash distance.
-                float step = Mathf.Min(Time.deltaTime, _dashRemaining);
-                _ownerTransform.position += (Vector3)(_dashVelocity * step);
+                // Scale the final physics step to preserve the configured dash distance.
+                float step = Mathf.Min(Time.fixedDeltaTime, _dashRemaining);
+                _body.linearVelocity = _dashVelocity * (step / Time.fixedDeltaTime);
                 _dashRemaining = Mathf.Max(0f, _dashRemaining - step);
                 if (!IsDashing)
                 {
@@ -68,14 +78,15 @@ namespace KYM.Players
                 return;
             }
 
-            Vector3 displacement = new Vector3(_moveDirection.x, _moveDirection.y, 0f);
-            _ownerTransform.position += displacement * (_moveSpeed * Time.deltaTime);
+            _body.linearVelocity = _moveDirection * _moveSpeed;
         }
 
         private void OnDisable()
         {
             CancelDash();
             _moveDirection = Vector2.zero;
+            if (_body != null)
+                _body.linearVelocity = Vector2.zero;
         }
     }
 }

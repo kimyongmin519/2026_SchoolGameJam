@@ -5,13 +5,14 @@ using UnityEngine;
 namespace KYM.Players
 {
     [DisallowMultipleComponent]
-    [RequireComponent(typeof(PlayerInputReader))]
+    [RequireComponent(typeof(PlayerInputReader), typeof(Rigidbody2D))]
     public class PlayerController : ModuleOwner
     {
         [SerializeField] private TextWeaponModule _weapon;
         private PlayerInputReader _input;
         private PlayerMovementModule _movement;
         private PlayerRenderer _renderer;
+        private WordThrowModule _wordThrow;
 
         public PlayerDashSkill DashSkill { get; private set; }
 
@@ -24,6 +25,7 @@ namespace KYM.Players
             DashSkill = GetModule<PlayerDashSkill>();
             if (_weapon == null)
                 _weapon = GetComponentInChildren<TextWeaponModule>();
+            _wordThrow = GetComponentInChildren<WordThrowModule>();
         }
 
         private void OnEnable()
@@ -31,6 +33,9 @@ namespace KYM.Players
             _input.MoveChanged += _movement.SetMoveInput;
             _input.PointerPositionChanged += _renderer.SetPointerScreenPosition;
             _input.AttackRequested += UseSkill;
+            _input.ThrowRequested += ThrowWord;
+            _input.ThrowChargeStarted += BeginThrowCharge;
+            _input.ThrowCanceled += CancelThrow;
             _input.DashRequested += UseDash;
             _movement.SetMoveInput(_input.MoveInput);
             if (_input.HasPointerPosition)
@@ -41,6 +46,10 @@ namespace KYM.Players
         {
             _input.MoveChanged -= _movement.SetMoveInput;
             _input.AttackRequested -= UseSkill;
+            _input.ThrowRequested -= ThrowWord;
+            _input.ThrowChargeStarted -= BeginThrowCharge;
+            _input.ThrowCanceled -= CancelThrow;
+            CancelThrow();
             _input.DashRequested -= UseDash;
             DashSkill?.Cancel();
             _weapon?.CancelAttack();
@@ -61,6 +70,25 @@ namespace KYM.Players
         {
             if (isActiveAndEnabled)
                 DashSkill?.TryUse();
+        }
+
+        public void ThrowWord()
+        {
+            if (isActiveAndEnabled && _renderer != null)
+                _wordThrow?.TryRelease(_input.HasPointerPosition
+                    ? _renderer.GetAimDirection(_input.PointerScreenPosition)
+                    : _renderer.FacingDirection);
+        }
+
+        public void BeginThrowCharge()
+        {
+            if (isActiveAndEnabled)
+                _wordThrow?.TryBeginCharge();
+        }
+
+        private void CancelThrow()
+        {
+            _wordThrow?.Cancel();
         }
     }
 }

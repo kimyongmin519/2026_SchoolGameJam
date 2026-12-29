@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using GGMLib.AnimateSystem;
 using GGMLib.EventSystem;
 using GGMLib.ModuleSystems;
@@ -23,6 +24,16 @@ namespace KYM.CombatSystem
         [SerializeField] private PlayerRenderer _renderer;
         [SerializeField, Min(0)] private int _animationLayer;
         [SerializeField] private GameEventChannelSO _eventChannel;
+        [Header("Word Throw")]
+        [SerializeField, Min(0.1f)] private float _throwSpeed = 18f;
+        [SerializeField, Min(0.1f)] private float _pickupRadius = 1f;
+        [SerializeField, Min(0.1f)] private float _throwMaxDistance = 30f;
+        [SerializeField] private LayerMask _wallLayers = 1 << 3;
+        [Header("Unarmed Weapon")]
+        [SerializeField] private AnimParamSO[] _fistAttacks = Array.Empty<AnimParamSO>();
+        [SerializeField, Min(0.1f)] private float _fistReach = 0.8f;
+        [SerializeField] private Vector2 _fistHitSize = new Vector2(0.65f, 0.65f);
+        [SerializeField, Min(0f)] private float _fistDamageMultiplier = 0.6f;
 
         private TextMesh _textMesh;
         private MeshRenderer _textRenderer;
@@ -33,12 +44,20 @@ namespace KYM.CombatSystem
         private readonly MeleeComboSequence _combo = new MeleeComboSequence();
         private AgentTrigger _attackEvents;
         private bool _initialized;
+        private Transform _ownerRoot;
+        private readonly WordWeaponInventory _inventory = new WordWeaponInventory();
+        private readonly List<ThrownWord> _thrownWords = new List<ThrownWord>();
+        private int _nextFist;
+        private int _activeFist;
 
         public string CurrentText { get; private set; } = string.Empty;
         public bool IsAttacking => _combo.IsAttacking;
         public int CurrentComboStep => _combo.CurrentStep + 1;
         public bool IsComboWindowOpen => _combo.IsComboWindowOpen;
+        public IReadOnlyList<string> Words => _inventory.Words;
+        public bool IsUnarmed => CurrentText.Length == 0;
         public event Action<string> TextChanged;
+        public event Action InventoryChanged;
         public event Action<int> ComboAttackStarted;
 
         public void Initialize(ModuleOwner owner)
@@ -46,6 +65,7 @@ namespace KYM.CombatSystem
             if (_initialized)
                 return;
             _initialized = true;
+            _ownerRoot = owner != null ? owner.transform : transform.root;
             _damage = GetComponent<TextWeaponDamageModule>();
             _damage.Initialize(owner);
             if (_renderer == null)
@@ -140,9 +160,20 @@ namespace KYM.CombatSystem
             if (!_initialized)
                 Initialize(GetComponentInParent<ModuleOwner>());
             string value = (text ?? string.Empty).Replace('\r', ' ').Replace('\n', ' ').Trim();
+            if (value.Length == 0)
+                _inventory.Clear();
+            else
+                _inventory.Acquire(value);
+            EquipText(_inventory.Current);
+            InventoryChanged?.Invoke();
+        }
+
+        private void EquipText(string value)
+        {
+            // Identical strings are still separate inventory entries.
+            CancelAttack();
             if (CurrentText == value)
                 return;
-            CancelAttack();
             string previous = CurrentText;
             CurrentText = value;
             _textMesh.text = value;
@@ -172,6 +203,8 @@ namespace KYM.CombatSystem
             if (!CanAttack() || Time.timeScale <= 0f ||
                 (_renderer.IsPlayingAnimation && !IsAttacking))
                 return false;
+            if (IsUnarmed)
+                return TryFistAttack();
             _combo.Configure(_comboAttacks.Length);
             bool continuing = IsAttacking;
             if (!_combo.TryRequest(out int step))
@@ -193,8 +226,57 @@ namespace KYM.CombatSystem
 
         private bool CanAttack()
         {
-            return _initialized && isActiveAndEnabled && CurrentText.Length > 0 &&
-                _renderer != null && _renderer.isActiveAndEnabled && _comboAttacks.Length > 0;
+            return _initialized && isActiveAndEnabled &&
+                _renderer != null && _renderer.isActiveAndEnabled && (IsUnarmed || _comboAttacks.Length > 0);
+        }
+
+        private bool TryFistAttack()
+        {
+            if (IsAttacking)
+                return false;
+            _combo.Configure(1);
+            if (!_combo.TryRequest(out _))
+                return false;
+            _restLocalRotation = transform.localRotation;
+            _activeFist = _nextFist;
+            bool started = _fistAttacks.Length > _activeFist && _fistAttacks[_activeFist] != null
+                ? _renderer.TryPlayAnimation(_fistAttacks[_activeFist], _animationLayer)
+                : _renderer.TryPlayAnimation(_activeFist == 0 ? "RightPunch" : "LeftPunch", _animationLayer);
+            if (!started)
+            {
+                CancelAttack();
+                return false;
+            }
+            _nextFist = 1 - _activeFist;
+            _damage.BeginAttack();
+            ComboAttackStarted?.Invoke(_activeFist + 1);
+            return true;
+        }
+
+        public bool TryThrow(Vector2 direction)
+        {
+            if (!_initialized || !isActiveAndEnabled || Time.timeScale <= 0f || IsUnarmed ||
+                direction.sqrMagnitude < 0.0001f || _renderer == null || !_renderer.isActiveAndEnabled ||
+                (_renderer.IsPlayingAnimation && !IsAttacking))
+                return false;
+            CancelAttack();
+            return LaunchWord(direction, 1f, 1f);
+        }
+
+        internal bool LaunchWord(Vector2 direction, float damageMultiplier, float speedMultiplier)
+        {
+            if (!_initialized || !isActiveAndEnabled || Time.timeScale <= 0f || IsUnarmed ||
+                direction.sqrMagnitude < 0.0001f || _renderer == null || !_renderer.isActiveAndEnabled)
+                return false;
+            var projectile = new GameObject("Thrown Word").AddComponent<ThrownWord>();
+            projectile.Initialize(this, _ownerRoot, _textMesh, _damage, direction,
+                _throwSpeed * speedMultiplier, _pickupRadius, _throwMaxDistance, _wallLayers, damageMultiplier);
+            _thrownWords.RemoveAll(word => word == null);
+            _thrownWords.Add(projectile);
+            _inventory.TryRemoveCurrent(out _);
+            EquipText(_inventory.Current);
+            InventoryChanged?.Invoke();
+            return true;
         }
 
         private void Update()
@@ -241,7 +323,19 @@ namespace KYM.CombatSystem
             if (!IsAttacking || IsComboWindowOpen || !CanAttack() ||
                 !_renderer.IsPlayingAnimation || Time.timeScale <= 0f)
                 return;
-            _damage.Cast(_textRenderer);
+            if (IsUnarmed)
+            {
+                // Punch clips have no hit events; use their forward extension as the hit window.
+                if (!_renderer.TryGetAnimationProgress(out float progress, out _) ||
+                    progress < 0.2f || progress > 0.65f)
+                    return;
+                Vector2 direction = _renderer.FacingDirection;
+                Vector2 center = (Vector2)_ownerRoot.position + direction * _fistReach;
+                _damage.Cast(center, _fistHitSize,
+                    Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg, _fistDamageMultiplier);
+            }
+            else
+                _damage.Cast(_textRenderer);
         }
 
         public void CancelAttack()
@@ -265,6 +359,16 @@ namespace KYM.CombatSystem
 
         private void OnDestroy()
         {
+            foreach (ThrownWord word in _thrownWords)
+            {
+                if (word != null)
+                {
+                    if (Application.isPlaying)
+                        Destroy(word.gameObject);
+                    else
+                        DestroyImmediate(word.gameObject);
+                }
+            }
             if (_runtimeFont != null)
             {
                 if (Application.isPlaying)

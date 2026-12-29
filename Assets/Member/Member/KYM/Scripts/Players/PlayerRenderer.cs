@@ -34,6 +34,7 @@ namespace KYM.Players
         private bool _hasHitEvent;
         private bool _hasTimedClip;
         private AnimParamSO _weaponIdleAnimation;
+        private bool _holdAnimationEnd;
 
         public bool IsPlayingAnimation { get; private set; }
         public Vector2 FacingDirection
@@ -103,6 +104,14 @@ namespace KYM.Players
             FinishPlayback(false);
         }
 
+        public bool TryPlayHeldAnimation(AnimParamSO animation, int layerIndex = 0)
+        {
+            if (!TryPlayAnimation(animation, layerIndex))
+                return false;
+            _holdAnimationEnd = true;
+            return true;
+        }
+
         public void CompleteAnimationPlayback()
         {
             if (!IsPlayingAnimation)
@@ -164,6 +173,20 @@ namespace KYM.Players
         public void ClearTarget()
         {
             _hasTarget = false;
+        }
+
+        public Vector2 GetAimDirection(Vector2 screenPosition)
+        {
+            if (_worldCamera == null)
+                _worldCamera = Camera.main;
+            if (_worldCamera == null)
+                return FacingDirection;
+            Ray ray = _worldCamera.ScreenPointToRay(screenPosition);
+            var plane = new Plane(Vector3.forward, transform.position);
+            if (!plane.Raycast(ray, out float distance))
+                return FacingDirection;
+            Vector2 direction = ray.GetPoint(distance) - transform.position;
+            return direction.sqrMagnitude > 0.000001f ? direction.normalized : FacingDirection;
         }
 
         public void SetHandsHidden(bool hidden)
@@ -242,6 +265,7 @@ namespace KYM.Players
             _requestedFrame = Time.frameCount;
             _waitingForAnimation = true;
             _checkedHitEvent = false;
+            _holdAnimationEnd = false;
             IsPlayingAnimation = true;
             return true;
         }
@@ -313,7 +337,7 @@ namespace KYM.Players
                     return;
 
                 _waitingForAnimation = false;
-                if (!state.loop && state.normalizedTime >= 1f)
+                if (!state.loop && state.normalizedTime >= 1f && !_holdAnimationEnd)
                     FinishPlayback(true);
                 return;
             }

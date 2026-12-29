@@ -1,18 +1,48 @@
 # 텍스트 무기
 
-기존 총·칼·망치·창·주먹 분류와 스프라이트 무기 교체 시스템을 제거했습니다.
+기존 총·칼·망치·창 분류와 스프라이트 무기 교체 시스템을 제거했습니다.
 주입받은 문자열 자체를 월드 공간에 표시하고 첫 글자의 끝을 손에 고정해 휘두릅니다.
 
 - `TextWeaponModule`: 텍스트 표시, 길이 제한, 장착 및 휘두르기. Visual의 손 아래에 붙입니다.
 - `TextWeaponDamageModule`: 표시된 텍스트의 회전된 사각형으로 피해를 판정합니다. 무기와 같은 오브젝트에 붙입니다.
 - `VoiceWeaponCombatModule`: `VoiceWeapon.onStartSound`의 문자열을 그대로 주입합니다. 기존 라벨별 무기 매핑은 필요 없습니다.
-- `PlayerInputReader`: New Input System의 마우스 왼쪽 버튼으로 공격을 요청합니다.
+- `WordWeaponInventory`: 획득 순서와 현재 장착 단어를 관리합니다. 같은 문자열도 별도 무기로 보관합니다.
+- `ThrownWord`: 투척 이동, 피해 판정, 벽 고정 및 근접 회수를 처리합니다.
+- `WordThrowModule`: 우클릭 차징, 애니메이션 재생 및 발사 이벤트를 처리합니다. 텍스트 무기와 같은 오브젝트에 붙입니다.
+- `PlayerInputReader`: New Input System의 왼쪽 버튼으로 공격, 오른쪽 버튼의 누름·뗌으로 차징·투척을 요청합니다.
 
 `TestScene`의 오른손에 `TextWeapon.prefab`을 연결했습니다. 초기 예시 단어는 `김용민`입니다.
 `TextWeaponModule.SetText("김용민")` 또는 `VoiceWeaponCombatModule.InjectText("김용민")`으로
-어떤 문자열이든 전달할 수 있습니다. `SetText`는 장착만 하며 `InjectText`는 기본적으로 장착 후 한 번 공격합니다.
+어떤 문자열이든 전달할 수 있습니다. 새 단어는 소지 목록에 추가되어 즉시 장착되며 이전 단어도 보존됩니다.
+`SetText`는 획득·장착만 하며 `InjectText`는 기본적으로 장착 후 한 번 공격합니다.
 Inspector의 `Attack On Injection`을 끄면 주입 후 클릭으로만 공격합니다.
-주입된 단어는 음성이 끝나도 계속 장착되며 빈 문자열을 `SetText`로 전달하면 해제합니다.
+주입된 단어는 음성이 끝나도 계속 장착되며 빈 문자열을 `SetText`로 전달하면 소지 단어 전체를 비웁니다.
+`Words`로 획득 순서의 소지 목록을 읽고 `InventoryChanged`로 소지 목록 변경을 구독할 수 있습니다.
+
+우클릭을 누르면 `WordCharge` 애니메이션으로 손과 단어를 뒤로 당기며 차징합니다.
+최대 차징 후에도 버튼을 누르는 동안 마지막 준비 자세를 유지합니다.
+버튼을 놓으면 `WordThrow` 애니메이션으로 손을 앞으로 뻗고, 0.1초의 `ThrowEventTrigger`에서 단어를 발사합니다.
+발사 방향은 버튼을 놓는 시점의 마우스 방향이며, 발사 전에는 단어를 소비하지 않습니다.
+발사하면 남은 단어 중 먼저 획득한 단어를 장착합니다.
+짧게 클릭하면 기본 피해량·속도로 투척하며, 기본 1초 차징 시 피해량 2배·속도 1.5배로 증가합니다.
+`Word Throw Module > Charge Duration`, `Max Damage Multiplier`, `Max Speed Multiplier`로 조절합니다.
+중간 차징은 비례 보간하며, 거리·넉백은 기존 값을 사용합니다.
+차징과 투척 후딜레이 중에는 근접 공격 및 추가 차징을 시작하지 않습니다.
+단어 교체·회수·입력 또는 무기 비활성화 시 진행 중인 차징·투척을 취소합니다.
+발사 전 취소하면 단어가 보존됩니다. 일시 정지 중 버튼을 놓으면 차징을 취소하여 입력이 남지 않게 합니다.
+`WordThrowModule.IsCharging`, `IsThrowing`, `ChargeNormalized`, `StateChanged`, `ChargeChanged`로 UI를 연결할 수 있습니다.
+`TextWeaponModule.TryThrow`는 애니메이션 없는 기본 투척 API이며 플레이어 입력은 차징 모듈로 연결합니다.
+투척한 단어는 소지 목록에서 빠지며 이동 경로의 적마다 한 번씩 피해를 줍니다.
+`Wall Layers`의 비트리거 Collider2D에 닿으면 글자 끝이 살짝 박힌 상태로 정지합니다.
+벽 뒤의 대상은 공격하지 않으며, 벽이 없으면 `Throw Max Distance`에서 멈춰 회수할 수 있습니다.
+정지한 단어에 `Pickup Radius` 이내로 접근하면 자동 회수하여 즉시 장착합니다.
+회수 전 장착 단어는 소지 목록에 남고, 회수한 단어는 새 획득 순서로 목록 끝에 추가됩니다.
+투척 직후 0.25초 동안은 회수하지 않으며 일시 정지 중에는 투척·이동·회수를 하지 않습니다.
+투사체 피해량·대상 레이어·넉백·트리거 설정은 투척 시점의 피해 모듈 설정을 복사합니다.
+
+소지 단어가 없으면 글자를 숨기고 기존 `RightPunch` / `LeftPunch` 애니메이션으로 번갈아 공격합니다.
+주먹은 던질 수 없으며, 피해량은 기존 피해량에 `Fist Damage Multiplier`를 곱합니다.
+`Fist Reach`, `Fist Hit Size`로 주먹 판정 범위를 조절합니다. 주먹은 기존 클립을 사용합니다.
 기존 음성 인식기는 학습된 라벨을 반환하므로 새 단어를 음성으로 인식하려면 해당 모델에 학습되어 있어야 합니다.
 문자열 주입 API에는 라벨 제한이 없습니다.
 
@@ -41,7 +71,9 @@ End 이후의 다음 클릭은 항상 첫 타부터 시작합니다. 별도 콤�
 
 이벤트 채널을 통한 장착 요청에는 `TextWeaponRequestedEvent(weapon, text)`를 사용합니다.
 장착 변경 시 `TextChanged`와 `TextWeaponChangedEvent`가 발생합니다.
-새 애니메이션 클립은 추가하지 않습니다. 텍스트는 기존 Sword의 손·무기 회전 곡선을 따라갑니다.
+근접 공격의 텍스트는 기존 Sword의 손·무기 회전 곡선을 따라갑니다.
+차징과 투척에는 요청에 따라 `WordCharge` / `WordThrow` 클립과 Animator 상태를 추가했습니다.
+재생은 `Animator.Play()`를 사용합니다. 발사 시점은 `WordThrow` 클립의 `ThrowEventTrigger` 이벤트로 조절합니다.
 명중은 공격 시작부터 `ComboWindowOpenTrigger`까지 매 프레임 `LateUpdate`에서 판정합니다.
 애니메이션, 조준 회전, 텍스트 크기 보정 후의 텍스트 크기와 회전에 맞춘 `Physics2D.OverlapBox`를 사용합니다.
 `AttackEventTrigger`에서도 같은 판정을 수행하며, 한 타에 같은 대상은 한 번만 피해를 받습니다.

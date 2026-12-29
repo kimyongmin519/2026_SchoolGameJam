@@ -1,3 +1,5 @@
+using Member.Member.KYM.Scripts.Enemies.Boss;
+
 namespace KYM.Enemies.Bosses
 {
     /// <summary>States are allocated once. State callbacks can safely cancel the current action.</summary>
@@ -15,7 +17,7 @@ namespace KYM.Enemies.Bosses
             _states = new State[]
             {
                 new IdleState(this), new MoveState(this), new SkillState(this),
-                new RecoveryState(this), new DeathState(this)
+                new RecoveryState(this), new DeathState(this), new StunState(this), new PhaseTransitionState(this)
             };
         }
 
@@ -125,6 +127,41 @@ namespace KYM.Enemies.Bosses
             {
                 _remaining -= deltaTime;
                 if (!Owner.HasTarget || _remaining <= 0f)
+                    Machine.Decide();
+            }
+        }
+
+        private sealed class PhaseTransitionState : State
+        {
+            public override BossStateType Type => BossStateType.PhaseTransition;
+            public PhaseTransitionState(BossStateMachine machine) : base(machine) { }
+            public override void Enter()
+            {
+                Owner.Skills.CancelCurrent();
+                Owner.Movement.Stop();
+            }
+            public override void Tick(float deltaTime)
+            {
+                Owner.Movement.Stop();
+                if (Owner.Phases == null || !Owner.Phases.IsTransitioning)
+                    Machine.Decide();
+            }
+        }
+
+        private sealed class StunState : State
+        {
+            public override BossStateType Type => BossStateType.Stun;
+            public StunState(BossStateMachine machine) : base(machine) { }
+            public override void Enter()
+            {
+                Owner.Skills.CancelCurrent();
+                Owner.Movement.Stop();
+            }
+            public override void Tick(float deltaTime)
+            {
+                Owner.Movement.Stop();
+                Owner.TickStun(deltaTime);
+                if (Owner.StunRemaining <= 0f)
                     Machine.Decide();
             }
         }
