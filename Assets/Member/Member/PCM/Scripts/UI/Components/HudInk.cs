@@ -7,13 +7,17 @@ namespace PCM.UI.Components
     [RequireComponent(typeof(CanvasRenderer))]
     public sealed class HudInk : MaskableGraphic
     {
-        public enum Kind { Face, Heart, Bolt, Gauge, Pause, Radar, Capsule, Weapon, Mic, Wave, Experience, Divider, Fill }
+        public const float PixelStep = 4f;
+
+        public enum Kind { Face, Heart, Bolt, Gauge, Pause, Radar, Capsule, Weapon, Mic, Wave, Experience, Divider, Fill, Dash, HealthHearts }
         public Kind kind;
         [Range(0,1)] public float progress = 1;
         public string weapon = "칼";
         public bool paused;
         public Vector2[] contacts = new Vector2[0];
         public readonly float[] levels = new float[33];
+        [SerializeField, Min(0)] private int heartSlots = 3;
+        [SerializeField, Min(0)] private int filledHearts = 3;
         VertexHelper mesh;
         Color32 ink;
         float w,h;
@@ -75,7 +79,7 @@ namespace PCM.UI.Components
         void PixelFrame(float size)
         {
             const float stroke = 2f;
-            const float step = 5f;
+            const float step = PixelStep;
             float radius = size / 2f - stroke / 2f;
             Color32 outline = ink;
             ink = new Color(.07f, .07f, .07f, .88f);
@@ -107,11 +111,63 @@ namespace PCM.UI.Components
 
         void PixelHeart()
         {
-            float pixel = Mathf.Min(w, h) / 10f;
+            float pixel = Mathf.Min(PixelStep, Mathf.Min(w / 9f, h / 8f));
             for (int row = 0; row < HeartPixels.Length; row++)
             for (int column = 0; column < HeartPixels[row].Length; column++)
                 if (HeartPixels[row][column] == '#')
                     Box((column - 4f) * pixel, (3.5f - row) * pixel, pixel, pixel);
+        }
+        public void SetHearts(int current, int maximum)
+        {
+            maximum = Mathf.Max(0, maximum);
+            current = Mathf.Clamp(current, 0, maximum);
+            if (filledHearts == current && heartSlots == maximum) return;
+            filledHearts = current;
+            heartSlots = maximum;
+            SetVerticesDirty();
+        }
+
+        void DrawHealthHearts()
+        {
+            if (heartSlots <= 0) return;
+            int columns = Mathf.Min(heartSlots, 10);
+            int rows = (heartSlots + columns - 1) / columns;
+            float pixel = Mathf.Min(PixelStep, w / (columns * 11f));
+            float xStart = -w / 2f + 5.5f * pixel;
+            float yStart = (rows - 1) * 5f * pixel;
+            for (int slot = 0; slot < heartSlots; slot++)
+            {
+                float x = xStart + (slot % columns) * 11f * pixel;
+                float y = yStart - (slot / columns) * 10f * pixel;
+                if (slot < filledHearts)
+                {
+                    ink = color;
+                    DrawHeartRuns(x, y, pixel, 0f);
+                    continue;
+                }
+
+                ink = new Color32(150, 150, 150, 255);
+                DrawHeartRuns(x, y, pixel, pixel * .18f);
+                ink = new Color32(15, 15, 15, 255);
+                DrawHeartRuns(x, y, pixel, 0f);
+            }
+        }
+
+        void DrawHeartRuns(float x, float y, float pixel, float padding)
+        {
+            for (int row = 0; row < HeartPixels.Length; row++)
+            {
+                string pixels = HeartPixels[row];
+                for (int column = 0; column < pixels.Length; column++)
+                {
+                    if (pixels[column] != '#') continue;
+                    int start = column;
+                    while (column + 1 < pixels.Length && pixels[column + 1] == '#') column++;
+                    float center = (start + column) * .5f - 4f;
+                    Box(x + center * pixel, y + (3.5f - row) * pixel,
+                        (column - start + 1) * pixel + padding * 2f, pixel + padding * 2f);
+                }
+            }
         }
         void Grain(float left,float right,float height,float gap)
         {
@@ -129,32 +185,44 @@ namespace PCM.UI.Components
                 case Kind.Face:
                     PixelFrame(Mathf.Min(96f, Mathf.Min(w, h)));
                     break;
+                case Kind.Dash:
+                    PixelFrame(Mathf.Min(w, h));
+                    break;
+                case Kind.HealthHearts:
+                    DrawHealthHearts();break;
                 case Kind.Heart:
                     PixelHeart();break;
                 case Kind.Bolt:
                     Tri(new(6,16),new(-11,-2),new(1,-2));Tri(new(-6,-16),new(11,2),new(-1,2));break;
                 case Kind.Gauge:
-                    SteppedBox(w,h,4f);ink=Color.black;SteppedBox(w-6,h-6,3f);break;
+                    SteppedBox(w,h,PixelStep);ink=Color.black;SteppedBox(w-6,h-6,3f);break;
                 case Kind.Pause:
+                    Color glyph = ink;
+                    SteppedBox(w, h, PixelStep);
+                    ink = new Color32(20, 20, 20, 255);
+                    SteppedBox(w - 4f, h - 4f, PixelStep);
+                    ink = glyph;
                     if (paused)
                     {
                         for (int row = -2; row <= 2; row++)
                         {
-                            float width = (5 - 2 * Mathf.Abs(row)) * 6f;
-                            Box(-12f + width / 2f, row * 6f, width, 6f);
+                            float width = (5 - 2 * Mathf.Abs(row)) * PixelStep;
+                            Box(-8f + width / 2f, row * PixelStep, width, PixelStep);
                         }
                     }
                     else
                     {
-                        for (int row = -1; row <= 1; row++) Box(0f, row * 12f, 36f, 6f);
+                        for (int row = -1; row <= 1; row++)
+                            Box(0f, row * PixelStep * 3f, PixelStep * 8f, PixelStep);
                     }
                     break;
+
                 case Kind.Radar:
                     float radius=Mathf.Min(w,h)/2;
                     Dot(0,0,radius);ink=Color.white;Arc(0,0,radius,3);
                     Tri(new(0,12),new(-10,-9),new(10,-9));
                     foreach(var p in contacts) { var v=Vector2.ClampMagnitude(p,1)*(radius-9);Dot(v.x,v.y,4); }break;
-                case Kind.Fill: SteppedBox(w,h,4f);break;
+                case Kind.Fill: SteppedBox(w,h,PixelStep);break;
                 case Kind.Capsule:
                     Pill(w,h);Grain(-w/2+h/2,w/2-h/2,h-4,6);ink=color;
                     Tri(new(-21,h/2-1),new(0,h/2+34),new(21,h/2-1));break;

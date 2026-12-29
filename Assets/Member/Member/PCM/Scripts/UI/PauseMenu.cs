@@ -83,6 +83,7 @@ namespace PCM.UI
         [SerializeField] Text previewGlyph, itemName, status;
         [SerializeField] MenuFeedback[] cards;
         [SerializeField] RectTransform[] bars;
+        private float[] meterHeights;
         Tween opening, fade;
         readonly Tween[] reveals = new Tween[12], pulses = new Tween[3];
         int selected = -1;
@@ -115,15 +116,7 @@ namespace PCM.UI
             resume.onClick.AddListener(owner.TogglePause);
             title.onClick.AddListener(GoTitle);
             title.interactable=!string.IsNullOrWhiteSpace(data.titleScene) && Application.CanStreamedLevelBeLoaded(data.titleScene);
-            PixelPanelEffect.Apply(sheet.GetComponent<Image>(), 6f, 0f);
-            PixelPanelEffect.Apply(close.image, 3f, 2f);
-            PixelPanelEffect.Apply(resume.image, 4f, 2f);
-            PixelPanelEffect.Apply(title.image, 4f, 2f);
-            foreach (var slider in sliders)
-            {
-                if (slider && slider.handleRect)
-                    PixelPanelEffect.Apply(slider.handleRect.GetComponent<Image>(), 2f, 2f);
-            }
+            meterHeights = Array.ConvertAll(bars, bar => bar.sizeDelta.y);
             InitVolumes();
         }
 
@@ -177,7 +170,9 @@ namespace PCM.UI
                 for(int j=0;j<4;j++)
                 {
                     float wave=Mathf.Sin(t*Mathf.PI)*(j%2==0 ? .65f : -.45f);
-                    bars[channel*4+j].localScale=new Vector3(1,1+wave,1);
+                    int index = channel * 4 + j;
+                    var bar = bars[index];
+                    bar.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, meterHeights[index] * (1f + wave));
                 }
             }).SetEase(Ease.Linear).SetUpdate(true);
         }
@@ -214,7 +209,11 @@ namespace PCM.UI
             fade?.Kill();
             foreach(var tween in reveals)tween?.Kill();
             foreach(var tween in pulses)tween?.Kill();
-            foreach(var bar in bars)if(bar)bar.localScale=Vector3.one;
+            if (meterHeights != null)
+            {
+                for (int i = 0; i < bars.Length; i++)
+                    if (bars[i]) bars[i].SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, meterHeights[i]);
+            }
         }
 
         void OnDestroy()

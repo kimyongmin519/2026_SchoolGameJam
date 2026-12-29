@@ -7,28 +7,18 @@ namespace PCM.UI
     [RequireComponent(typeof(Image))]
     public sealed class PixelPanelEffect : BaseMeshEffect
     {
-        private Outline outline;
-        private float step;
-        private float rim;
+        private enum CornerEdges { Both, Top, Bottom }
 
-        public static void Apply(Image image, float cornerStep, float outlineWidth)
-        {
-            if (!image) return;
-            var effect = image.GetComponent<PixelPanelEffect>();
-            if (!effect) effect = image.gameObject.AddComponent<PixelPanelEffect>();
-            effect.step = cornerStep;
-            effect.rim = outlineWidth;
-            effect.outline = image.GetComponent<Outline>();
-            if (effect.outline) effect.outline.enabled = false;
-            image.SetVerticesDirty();
-        }
+        [SerializeField] private CornerEdges cornerEdges;
+        [SerializeField] private Outline outline;
+        [SerializeField] private float step;
+        [SerializeField] private float rim;
 
         public override void ModifyMesh(VertexHelper vertices)
         {
             if (!IsActive() || step <= 0f) return;
             Rect rect = ((RectTransform)transform).rect;
             vertices.Clear();
-
             if (rim > 0f)
             {
                 Color border = outline ? outline.effectColor : new Color32(20, 20, 20, 255);
@@ -38,17 +28,20 @@ namespace PCM.UI
             DrawSteppedRect(vertices, rect, step, graphic.color);
         }
 
-        private static void DrawSteppedRect(VertexHelper mesh, Rect rect, float step, Color32 color)
+        private void DrawSteppedRect(VertexHelper mesh, Rect rect, float step, Color32 color)
         {
             if (rect.width <= 0f || rect.height <= 0f) return;
             step = Mathf.Min(step, Mathf.Min(rect.width, rect.height) / 5f);
-            AddBox(mesh, rect.xMin, rect.yMin + 2f * step, rect.xMax, rect.yMax - 2f * step, color);
+            bool top = cornerEdges != CornerEdges.Bottom;
+            bool bottom = cornerEdges != CornerEdges.Top;
+            AddBox(mesh, rect.xMin, rect.yMin + (bottom ? 2f * step : 0f),
+                rect.xMax, rect.yMax - (top ? 2f * step : 0f), color);
             for (int i = 0; i < 2; i++)
             {
                 float inset = (2 - i) * step;
-                AddBox(mesh, rect.xMin + inset, rect.yMin + i * step,
+                if (bottom) AddBox(mesh, rect.xMin + inset, rect.yMin + i * step,
                     rect.xMax - inset, rect.yMin + (i + 1) * step, color);
-                AddBox(mesh, rect.xMin + inset, rect.yMax - (i + 1) * step,
+                if (top) AddBox(mesh, rect.xMin + inset, rect.yMax - (i + 1) * step,
                     rect.xMax - inset, rect.yMax - i * step, color);
             }
         }

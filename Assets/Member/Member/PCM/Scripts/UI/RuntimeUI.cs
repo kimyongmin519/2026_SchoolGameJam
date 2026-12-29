@@ -14,12 +14,13 @@ namespace PCM.UI
         [field: SerializeField, UnityEngine.Serialization.FormerlySerializedAs("voice")] public VoiceUIContainer voice { get; set; }
 
         public HudInk radar, pauseIcon;
+        [SerializeField] private HudInk healthHearts;
         public ProgressBarUI health, stamina, experience;
         public Text timer, level;
         public PauseMenu menuView;
         [SerializeField] private HealthModule playerHealth;
         private HealthModule boundHealth;
-        private float nextHealthSearch;
+        private DashCooldownUI dashCooldown;
         public UnityEngine.Events.UnityEvent<int> cardSelected = new UnityEngine.Events.UnityEvent<int>();
         double elapsed;
         float previousScale;
@@ -30,7 +31,7 @@ namespace PCM.UI
         {
             if (!menuView) menuView = FindAnyObjectByType<PauseMenu>(FindObjectsInactive.Include);
             if (menuView) menuView.Bind(this);
-            if (health) health.EnableDamageTrail();
+            if (health && !healthHearts) health.EnableDamageTrail();
             if (level) levelScale = level.transform.localScale;
             elapsed=0;
             SetContacts(null);
@@ -38,18 +39,22 @@ namespace PCM.UI
         }
         void Start()
         {
-            ConnectPlayerHealth();
+            BindPlayer(PlayerHudModule.Current);
             if (menuView) menuView.ApplySavedMixerVolumes();
         }
 
         void OnEnable()
         {
+            PlayerHudModule.Changed += BindPlayer;
+            dashCooldown = GetComponentInChildren<DashCooldownUI>(true);
+            BindPlayer(PlayerHudModule.Current);
             if (voice) voice.Bind(source ? source : FindAnyObjectByType<VoiceWeapon>());
         }
         void OnDisable()
         {
+            PlayerHudModule.Changed -= BindPlayer;
             BindPlayerHealth(null);
-            nextHealthSearch = 0f;
+            if (dashCooldown) dashCooldown.Bind(null);
             levelTween?.Kill();
             if (voice) voice.Unbind();
             if(pauseIcon.paused)TogglePause();
@@ -60,14 +65,11 @@ namespace PCM.UI
         }
         void Update()
         {
-            if (!boundHealth && health && Time.unscaledTime >= nextHealthSearch)
-                ConnectPlayerHealth();
-
             var keyboard = Keyboard.current;
             if(Debug.isDebugBuild && level && experience && keyboard!=null && keyboard.f8Key.wasPressedThisFrame &&
                 int.TryParse(level.text.Replace("LV.", ""),out int current))
                 SetExperience(current+1,experience.progress);
-            if (keyboard != null && (keyboard.escapeKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame))
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
             {
                 if ((pauseIcon.paused || Time.timeScale > 0f) && menuView != null)
                     menuView.PlayClickSound();
@@ -76,21 +78,10 @@ namespace PCM.UI
             if (!pauseIcon.paused) elapsed += Time.deltaTime;
             RefreshClock();
         }
-        private void ConnectPlayerHealth()
+        private void BindPlayer(PlayerHudModule player)
         {
-            nextHealthSearch = Time.unscaledTime + 0.25f;
-            if (!health) return;
-            if (playerHealth)
-            {
-                BindPlayerHealth(playerHealth);
-                return;
-            }
-
-            var player = GameObject.FindWithTag("Player");
-            if (player && player.TryGetComponent<HealthModule>(out var sourceHealth))
-                BindPlayerHealth(sourceHealth);
-            else if (player)
-                BindPlayerHealth(player.GetComponentInChildren<HealthModule>());
+            BindPlayerHealth(player && player.Health ? player.Health : playerHealth);
+            if (dashCooldown) dashCooldown.Bind(player ? player.Dash : null);
         }
 
         public void BindPlayerHealth(HealthModule sourceHealth)
@@ -106,6 +97,8 @@ namespace PCM.UI
 
         private void UpdatePlayerHealth(float current, float maximum)
         {
+            if (healthHearts)
+                healthHearts.SetHearts(Mathf.CeilToInt(current), Mathf.CeilToInt(maximum));
             if (!health) return;
             health.SetProgress(maximum > 0f ? current / maximum : 0f);
             string label = $"{current:0.##}/{maximum:0.##}";
@@ -138,26 +131,33 @@ namespace PCM.UI
             experience.SetProgress(fraction);
         }
 #if UNITY_EDITOR
-        [ContextMenu("HUD 테스트/체력 -10")]
-        void DamagePreview() => ChangeHealth(-10);
+        [ContextMenu("HUD Test/Health -1")]
+        void DamagePreview() => ChangeHealth(-1);
 
-        [ContextMenu("HUD 테스트/체력 +10")]
-        void HealPreview() => ChangeHealth(10);
+        [ContextMenu("HUD Test/Health +1")]
+        void HealPreview() => ChangeHealth(1);
 
-        [ContextMenu("HUD 테스트/레벨 -1")]
+        [ContextMenu("HUD Test/Level -1")]
         void LevelDownPreview() => ChangeProgress(-1, 0);
 
-        [ContextMenu("HUD 테스트/레벨 +1")]
+        [ContextMenu("HUD Test/Level +1")]
         void LevelUpPreview() => ChangeProgress(1, 0);
 
-        [ContextMenu("HUD 테스트/경험치 +10%")]
+        [ContextMenu("HUD Test/Experience +10%")]
         void GainExperiencePreview() => ChangeProgress(0, 10);
 
-        [ContextMenu("HUD 테스트/경험치 -10%")]
+        [ContextMenu("HUD Test/Experience -10%")]
         void LoseExperiencePreview() => ChangeProgress(0, -10);
 
         void ChangeHealth(int delta)
         {
+            if (Application.isPlaying && boundHealth)
+            {
+                if (delta < 0) boundHealth.TakeDamage(-delta);
+                else boundHealth.Heal(delta);
+                return;
+            }
+
             if (!health) return;
             int max = 100;
             if (health.normal)
@@ -169,7 +169,8 @@ namespace PCM.UI
             }
             int hp = Mathf.RoundToInt(health.progress * max);
             RecordPreview(health);
-            health.SetValue(Mathf.Clamp(hp + delta, 0, max), max);
+            if (healthHearts) UnityEditor.Undo.RecordObject(healthHearts, "HUD Test");
+            UpdatePlayerHealth(Mathf.Clamp(hp + delta, 0, max), max);
         }
 
         void ChangeProgress(int levels, int percent)
@@ -192,8 +193,8 @@ namespace PCM.UI
         void RecordPreview(ProgressBarUI bar)
         {
             if (Application.isPlaying) return;
-            UnityEditor.Undo.RecordObjects(bar.GetComponentsInChildren<Component>(true), "HUD 테스트");
-            if (bar == experience) UnityEditor.Undo.RecordObject(level, "HUD 테스트");
+            UnityEditor.Undo.RecordObjects(bar.GetComponentsInChildren<Component>(true), "HUD Test");
+            if (bar == experience) UnityEditor.Undo.RecordObject(level, "HUD Test");
         }
 #endif
         public void SetContacts(Vector2[] normalizedPositions)
