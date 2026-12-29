@@ -1,5 +1,7 @@
 using System.Collections;
 using DG.Tweening;
+using JJK.Progress;
+using KYM.AudioSystem;
 using PCM.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -55,7 +57,19 @@ namespace JJK.SceneLoad
             yield return MoveIris(1f, 0f, closeDuration, Ease.InCubic);
             yield return new WaitForSecondsRealtime(holdDuration);
             Time.timeScale = 1f;
+            BGMManager bgm = null;
+            if (sceneName == StageProgress.ProgressScene || sceneName == StageProgress.WordChoiceScene)
+            {
+                bgm = FindFirstObjectByType<BGMManager>();
+                if (bgm != null)
+                {
+                    bgm.transform.SetParent(null, true);
+                    DontDestroyOnLoad(bgm.gameObject);
+                }
+            }
             yield return SceneManager.LoadSceneAsync(sceneName);
+            if (bgm != null)
+                SceneManager.MoveGameObjectToScene(bgm.gameObject, SceneManager.GetActiveScene());
             yield return MoveIris(0f, 1f, openDuration, Ease.InCubic);
 
             canvas.enabled = false;

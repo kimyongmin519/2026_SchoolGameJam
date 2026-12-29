@@ -13,6 +13,7 @@ namespace Member.Member.KYM.Scripts.Agents
         public event Action OnThrowEvent;
         public event Action OnTrailStartEvent;
         public event Action OnTrailEndEvent;
+        public event Action<int> OnSoundEvent;
         
         public void Initialize(ModuleOwner owner)
         {
@@ -35,5 +36,8 @@ namespace Member.Member.KYM.Scripts.Agents
 
         public void TrailEndTrigger()
             => OnTrailEndEvent?.Invoke();
+
+        public void SoundEventTrigger(int soundIndex)
+            => OnSoundEvent?.Invoke(soundIndex);
     }
 }

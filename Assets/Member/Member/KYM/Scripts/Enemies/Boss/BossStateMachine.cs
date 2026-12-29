@@ -137,7 +137,7 @@ namespace KYM.Enemies.Bosses
             public PhaseTransitionState(BossStateMachine machine) : base(machine) { }
             public override void Enter()
             {
-                Owner.Skills.CancelCurrent();
+                Owner.Skills.CancelAll();
                 Owner.Movement.Stop();
             }
             public override void Tick(float deltaTime)
@@ -154,7 +154,7 @@ namespace KYM.Enemies.Bosses
             public StunState(BossStateMachine machine) : base(machine) { }
             public override void Enter()
             {
-                Owner.Skills.CancelCurrent();
+                Owner.Skills.CancelAll();
                 Owner.Movement.Stop();
                 Owner.GetComponentInChildren<KYM.Enemies.Bosses.BossRenderer>()?.PlayStun();
             }
@@ -177,7 +177,7 @@ namespace KYM.Enemies.Bosses
             public DeathState(BossStateMachine machine) : base(machine) { }
             public override void Enter()
             {
-                Owner.Skills.CancelCurrent();
+                Owner.Skills.CancelAll();
                 Owner.Movement.Stop();
                 Owner.GetModule<BossRenderer>()?.PlayDeath();
             }

@@ -1072,6 +1072,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2341592491864838601, guid: 32b0098954a59db4f9b33fa7f4052024, type: 3}
+      propertyPath: sharedProfile
+      value: 
+      objectReference: {fileID: 11400000, guid: 3970f7459ca041e6ba60d007bf362f92, type: 2}
     - target: {fileID: 4710096309625952515, guid: 32b0098954a59db4f9b33fa7f4052024, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1650,14 +1654,6 @@ PrefabInstance:
       propertyPath: _arenaCamera
       value: 
       objectReference: {fileID: 1570100109}
-    - target: {fileID: 101679220375419265, guid: 1226dfcc2eb23704c9d65d0b618b60b3, type: 3}
-      propertyPath: _phaseTwoPreparationState
-      value: NerdSpeak2
-      objectReference: {fileID: 0}
-    - target: {fileID: 826651914217616987, guid: 1226dfcc2eb23704c9d65d0b618b60b3, type: 3}
-      propertyPath: _phaseTwoPreparationState
-      value: NerdThinkinganim2
-      objectReference: {fileID: 0}
     - target: {fileID: 3857753810158942961, guid: 1226dfcc2eb23704c9d65d0b618b60b3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

@@ -657,6 +657,8 @@ MonoBehaviour:
   _phaseTwoPreparationState: 
   _leftPreparationState: NerdLeft
   _rightPreparationState: NerdRight
+  _phaseTwoLeftPreparationState: NerdLeft2
+  _phaseTwoRightPreparationState: NerdRight2
   _swingVisualPrefab: {fileID: 4559792198417634065, guid: 794158273d828b847822acc7383cabb8, type: 3}
   _swingAnchor: {fileID: 0}
   _swingAnchorOffset: {x: 0, y: 0, z: 0}
@@ -985,6 +987,7 @@ GameObject:
   - component: {fileID: 6992085506558431661}
   - component: {fileID: 1057217973452699713}
   - component: {fileID: 2100000400}
+  - component: {fileID: 2100000401}
   m_Layer: 6
   m_Name: NerdBoss
   m_TagString: Untagged
@@ -1014,6 +1017,26 @@ Transform:
   - {fileID: 5435072591264641266}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2100000401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5443204200463651312}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1c5ea4d8cc94e938c3cbfdd84314b8c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::KYM.AudioSystem.NerdBossSound
+  _soundChannel: {fileID: 11400000, guid: 6d5f88d6eddc7b2479cd0347c0841343, type: 2}
+  _bouncingShot: {fileID: 0}
+  _wordBarrageStarted: {fileID: 0}
+  _wordBarrageEvent: {fileID: 0}
+  _areaSweepStarted: {fileID: 0}
+  _areaSweepFirstEvent: {fileID: 0}
+  _areaSweepSecondEvent: {fileID: 0}
+  _clapStarted: {fileID: 0}
 --- !u!114 &4023230763992885067
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1120,7 +1143,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99372d198d97438eb468d0b1d10f10a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PCM.UI.BossHudModule
-  displayName: "찐따"
+  displayName: "\uCC10\uB530"
   portrait: {fileID: 7552218760340626732, guid: 3daf57c67af984a498e8429658b3bed1, type: 3}
   healthSource: {fileID: 0}
   preferSceneBoss: 0

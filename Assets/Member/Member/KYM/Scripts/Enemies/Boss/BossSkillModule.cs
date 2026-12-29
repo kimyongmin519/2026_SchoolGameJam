@@ -14,12 +14,14 @@ namespace KYM.Enemies.Bosses
 
         private Boss _owner;
         private int _nextIndex;
+        private BossWordBarrageSkill _backgroundBarrage;
 
         public event Action<BossSkill> SkillStarted;
         public event Action<BossSkill> SkillFinished;
         public BossSkill Current { get; private set; }
         public bool IsRunning => Current != null && Current.IsRunning;
         public float Recovery { get; private set; }
+        public BossWordBarrageSkill BackgroundBarrage => _backgroundBarrage;
 
         public void Initialize(ModuleOwner owner)
         {
@@ -35,6 +37,8 @@ namespace KYM.Enemies.Bosses
         private bool IsReady(BossSkill skill)
         {
             return isActiveAndEnabled && skill != null &&
+                (_backgroundBarrage == null || !_backgroundBarrage.IsRunning ||
+                    skill is BossHalfArenaSweepSkill || skill is BossClapSkill) &&
                 skill.GetComponentInParent<Boss>() == _owner && skill.CanUse(_owner);
         }
 
@@ -82,6 +86,27 @@ namespace KYM.Enemies.Bosses
                 Current = null;
                 SkillFinished?.Invoke(skill);
             }
+            else if (Current == skill && _backgroundBarrage == null &&
+                skill is BossWordBarrageSkill barrage && barrage.CanContinueInBackground)
+            {
+                barrage.ContinueInBackground();
+                _backgroundBarrage = barrage;
+                Current = null;
+                Recovery = barrage.ConcurrentSkillDelay;
+            }
+        }
+
+        public void TickBackground(float deltaTime)
+        {
+            BossWordBarrageSkill barrage = _backgroundBarrage;
+            if (barrage == null)
+                return;
+            barrage.Tick(deltaTime);
+            if (_backgroundBarrage == barrage && !barrage.IsRunning)
+            {
+                _backgroundBarrage = null;
+                SkillFinished?.Invoke(barrage);
+            }
         }
 
         public void TickCooldowns(float deltaTime)
@@ -109,7 +134,15 @@ namespace KYM.Enemies.Bosses
 
         private void OnDisable()
         {
+            CancelAll();
+        }
+
+        public void CancelAll()
+        {
+            BossWordBarrageSkill barrage = _backgroundBarrage;
+            _backgroundBarrage = null;
             CancelCurrent();
+            barrage?.Cancel();
         }
     }
 }
