@@ -9,22 +9,26 @@ namespace PCM.UI
 {
     public sealed class BossClearUI : MonoBehaviour
     {
-        [SerializeField] private TMP_FontAsset font;
         [SerializeField, Min(.01f)] private float revealDuration = .18f;
         [SerializeField, Min(0f)] private float holdDuration = .67f;
         [SerializeField, Min(.01f)] private float exitDuration = .08f;
-        [SerializeField, Range(0f, 1f)] private float backgroundAlpha = .45f;
         [SerializeField, Range(.9f, .95f)] private float screenWidth = .93f;
         [SerializeField] private float rotationZ = 17f;
         [SerializeField] private Ease revealEase = Ease.OutQuad;
         [SerializeField] private Ease exitEase = Ease.InExpo;
+        [SerializeField] private bool showTitleBand = true;
+        [SerializeField, Min(.01f)] private float bandFadeDuration = .12f;
+        [SerializeField, Range(1f, 2f)] private float bandHeight = 1.14f;
 
-        private RectTransform dim;
-        private RectTransform rotated;
-        private RectTransform wipeMask;
-        private TextMeshProUGUI clearText;
-        private CanvasGroup group;
-        private TMP_FontAsset runtimeFont;
+        [SerializeField] private RectTransform dim;
+        [SerializeField] private RectTransform rotated;
+        [SerializeField] private RectTransform wipeMask;
+        [SerializeField] private Graphic clearText;
+        [SerializeField] private Text pixelText;
+        [SerializeField] private TextMeshProUGUI tmpText;
+        [SerializeField] private RawImage titleBand;
+        private InGameTitleStyle style;
+        [SerializeField] private CanvasGroup group;
         private HealthModule source;
         private Sequence sequence;
         private float reveal;
@@ -33,57 +37,16 @@ namespace PCM.UI
 
         private void Awake()
         {
-            var canvas = gameObject.AddComponent<Canvas>();
-            canvas.overrideSorting = true;
-            canvas.sortingOrder = 120;
-
-            group = gameObject.AddComponent<CanvasGroup>();
-            group.interactable = false;
-            group.blocksRaycasts = false;
-
-            dim = RectChild("DimBackground", transform, Vector2.zero, Vector2.one);
-            var background = dim.gameObject.AddComponent<Image>();
-            background.color = new Color(0f, 0f, 0f, backgroundAlpha);
-            background.raycastTarget = false;
-
-            var center = Vector2.one * .5f;
-            rotated = RectChild("RotatedContainer", transform, center, center);
-            rotated.localRotation = Quaternion.Euler(0f, 0f, rotationZ);
-
-            wipeMask = RectChild("RevealMask", rotated, center, center);
-            wipeMask.pivot = new Vector2(0f, .5f);
-            var maskGraphic = wipeMask.gameObject.AddComponent<Image>();
-            maskGraphic.raycastTarget = false;
-            wipeMask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
-
-            var label = RectChild("ClearText", wipeMask, new Vector2(0f, .5f), new Vector2(0f, .5f));
-            label.pivot = new Vector2(0f, .5f);
-            clearText = label.gameObject.AddComponent<TextMeshProUGUI>();
-            if (!font)
+            var hud = GetComponentInParent<RuntimeUI>();
+            style = hud ? hud.TitleStyle : null;
+            if (!dim || !rotated || !wipeMask || !clearText || !group)
             {
-                runtimeFont = TMP_FontAsset.CreateFontAsset(Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"));
-                runtimeFont.hideFlags = HideFlags.DontSave;
+                Debug.LogError("Assign the Boss Clear UI Canvas references on the HUD prefab.", this);
+                enabled = false;
+                return;
             }
-            clearText.font = font ? font : runtimeFont;
-            clearText.fontStyle = FontStyles.Bold;
-            clearText.alignment = TextAlignmentOptions.Center;
-            clearText.textWrappingMode = TextWrappingModes.NoWrap;
-            clearText.raycastTarget = false;
-            clearText.color = new Color32(245, 245, 245, 255);
-            clearText.text = "CLEARED!";
+            rotated.localRotation = Quaternion.Euler(0f, 0f, rotationZ);
             Hide();
-        }
-
-        private static RectTransform RectChild(string objectName, Transform parent, Vector2 min, Vector2 max)
-        {
-            var child = new GameObject(objectName, typeof(RectTransform));
-            child.layer = parent.gameObject.layer;
-            var rect = (RectTransform)child.transform;
-            rect.SetParent(parent, false);
-            rect.anchorMin = min;
-            rect.anchorMax = max;
-            rect.offsetMin = rect.offsetMax = Vector2.zero;
-            return rect;
         }
 
         private void OnEnable()
@@ -132,6 +95,8 @@ namespace PCM.UI
             LayoutText();
             SetReveal(0f);
 
+            if (titleBand) titleBand.gameObject.SetActive(showTitleBand);
+            if (titleBand && showTitleBand) titleBand.color = new Color(style.StartColor.r, style.StartColor.g, style.StartColor.b, 0f);
             sequence = DOTween.Sequence()
                 .Append(DOVirtual.Float(0f, 1f, revealDuration, SetReveal).SetEase(revealEase))
                 .AppendInterval(holdDuration)
@@ -143,6 +108,9 @@ namespace PCM.UI
                     sequence = null;
                     Hide();
                 });
+            if (titleBand && showTitleBand)
+                sequence.Insert(0f, titleBand.DOFade(style.StartColor.a,
+                    Mathf.Min(bandFadeDuration, revealDuration)).SetEase(Ease.OutQuad));
         }
 
         private void OnRectTransformDimensionsChange()
@@ -153,8 +121,17 @@ namespace PCM.UI
         private void LayoutText()
         {
             Rect canvas = ((RectTransform)transform).rect;
-            clearText.fontSize = 100f;
-            Vector2 natural = clearText.GetPreferredValues("CLEARED!");
+            Vector2 natural;
+            if (pixelText)
+            {
+                pixelText.fontSize = 100;
+                natural = InGameTitleStyle.Measure(pixelText);
+            }
+            else
+            {
+                tmpText.fontSize = 100f;
+                natural = tmpText.GetPreferredValues("CLEARED!");
+            }
             float radians = rotationZ * Mathf.Deg2Rad;
             float cosine = Mathf.Abs(Mathf.Cos(radians));
             float sine = Mathf.Abs(Mathf.Sin(radians));
@@ -162,14 +139,18 @@ namespace PCM.UI
             float projectedHeight = natural.x * sine + natural.y * cosine;
             float scale = Mathf.Min(canvas.width * screenWidth / Mathf.Max(1f, projectedWidth),
                 canvas.height * .88f / Mathf.Max(1f, projectedHeight));
-            clearText.fontSize = 100f * scale;
-            float padding = 2f * scale;
+            if (pixelText) pixelText.fontSize = Mathf.Max(1, Mathf.FloorToInt(100f * scale));
+            else tmpText.fontSize = 100f * scale;
+            float padding = Mathf.Max(2f * scale, pixelText ? style.ShadowOffset.magnitude + 2f : 0f);
             Vector2 size = natural * scale + Vector2.one * padding * 2f;
             maskWidth = size.x;
             wipeMask.sizeDelta = size;
             wipeMask.anchoredPosition = new Vector2(-maskWidth * .5f, 0f);
             clearText.rectTransform.sizeDelta = size;
             clearText.rectTransform.anchoredPosition = Vector2.zero;
+            if (titleBand)
+                titleBand.rectTransform.sizeDelta = new Vector2(canvas.width / Mathf.Max(.01f, cosine) +
+                    size.y * sine * 2f, size.y * bandHeight);
             SetReveal(reveal);
         }
 
@@ -188,9 +169,6 @@ namespace PCM.UI
             rotated.gameObject.SetActive(false);
         }
 
-        private void OnDestroy()
-        {
-            if (runtimeFont) Destroy(runtimeFont);
-        }
     }
 }
+
