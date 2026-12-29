@@ -149,7 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JJK.BossIntro.BossIntroTrigger
   effectChannel: {fileID: 11400000, guid: 19c42ed3d59fb764897cae3fb44c3675, type: 2}
-  bossName: "\uBCF4\uC2A4\n\uC774\uB984"
+  bossName: "\uBCF4\uC2A4"
   portrait: {fileID: -808112923674609043, guid: 1fb48873929c2f24f89549740e54bcb0, type: 3}
   color: {r: 0.2, g: 0.5, b: 0.16, a: 1}
 --- !u!4 &596476741
@@ -350,6 +350,26 @@ PrefabInstance:
     - target: {fileID: 1782594713405261730, guid: f6e5826ced19ff24fb9e483661610be1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4121866112993818470, guid: f6e5826ced19ff24fb9e483661610be1, type: 3}
+      propertyPath: exitDistance
+      value: 2000
+      objectReference: {fileID: 0}
+    - target: {fileID: 4121866112993818470, guid: f6e5826ced19ff24fb9e483661610be1, type: 3}
+      propertyPath: exitDuration
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4121866112993818470, guid: f6e5826ced19ff24fb9e483661610be1, type: 3}
+      propertyPath: enterDuration
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4121866112993818470, guid: f6e5826ced19ff24fb9e483661610be1, type: 3}
+      propertyPath: bounceDuration
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4121866112993818470, guid: f6e5826ced19ff24fb9e483661610be1, type: 3}
+      propertyPath: contentDuration
+      value: 0.4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

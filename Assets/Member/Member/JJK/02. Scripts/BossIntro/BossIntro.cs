@@ -23,7 +23,7 @@ namespace JJK.BossIntro
 
         [Header("연출")]
         [SerializeField, Min(1f)] private float startScale = 2.5f;
-        [SerializeField, Min(0.01f)] private float enterDuration = 0.35f;
+        [SerializeField, Min(0.01f)] private float enterDuration = 0.5f;
         [Tooltip("이름과 그림이 오른쪽에서 튀어나오는 시간")]
         [SerializeField, Min(0.01f)] private float contentDuration = 0.45f;
         [SerializeField, Min(0f)] private float holdDuration = 1.2f;
@@ -44,8 +44,11 @@ namespace JJK.BossIntro
 
         // 이름과 그림이 화면 오른쪽 밖에서 출발하는 거리
         private const float ContentStartOffset = 1800f;
+        // 씬 시작이나 폰트 로딩으로 프레임이 느려도 등장 연출이 건너뛰어지지 않게 한 프레임 진행량을 제한
+        private const float MaxStep = 1f / 30f;
 
         private Sequence _sequence;
+        private float _elapsed;
         private float _bandHeight;
         private float _nameX;
         private float _portraitX;
@@ -63,7 +66,24 @@ namespace JJK.BossIntro
         private void OnDisable()
         {
             effectChannel.RemoveListener<PlayBossIntroEvent>(HandlePlay);
+            Stop();
+        }
+
+        private void Update()
+        {
+            if (_sequence == null) return;
+
+            _elapsed += Mathf.Min(Time.deltaTime, MaxStep);
+            _sequence.Goto(_elapsed);
+
+            if (_elapsed >= _sequence.Duration())
+                Stop();
+        }
+
+        private void Stop()
+        {
             _sequence?.Kill();
+            _sequence = null;
             canvas.enabled = false;
         }
 
@@ -90,7 +110,9 @@ namespace JJK.BossIntro
             bandGroup.alpha = 0f;
             dim.color = Color.clear;
 
-            _sequence = DOTween.Sequence()
+            _elapsed = 0f;
+            // 시간은 Update에서 직접 진행하므로 자동 재생하지 않음
+            _sequence = DOTween.Sequence().SetAutoKill(false).Pause()
                 .Append(band.DOScale(1f, enterDuration).SetEase(Ease.OutCubic))
                 .Join(bandGroup.DOFade(1f, enterDuration))
                 .Join(dim.DOFade(dimAlpha, enterDuration))
@@ -103,8 +125,7 @@ namespace JJK.BossIntro
                 .Append(band.DOAnchorPosX(exitDistance, exitDuration).SetEase(Ease.InQuad))
                 .Join(DoHeight(exitHeight, exitDuration).SetEase(Ease.OutQuad))
                 .Join(bandGroup.DOFade(0f, exitDuration).SetEase(Ease.InQuad))
-                .Join(dim.DOFade(0f, exitDuration).SetEase(Ease.InQuad))
-                .OnComplete(() => canvas.enabled = false);
+                .Join(dim.DOFade(0f, exitDuration).SetEase(Ease.InQuad));
         }
 
         private Tween DoHeight(float height, float duration)

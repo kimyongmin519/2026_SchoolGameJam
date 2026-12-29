@@ -184,7 +184,7 @@ MonoBehaviour:
   nameText: {fileID: 2471043913693594234}
   nameShadow: {fileID: 8516206689318452078}
   startScale: 2.5
-  enterDuration: 0.45
+  enterDuration: 0.5
   contentDuration: 0.45
   holdDuration: 1.2
   bounceDuration: 0.22
