@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 400000}
   - component: {fileID: 11400001}
   - component: {fileID: 11400004}
+  - component: {fileID: 11400005}
+  - component: {fileID: 11400006}
   m_Layer: 0
   m_Name: Weapon
   m_TagString: Untagged
@@ -52,6 +54,36 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8772384448a54c60bd276fd85d77be8c, type: 2}
   _renderer: {fileID: 0}
   _animationLayer: 0
+--- !u!114 &11400006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07b4fd4b6d5d4df3b84aff6ea666ba17, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _color: {r: 0.72, g: 0.9, b: 1, a: 0.35}
+  _lifetime: 0.16
+  _minimumSampleDistance: 0.035
+  _pixelSize: 0.08
+  _taperSteps: 6
+  _sortingOrderOffset: -1
+  _throwSpeed: 18
+  _pickupRadius: 1
+  _throwMaxDistance: 30
+  _wallLayers:
+    serializedVersion: 2
+    m_Bits: 8
+  _fistAttacks:
+  - {fileID: 11400000, guid: 3027cfbf1f6a408785e90820e9c55cf0, type: 2}
+  - {fileID: 11400000, guid: 324eaa88b4d59364cb1184dff9e9da42, type: 2}
+  _fistReach: 0.8
+  _fistHitSize: {x: 0.65, y: 0.65}
+  _fistDamageMultiplier: 0.6
   _eventChannel: {fileID: 11400000, guid: 51457ace3ba16174489ab4b98eec0a26, type: 2}
 --- !u!114 &11400004
 MonoBehaviour:
@@ -72,3 +104,21 @@ MonoBehaviour:
     m_Bits: 4294967295
   _hitTriggers: 1
   _screenFeedbackChannel: {fileID: 11400000, guid: 37b91319be41493a820856483cb6b7f3, type: 2}
+--- !u!114 &11400005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9ab05d5b09b4bbfaa0fe5d9d1625833, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _chargeAnimation: {fileID: 11400000, guid: 5ed8644cb3862f7488a3b9e4c29fd203, type: 2}
+  _throwAnimation: {fileID: 11400000, guid: 776f7995cf46b444388c9153a5203d2d, type: 2}
+  _chargeDuration: 1
+  _maxDamageMultiplier: 2
+  _maxSpeedMultiplier: 1.5
+  _animationLayer: 0
