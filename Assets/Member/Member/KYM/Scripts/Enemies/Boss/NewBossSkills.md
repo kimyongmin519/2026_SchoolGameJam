@@ -12,6 +12,7 @@
 - 공격 이벤트는 스킬 실행당 한 번만 소비합니다. 이벤트가 없는 클립은 종료 시 경고와 함께 취소됩니다.
 - 스킬은 패턴과 준비 애니메이션이 모두 끝나면 종료됩니다. 사망·기절·비활성화로 취소되면 구독과 공격 예고, 스윙 오브젝트를 정리합니다. 이미 발사된 투사체는 각자의 수명까지 남습니다.
 - Cooldown, Recovery는 기존 BossSkill 설정을 사용합니다. 이 세 패턴은 타깃과의 거리와 관계없이 사용할 수 있습니다.
+- 바운스 투사체와 WordBarrage의 `Phase Two Preparation State`에 2페이즈 Animator 상태를 따로 지정할 수 있습니다. 2페이즈 상태가 비어 있으면 기존 Preparation State를 사용합니다. 새 상태의 클립에도 `AttackEventTrigger`를 넣습니다. HalfArenaSweep은 방향별 준비 상태를 사용합니다.
 
 ## 플레이어 방향 반사탄
 
@@ -37,6 +38,10 @@ WordProjectileVisual에서 Font, Color, Height, Maximum Width, 정렬 레이어�
 
 HalfArenaSweep은 `Left Preparation State`와 `Right Preparation State`에 서로 다른 Animator 상태 이름을 지정합니다. 공통 Preparation State 대신 이 두 값을 사용하며 둘 다 지정해야 스킬을 사용할 수 있습니다. 공격 방향을 먼저 선택한 뒤 그 방향의 준비 애니메이션을 재생하므로 예고 영역·애니메이션·피해 방향이 일치합니다. 두 클립 각각에 `AttackEventTrigger`를 넣어 공격 시점을 정합니다.
 
-공격 이벤트에서 예고를 숨기고 큰 사각형 오브젝트를 휘두릅니다. Swing Duration, Start Angle, End Angle로 움직임을 조절합니다. Swing Visual Prefab에 나중에 비주얼을 연결할 수 있습니다. 커스텀 프리팹은 자체 크기를 사용하며 선택 영역 중심을 회전축으로 사용합니다.
+NerdBoss의 전투 영역은 실제 벽 안쪽 크기인 24.4×13.5로 설정했습니다. 예고와 피해 판정 모두 이 전체 영역의 왼쪽/오른쪽 절반을 사용하므로 바닥부터 천장까지 덮습니다. 맵을 바꾸면 BossArenaModule의 Center와 Size를 함께 조절합니다.
+
+공격 이벤트에서 예고를 숨기고 Finger를 너드에 부착해 휘두릅니다. Swing Anchor는 부착할 Transform이며 미지정 시 보스 루트를 사용합니다. Swing Anchor Offset은 해당 Transform 기준의 위치 보정입니다. Visual Pivot은 스프라이트 영역 내 정규화한 회전축으로, 기본 (0, 0.5)는 왼쪽 전완 끝 중앙을 뜻합니다. 스프라이트 원본 피벗을 바꾸지 않고 그 지점을 너드에 고정하며 보스 이동을 따라갑니다.
+
+Swing Duration, Start Angle, End Angle로 움직임을 조절하고 Swing Easing의 AnimationCurve로 가속·감속·반동을 편집합니다. 오른쪽 스윙을 기준으로 왼쪽 스윙은 좌우 대칭입니다. Fit Visual To Area가 켜져 있으면 선택 영역의 먼 모서리까지 닿도록 필요한 경우 Finger를 늘립니다. Reach Padding은 끝부분 여유 길이입니다. 피해 판정은 비주얼 크기와 관계없이 예고한 반쪽 전체입니다.
 
 Hit Progress(기본 0.5)에 도달하면 예고한 반쪽 전체에 한 번 피해를 줍니다. 피해 범위는 스윙 비주얼의 콜라이더와 별개로 예고 영역에 고정됩니다. Damage Layers에 플레이어 레이어를 반드시 지정합니다. 대상에 콜라이더가 여러 개 있어도 피해는 한 번만 줍니다.

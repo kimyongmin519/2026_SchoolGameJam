@@ -1,3 +1,5 @@
+using GGMLib.EventSystem;
+using GGMLib.SoundSystem;
 using Member.Member.KYM.Scripts.Agents;
 using Member.Member.KYM.Scripts.Enemies.Boss;
 using UnityEngine;
@@ -9,6 +11,8 @@ namespace KYM.Enemies.Bosses
         [Header("준비 애니메이션 / 공격 이벤트")]
         [Tooltip("Animator 상태 이름. 클립의 AttackEventTrigger에서 공격을 시작합니다.")]
         [SerializeField] private string _preparationState;
+        [Tooltip("2페이즈 준비 애니메이션입니다. 비워 두면 기본 준비 상태를 사용합니다.")]
+        [SerializeField] private string _phaseTwoPreparationState;
 
         private BossRenderer _renderer;
         private AgentTrigger _trigger;
@@ -21,8 +25,10 @@ namespace KYM.Enemies.Bosses
         protected override bool IsExecutionReady => _attackRequested;
         protected override bool IsTargetInRange(Boss boss) => true;
         protected abstract float PatternDuration { get; }
-        protected virtual string PreparationState => _preparationState;
-        protected virtual bool HasPreparationStates => !string.IsNullOrWhiteSpace(_preparationState);
+        protected virtual string PreparationState => Owner != null && Owner.Phases != null &&
+            Owner.Phases.CurrentPhase >= 2 && !string.IsNullOrWhiteSpace(_phaseTwoPreparationState)
+                ? _phaseTwoPreparationState : _preparationState;
+        protected virtual bool HasPreparationStates => !string.IsNullOrWhiteSpace(PreparationState);
 
         protected override bool CanExecute(Boss boss) =>
             HasPreparationStates &&

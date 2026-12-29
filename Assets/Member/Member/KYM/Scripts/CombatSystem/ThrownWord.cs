@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using GGMLib.EventSystem;
+using GGMLib.SoundSystem;
 using UnityEngine;
 using BossActor = Member.Member.KYM.Scripts.Enemies.Boss.Boss;
 
@@ -8,6 +10,7 @@ namespace KYM.CombatSystem
     public sealed class ThrownWord : MonoBehaviour
     {
         private readonly List<RaycastHit2D> _hits = new List<RaycastHit2D>(32);
+        private readonly List<RaycastHit2D> _surfaceHits = new List<RaycastHit2D>(8);
         private TextWeaponModule _inventory;
         private Transform _collector;
         private MeshRenderer _visual;
@@ -32,6 +35,9 @@ namespace KYM.CombatSystem
         private float _tickInterval;
         private float _tickDamage;
         private int _sessionRevision;
+        private GameEventChannelSO _soundChannel;
+        private SoundClipSO _bossHitSound;
+        private SoundClipSO _wallHitSound;
 
         public bool IsStuck => _stuck;
         public string Text => _text;
@@ -39,9 +45,14 @@ namespace KYM.CombatSystem
         public void Initialize(TextWeaponModule inventory, Transform collector, TextMesh source,
             TextWeaponDamageModule damageSource, Vector2 direction, float speed,
             float pickupRadius, float maxDistance, LayerMask wallLayers, float damageMultiplier = 1f,
-            float tickInterval = 0.5f, float tickDamageMultiplier = 0.2f)
+            float tickInterval = 0.5f, float tickDamageMultiplier = 0.2f,
+            GameEventChannelSO soundChannel = null, SoundClipSO bossHitSound = null,
+            SoundClipSO wallHitSound = null)
         {
             _inventory = inventory;
+            _soundChannel = soundChannel;
+            _bossHitSound = bossHitSound;
+            _wallHitSound = wallHitSound;
             _sessionRevision = WordWeaponSession.Revision;
             _collector = collector;
             _text = inventory.CurrentText;
@@ -129,6 +140,8 @@ namespace KYM.CombatSystem
                 }
             }
             bool attach = boss != null && (!hitWall || bossDistance < wallDistance);
+            if (attach)
+                ResolveBossSurface(bossCollider, center, bossDistance, ref bossPoint, ref bossNormal);
             foreach (RaycastHit2D hit in _hits)
             {
                 if (hit.collider == null || _damage.IsOwner(hit.collider) ||
@@ -139,8 +152,9 @@ namespace KYM.CombatSystem
             }
             if (attach && _damage.TryHit(bossCollider, _damageMultiplier, bossPoint, bossNormal))
             {
-                transform.position += (Vector3)(_direction * (bossDistance + 0.04f));
+                PlaceOnBossSurface(bossPoint, bossNormal, size);
                 Stick();
+                PlaySound(_bossHitSound);
                 // Keep the word outside the boss hierarchy so it survives the boss's destruction.
                 if (boss != null && !boss.IsDead)
                 {
@@ -159,6 +173,7 @@ namespace KYM.CombatSystem
                 // Embed the leading edge slightly into the wall, without passing through it.
                 transform.position += (Vector3)(_direction * (wallDistance + 0.04f));
                 Stick();
+                PlaySound(_wallHitSound);
                 return;
             }
             transform.position += (Vector3)(_direction * distance);
@@ -166,6 +181,56 @@ namespace KYM.CombatSystem
             // Keep words recoverable even when there is no wall in the flight direction.
             if (_remainingDistance <= 0f)
                 Stick();
+        }
+
+        private void ResolveBossSurface(Collider2D collider, Vector2 center, float hitDistance,
+            ref Vector2 point, ref Vector2 normal)
+        {
+            if (hitDistance > 0.0001f && normal.sqrMagnitude > 0.0001f)
+            {
+                normal.Normalize();
+                return;
+            }
+
+            // A cast starting inside the boss has no reliable surface point or normal.
+            // Start outside its bounds and find the entry face in the throw direction.
+            float reach = Vector2.Distance(center, collider.bounds.center)
+                + collider.bounds.extents.magnitude + 1f;
+            Vector2 origin = center - _direction * reach;
+            var filter = new ContactFilter2D();
+            filter.SetLayerMask(1 << collider.gameObject.layer);
+            filter.useTriggers = true;
+            _surfaceHits.Clear();
+            Physics2D.Raycast(origin, _direction, filter, _surfaceHits, reach * 2f);
+            foreach (RaycastHit2D hit in _surfaceHits)
+            {
+                if (hit.collider != collider || hit.normal.sqrMagnitude < 0.0001f)
+                    continue;
+                point = hit.point;
+                normal = hit.normal.normalized;
+                return;
+            }
+
+            // A wide word can graze a collider even when its centre line misses it.
+            point = collider.ClosestPoint(origin);
+            normal = (origin - point).normalized;
+        }
+
+        private void PlaceOnBossSurface(Vector2 point, Vector2 normal, Vector2 size)
+        {
+            // Account for the text's pivot, rotation and length so only its edge embeds.
+            float halfExtent = (Mathf.Abs(Vector2.Dot(normal, _visual.transform.right)) * size.x
+                + Mathf.Abs(Vector2.Dot(normal, _visual.transform.up)) * size.y) * 0.5f;
+            float embedDepth = Mathf.Min(0.04f, halfExtent * 0.2f);
+            Vector2 targetCenter = point + normal * (halfExtent - embedDepth);
+            Vector2 currentCenter = _visual.transform.TransformPoint(_visual.localBounds.center);
+            transform.position += (Vector3)(targetCenter - currentCenter);
+        }
+
+        private void PlaySound(SoundClipSO clip)
+        {
+            if (_soundChannel != null && clip != null)
+                _soundChannel.RaiseEvent(new PlaySoundEvent().Init(transform.position, clip));
         }
 
         private void Stick()

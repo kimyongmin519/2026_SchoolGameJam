@@ -37,7 +37,6 @@ namespace PCM.UI
         [SerializeField, Range(0f, 1f)] private float previewProgress = .475f;
 
         private RuntimeUI hud;
-        private BossClearUI bossClear;
         private HealthModule source;
         [SerializeField] private RectTransform titleArea;
         [SerializeField] private TextMeshProUGUI deathTitle;
@@ -46,8 +45,6 @@ namespace PCM.UI
         [SerializeField] private Button titleButton;
         [SerializeField] private CanvasGroup results;
         [SerializeField] private Image dim;
-        [SerializeField] private TextMeshProUGUI timeLabel;
-        [SerializeField] private TextMeshProUGUI bossesLabel;
         [SerializeField] private RectTransform progressPanel;
         [SerializeField] private RectTransform phaseMarkers;
         [SerializeField] private RectTransform progressMarker;
@@ -63,10 +60,6 @@ namespace PCM.UI
         private void Awake()
         {
             hud = GetComponentInParent<RuntimeUI>();
-            if (hud)
-            {
-                bossClear = hud.GetComponentInChildren<BossClearUI>(true);
-            }
             if (!dim || !titleArea || !results || !actionGroup || segmentFills == null)
             {
                 Debug.LogError("Assign the Death UI Canvas references on the HUD prefab.", this);
@@ -245,9 +238,6 @@ namespace PCM.UI
             shown = true;
             previewing = preview;
 
-            int seconds = hud ? hud.SurvivalSeconds : 0;
-            timeLabel.text = $"생존 시간   {seconds / 60:00}:{seconds % 60:00}";
-            bossesLabel.text = $"처치한 보스   {(bossClear ? bossClear.DefeatedBossCount : 0)}";
 
             var boss = BossHudModule.Current;
             BossProgressSnapshot snapshot = default;

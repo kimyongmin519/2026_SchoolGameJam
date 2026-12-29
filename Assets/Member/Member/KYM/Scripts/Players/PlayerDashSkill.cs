@@ -1,5 +1,7 @@
 using System;
+using GGMLib.EventSystem;
 using GGMLib.ModuleSystems;
+using GGMLib.SoundSystem;
 using UnityEngine;
 
 namespace KYM.Players
@@ -11,6 +13,9 @@ namespace KYM.Players
         [SerializeField, Min(0.01f)] private float _duration = 0.15f;
         [Tooltip("Cooldown starts when the dash is used.")]
         [SerializeField, Min(0f)] private float _cooldown = 1f;
+        [Header("사운드")]
+        [SerializeField] private GameEventChannelSO _soundChannel;
+        [SerializeField] private SoundClipSO _dashSound;
 
         private PlayerController _owner;
         private PlayerInputReader _input;
@@ -75,6 +80,8 @@ namespace KYM.Players
                 return false;
 
             _readyAt = Time.time + _cooldown;
+            if (_soundChannel != null && _dashSound != null)
+                _soundChannel.RaiseEvent(new PlaySoundEvent().Init(_owner.transform.position, _dashSound));
             NotifyStateChanged();
             return true;
         }
