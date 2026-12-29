@@ -74,7 +74,7 @@ namespace Member.Member.KYM.Scripts.Enemies.Boss
                 Health.OnDeath -= OnDeath;
             _stateMachine?.Stop();
             Phases?.CancelTransition();
-            Skills?.CancelCurrent();
+            Skills?.CancelAll();
             Movement?.Stop();
         }
 
@@ -95,7 +95,12 @@ namespace Member.Member.KYM.Scripts.Enemies.Boss
             if (!isActiveAndEnabled || Health.IsDead)
                 return;
             if (Phases == null || !Phases.IsTransitioning)
+            {
                 Skills.TickCooldowns(Time.fixedDeltaTime);
+                Skills.TickBackground(Time.fixedDeltaTime);
+            }
+            if (!isActiveAndEnabled || Health.IsDead)
+                return;
             _stateMachine.Tick(Time.fixedDeltaTime);
         }
 
@@ -110,7 +115,7 @@ namespace Member.Member.KYM.Scripts.Enemies.Boss
         {
             if (!isActiveAndEnabled || Health == null || Health.IsDead)
                 return;
-            Skills.CancelCurrent();
+            Skills.CancelAll();
             Phases?.ResetPhase();
             Skills.ResetCooldowns();
             StunRemaining = 0f;

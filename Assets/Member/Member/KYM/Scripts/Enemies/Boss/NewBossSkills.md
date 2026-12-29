@@ -26,6 +26,8 @@
 
 `BossWordBarrageSkill`의 Projectile Prefab에 이 프리팹을 지정하고 Words에 원하는 문자열을 넣습니다. 공백뿐인 항목은 제외합니다. 매 발사마다 목록에서 독립적으로 선택하므로 같은 단어가 연속으로 나올 수 있습니다. Count, Interval, Vertical Padding으로 개수·생성 간격·위아래 여백을 조절합니다. 첫 단어는 AttackEventTrigger 직후 생성합니다.
 
+준비 모션이 끝나면 WordBarrage의 단어 생성은 독립적으로 계속됩니다. Concurrent Skill Delay(기본 0.5초)가 지난 뒤부터 AreaSweep 또는 Phase Two Clap 중 하나씩 기존 쿨다운·순환 순서에 따라 실행할 수 있습니다. 두 모션은 서로 겹치지 않으며, 단어 생성이 끝날 때까지 바운스 투사체 등 다른 스킬은 선택하지 않습니다. WordBarrage 종료는 진행 중인 다른 모션을 끊지 않습니다. 기절·사망·비활성화·페이즈 전환은 독립 생성도 함께 취소합니다.
+
 전투 영역 오른쪽 끝과 카메라 오른쪽 끝 중 더 먼 위치에 Spawn Offset을 더하고, 단어의 왼쪽 끝이 그 바깥에 오도록 생성합니다. 긴 문장도 생성 순간 화면에 보이지 않습니다. Spawn Camera 미지정 시 Main Camera를 사용합니다. Y는 기존 전투 영역 내에서 랜덤입니다.
 
 각 단어는 Initial Speed(기본 2)로 출발하고 Acceleration(기본 6)만큼 매초 가속하여 Maximum Speed(기본 22)까지 빨라집니다. 이 값은 WordBarrage에서 발사한 투사체에만 적용합니다. 화면 밖에서 출발하는 긴 문장도 왼쪽까지 지나갈 수 있도록 계산한 비행 시간에 맞춰 최소 수명을 확보합니다. 피해량은 투사체 프리팹 설정을 사용합니다. WordProjectile의 Wall Layers는 0으로 두어 오른쪽 외벽을 통과해 들어오도록 하고, Damage Layers에는 플레이어를 지정합니다.

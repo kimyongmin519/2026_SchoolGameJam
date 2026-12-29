@@ -13,6 +13,8 @@ namespace KYM.Enemies.Bosses
         [SerializeField, Min(1)] private int _count = 8;
         [SerializeField, Min(0.01f)] private float _interval = 0.25f;
         [SerializeField, Min(0f)] private float _verticalPadding = 0.5f;
+        [Tooltip("준비 모션 종료 후 AreaSweep 또는 Clap을 시작하기 전 대기 시간입니다.")]
+        [SerializeField, Min(0f)] private float _concurrentSkillDelay = 0.5f;
         [Header("화면 밖 생성")]
         [Tooltip("미지정 시 Main Camera를 사용합니다. 맵 오른쪽과 화면 오른쪽 중 더 먼 위치에서 생성합니다.")]
         [SerializeField] private Camera _spawnCamera;
@@ -27,6 +29,9 @@ namespace KYM.Enemies.Bosses
         private int _spawned;
         private float _barrageElapsed;
         protected override float PatternDuration => Mathf.Max(0, _count - 1) * Mathf.Max(0.01f, _interval);
+        internal bool CanContinueInBackground => IsRunning && HasFinishedPreparation;
+        internal float ConcurrentSkillDelay => Mathf.Max(0f, _concurrentSkillDelay);
+        internal void ContinueInBackground() => ReleaseAnimationControl();
 
         protected override bool CanExecute(Boss boss) => base.CanExecute(boss) &&
             _projectilePrefab != null && boss.GetModule<BossArenaModule>() != null &&

@@ -19,6 +19,8 @@ namespace KYM.Enemies.Bosses
         private bool _attackRequested;
         private bool _animationFinished;
         private float _attackElapsed;
+        private bool _ownsAnimation;
+        protected bool HasFinishedPreparation => _animationFinished;
 
         protected override float WindupDuration => 0f;
         protected override float ActiveDuration => float.PositiveInfinity;
@@ -40,6 +42,7 @@ namespace KYM.Enemies.Bosses
             _attackRequested = false;
             _animationFinished = false;
             _attackElapsed = 0f;
+            _ownsAnimation = true;
             _renderer = Owner.GetModule<BossRenderer>();
             _trigger = _renderer.GetComponent<AgentTrigger>();
             _trigger.OnAttackEvent += RequestAttack;
@@ -75,6 +78,15 @@ namespace KYM.Enemies.Bosses
 
         protected sealed override void OnStopped(bool cancelled)
         {
+            bool stopAnimation = _ownsAnimation;
+            ReleaseAnimationControl();
+            OnPatternStopped(cancelled);
+            if (stopAnimation)
+                _renderer?.Stop();
+        }
+
+        protected void ReleaseAnimationControl()
+        {
             if (_trigger != null)
             {
                 _trigger.OnAttackEvent -= RequestAttack;
@@ -82,8 +94,7 @@ namespace KYM.Enemies.Bosses
             }
             if (_renderer != null)
                 _renderer.AnimationFinished -= FinishAnimation;
-            OnPatternStopped(cancelled);
-            _renderer?.Stop();
+            _ownsAnimation = false;
         }
 
         protected virtual void OnPreparing() { }
