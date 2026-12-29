@@ -274,6 +274,8 @@ namespace PCM.UI
             if(animate)fade=DOTween.To(()=>detail.alpha,v=>detail.alpha=v,1,.15f).SetUpdate(true);
         }
 
+        public string TitleScene => data.titleScene;
+
         void GoTitle()
         {
             owner.TogglePause();

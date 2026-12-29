@@ -70,6 +70,8 @@ MonoBehaviour:
   weapon: "\uCE7C"
   paused: 0
   contacts: []
+  heartSlots: 3
+  filledHearts: 3
 --- !u!1 &888751931526580875
 GameObject:
   m_ObjectHideFlags: 0
@@ -102,6 +104,8 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 7987306112000001301}
+  - {fileID: 7987306112000001201}
   - {fileID: 7987306112000001101}
   - {fileID: 7830748132487425187}
   - {fileID: 8922346280330549362}
@@ -196,8 +200,8 @@ MonoBehaviour:
   <voice>k__BackingField: {fileID: 6789399512613193854}
   radar: {fileID: 0}
   pauseIcon: {fileID: 5036055179349702485}
-  health: {fileID: 4212966701003775510}
   healthHearts: {fileID: 2384614029178577564}
+  health: {fileID: 4212966701003775510}
   stamina: {fileID: 0}
   experience: {fileID: 4775438672685456802}
   timer: {fileID: 4321219875485482812}
@@ -391,6 +395,7 @@ GameObject:
   - component: {fileID: 3130964126916749961}
   - component: {fileID: 3352762936098239721}
   - component: {fileID: 7987306112000000701}
+  - component: {fileID: 495715398093889371}
   m_Layer: 5
   m_Name: Boss Health Bar Rig
   m_TagString: Untagged
@@ -453,6 +458,25 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
+--- !u!114 &495715398093889371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1741598126555350460}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aaaf943bc4024976ab349adc6e00fe57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PCM.UI.BossHealthBarUI
+  bossName: {fileID: 7987306112000000903}
+  showDamage: 1
+  damageDisplaySeconds: 1.5
+  introSeconds: 1.8
+  hitFillSeconds: 0.24
+  hitTrailDelay: 0.33
+  hitTrailSeconds: 0.6
 --- !u!1 &2083031850303867896
 GameObject:
   m_ObjectHideFlags: 0
@@ -523,6 +547,8 @@ MonoBehaviour:
   weapon: "\uCE7C"
   paused: 0
   contacts: []
+  heartSlots: 3
+  filledHearts: 3
 --- !u!1 &2248937413954426693
 GameObject:
   m_ObjectHideFlags: 0
@@ -747,12 +773,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   kind: 14
-  heartSlots: 3
-  filledHearts: 3
   progress: 1
   weapon: "\uCE7C"
   paused: 0
   contacts: []
+  heartSlots: 3
+  filledHearts: 3
 --- !u!1 &2600137830899768006
 GameObject:
   m_ObjectHideFlags: 0
@@ -823,6 +849,8 @@ MonoBehaviour:
   weapon: "\uCE7C"
   paused: 0
   contacts: []
+  heartSlots: 3
+  filledHearts: 3
 --- !u!1 &2985199633499814976
 GameObject:
   m_ObjectHideFlags: 0
@@ -1031,6 +1059,8 @@ MonoBehaviour:
   weapon: "\uCE7C"
   paused: 0
   contacts: []
+  heartSlots: 3
+  filledHearts: 3
 --- !u!1 &4012078542892904748
 GameObject:
   m_ObjectHideFlags: 0
@@ -1101,6 +1131,8 @@ MonoBehaviour:
   weapon: "\uCE7C"
   paused: 0
   contacts: []
+  heartSlots: 3
+  filledHearts: 3
 --- !u!1 &4503535065825686535
 GameObject:
   m_ObjectHideFlags: 0
@@ -1207,6 +1239,8 @@ MonoBehaviour:
   weapon: "\uCE7C"
   paused: 0
   contacts: []
+  heartSlots: 3
+  filledHearts: 3
 --- !u!1 &5124199988003674652
 GameObject:
   m_ObjectHideFlags: 0
@@ -1356,6 +1390,8 @@ MonoBehaviour:
   weapon: "\uCE7C"
   paused: 0
   contacts: []
+  heartSlots: 3
+  filledHearts: 3
 --- !u!1 &5328350785462062878
 GameObject:
   m_ObjectHideFlags: 0
@@ -1631,6 +1667,8 @@ MonoBehaviour:
   weapon: "\uCE7C"
   paused: 0
   contacts: []
+  heartSlots: 3
+  filledHearts: 3
 --- !u!1 &6819077991359794034
 GameObject:
   m_ObjectHideFlags: 0
@@ -1701,6 +1739,8 @@ MonoBehaviour:
   weapon: "\uCE7C"
   paused: 0
   contacts: []
+  heartSlots: 3
+  filledHearts: 3
 --- !u!1 &6923211565439611386
 GameObject:
   m_ObjectHideFlags: 0
@@ -2227,6 +2267,102 @@ MonoBehaviour:
   weapon: "\uCE7C"
   paused: 0
   contacts: []
+  heartSlots: 3
+  filledHearts: 3
+--- !u!1 &7987306112000001100
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7987306112000001101}
+  m_Layer: 5
+  m_Name: Bottom HUD
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7987306112000001101
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7987306112000001100}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2815707911770311688}
+  - {fileID: 7987306112000000301}
+  m_Father: {fileID: 6626723865226510855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 0}
+  m_AnchoredPosition: {x: 0, y: 64.8}
+  m_SizeDelta: {x: -56, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &7987306112000001200
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7987306112000001201}
+  - component: {fileID: 7987306112000001202}
+  m_Layer: 5
+  m_Name: BossClearUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7987306112000001201
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7987306112000001200}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6626723865226510855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &7987306112000001202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7987306112000001200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25e186373ac3417eaa786e106769c37e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  font: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  revealDuration: 0.18
+  holdDuration: 0.67
+  exitDuration: 0.08
+  backgroundAlpha: 0.45
+  screenWidth: 0.93
+  rotationZ: 17
+  revealEase: 6
+  exitEase: 17
 --- !u!1 &8270408494627525934
 GameObject:
   m_ObjectHideFlags: 0
@@ -2297,6 +2433,8 @@ MonoBehaviour:
   weapon: "\uCE7C"
   paused: 0
   contacts: []
+  heartSlots: 3
+  filledHearts: 3
 --- !u!1 &8420999311137295467
 GameObject:
   m_ObjectHideFlags: 0
@@ -2367,6 +2505,8 @@ MonoBehaviour:
   weapon: "\uCE7C"
   paused: 0
   contacts: []
+  heartSlots: 3
+  filledHearts: 3
 --- !u!1 &8871821537437221705
 GameObject:
   m_ObjectHideFlags: 0
@@ -2489,6 +2629,8 @@ MonoBehaviour:
   weapon: "\uCE7C"
   paused: 0
   contacts: []
+  heartSlots: 3
+  filledHearts: 3
 --- !u!114 &5881563106165077590
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2571,6 +2713,8 @@ MonoBehaviour:
   weapon: "\uCE7C"
   paused: 0
   contacts: []
+  heartSlots: 3
+  filledHearts: 3
 --- !u!1 &9022183794734515768
 GameObject:
   m_ObjectHideFlags: 0
@@ -2622,7 +2766,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
   m_Padding: {x: 0, y: 0, z: 0, w: 0}
   m_Softness: {x: 0, y: 0}
---- !u!1 &7987306112000001100
+--- !u!1 &7987306112000001300
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2630,32 +2774,45 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 7987306112000001101}
+  - component: {fileID: 7987306112000001301}
+  - component: {fileID: 7987306112000001302}
   m_Layer: 5
-  m_Name: Bottom HUD
+  m_Name: Player Death UI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!224 &7987306112000001101
+--- !u!224 &7987306112000001301
 RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7987306112000001100}
+  m_GameObject: {fileID: 7987306112000001300}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2815707911770311688}
-  - {fileID: 7987306112000000301}
+  m_Children: []
   m_Father: {fileID: 6626723865226510855}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 0, y: 64.8}
-  m_SizeDelta: {x: -56, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &7987306112000001302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7987306112000001300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e798a9ae3f2458ab4fac25dd8fd2ab3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  font: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  backgroundAlpha: 0.65
