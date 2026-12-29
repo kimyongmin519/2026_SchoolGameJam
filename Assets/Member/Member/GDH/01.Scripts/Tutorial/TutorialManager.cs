@@ -1,4 +1,6 @@
+using GGMLib.SoundSystem;
 using JJK.SceneLoad;
+using KYM.AudioSystem;
 using KYM.CombatSystem;
 using KYM.Players;
 using System;
@@ -42,6 +44,8 @@ namespace GDH
         [SerializeField] private TutorialGuideText throwGuide;
         [SerializeField] private TutorialGuideText pickUpGuide;
         [SerializeField] private TutorialGuideText finishGuide;
+        [SerializeField] private SoundClipSO tutorialBGMClip;
+        [SerializeField] private BGMManager bgmPlayer;
 
         private PlayerMovementModule _movement;
         private HealthModule _playerHealth;
@@ -58,11 +62,18 @@ namespace GDH
 
         private string Progress => $"{_step} / {boards.Length + PracticeCount}";
 
+        [ContextMenu("튜토리얼 기록 지우기")]
+        private void ForgetTutoHistory()
+        {
+            PlayerPrefs.SetFloat("Tutorial", 0);
+            PlayerPrefs.Save();
+        }
         private void Awake()
         {
             practiceRoot.SetActive(false);
             _movement = player.GetComponentInChildren<PlayerMovementModule>(true);
             _playerHealth = player.GetComponentInChildren<HealthModule>(true);
+            bgmPlayer.PlayBGM(tutorialBGMClip);
         }
 
         private void OnEnable()
