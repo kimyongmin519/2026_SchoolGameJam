@@ -22,6 +22,8 @@ namespace JJK.SceneLoad
 
         private bool _loading;
 
+        public static bool IsTransitioning => _instance != null && _instance._loading;
+
         public static void Load(string sceneName)
         {
             if (!Application.CanStreamedLevelBeLoaded(sceneName))

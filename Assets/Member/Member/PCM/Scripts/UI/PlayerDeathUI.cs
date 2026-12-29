@@ -240,15 +240,15 @@ namespace PCM.UI
             previewing = preview;
 
             int seconds = hud ? hud.SurvivalSeconds : 0;
-            timeLabel.text = $"TIME SURVIVED   {seconds / 60:00}:{seconds % 60:00}";
-            bossesLabel.text = $"BOSSES DEFEATED   {(bossClear ? bossClear.DefeatedBossCount : 0)}";
+            timeLabel.text = $"생존 시간   {seconds / 60:00}:{seconds % 60:00}";
+            bossesLabel.text = $"처치한 보스   {(bossClear ? bossClear.DefeatedBossCount : 0)}";
 
             var boss = BossHudModule.Current;
             BossProgressSnapshot snapshot = default;
             bool hasProgress = boss && boss.TryCaptureProgress(out snapshot);
             if (preview)
             {
-                snapshot = new BossProgressSnapshot(hasProgress ? snapshot.BossName : "BOSS",
+                snapshot = new BossProgressSnapshot(hasProgress ? snapshot.BossName : "보스",
                     previewProgress, boss ? boss.CopyValidPhaseBoundaries() : System.Array.Empty<float>(), true);
                 hasProgress = true;
             }
@@ -323,7 +323,7 @@ namespace PCM.UI
 
         private void PrepareBossProgress(BossProgressSnapshot snapshot)
         {
-            string metric = snapshot.HasPhaseProgress ? "BOSS PROGRESS" : "BOSS HP LOST";
+            string metric = snapshot.HasPhaseProgress ? "보스 진행도" : "보스 체력 감소";
             progressLabel.text = string.IsNullOrWhiteSpace(snapshot.BossName) ? metric : $"{snapshot.BossName}   /   {metric}";
 
             for (int index = phaseMarkers.childCount - 1; index >= 0; index--)
@@ -333,10 +333,10 @@ namespace PCM.UI
                 Destroy(oldMarker);
             }
 
-            AddPhaseMarker("START", 0f, TextAlignmentOptions.MidlineLeft);
+            AddPhaseMarker("시작", 0f, TextAlignmentOptions.MidlineLeft);
             for (int index = 0; index < snapshot.Boundaries.Count; index++)
-                AddPhaseMarker($"PHASE {index + 2}", snapshot.Boundaries[index], TextAlignmentOptions.Center);
-            AddPhaseMarker("CLEAR", 1f, TextAlignmentOptions.MidlineRight);
+                AddPhaseMarker($"{index + 2}단계", snapshot.Boundaries[index], TextAlignmentOptions.Center);
+            AddPhaseMarker("클리어", 1f, TextAlignmentOptions.MidlineRight);
             SetProgress(0f);
         }
 

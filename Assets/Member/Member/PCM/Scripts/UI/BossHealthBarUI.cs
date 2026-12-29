@@ -10,9 +10,8 @@ namespace PCM.UI
     [RequireComponent(typeof(ProgressBarUI), typeof(CanvasGroup))]
     public sealed class BossHealthBarUI : MonoBehaviour
     {
-        [SerializeField] private Text bossName;
-        [SerializeField] private bool showDamage;
-        [SerializeField, Min(0f)] private float damageDisplaySeconds = 1.5f;
+        [SerializeField] private Image bossPortrait;
+        private Sprite defaultPortrait;
         [SerializeField, Min(0f)] private float introSeconds;
         [SerializeField, Min(0f)] private float hitFillSeconds = .24f;
         [SerializeField, Min(0f)] private float hitTrailDelay = .33f;
@@ -20,8 +19,6 @@ namespace PCM.UI
         private Tween intro;
         private Coroutine pendingIntro;
         private float targetFill;
-        private float previousHealth;
-        private float hideDamageAt;
         private ProgressBarUI bar;
         private CanvasGroup visibility;
         private HealthModule health;
@@ -33,6 +30,7 @@ namespace PCM.UI
             bar.damageDuration = hitTrailSeconds;
             bar.EnableDamageTrail(hitFillSeconds, trailHeight: .6f);
             visibility = GetComponent<CanvasGroup>();
+            if (bossPortrait) defaultPortrait = bossPortrait.sprite;
         }
 
         private void OnEnable()
@@ -56,10 +54,12 @@ namespace PCM.UI
             if (health) health.OnHealthChanged -= UpdateBar;
             health = module ? module.Health : null;
             visibility.alpha = health ? 1f : 0f;
-            if (bossName) bossName.text = health ? module.DisplayName : "";
-            if (showDamage && bar.normal) bar.normal.text = "";
+            if (bossPortrait)
+            {
+                bossPortrait.sprite = module && module.Portrait ? module.Portrait : defaultPortrait;
+                bossPortrait.enabled = health && bossPortrait.sprite;
+            }
             if (!health) return;
-            previousHealth = health.CurrentHealth;
 
             health.OnHealthChanged += UpdateBar;
             UpdateBar(health.CurrentHealth, health.MaxHealth);
@@ -95,29 +95,10 @@ namespace PCM.UI
         {
             targetFill = maximum > 0f ? Mathf.Clamp01(current / maximum) : 0f;
             if (intro == null && pendingIntro == null) bar.SetProgress(targetFill);
-            float damage = previousHealth - current;
-            previousHealth = current;
-            if (showDamage)
-            {
-                if (damage > 0f && bar.normal)
-                {
-                    bar.normal.text = damage.ToString("0.##");
-                    hideDamageAt = Time.unscaledTime + damageDisplaySeconds;
-                }
-                return;
-            }
             string label = $"{current:0.##}/{maximum:0.##}";
             if (bar.normal) bar.normal.text = label;
             if (bar.inverted) bar.inverted.text = label;
         }
-
-        private void Update()
-        {
-            if (showDamage && bar.normal && bar.normal.text.Length != 0 &&
-                Time.unscaledTime >= hideDamageAt)
-                bar.normal.text = "";
-        }
-
 
     }
 }

@@ -871,6 +871,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PCM.UI.BossHudModule
   displayName: "\uAC00\uC2DC"
+  portrait: {fileID: -808112923674609043, guid: 1fb48873929c2f24f89549740e54bcb0, type: 3}
   healthSource: {fileID: 8431920045073342641}
   preferSceneBoss: 0
   phaseBoundaries: []

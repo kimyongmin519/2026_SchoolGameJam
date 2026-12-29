@@ -148,10 +148,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: PCM HUD
       objectReference: {fileID: 0}
-    - target: {fileID: 1741598126555350460, guid: 205edc46b857a1a438c890f64024965c, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 3560425197276082492, guid: 205edc46b857a1a438c890f64024965c, type: 3}
       propertyPath: m_SizeDelta.x
       value: 0

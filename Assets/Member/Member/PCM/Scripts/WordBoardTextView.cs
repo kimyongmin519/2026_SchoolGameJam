@@ -1,5 +1,6 @@
 using GDH;
 using GGMLib.CoreLibrary;
+using JJK.SceneLoad;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Experimental.GlobalIllumination;
@@ -201,6 +202,8 @@ namespace PCM
             {
                 if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
                 {
+                    if (SceneLoader.IsTransitioning || _wallMaker.IsTransitioning) return;
+
                     settingsMenu.PlayClickSound();
                     ToggleSettings();
                     return;

@@ -130,7 +130,7 @@ namespace PCM.UI
             else
             {
                 tmpText.fontSize = 100f;
-                natural = tmpText.GetPreferredValues("CLEARED!");
+                natural = tmpText.GetPreferredValues(tmpText.text);
             }
             float radians = rotationZ * Mathf.Deg2Rad;
             float cosine = Mathf.Abs(Mathf.Cos(radians));

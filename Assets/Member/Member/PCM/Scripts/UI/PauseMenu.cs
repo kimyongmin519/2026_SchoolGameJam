@@ -416,7 +416,7 @@ namespace PCM.UI
             previewGlyph.text=symbols[slot].text;
             previewGlyph.color=symbols[slot].color;
             itemName.text=labels[slot].text;
-            status.text="NO. "+numbers[slot].text+"     /     "+(data.entries[selected].obtained ? "해금 완료" : "미해금");
+            status.text="번호 "+numbers[slot].text+"     /     "+(data.entries[selected].obtained ? "해금 완료" : "미해금");
             detail.alpha=animate ? 0 : 1;
             if(animate)fade=DOTween.To(()=>detail.alpha,v=>detail.alpha=v,1,.15f).SetUpdate(true);
         }

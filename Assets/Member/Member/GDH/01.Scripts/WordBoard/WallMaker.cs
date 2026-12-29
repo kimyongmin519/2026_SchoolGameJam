@@ -17,6 +17,8 @@ namespace GDH
         private Transform _rightWall;
         private Coroutine _moving;
 
+        public bool IsTransitioning => _leftWall != null && _leftWall.gameObject.activeSelf;
+
         public WallMaker(SquareMaker squareMaker, MonoBehaviour owner)
         {
             _squareMaker = squareMaker;
