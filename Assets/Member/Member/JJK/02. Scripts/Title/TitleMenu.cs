@@ -1,10 +1,10 @@
 using DG.Tweening;
 using GGMLib.EventSystem;
 using GGMLib.SoundSystem;
+using JJK.SceneLoad;
 using PCM.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace JJK.Title
@@ -30,7 +30,6 @@ namespace JJK.Title
         [SerializeField] private Text titleText;
         [SerializeField, Min(0f)] private float bandMoveDuration = 0.22f;
         [SerializeField] private float bandScrollSpeed = 40f;
-        [SerializeField, Min(0f)] private float startDuration = 0.45f;
 
         [Header("소리")]
         [SerializeField] private AudioSource sfx;
@@ -88,20 +87,9 @@ namespace JJK.Title
 
         private void StartGame()
         {
-            if (!Application.CanStreamedLevelBeLoaded(gameScene))
-            {
-                Debug.LogError($"'{gameScene}' 씬을 찾을 수 없습니다. Build Profiles의 씬 목록에 넣어 주세요.", this);
-                return;
-            }
-
-            // 띠가 화면을 덮은 뒤 게임 씬으로 넘어감
+            // 전환되는 동안 Esc로 설정창이 열리지 않게 함
             settings.enabled = false;
-            menuGroup.interactable = false;
-            menuGroup.blocksRaycasts = false;
-            menuGroup.DOFade(0f, startDuration * 0.5f).SetUpdate(true).SetLink(gameObject);
-            RectTransform rect = band.rectTransform;
-            rect.DOSizeDelta(new Vector2(rect.sizeDelta.x, 3000f), startDuration).SetEase(Ease.InCubic)
-                .SetUpdate(true).SetLink(gameObject).OnComplete(() => SceneManager.LoadScene(gameScene));
+            SceneLoader.Load(gameScene);
         }
 
         private void HandleSettingsToggled(bool open)

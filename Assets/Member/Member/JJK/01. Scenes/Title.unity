@@ -1442,7 +1442,6 @@ MonoBehaviour:
   titleText: {fileID: 121270117}
   bandMoveDuration: 0.22
   bandScrollSpeed: 40
-  startDuration: 0.45
   sfx: {fileID: 390525873}
   soundChannel: {fileID: 11400000, guid: 6d5f88d6eddc7b2479cd0347c0841343, type: 2}
 --- !u!82 &390525873
