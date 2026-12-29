@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: MapWall_Mix
+  m_Shader: {fileID: 4800000, guid: cc9b1483bd77e2b1bbe089f3c624b64b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _CellSize: 1.2
+    - _Coverage: 0.9
+    - _Drift: 0.5
+    - _ShardAlpha: 0.75
+    - _Speed: 0.4
+    - _Spin: 0.5
+    - _Squareness: 0.95
+    - _TextureMix: 0
+    m_Colors:
+    - _BaseColor: {r: 0.8235294, g: 0.627451, b: 0.1764706, a: 1}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _ShardColorA: {r: 0.3529412, g: 0.8117647, b: 0.78431374, a: 1}
+    - _ShardColorB: {r: 0.47058824, g: 0.68235296, b: 0.76862746, a: 1}
+    - _ShardColorC: {r: 0.8784314, g: 0.8156863, b: 0.20784314, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
