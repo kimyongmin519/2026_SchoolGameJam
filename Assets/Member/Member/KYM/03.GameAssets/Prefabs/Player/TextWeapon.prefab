@@ -54,6 +54,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: cadf69e18ef44031b04caada45cab603, type: 2}
   - {fileID: 11400000, guid: 8772384448a54c60bd276fd85d77be8c, type: 2}
   _renderer: {fileID: 0}
+  _armedIdleAnimation: {fileID: 11400000, guid: b43879a283124060a8c13a2b50ef5a75, type: 2}
   _animationLayer: 0
   _throwSpeed: 18
   _pickupRadius: 1

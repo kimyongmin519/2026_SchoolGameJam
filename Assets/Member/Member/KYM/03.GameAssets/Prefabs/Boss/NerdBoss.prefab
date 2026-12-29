@@ -424,7 +424,7 @@ MonoBehaviour:
   _duration: 0.2
   _cooldown: 3
   _recovery: 0.5
-  _preparationState: Idle
+  _preparationState: NerdSpeak
   _projectilePrefab: {fileID: 1728107210579727256, guid: c427ca3f33668394f981cc56cb89a582, type: 3}
   _firePoint: {fileID: 1507557900621993729}
   _wallBounces: -1
@@ -646,7 +646,7 @@ MonoBehaviour:
   _duration: 0.2
   _cooldown: 30
   _recovery: 0.5
-  _preparationState: Idle
+  _preparationState: NerdThinkinganim
   _projectilePrefab: {fileID: 1977596099081094916, guid: 328190dc8459ee2418dff4fac5cf1274, type: 3}
   _words:
   - "\uC544 \uADF8\uAC70 \uADF8\uB7FF\uAC8C \uD558\uB294\uAC70 \uC544\uB2CC\uB370;;;"

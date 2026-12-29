@@ -27,6 +27,7 @@ namespace KYM.CombatSystem
         [SerializeField, Min(0.05f)] private float _letterHeight = 0.45f;
         [SerializeField, Min(0.1f)] private float _maxLength = 3f;
         [SerializeField] private AnimParamSO[] _comboAttacks = Array.Empty<AnimParamSO>();
+        [SerializeField] private AnimParamSO _armedIdleAnimation;
         [SerializeField] private PlayerRenderer _renderer;
         [SerializeField, Min(0)] private int _animationLayer;
         [SerializeField] private GameEventChannelSO _eventChannel;
@@ -327,6 +328,9 @@ namespace KYM.CombatSystem
             if (!_initialized || _textMesh == null)
                 return;
             _damage.WordPower = CurrentPower;
+            // Set the return pose before canceling an attack or finishing a throw.
+            if (_renderer != null)
+                _renderer.SetIdleAnimation(Inventory.Words.Count > 0 ? _armedIdleAnimation : null);
             EquipText(Inventory.Current);
             InventoryChanged?.Invoke();
         }
