@@ -523,6 +523,7 @@ GameObject:
   m_Component:
   - component: {fileID: 876714526}
   - component: {fileID: 876714527}
+  - component: {fileID: 876714528}
   m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
@@ -605,6 +606,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &876714528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 876714525}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89563567008dfd34b8c5aea99dbbe6dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GDH.BossPhaseBackground
+  phases: {fileID: 989472154071659921}
+  phaseTwoMaterial: {fileID: 2100000, guid: 537d05e62cf15a7458e36f4842410294, type: 2}
+  blendDuration: 1.5
 --- !u!1 &1040460332
 GameObject:
   m_ObjectHideFlags: 0
@@ -1718,6 +1734,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &989472154071659921 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 843920170003, guid: 0b89e16bd37be914f8d6c3e289f48bca, type: 3}
+  m_PrefabInstance: {fileID: 989472154071659920}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0efd78a31bd4b0043b0909492e0aa152, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KYM.Enemies.Bosses.BossPhaseModule
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
