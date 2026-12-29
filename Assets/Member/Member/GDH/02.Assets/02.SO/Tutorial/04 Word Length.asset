@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e42c632dd73af64abc56a66c3866025, type: 3}
+  m_Name: 04 Word Length
+  m_EditorClassIdentifier: Assembly-CSharp::GDH.TutorialBoardSO
+  guide:
+    title: "\uC870\uAC74 \u2462 \uAE00\uC790 \uC218"
+    description: "\uB2E8\uC5B4\uC758 \uAE00\uC790 \uC218\uAC00 \uC815\uD574\uC9C4 \uC218\uC640 \uAC19\uC544\uC57C \uD558\uB294 \uC870\uAC74\uC774\uC5D0\uC694.\n\uB354 \uAE38\uAC70\uB098 \uC9E7\uC73C\uBA74 \uC870\uAC74\uC5D0 \uB9DE\uC9C0 \uC54A\uC544\uC694."
+    task: "\uC138 \uAE00\uC790 \uB2E8\uC5B4\uB97C \uCC3E\uC544 30\uC810\uC744 \uB9CC\uB4E4\uC5B4 \uBCF4\uC138\uC694."
+    success: "\uD6CC\uB96D\uD574\uC694! \uC138 \uAE00\uC790 \uB2E8\uC5B4 '{0}' \uB355\uBD84\uC5D0 {1}\uC810\uC744 \uC5BB\uC5C8\uC5B4\uC694."
+  wrongWord: "'{0}' {1}\uC810. \uAE00\uC790 \uC218\uAC00 3\uC774 \uC544\uB2C8\uC5D0\uC694."
+  letters: "\uBB34\uC9C0\uAC1C\uC232\uAF43\n\uB730\uBCC4\uD480\uCC45\uD3EC\n\uD1A0\uB07C\uBCBD\uCD08\uB3C4\n\uC9DA\uCF69\uBE75\uBD93\uB73B\n\uBC14\uB2E4\uACF0\uC0C8\uBC24"
+  answer: "\uBB34\uC9C0\uAC1C"
+  showAnswerAtStart: 0
+  hasCondition: 1
+  rule: 2
+  requiredText: 
+  requiredLength: 3
+  operation: 0
+  operand: 3
+  goal: 1
+  minPower: 0
+  isTimed: 0
