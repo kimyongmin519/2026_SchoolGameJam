@@ -31,7 +31,10 @@ Material:
     m_Floats:
     - _CellSize: 2.5
     - _Coverage: 0.9
+    - _DitherWidth: 3
     - _Drift: 0.5
+    - _FrameRate: 12
+    - _PixelsPerUnit: 24
     - _ShardAlpha: 0.7
     - _Speed: 0.1
     - _Spin: 0.3
