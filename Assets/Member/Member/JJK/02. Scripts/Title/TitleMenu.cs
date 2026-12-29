@@ -18,6 +18,7 @@ namespace JJK.Title
         private const float DotSize = 4f;
 
         [SerializeField] private string gameScene = StageProgress.ProgressScene;
+        [SerializeField] private string tutorialScene = StageProgress.TutorialScene;
 
         [Header("메뉴")]
         [SerializeField] private CanvasGroup menuGroup;
@@ -93,7 +94,10 @@ namespace JJK.Title
             settings.enabled = false;
             StageProgress.ResetProgress();
             WordWeaponSession.GameOver();
-            SceneLoader.Load(gameScene);
+            if (PlayerPrefs.GetInt("Tutorial", 0) == 0)
+                SceneLoader.Load(tutorialScene);
+            else
+                SceneLoader.Load(gameScene);
         }
 
         private void HandleSettingsToggled(bool open)
