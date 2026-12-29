@@ -10,6 +10,7 @@ namespace JJK.Progress
         public const string TitleScene = "Assets/Member/Member/JJK/01. Scenes/Title.unity";
         public const string ProgressScene = "Assets/Member/Member/JJK/01. Scenes/Progress Scene.unity";
         public const string WordChoiceScene = "Assets/Member/Member/GDH/00.Scenes/WordChoice Scene.unity";
+        public const string TutorialScene = "Assets/Member/Member/GDH/00.Scenes/Tutorial Scene.unity";
 
         private static readonly string[] BossScenes =
         {
