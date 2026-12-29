@@ -14,6 +14,8 @@ namespace PCM.UI
 
         private void Awake()
         {
+            PauseMenu.ClearBoardSnapshot();
+
             var cameraObject = new GameObject("Background Camera", typeof(Camera));
             cameraObject.transform.SetParent(transform, false);
             var camera = cameraObject.GetComponent<Camera>();

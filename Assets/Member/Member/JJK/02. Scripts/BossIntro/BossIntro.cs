@@ -2,6 +2,7 @@ using System;
 using DG.Tweening;
 using GGMLib.EventSystem;
 using UnityEngine;
+using PCM.UI;
 using UnityEngine.UI;
 
 namespace JJK.BossIntro
@@ -80,7 +81,7 @@ namespace JJK.BossIntro
 
         private void Update()
         {
-            if (_sequence == null) return;
+            if (_sequence == null || PauseMenu.IsOpen) return;
 
             _elapsed += Mathf.Min(Time.unscaledDeltaTime, MaxStep);
             _sequence.Goto(_elapsed);
