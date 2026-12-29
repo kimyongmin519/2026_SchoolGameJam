@@ -259,6 +259,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 36a0f46b9010ef44aa31f7f8da5d16f7, type: 2}
   - {fileID: 11400000, guid: fc912366d4350174ea63150abc727073, type: 2}
   - {fileID: 11400000, guid: f5c16888bee944c4bbb039afe92b0909, type: 2}
+  - {fileID: 11400000, guid: 69ed0e1505d64934a8f648ca23b73423, type: 2}
+  - {fileID: 11400000, guid: e8f984bdeab44868b2fe4ec8c3f1471e, type: 2}
   rule: 4
   requiredLength: 3
   requiredText: 
@@ -294,7 +296,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PCM.WordBoardTextView
   textPrefab: {fileID: 0}
-  font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  font: {fileID: 12800000, guid: 387b37599b8dac04c941e3de5c2eb395, type: 3}
   cellSpacing: {x: 2, y: 1}
   characterSize: 0.15
   fontSize: 48

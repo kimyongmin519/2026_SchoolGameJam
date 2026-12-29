@@ -41,7 +41,25 @@ namespace PCM.UI
             new Color32(34,139,211,255), new Color32(235,96,43,255),
             new Color32(160,76,205,255), new Color32(13,154,124,255)
         };
-        RuntimeUI owner;
+        private UnityEngine.Events.UnityAction togglePause;
+        [SerializeField] private RectTransform collection;
+        [SerializeField] private Font boardPreviewFont;
+        private const string BoardSnapshotKey = "PCM.WordBoard.Snapshot";
+        private static BoardSnapshot latestBoard;
+        private RectTransform boardPreview;
+        private BoardSnapshot renderedBoard;
+
+        [Serializable]
+        private sealed class BoardSnapshot
+        {
+            public int rows, columns;
+            public string[] letters;
+            public string condition, word;
+            public float power;
+            public Vector2Int selectionStart, selectionEnd;
+            public Vector2 cellSize;
+            public Color lineColor, cellColor, letterColor, selectedColor;
+        }
         public Settings data = new Settings();
         Font font;
         public Font MenuFont => font;
@@ -89,33 +107,31 @@ namespace PCM.UI
         readonly Tween[] reveals = new Tween[12], pulses = new Tween[3];
         int selected = -1;
         int page;
-        bool dirty;
 
         public void Bind(RuntimeUI hud)
         {
-            owner=hud;
+            Bind(hud.TogglePause);
+        }
+
+        public void BindBoard(UnityEngine.Events.UnityAction toggle)
+        {
+            Bind(toggle);
+            ApplySavedMixerVolumes();
+        }
+
+        private void Bind(UnityEngine.Events.UnityAction toggle)
+        {
+            togglePause = toggle;
             gameObject.SetActive(false);
-            font=data.font;
+            font = boardPreviewFont ? boardPreviewFont : data.font;
             if(!font)
             {
                 font=Font.CreateDynamicFontFromOSFont(new[]{"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans CJK KR","Arial"},48);
                 ownFont=font!=null;
                 if(!font)font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             }
-            var style = hud.TitleStyle;
             foreach (var label in GetComponentsInChildren<Text>(true))
-            {
                 label.font = font;
-                if (!style || !style.EmphasisFont || label.text != "PAUSED") continue;
-                style.ApplyEmphasis(label);
-                label.color = Color.Lerp(style.SettingsColor, Color.white, .35f);
-            }
-            if (style)
-            {
-                style.StyleButton(resume, style.SettingsColor, alwaysShow: true);
-                style.StyleButton(title, style.SettingsColor);
-                style.StyleButton(close, style.SettingsColor);
-            }
             for(int i=0;i<cards.Length;i++)
             {
                 int slot=i;
@@ -126,8 +142,8 @@ namespace PCM.UI
             close.onClick.AddListener(PlayClickSound);
             resume.onClick.AddListener(PlayClickSound);
             title.onClick.AddListener(PlayClickSound);
-            close.onClick.AddListener(owner.TogglePause);
-            resume.onClick.AddListener(owner.TogglePause);
+            close.onClick.AddListener(togglePause);
+            resume.onClick.AddListener(togglePause);
             title.onClick.AddListener(GoTitle);
             title.interactable=!string.IsNullOrWhiteSpace(data.titleScene) && Application.CanStreamedLevelBeLoaded(data.titleScene);
             meterHeights = Array.ConvertAll(bars, bar => bar.sizeDelta.y);
@@ -154,27 +170,33 @@ namespace PCM.UI
 
         void InitVolumes()
         {
-            for(int i=0;i<3;i++)
+            baseVolumes[0] = Array.ConvertAll(data.music, source => source ? source.volume : 1f);
+            baseVolumes[1] = Array.ConvertAll(data.effects, source => source ? source.volume : 1f);
+            SyncSavedVolumes();
+            for (int i = 0; i < sliders.Length; i++)
             {
-                volume[i]=Mathf.Clamp01(PlayerPrefs.GetFloat(Pref+i,i==0 ? AudioListener.volume : 1f));
-                if(i>0)
+                int channel = i;
+                sliders[channel].onValueChanged.AddListener(value =>
                 {
-                    var sources=i==1 ? data.music : data.effects;
-                    baseVolumes[i-1]=Array.ConvertAll(sources,s=>s ? s.volume : 1f);
-                }
-                Apply(i);
-                int channel=i;
-                sliders[i].SetValueWithoutNotify(volume[i]);
-                values[i].text=Mathf.RoundToInt(100*volume[i])+"%";
-                sliders[i].onValueChanged.AddListener(v=>{
-                    volume[channel]=v;
+                    volume[channel] = value;
                     Apply(channel);
                     if (channel > 0) ApplyMixerVolume(channel);
                     Pulse(channel);
-                    values[channel].text=Mathf.RoundToInt(100*v)+"%";
-                    PlayerPrefs.SetFloat(Pref+channel,v);
-                    dirty=true;
+                    values[channel].text = Mathf.RoundToInt(100 * value) + "%";
+                    PlayerPrefs.SetFloat(Pref + channel, value);
+                    PlayerPrefs.Save();
                 });
+            }
+        }
+
+        private void SyncSavedVolumes()
+        {
+            for (int channel = 0; channel < volume.Length; channel++)
+            {
+                volume[channel] = Mathf.Clamp01(PlayerPrefs.GetFloat(Pref + channel, 1f));
+                Apply(channel);
+                sliders[channel].SetValueWithoutNotify(volume[channel]);
+                values[channel].text = Mathf.RoundToInt(100 * volume[channel]) + "%";
             }
         }
         void Pulse(int channel)
@@ -208,21 +230,124 @@ namespace PCM.UI
                 if(!gameObject.activeSelf)shutter.sizeDelta=new Vector2(0,1080);
                 gameObject.SetActive(true);
                 Refresh();
+                SyncSavedVolumes();
+                ApplySavedMixerVolumes();
+                DrawBoardSnapshot();
             }
-            else if(dirty){PlayerPrefs.Save();dirty=false;}
             input.blocksRaycasts=show;
-            if (owner && owner.TitleStyle && EventSystem.current)
-            {
-                if (show && resume && resume.IsInteractable())
-                    EventSystem.current.SetSelectedGameObject(resume.gameObject);
-                else if (!show && EventSystem.current.currentSelectedGameObject &&
-                         EventSystem.current.currentSelectedGameObject.transform.IsChildOf(transform))
-                    EventSystem.current.SetSelectedGameObject(null);
-            }
+            if (!show && EventSystem.current && EventSystem.current.currentSelectedGameObject &&
+                EventSystem.current.currentSelectedGameObject.transform.IsChildOf(transform))
+                EventSystem.current.SetSelectedGameObject(null);
             if(!gameObject.activeInHierarchy)return;
             opening=shutter.DOSizeDelta(new Vector2(show ? 1660 : 0,1080),show ? .25f : .2f)
                 .SetEase(show ? Ease.OutCubic : Ease.InCubic).SetUpdate(true)
                 .OnComplete(()=>{opening=null;if(!show)gameObject.SetActive(false);});
+        }
+
+        public static void SaveBoardSnapshot(WordBoard board, WordBoard.Cell? result = null,
+            Vector2Int start = default, Vector2Int end = default)
+        {
+            GDH.BoardDataSO style = board.BoardData;
+            var snapshot = new BoardSnapshot
+            {
+                rows = board.Rows,
+                columns = board.Columns,
+                letters = new string[board.Rows * board.Columns],
+                condition = WordConditionHandler.ConditionString,
+                word = result?.Word.text,
+                power = result?.Power ?? 0f,
+                selectionStart = Vector2Int.Min(start, end),
+                selectionEnd = Vector2Int.Max(start, end),
+                cellSize = style.CellSize,
+                lineColor = style.LineColor,
+                cellColor = style.CellColor,
+                letterColor = style.LetterColor,
+                selectedColor = style.SelectedColor
+            };
+            for (int row = 0; row < snapshot.rows; row++)
+                for (int column = 0; column < snapshot.columns; column++)
+                    board.TryGetLetter(row, column, out snapshot.letters[row * snapshot.columns + column]);
+
+            latestBoard = snapshot;
+            PlayerPrefs.SetString(BoardSnapshotKey, JsonUtility.ToJson(snapshot));
+            PlayerPrefs.Save();
+        }
+
+        private void DrawBoardSnapshot()
+        {
+            if (!collection) return;
+            if (latestBoard == null && PlayerPrefs.HasKey(BoardSnapshotKey))
+                latestBoard = JsonUtility.FromJson<BoardSnapshot>(PlayerPrefs.GetString(BoardSnapshotKey));
+
+            BoardSnapshot snapshot = latestBoard;
+            if (boardPreview && renderedBoard == snapshot) return;
+
+            renderedBoard = snapshot;
+            collection.gameObject.SetActive(false);
+            if (boardPreview) Destroy(boardPreview.gameObject);
+            Vector2 panel = collection.rect.size;
+            boardPreview = PreviewRect(sheet, "Last word board", collection.anchoredPosition, panel);
+
+            if (snapshot == null || string.IsNullOrEmpty(snapshot.word))
+            {
+                PreviewLabel(boardPreview, "단어를 정하지 못했어요", Vector2.zero,
+                    new Vector2(panel.x - 80, 70), 36, Color.black);
+                return;
+            }
+
+            var topic = PreviewLabel(boardPreview, $"주제  {snapshot.condition}", new Vector2(0, 338),
+                new Vector2(panel.x - 80, 76), 34, Color.black);
+            topic.resizeTextForBestFit = true;
+            topic.resizeTextMinSize = 22;
+            topic.resizeTextMaxSize = 34;
+            PreviewLabel(boardPreview, $"{snapshot.word}  ·  {snapshot.power:0.##}점", new Vector2(0, -360),
+                new Vector2(panel.x - 80, 58), 36, Color.black);
+            Vector2 total = new(snapshot.columns * snapshot.cellSize.x, snapshot.rows * snapshot.cellSize.y);
+            float scale = Mathf.Min((panel.x - 100) / total.x, 600f / total.y);
+            Vector2 cell = snapshot.cellSize * scale;
+            Vector2 gridSize = total * scale;
+            RectTransform grid = PreviewRect(boardPreview, "Grid", Vector2.zero, gridSize + Vector2.one * 6);
+            var lines = grid.gameObject.AddComponent<Image>();
+            lines.color = snapshot.lineColor;
+            lines.raycastTarget = false;
+            int size = Mathf.Max(1, Mathf.FloorToInt(Mathf.Min(cell.x, cell.y) * .55f));
+
+            for (int row = 0; row < snapshot.rows; row++)
+                for (int column = 0; column < snapshot.columns; column++)
+                {
+                    bool selected = column >= snapshot.selectionStart.x &&
+                        column <= snapshot.selectionEnd.x && row >= snapshot.selectionStart.y &&
+                        row <= snapshot.selectionEnd.y;
+                    Vector2 position = new((column + .5f) * cell.x - gridSize.x * .5f,
+                        gridSize.y * .5f - (row + .5f) * cell.y);
+                    var tile = PreviewRect(grid, "Cell", position, cell - Vector2.one * 2);
+                    var background = tile.gameObject.AddComponent<Image>();
+                    background.color = snapshot.cellColor;
+                    background.raycastTarget = false;
+                    PreviewLabel(tile, snapshot.letters[row * snapshot.columns + column], Vector2.zero,
+                        tile.sizeDelta, size, selected ? snapshot.selectedColor : snapshot.letterColor);
+                }
+        }
+        private static RectTransform PreviewRect(Transform parent, string name, Vector2 position, Vector2 size)
+        {
+            var rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
+            rect.SetParent(parent, false);
+            rect.anchoredPosition = position;
+            rect.sizeDelta = size;
+            return rect;
+        }
+
+        private Text PreviewLabel(Transform parent, string value, Vector2 position, Vector2 size, int fontSize, Color color)
+        {
+            var label = PreviewRect(parent, "Label", position, size).gameObject.AddComponent<Text>();
+            label.font = boardPreviewFont ? boardPreviewFont : font;
+            label.fontSize = fontSize;
+            label.alignment = TextAnchor.MiddleCenter;
+            label.color = color;
+            label.raycastTarget = false;
+            label.supportRichText = false;
+            label.text = value;
+            return label;
         }
 
         void OnDisable()
@@ -300,7 +425,7 @@ namespace PCM.UI
 
         void GoTitle()
         {
-            owner.TogglePause();
+            togglePause();
             SceneManager.LoadScene(data.titleScene);
         }
     }

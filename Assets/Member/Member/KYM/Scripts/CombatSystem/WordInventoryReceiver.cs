@@ -13,7 +13,7 @@ namespace KYM.CombatSystem
         // Matches WordBoard.WordSelected's dynamic (string, float) event.
         public void AcquireSelectedWord(string text, float power)
         {
-            AcquireWord(text);
+            WordWeaponSession.Inventory.Acquire(text, Mathf.Max(0f, power));
         }
 
         public void GameOver()

@@ -13,6 +13,7 @@ namespace KYM.CombatSystem
         private MeshRenderer _visual;
         private TextWeaponDamageModule _damage;
         private string _text;
+        private float? _wordPower;
         private Vector2 _direction;
         private float _speed;
         private float _pickupRadius;
@@ -44,6 +45,7 @@ namespace KYM.CombatSystem
             _sessionRevision = WordWeaponSession.Revision;
             _collector = collector;
             _text = inventory.CurrentText;
+            _wordPower = inventory.CurrentPower;
             _direction = direction.normalized;
             _speed = speed;
             _pickupRadius = pickupRadius;
@@ -215,7 +217,7 @@ namespace KYM.CombatSystem
             if (((Vector2)(closest - _collector.position)).sqrMagnitude > _pickupRadius * _pickupRadius)
                 return;
             _collected = true;
-            _inventory.SetText(_text);
+            _inventory.AcquireWord(_text, _wordPower);
             Destroy(gameObject);
         }
     }

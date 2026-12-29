@@ -22,7 +22,6 @@ namespace PCM.UI
         private float targetFill;
         private float previousHealth;
         private float hideDamageAt;
-        private Font nameFont;
         private ProgressBarUI bar;
         private CanvasGroup visibility;
         private HealthModule health;
@@ -34,12 +33,6 @@ namespace PCM.UI
             bar.damageDuration = hitTrailSeconds;
             bar.EnableDamageTrail(hitFillSeconds, trailHeight: .6f);
             visibility = GetComponent<CanvasGroup>();
-            if (showDamage && bossName)
-            {
-                nameFont = Font.CreateDynamicFontFromOSFont(
-                    new[] { "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Arial" }, 48);
-                if (nameFont) bossName.font = nameFont;
-            }
         }
 
         private void OnEnable()
@@ -125,10 +118,6 @@ namespace PCM.UI
                 bar.normal.text = "";
         }
 
-        private void OnDestroy()
-        {
-            if (nameFont) Destroy(nameFont);
-        }
 
     }
 }
