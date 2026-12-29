@@ -18,7 +18,7 @@ namespace KYM.CombatSystem
         [SerializeField, Min(0.01f)] private float _minimumSampleDistance = 0.035f;
         [SerializeField, Min(0.01f)] private float _pixelSize = 0.08f;
         [SerializeField, Range(2, 12)] private int _taperSteps = 6;
-        [SerializeField, Min(0)] private int _sortingOrderOffset = -1;
+        [SerializeField] private int _sortingOrderOffset = -1;
 
         private readonly List<Vector3> _grips = new List<Vector3>(64);
         private readonly List<Vector3> _tips = new List<Vector3>(64);
@@ -180,7 +180,8 @@ namespace KYM.CombatSystem
             if (_sourceRenderer != null)
             {
                 _meshRenderer.sortingLayerID = _sourceRenderer.sortingLayerID;
-                _meshRenderer.sortingOrder = _sourceRenderer.sortingOrder + _sortingOrderOffset;
+                int sortingOffset = _flight != null ? Mathf.Min(-1, _sortingOrderOffset) : _sortingOrderOffset;
+                _meshRenderer.sortingOrder = _sourceRenderer.sortingOrder + sortingOffset;
             }
             bool moving = _flight != null ? !_flight.IsStuck :
                 _weapon != null && !_weapon.IsUnarmed && _renderer != null && _renderer.IsPlayingAnimation;
@@ -243,8 +244,8 @@ namespace KYM.CombatSystem
             var colors = new Color[count * 2];
             var triangles = new int[(count - 1) * 6];
             Vector3 normal = _renderer != null ? _renderer.transform.forward : Vector3.forward;
-            // The helper object spans the word, so its half length defines the trail's widest point.
-            float maxHalfWidth = Mathf.Max(0.025f, _sourceHalfLength);
+            // Flight runs along the word, so its cross section must use the text height.
+            float maxHalfWidth = _flight != null ? _sourceHalfWidth : Mathf.Max(0.025f, _sourceHalfLength);
             for (int i = 0; i < count; i++)
             {
                 int vertex = i * 2;

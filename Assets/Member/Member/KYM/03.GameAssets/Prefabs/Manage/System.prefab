@@ -148,6 +148,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 11400002, guid: 5a4263c498604376a51a96c3bc691788, type: 3}
+      propertyPath: _settings.PositionAmplitude.x
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400002, guid: 5a4263c498604376a51a96c3bc691788, type: 3}
+      propertyPath: _settings.PositionAmplitude.y
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400005, guid: 5a4263c498604376a51a96c3bc691788, type: 3}
+      propertyPath: _reflectionDuration
+      value: 0.2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
