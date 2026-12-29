@@ -95,7 +95,7 @@ namespace PCM.UI
         {
             var keyboard = Keyboard.current;
             if(Debug.isDebugBuild && level && experience && keyboard!=null && keyboard.f8Key.wasPressedThisFrame &&
-                int.TryParse(level.text.Replace("LV.", ""),out int current))
+                int.TryParse(level.text.Replace("레벨 ", ""),out int current))
                 SetExperience(current+1,experience.progress);
             if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && (!deathUI || !deathUI.IsShowing))
             {
@@ -144,7 +144,7 @@ namespace PCM.UI
         public void SetExperience(int value,float fraction)
         {
             if (!level || !experience) return;
-            string label = "LV." + value;
+            string label = "레벨 " + value;
             if (Application.isPlaying && isActiveAndEnabled && level.text != label)
             {
                 levelTween?.Kill();
@@ -153,7 +153,7 @@ namespace PCM.UI
                     .Append(level.transform.DOScale(levelScale * 1.10f, .085f).SetEase(Ease.OutSine))
                     .Append(level.transform.DOScale(levelScale, .15f).SetEase(Ease.InOutSine))
                     .OnKill(() => { level.transform.localScale = levelScale; levelTween = null; });
-                bool gained = int.TryParse(level.text.Replace("LV.", ""), out int oldLevel) && value > oldLevel;
+                bool gained = int.TryParse(level.text.Replace("레벨 ", ""), out int oldLevel) && value > oldLevel;
                 experience.SetProgress(gained ? 0 : 1, true);
             }
             level.text=label;
@@ -239,13 +239,13 @@ namespace PCM.UI
             int next = Mathf.Clamp(hp + delta, 0, max);
             UpdatePlayerHealth(next, max);
             if (delta < 0 && next == 0)
-                Debug.Log("HUD preview reached 0 HP. Enter Play Mode to see YOU DIED!.", this);
+                Debug.Log("HUD preview reached 0 HP. Enter Play Mode to see the death screen.", this);
         }
 
         void ChangeProgress(int levels, int percent)
         {
             if (!level || !experience) return;
-            if (!int.TryParse(level.text.Replace("LV.", ""), out int current)) current = 1;
+            if (!int.TryParse(level.text.Replace("레벨 ", ""), out int current)) current = 1;
             int next = Mathf.Max(1, current + levels);
             float fraction = experience.progress;
             if (percent != 0)

@@ -453,7 +453,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: CARD
+  m_Text: "카드"
 --- !u!1 &342647436255650989
 GameObject:
   m_ObjectHideFlags: 0
@@ -907,7 +907,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: CARD
+  m_Text: "카드"
 --- !u!1 &621431439453954095
 GameObject:
   m_ObjectHideFlags: 0
@@ -1383,7 +1383,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: LEVEL UP
+  m_Text: "레벨 상승"
 --- !u!1 &1622164400458030623
 GameObject:
   m_ObjectHideFlags: 0
@@ -3323,7 +3323,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: NEW
+  m_Text: "신규"
 --- !u!1 &3426442143449022127
 GameObject:
   m_ObjectHideFlags: 0
@@ -5596,7 +5596,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: NEW
+  m_Text: "신규"
 --- !u!1 &5098294446690600148
 GameObject:
   m_ObjectHideFlags: 0
@@ -9345,7 +9345,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: NEW
+  m_Text: "신규"
 --- !u!1 &7853495404368329537
 GameObject:
   m_ObjectHideFlags: 0
@@ -9461,7 +9461,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "LV. 02     /     \uD558\uB098\uB97C \uC120\uD0DD\uD558\uC138\uC694"
+  m_Text: "레벨 02     /     \uD558\uB098\uB97C \uC120\uD0DD\uD558\uC138\uC694"
 --- !u!1 &7918273564502034624
 GameObject:
   m_ObjectHideFlags: 0
@@ -10640,7 +10640,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: CARD
+  m_Text: "카드"
 --- !u!1 &8819540308101284404
 GameObject:
   m_ObjectHideFlags: 0

@@ -473,6 +473,7 @@ GameObject:
   - component: {fileID: 2862634067543310832}
   - component: {fileID: 6992085506558431661}
   - component: {fileID: 1057217973452699713}
+  - component: {fileID: 2100000400}
   m_Layer: 6
   m_Name: NerdBoss
   m_TagString: Untagged
@@ -1046,3 +1047,20 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2760015080258806986, guid: 57917628ed6270d4589efa807ee67bdb, type: 3}
   m_PrefabInstance: {fileID: 7863507798519600184}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2100000400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5443204200463651312}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99372d198d97438eb468d0b1d10f10a2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PCM.UI.BossHudModule
+  displayName: NerdBoss
+  portrait: {fileID: 7552218760340626732, guid: 3daf57c67af984a498e8429658b3bed1, type: 3}
+  healthSource: {fileID: 0}
+  preferSceneBoss: 0
+  phaseBoundaries: []
