@@ -1,0 +1,164 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8641477372515493803
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1929510004418865223}
+  - component: {fileID: 5837547453532120590}
+  - component: {fileID: 6509522497857258468}
+  - component: {fileID: 5110143748294859439}
+  m_Layer: 0
+  m_Name: BoardView
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1929510004418865223
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8641477372515493803}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8250380817026549862}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5837547453532120590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8641477372515493803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 279be3ef2dbe62f45ba5c61ff8b8062f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PCM.WordBoard
+  <BoardData>k__BackingField: {fileID: 11400000, guid: 9045828887f15134bb9264d732d23429, type: 2}
+  rows: 8
+  columns: 8
+  words: []
+  rulePool:
+  - {fileID: 11400000, guid: 6e9affe7e89c552429ca563fe0b804d7, type: 2}
+  - {fileID: 11400000, guid: 440caf922e8e806499ba13e52c701f49, type: 2}
+  - {fileID: 11400000, guid: e7a6b6b532d49f0409c4a3173e17cff7, type: 2}
+  - {fileID: 11400000, guid: 36a0f46b9010ef44aa31f7f8da5d16f7, type: 2}
+  - {fileID: 11400000, guid: fc912366d4350174ea63150abc727073, type: 2}
+  - {fileID: 11400000, guid: f5c16888bee944c4bbb039afe92b0909, type: 2}
+  wordSelected:
+    m_PersistentCalls:
+      m_Calls: []
+  unlistedBasePower: 10
+--- !u!114 &6509522497857258468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8641477372515493803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7704b1d567a72144a9ccd2f3c418bc65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PCM.WordBoardTextView
+  textPrefab: {fileID: 0}
+  font: {fileID: 12800000, guid: 387b37599b8dac04c941e3de5c2eb395, type: 3}
+  characterSize: 0.15
+  fontSize: 48
+  coverColor: {r: 0, g: 0, b: 0, a: 1}
+  coverTiltAngle: 30
+  coverFallGravity: 98
+  shakeDuration: 0.25
+  impulseFeedback: {fileID: 7652108743285318730}
+  wallColor: {r: 0, g: 0, b: 0, a: 1}
+  wallStartDelay: 1.5
+  wallCloseDuration: 0.2
+  wallHoldDuration: 0.5
+  wallOpenDuration: 1.5
+--- !u!114 &5110143748294859439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8641477372515493803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c433a0ab0e187c448bc207451047604, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GDH.WordBoardHelper
+  timeLimit: 10.9
+--- !u!1 &9057442194000019166
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8250380817026549862}
+  - component: {fileID: 7652108743285318730}
+  - component: {fileID: 664047530902049102}
+  m_Layer: 0
+  m_Name: Feedback
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8250380817026549862
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9057442194000019166}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1929510004418865223}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7652108743285318730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9057442194000019166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cb0acfe2a644a988756035389802e72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core_assembly::GGMLib.CoreLibrary.FeedbackPlayer
+--- !u!114 &664047530902049102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9057442194000019166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf73268cc4b67034baee61a1902581da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GDH.CameraShakeFeedback
+  shakeRangeX: 0.65
+  shakeRangeY: 0.65
+  shakeStrength: 2
+  shakeDuration: 0.5

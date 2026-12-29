@@ -84,6 +84,13 @@ public static class WordConditionHandler
         requiredText = (contains ?? "").Trim().Normalize();
         bonusMultiplier = Mathf.Max(0f, multiplier);
     }
+    public static Cell Evaluate(string text, float power)
+    {
+        Word word;
+        word.text = text;
+        word.basePower = power;
+        return Evaluate(word);
+    }
     public static Cell Evaluate(Word word)
     {
         string value = word.text.Normalize();
