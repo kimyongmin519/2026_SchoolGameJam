@@ -17,6 +17,7 @@ namespace GDH
 
         [Tooltip("단어판이 보인 뒤 단어를 고를 수 있는 시간(초)")]
         [SerializeField, Min(0.1f)] private float timeLimit = 15f;
+        [SerializeField] private GDHSoundPlayer soundPlayer;       // TEMP
 
         private string _conditionText;
         private Coroutine _timer;
@@ -27,6 +28,7 @@ namespace GDH
         {
             _conditionText = conditionText;
             await BoardStarterAsync();
+            soundPlayer.PlaySound("Roll");
             OnBoardStarted?.Invoke();
         }
         public void TimerStart()
@@ -57,23 +59,28 @@ namespace GDH
             _timer = null;
             OnBoardTimeEnded?.Invoke();
         }
+        private const int interval = 20;
         private async Task BoardStarterAsync()
         {
-            float time = 2000;
+            float time = UnityEngine.Random.Range(500/interval, 3000/interval) * interval;
+            int cnt = 0;
             while (time > 0)
             {
-                OnTextChange?.Invoke(GetShuffledString(_conditionText));
-                await Task.Delay(50);
-                time -= 50;
+                int start = (int)(time / interval < _conditionText.Length ? ++cnt : 0);
+                OnTextChange?.Invoke(GetShuffledString(_conditionText, start));
+                await Task.Delay(interval);
+                string a = time / interval < _conditionText.Length ? "Type" : "Beep";
+                soundPlayer.PlaySound(a);
+                time -= interval;
             }
             OnTextChange?.Invoke(_conditionText);
         }
-        private string GetShuffledString(string original)
+        private string GetShuffledString(string original, int e)
         {
             char[] chars = original.ToCharArray();
-            for (int i = chars.Length - 1; i > 0; i--)
+            for (int i = chars.Length - 1; i > e; i--)
             {
-                int j = UnityEngine.Random.Range(0, i + 1);
+                int j = UnityEngine.Random.Range(e, i + 1);
                 char temp = chars[i];
                 chars[i] = chars[j];
                 chars[j] = temp;

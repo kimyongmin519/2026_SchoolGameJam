@@ -7,6 +7,7 @@ namespace GDH
     /// <summary>카메라 양쪽에서 벽을 닫았다가 다시 연다.</summary>
     public class WallMaker
     {
+        public Action OnWallEventEnd;
         private const int SortingOrder = 1000;
         // 가운데와 화면 가장자리에 틈이 보이지 않도록 벽을 화면 절반보다 조금 크게 만든다.
         private const float SizeMargin = 1.05f;
@@ -66,6 +67,7 @@ namespace GDH
             yield return new WaitForSeconds(holdDuration);
             yield return SlideWalls(closedX, openedX, depth, openDuration);
 
+            OnWallEventEnd?.Invoke();
             HideWalls();
         }
 
