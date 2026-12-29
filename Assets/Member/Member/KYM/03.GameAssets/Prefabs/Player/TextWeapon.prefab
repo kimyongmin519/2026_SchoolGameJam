@@ -46,6 +46,8 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   _font: {fileID: 0}
   _color: {r: 1, g: 1, b: 1, a: 1}
+  _chargeShader: {fileID: 4800000, guid: b27af6f1b2c34827ac4976af21775d42, type: 3}
+  _chargeColor: {r: 0.05, g: 0.2, b: 0.85, a: 1}
   _letterHeight: 0.45
   _maxLength: 3
   _comboAttacks:
@@ -125,9 +127,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9ab05d5b09b4bbfaa0fe5d9d1625833, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  _chargeAnimation: {fileID: 11400000, guid: 5ed8644cb3862f7488a3b9e4c29fd203, type: 2}
   _throwAnimation: {fileID: 11400000, guid: 776f7995cf46b444388c9153a5203d2d, type: 2}
-  _chargeDuration: 1
-  _maxDamageMultiplier: 2
-  _maxSpeedMultiplier: 1.5
   _animationLayer: 0

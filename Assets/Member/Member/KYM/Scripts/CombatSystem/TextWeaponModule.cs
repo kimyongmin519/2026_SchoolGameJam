@@ -21,6 +21,8 @@ namespace KYM.CombatSystem
         [Header("Text Visual")]
         [SerializeField] private Font _font;
         [SerializeField] private Color _color = Color.white;
+        [SerializeField] private Shader _chargeShader;
+        [SerializeField] private Color _chargeColor = new Color(0.05f, 0.2f, 0.85f, 1f);
         [SerializeField] private Vector3 _textRotation = new Vector3(0f, 0f, 90f);
         [SerializeField, Min(0.05f)] private float _letterHeight = 0.45f;
         [SerializeField, Min(0.1f)] private float _maxLength = 3f;
@@ -49,6 +51,12 @@ namespace KYM.CombatSystem
         private TextMesh _textMesh;
         private MeshRenderer _textRenderer;
         private Font _runtimeFont;
+        private Material _textMaterial;
+        private MaterialPropertyBlock _textProperties;
+        private static readonly int ChargeProgressId = Shader.PropertyToID("_ChargeProgress");
+        private static readonly int ChargeColorId = Shader.PropertyToID("_ChargeColor");
+        private static readonly int TextMinXId = Shader.PropertyToID("_TextMinX");
+        private static readonly int TextWidthId = Shader.PropertyToID("_TextWidth");
         private TextWeaponDamageModule _damage;
         private Vector3 _gripOffset;
         private Quaternion _restLocalRotation;
@@ -252,6 +260,34 @@ namespace KYM.CombatSystem
             _textRenderer.enabled = false;
             _textRenderer.sharedMaterial = _font.material;
             _textRenderer.sortingOrder = 5;
+            Shader shader = _chargeShader != null ? _chargeShader : Shader.Find("KYM/Word Charge");
+            if (shader != null)
+            {
+                _textMaterial = new Material(shader) { name = "Word Charge Material" };
+                _textMaterial.mainTexture = _font.material.mainTexture;
+                _textRenderer.sharedMaterial = _textMaterial;
+                _textProperties = new MaterialPropertyBlock();
+                Font.textureRebuilt += HandleFontTextureRebuilt;
+            }
+        }
+
+        private void HandleFontTextureRebuilt(Font font)
+        {
+            if (font == _font && _textMaterial != null)
+                _textMaterial.mainTexture = font.material.mainTexture;
+        }
+
+        private void UpdateChargeVisual()
+        {
+            if (_textMaterial == null || _textRenderer == null)
+                return;
+            Bounds bounds = _textRenderer.localBounds;
+            _textRenderer.GetPropertyBlock(_textProperties);
+            _textProperties.SetFloat(ChargeProgressId, MeleeChargeNormalized);
+            _textProperties.SetColor(ChargeColorId, _chargeColor);
+            _textProperties.SetFloat(TextMinXId, bounds.min.x);
+            _textProperties.SetFloat(TextWidthId, Mathf.Max(0.0001f, bounds.size.x));
+            _textRenderer.SetPropertyBlock(_textProperties);
         }
 
         // Connect UnityEvent<string> or another injection source here.
@@ -410,6 +446,7 @@ namespace KYM.CombatSystem
                 1f / Mathf.Max(0.001f, Mathf.Abs(parentScale.y)), 1f);
             _textMesh.transform.localRotation = Quaternion.Euler(_textRotation);
             _textMesh.transform.localPosition = _textMesh.transform.localRotation * _gripOffset;
+            UpdateChargeVisual();
             // Query after animation, aiming, and text scale correction have updated the visible weapon.
             CastAttackDamage();
         }
@@ -468,6 +505,7 @@ namespace KYM.CombatSystem
                 _renderer.CancelAnimationPlayback();
             if (wasAttacking)
                 transform.localRotation = _restLocalRotation;
+            UpdateChargeVisual();
         }
 
         private void OnDisable()
@@ -481,6 +519,7 @@ namespace KYM.CombatSystem
 
         private void OnDestroy()
         {
+            Font.textureRebuilt -= HandleFontTextureRebuilt;
             foreach (ThrownWord word in _thrownWords)
             {
                 if (word != null)
@@ -490,6 +529,13 @@ namespace KYM.CombatSystem
                     else
                         DestroyImmediate(word.gameObject);
                 }
+            }
+            if (_textMaterial != null)
+            {
+                if (Application.isPlaying)
+                    Destroy(_textMaterial);
+                else
+                    DestroyImmediate(_textMaterial);
             }
             if (_runtimeFont != null)
             {
