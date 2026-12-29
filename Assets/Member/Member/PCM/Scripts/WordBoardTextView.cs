@@ -183,7 +183,6 @@ namespace PCM
             {
                 resultLabel = CreateText();
                 resultLabel.name = "Word Result";
-                resultLabel.color = Color.white;
             }
             resultLabel.transform.localPosition =
                 new Vector3(0f, -(board.Rows * 0.5f + board.BoardData.BorderWidth * 2f), 0f);
