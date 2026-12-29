@@ -14,6 +14,9 @@ namespace PCM.UI
         [SerializeField] private bool showDamage;
         [SerializeField, Min(0f)] private float damageDisplaySeconds = 1.5f;
         [SerializeField, Min(0f)] private float introSeconds;
+        [SerializeField, Min(0f)] private float hitFillSeconds = .24f;
+        [SerializeField, Min(0f)] private float hitTrailDelay = .33f;
+        [SerializeField, Min(0f)] private float hitTrailSeconds = .60f;
         private Tween intro;
         private Coroutine pendingIntro;
         private float targetFill;
@@ -27,6 +30,9 @@ namespace PCM.UI
         private void Awake()
         {
             bar = GetComponent<ProgressBarUI>();
+            bar.damageDelay = hitTrailDelay;
+            bar.damageDuration = hitTrailSeconds;
+            bar.EnableDamageTrail(hitFillSeconds, trailHeight: .6f);
             visibility = GetComponent<CanvasGroup>();
             if (showDamage && bossName)
             {
