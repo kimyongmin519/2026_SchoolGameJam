@@ -14,17 +14,22 @@ namespace PCM.UI.Containers
         [Min(0)] public float damageDelay = .12f;
         [Min(0)] public float damageDuration = .30f;
         float trailStartTime;
+        float damageFillDuration;
         RectTransform trail, trailContent;
         Tween fillTween, trailTween;
 
-        public void EnableDamageTrail()
+        public void EnableDamageTrail(float foregroundDuration = 0f, float trailHeight = 1f)
         {
+            damageFillDuration = Mathf.Max(0f, foregroundDuration);
             if (trail || !mask || !content) return;
             // Copy the existing masked silhouette once, behind both numeric labels.
             trail = Instantiate(mask, transform, false);
             trail.name = "Damage Trail";
             trail.SetSiblingIndex(normal ? normal.transform.GetSiblingIndex() : mask.GetSiblingIndex());
             trailContent = (RectTransform)trail.GetChild(content.GetSiblingIndex());
+            Vector3 scale = trailContent.localScale;
+            scale.y *= Mathf.Clamp01(trailHeight);
+            trailContent.localScale = scale;
             foreach (var graphic in trail.GetComponentsInChildren<Graphic>(true))
             {
                 graphic.raycastTarget = false;
@@ -80,9 +85,20 @@ namespace PCM.UI.Containers
             if (trail && progress < previous && progress <= mask.anchorMax.x)
             {
                 float start = Mathf.Max(mask.anchorMax.x, trail.anchorMax.x);
-                mask.anchorMax = new Vector2(progress, 1);
+                if (damageFillDuration > 0f)
+                {
+                    fillTween = DOTween.To(() => mask.anchorMax.x,
+                        x => mask.anchorMax = new Vector2(x, 1), progress, damageFillDuration)
+                        .SetEase(Ease.OutQuad).OnKill(() => fillTween = null);
+                }
+                else
+                {
+                    mask.anchorMax = new Vector2(progress, 1);
+                }
+
                 trail.anchorMax = new Vector2(start, 1);
-                if (!following) trailStartTime = Time.time + damageDelay;
+                if (!following || damageFillDuration > 0f)
+                    trailStartTime = Time.time + Mathf.Max(damageDelay, damageFillDuration);
                 float wait = Mathf.Max(0, trailStartTime - Time.time);
                 float ramp = following && wait == 0 ? 0 : .14f;
                 float seconds = damageDuration * Mathf.Clamp(Mathf.Sqrt((start-progress)/.25f), .55f, 1.5f);
