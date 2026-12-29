@@ -89,7 +89,7 @@ namespace PCM.UI.Editor
             ui.voice.wave=Ink(voice,K.Wave,96,0,470,95,true);
             var xp=Rect(root,"Experience",0,8,0,16,0,0);xp.anchorMax=Vector2.right;
             ui.experience=Bar(xp,59,100,true);
-            ui.level=Label(Rect(root,"Level",81,43,130,48,0,0),"LV.12",34);
+            ui.level=Label(Rect(root,"Level",81,43,130,48,0,0),"레벨 12",34);
             Canvas.ForceUpdateCanvases();
             var prefab=PrefabUtility.SaveAsPrefabAssetAndConnect(go,Folder+"Prefab/PCM HUD.prefab",InteractionMode.AutomatedAction);
             if(!prefab)throw new System.Exception("Prefab failed");

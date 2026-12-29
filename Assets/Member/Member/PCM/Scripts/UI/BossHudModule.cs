@@ -15,6 +15,7 @@ namespace PCM.UI
         public static event Action<BossHudModule> Changed;
 
         [SerializeField] private string displayName;
+        [SerializeField] private Sprite portrait;
         [SerializeField] private HealthModule healthSource;
         [SerializeField] private bool preferSceneBoss;
 
@@ -28,6 +29,7 @@ namespace PCM.UI
 
         public HealthModule Health { get; private set; }
         public string DisplayName { get; private set; }
+        public Sprite Portrait => portrait;
 
         private bool _started;
         private HealthModule _fallbackHealth;

@@ -36,7 +36,7 @@ namespace PCM.UI
             background.raycastTarget = false;
 
             var header = CreateControl("Title", screen, new Vector2(.15f, .53f), new Vector2(.85f, .75f));
-            AddText(header, "TITLE", 65, new Color32(245, 245, 245, 255));
+            AddText(header, "타이틀", 65, new Color32(245, 245, 245, 255));
 
             var start = CreateControl("Start Button", screen, new Vector2(.36f, .35f), new Vector2(.64f, .46f));
             var startImage = start.gameObject.AddComponent<Image>();
@@ -46,7 +46,7 @@ namespace PCM.UI
             button.targetGraphic = startImage;
             button.onClick.AddListener(StartBattle);
             AddText(CreateControl("Label", start, Vector2.zero, Vector2.one),
-                "START", 26, new Color32(20, 20, 20, 255));
+                "시작", 26, new Color32(20, 20, 20, 255));
 
             if (!EventSystem.current)
             {

@@ -4361,7 +4361,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: TITLE
+  m_Text: "타이틀로"
 --- !u!1 &2221529827923407046
 GameObject:
   m_ObjectHideFlags: 0
@@ -12460,7 +12460,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: PAUSED
+  m_Text: "일시정지"
 --- !u!1 &6225697085100840551
 GameObject:
   m_ObjectHideFlags: 0
@@ -15853,7 +15853,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "NO. 01     /     \uD574\uAE08 \uC644\uB8CC"
+  m_Text: "번호 01     /     \uD574\uAE08 \uC644\uB8CC"
 --- !u!1 &8036472347052512104
 GameObject:
   m_ObjectHideFlags: 0
