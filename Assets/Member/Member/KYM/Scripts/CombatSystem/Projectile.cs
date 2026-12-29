@@ -20,6 +20,8 @@ namespace KYM.CombatSystem
         [SerializeField, Min(0.02f)] private float _lifetime = 5f;
         [SerializeField] private LayerMask _damageLayers = ~0;
         [SerializeField] private LayerMask _wallLayers;
+        [Tooltip("0은 벽에서 소멸, -1은 수명 동안 무제한 반사입니다.")]
+        [SerializeField, Min(-1)] private int _wallBounces;
         [Header("소멸 이펙트")]
         [SerializeField] private GameEventChannelSO _effectChannel;
         [SerializeField] private PoolItemSO _despawnEffect;
@@ -30,11 +32,13 @@ namespace KYM.CombatSystem
         private float _remaining;
         private bool _launched;
         private bool _despawning;
+        private int _bouncesRemaining;
 
         public Vector2 Direction { get; private set; }
         public bool IsFlying => _launched;
         public LayerMask WallLayers => _wallLayers;
         public Transform Owner => _owner;
+        public void SetWallBounces(int count) => _wallBounces = Mathf.Max(-1, count);
 
         public bool TryReflect(Transform newOwner, Vector2 direction, LayerMask damageLayers)
         {
@@ -81,6 +85,7 @@ namespace KYM.CombatSystem
             Direction = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector2.right;
             _body.rotation = Mathf.Atan2(Direction.y, Direction.x) * Mathf.Rad2Deg;
             _remaining = _lifetime;
+            _bouncesRemaining = _wallBounces;
             _despawning = false;
             _launched = true;
             _body.linearVelocity = Direction * _speed;
@@ -112,16 +117,39 @@ namespace KYM.CombatSystem
             Vector2 impactPoint = _body.position;
             foreach (RaycastHit2D hit in _hits)
             {
-                if (hit.distance < distance && IsHitCandidate(hit.collider))
+                if (hit.distance < distance && IsHitCandidate(hit.collider) &&
+                    (!IsBouncingWall(hit.collider) || Vector2.Dot(Direction, hit.normal) < -0.0001f))
                 {
                     closest = hit.collider;
                     distance = hit.distance;
                     impactPoint = hit.point;
                 }
             }
-            if (closest != null)
+            if (closest != null && IsBouncingWall(closest))
+            {
+                // Process all approaching faces at a corner before moving away.
+                Vector2 incoming = Direction;
+                Vector2 separation = Vector2.zero;
+                foreach (RaycastHit2D hit in _hits)
+                {
+                    if (!IsHitCandidate(hit.collider) || !IsBouncingWall(hit.collider) ||
+                        hit.distance > distance + 0.005f || Vector2.Dot(Direction, hit.normal) >= -0.0001f)
+                        continue;
+                    Direction = Vector2.Reflect(Direction, hit.normal).normalized;
+                    separation += hit.normal * 0.005f;
+                }
+                _body.position += incoming * Mathf.Max(0f, distance - 0.005f) + separation;
+                _body.rotation = Mathf.Atan2(Direction.y, Direction.x) * Mathf.Rad2Deg;
+                _body.linearVelocity = Direction * _speed;
+                if (_bouncesRemaining > 0)
+                    _bouncesRemaining--;
+            }
+            else if (closest != null)
                 Hit(closest, impactPoint);
         }
+
+        private bool IsBouncingWall(Collider2D collider) => collider != null &&
+            _bouncesRemaining != 0 && (_wallLayers.value & (1 << collider.gameObject.layer)) != 0;
 
         private bool IsHitCandidate(Collider2D collider)
         {
@@ -151,7 +179,7 @@ namespace KYM.CombatSystem
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (_launched && IsHitCandidate(other))
+            if (_launched && !IsBouncingWall(other) && IsHitCandidate(other))
                 Hit(other, other.ClosestPoint(_body.position));
         }
 

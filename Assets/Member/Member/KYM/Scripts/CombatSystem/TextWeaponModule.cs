@@ -67,8 +67,16 @@ namespace KYM.CombatSystem
 
         public bool IsChargingMelee { get; private set; }
         public bool IsChargedMeleeAttack => IsAttacking && _chargedSwing;
-        public float MeleeChargeNormalized => IsChargingMelee
-            ? Mathf.Clamp01((Time.time - _meleeChargeStartedAt) / _meleeChargeDuration) : 0f;
+        public float MeleeChargeNormalized
+        {
+            get
+            {
+                if (!IsChargingMelee || !_renderer.TryGetAnimationProgress(out float progress, out _))
+                    return 0f;
+                return Mathf.Min(Mathf.Clamp01(progress),
+                    Mathf.Clamp01((Time.time - _meleeChargeStartedAt) / _meleeChargeDuration));
+            }
+        }
 
         public bool TryBeginMeleeCharge()
         {
@@ -77,6 +85,12 @@ namespace KYM.CombatSystem
                 return false;
             _meleeChargeStartedAt = Time.time;
             _meleeHeld = true;
+            // Existing swings retain their combo window; idle input charges immediately.
+            if (!IsAttacking && !StartMeleeChargeAnimation())
+            {
+                _meleeHeld = false;
+                return false;
+            }
             return true;
         }
 
@@ -100,15 +114,16 @@ namespace KYM.CombatSystem
                 CancelAttack();
                 return false;
             }
-            if (Time.time - _meleeChargeStartedAt < _meleeChargeDuration)
+            if (!IsChargingMelee)
             {
                 _meleeHeld = false;
                 return TryAttack();
             }
-            if (!IsChargingMelee && !StartMeleeChargeAnimation())
+            if (MeleeChargeNormalized < 1f)
             {
-                _meleeHeld = false;
-                return false;
+                // Release the held animation lock before requesting a normal swing.
+                CancelAttack();
+                return TryAttack();
             }
             _meleeHeld = false;
             IsChargingMelee = false;
@@ -376,8 +391,6 @@ namespace KYM.CombatSystem
             }
             if (Time.timeScale <= 0f)
                 return;
-            if (_meleeHeld && !IsChargingMelee && Time.time - _meleeChargeStartedAt >= _meleeChargeDuration)
-                StartMeleeChargeAnimation();
             if (!IsAttacking)
                 return;
             if (_renderer.TryGetAnimationProgress(out float progress, out _))
