@@ -1,4 +1,5 @@
 using System.Collections;
+using JJK.SceneLoad;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -56,6 +57,7 @@ namespace KYR
 
             picture.enabled = false;
             caption.Show(string.Empty, TextAnchor.UpperLeft);
+            SceneLoader.Load("Assets/Member/Member/JJK/01. Scenes/Title.unity");
         }
 
         private IEnumerator PlayCut(IntroCut cut)

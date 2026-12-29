@@ -1,10 +1,13 @@
 fileFormatVersion: 2
-guid: 615785f610305fd4cbecda492ecb8cca
+guid: ff750f587aab72d43a6fd92d3d3ad546
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6598395059605629712
-    second: Intro_09_0
+      213: -3490905464791736774
+    second: Boss1face2_0
+  - first:
+      213: 6628495598732858046
+    second: Boss1face2_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,12 +49,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 64
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -77,7 +80,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,23 +105,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Intro_09_0
+      name: Boss1face2_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 200
-        height: 110
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0f4938037aacd64a0800000000000000
-      internalID: -6598395059605629712
+      spriteID: a3e5e92b9ffcd8fc0800000000000000
+      internalID: -3490905464791736774
       vertices: []
       indices: 
       edges: []
@@ -127,7 +130,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 369cd9b059a071f4eb5c5b02f777c553
     internalID: 0
     vertices: []
     indices: 
@@ -136,7 +139,9 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Boss1face2_0: -3490905464791736774
+      Boss1face2_1: 6628495598732858046
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
