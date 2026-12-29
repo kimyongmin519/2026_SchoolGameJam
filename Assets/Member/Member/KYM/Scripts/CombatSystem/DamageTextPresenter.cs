@@ -25,7 +25,7 @@ namespace KYM.CombatSystem
                 PlayerDamageFeedback.Applied += HandleApplied;
         }
 
-        private static void HandleApplied(Scene scene, Vector3 hitPoint, float damage)
+        private static void HandleApplied(Scene scene, Vector3 hitPoint, Vector2 hitNormal, float damage)
         {
             if (!scene.IsValid() || !scene.isLoaded) return;
 
@@ -40,7 +40,7 @@ namespace KYM.CombatSystem
             }
 
             if (presenter._pool.Pop() is FloatingDamageText text)
-                text.Play(presenter._pool, _settings, hitPoint, damage);
+                text.Play(presenter._pool, _settings, hitPoint, hitNormal, damage);
         }
 
         private void Initialize(DamageTextStyle style)
