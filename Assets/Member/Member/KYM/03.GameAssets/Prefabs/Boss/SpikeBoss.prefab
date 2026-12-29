@@ -780,7 +780,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3013270018397235961, guid: febe83a41c2881049affa58c4799fb6d, type: 3}
       propertyPath: maxHealth
-      value: 500
+      value: 750
       objectReference: {fileID: 0}
     - target: {fileID: 3013270018397235961, guid: febe83a41c2881049affa58c4799fb6d, type: 3}
       propertyPath: OnDamagedEvent.m_PersistentCalls.m_Calls.Array.size

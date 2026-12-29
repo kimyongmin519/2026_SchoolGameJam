@@ -41,11 +41,6 @@ namespace KYM.Enemies.Bosses
             _renderer.AnimationFinished += FinishAnimation;
             OnPreparing();
             _renderer.Play(PreparationState, true);
-            if (!_renderer.IsPlayingAnimation)
-            {
-                Debug.LogWarning($"{name}: 준비 애니메이션을 재생할 수 없어 스킬을 취소합니다.", this);
-                Cancel();
-            }
         }
 
         private void RequestAttack()

@@ -960,12 +960,20 @@ PrefabInstance:
       value: 0.9
       objectReference: {fileID: 0}
     - target: {fileID: 11400001, guid: 635a1c6fe9bf46be94a470c96a13a4a5, type: 3}
+      propertyPath: _maxLength
+      value: 999
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 635a1c6fe9bf46be94a470c96a13a4a5, type: 3}
       propertyPath: _letterHeight
       value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 11400001, guid: 635a1c6fe9bf46be94a470c96a13a4a5, type: 3}
+      propertyPath: _pickupRadius
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 635a1c6fe9bf46be94a470c96a13a4a5, type: 3}
       propertyPath: _grantTestWord
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 11400001, guid: 635a1c6fe9bf46be94a470c96a13a4a5, type: 3}
       propertyPath: _comboResetDelay
@@ -974,6 +982,14 @@ PrefabInstance:
     - target: {fileID: 11400001, guid: 635a1c6fe9bf46be94a470c96a13a4a5, type: 3}
       propertyPath: _meleeChargeDuration
       value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 635a1c6fe9bf46be94a470c96a13a4a5, type: 3}
+      propertyPath: _fistDamageMultiplier
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400004, guid: 635a1c6fe9bf46be94a470c96a13a4a5, type: 3}
+      propertyPath: _damage
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 11400004, guid: 635a1c6fe9bf46be94a470c96a13a4a5, type: 3}
       propertyPath: _hitEffect
@@ -1005,7 +1021,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 11400006, guid: 635a1c6fe9bf46be94a470c96a13a4a5, type: 3}
       propertyPath: _pixelSize
-      value: 0.32
+      value: 0.16
       objectReference: {fileID: 0}
     - target: {fileID: 11400006, guid: 635a1c6fe9bf46be94a470c96a13a4a5, type: 3}
       propertyPath: _chargedColor.a

@@ -2,10 +2,10 @@ using System.Collections.Generic;
 using GDH;
 using GGMLib.ModuleSystems;
 using KYM.CombatSystem;
-using Member.Member.KYM.Scripts.Enemies.Boss;
+using KYM.Enemies.Bosses;
 using UnityEngine;
 
-namespace KYM.Enemies.Bosses
+namespace Member.Member.KYM.Scripts.Enemies.Boss
 {
     public class BossHalfArenaSweepSkill : BossAnimationAttackSkill
     {
