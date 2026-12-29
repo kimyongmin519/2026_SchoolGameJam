@@ -112,6 +112,7 @@ namespace KYM.CombatSystem
                 if (projectile != null && !_reflected.Contains(projectile) &&
                     projectile.TryReflect(_ownerRoot, direction, _damageLayers))
                 {
+                    projectile.SetReflectedHitEffects(_effectChannel, _hitEffect, _bossHitParticles, _screenFeedbackChannel);
                     _reflected.Add(projectile);
                     reflectedAny = true;
                 }

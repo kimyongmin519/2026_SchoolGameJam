@@ -1005,7 +1005,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 11400006, guid: 635a1c6fe9bf46be94a470c96a13a4a5, type: 3}
       propertyPath: _pixelSize
-      value: 0.16
+      value: 0.32
       objectReference: {fileID: 0}
     - target: {fileID: 11400006, guid: 635a1c6fe9bf46be94a470c96a13a4a5, type: 3}
       propertyPath: _chargedColor.a

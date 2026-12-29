@@ -32,5 +32,10 @@ namespace GDH
             _audioDict.TryGetValue(name, out SoundClipSO sound);
             soundPlayer.PlaySound(sound);
         }
+
+        public void StopSound()
+        {
+            soundPlayer.ForceStopSound();
+        }
     }
 }

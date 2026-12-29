@@ -13,11 +13,19 @@ namespace KYM.Enemies.Bosses
         [SerializeField, Min(1)] private int _count = 8;
         [SerializeField, Min(0.01f)] private float _interval = 0.25f;
         [SerializeField, Min(0f)] private float _verticalPadding = 0.5f;
+        [Header("화면 밖 생성")]
+        [Tooltip("미지정 시 Main Camera를 사용합니다. 맵 오른쪽과 화면 오른쪽 중 더 먼 위치에서 생성합니다.")]
+        [SerializeField] private Camera _spawnCamera;
+        [SerializeField, Min(0f)] private float _spawnOffset = 1f;
+        [Header("비행 가속")]
+        [SerializeField, Min(0.01f)] private float _initialSpeed = 2f;
+        [SerializeField, Min(0f)] private float _acceleration = 6f;
+        [SerializeField, Min(0.01f)] private float _maximumSpeed = 22f;
 
         private readonly List<string> _availableWords = new List<string>();
         private Rect _area;
         private int _spawned;
-        private float _elapsed;
+        private float _barrageElapsed;
         protected override float PatternDuration => Mathf.Max(0, _count - 1) * Mathf.Max(0.01f, _interval);
 
         protected override bool CanExecute(Boss boss) => base.CanExecute(boss) &&
@@ -32,15 +40,15 @@ namespace KYM.Enemies.Bosses
                 if (!string.IsNullOrWhiteSpace(word))
                     _availableWords.Add(word);
             _spawned = 0;
-            _elapsed = 0f;
+            _barrageElapsed = 0f;
         }
 
         protected override void OnExecute() => Spawn();
 
         protected override void OnPatternTick(float deltaTime)
         {
-            _elapsed += deltaTime;
-            while (_spawned < Mathf.Max(1, _count) && _elapsed >= _spawned * Mathf.Max(0.01f, _interval))
+            _barrageElapsed += deltaTime;
+            while (_spawned < Mathf.Max(1, _count) && _barrageElapsed >= _spawned * Mathf.Max(0.01f, _interval))
                 Spawn();
         }
 
@@ -52,15 +60,53 @@ namespace KYM.Enemies.Bosses
             WordProjectileVisual word = Instantiate(_projectilePrefab, position, Quaternion.identity);
             word.gameObject.SetActive(true);
             word.SetWord(_availableWords[UnityEngine.Random.Range(0, _availableWords.Count)]);
-            // Keep the whole word inside the right boundary so the spawn wall does not consume it.
+            // Place the left edge of the entire word beyond both the arena and the camera.
             Vector2 size = Vector2.Scale(word.GetComponent<BoxCollider2D>().size,
                 new Vector2(Mathf.Abs(word.transform.lossyScale.x), Mathf.Abs(word.transform.lossyScale.y)));
-            position.x -= Mathf.Min(_area.width * 0.5f, size.x * 0.5f + 0.02f);
+            GetHorizontalBounds(word.transform.position.z, out float left, out float right);
+            position.x = right + Mathf.Max(0f, _spawnOffset) + size.x * 0.5f;
             float clearance = Mathf.Min(_area.height * 0.5f, Mathf.Max(padding, size.y * 0.5f + 0.02f));
             position.y = Mathf.Clamp(position.y, _area.yMin + clearance, _area.yMax - clearance);
             word.transform.position = position;
-            word.GetComponent<Projectile>().Launch(Owner.transform, Vector2.left);
+            Projectile projectile = word.GetComponent<Projectile>();
+            projectile.Launch(Owner.transform, Vector2.left);
+            float distance = position.x + size.x * 0.5f - left + Mathf.Max(0f, _spawnOffset);
+            projectile.ConfigureFlight(Mathf.Max(0.01f, _initialSpeed), _acceleration,
+                _maximumSpeed, GetFlightTime(distance) + 1f);
             _spawned++;
+        }
+
+        private void GetHorizontalBounds(float z, out float left, out float right)
+        {
+            left = _area.xMin;
+            right = _area.xMax;
+            Camera camera = _spawnCamera != null ? _spawnCamera : Camera.main;
+            if (camera == null)
+                return;
+            var plane = new Plane(Vector3.forward, new Vector3(0f, 0f, z));
+            for (int i = 0; i < 4; i++)
+            {
+                Ray ray = camera.ViewportPointToRay(new Vector3(i % 2, i / 2, 0f));
+                if (!plane.Raycast(ray, out float distance))
+                    continue;
+                float x = ray.GetPoint(distance).x;
+                left = Mathf.Min(left, x);
+                right = Mathf.Max(right, x);
+            }
+        }
+
+        private float GetFlightTime(float distance)
+        {
+            float start = Mathf.Max(0.01f, _initialSpeed);
+            float maximum = Mathf.Max(start, _maximumSpeed);
+            float acceleration = Mathf.Max(0f, _acceleration);
+            if (acceleration <= 0.0001f || maximum <= start)
+                return distance / start;
+            float accelerationTime = (maximum - start) / acceleration;
+            float accelerationDistance = (start + maximum) * 0.5f * accelerationTime;
+            if (distance <= accelerationDistance)
+                return (Mathf.Sqrt(start * start + 2f * acceleration * distance) - start) / acceleration;
+            return accelerationTime + (distance - accelerationDistance) / maximum;
         }
     }
 }

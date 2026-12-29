@@ -30,7 +30,7 @@ namespace KYM.Enemies.Bosses
         private Rect _half;
         private GameObject _swing;
         private Sprite _placeholderSprite;
-        private float _elapsed;
+        private float _swingElapsed;
         private bool _hit;
         private bool _right;
 
@@ -42,7 +42,7 @@ namespace KYM.Enemies.Bosses
         {
             _right = Random.value >= 0.5f;
             _half = Owner.GetModule<BossArenaModule>().GetHalf(_right);
-            _elapsed = 0f;
+            _swingElapsed = 0f;
             _hit = false;
             _hitTargets.Clear();
             _indicator = Owner.GetModule<AttackRangeIndicatorModule>();
@@ -74,8 +74,8 @@ namespace KYM.Enemies.Bosses
 
         protected override void OnPatternTick(float deltaTime)
         {
-            _elapsed += deltaTime;
-            float progress = Mathf.Clamp01(_elapsed / PatternDuration);
+            _swingElapsed += deltaTime;
+            float progress = Mathf.Clamp01(_swingElapsed / PatternDuration);
             UpdateSwing(progress);
             if (!_hit && progress >= _hitProgress)
             {

@@ -91,8 +91,18 @@ namespace KYM.Players
 
         private void BeginMelee()
         {
-            _meleePressed = isActiveAndEnabled && _weapon != null &&
-                _weapon.TryBeginMeleeCharge();
+            if (!isActiveAndEnabled || _weapon == null || Health != null && Health.IsDead)
+                return;
+            _meleePressed = true;
+            _weapon.EnsureMeleeCharge();
+        }
+
+        private void Update()
+        {
+            // Recover missed starts and charges interrupted by animation or inventory changes.
+            if (_input != null && _input.IsAttackHeld && _weapon != null &&
+                (!_weapon.HasMeleeInput || !_weapon.IsChargingMelee))
+                BeginMelee();
         }
 
         private void ReleaseMelee()
@@ -100,8 +110,11 @@ namespace KYM.Players
             if (!_meleePressed)
                 return;
             _meleePressed = false;
-            if (!isActiveAndEnabled || _weapon == null)
+            if (!isActiveAndEnabled || _weapon == null || Health != null && Health.IsDead)
+            {
+                CancelMelee();
                 return;
+            }
             _weapon.ReleaseMeleeCharge();
         }
 

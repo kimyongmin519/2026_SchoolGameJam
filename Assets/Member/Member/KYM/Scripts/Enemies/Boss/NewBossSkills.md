@@ -25,7 +25,9 @@
 
 `BossWordBarrageSkill`의 Projectile Prefab에 이 프리팹을 지정하고 Words에 원하는 문자열을 넣습니다. 공백뿐인 항목은 제외합니다. 매 발사마다 목록에서 독립적으로 선택하므로 같은 단어가 연속으로 나올 수 있습니다. Count, Interval, Vertical Padding으로 개수·생성 간격·위아래 여백을 조절합니다. 첫 단어는 AttackEventTrigger 직후 생성합니다.
 
-전투 영역 오른쪽 안쪽에서 글자가 벽에 겹치지 않도록 생성하여 왼쪽으로 발사합니다. Y는 영역 내에서 랜덤입니다. Projectile의 Speed, Lifetime을 전투 영역 가로 길이에 맞게 조절합니다. Wall Layers에 실제 벽을, Damage Layers에 플레이어를 지정합니다.
+전투 영역 오른쪽 끝과 카메라 오른쪽 끝 중 더 먼 위치에 Spawn Offset을 더하고, 단어의 왼쪽 끝이 그 바깥에 오도록 생성합니다. 긴 문장도 생성 순간 화면에 보이지 않습니다. Spawn Camera 미지정 시 Main Camera를 사용합니다. Y는 기존 전투 영역 내에서 랜덤입니다.
+
+각 단어는 Initial Speed(기본 2)로 출발하고 Acceleration(기본 6)만큼 매초 가속하여 Maximum Speed(기본 22)까지 빨라집니다. 이 값은 WordBarrage에서 발사한 투사체에만 적용합니다. 화면 밖에서 출발하는 긴 문장도 왼쪽까지 지나갈 수 있도록 계산한 비행 시간에 맞춰 최소 수명을 확보합니다. 피해량은 투사체 프리팹 설정을 사용합니다. WordProjectile의 Wall Layers는 0으로 두어 오른쪽 외벽을 통과해 들어오도록 하고, Damage Layers에는 플레이어를 지정합니다.
 
 WordProjectileVisual에서 Font, Color, Height, Maximum Width, 정렬 레이어를 지정합니다. Font가 없으면 OS 한글 폰트를 사용하며, 배포 환경에 맞는 폰트를 지정하는 것을 권장합니다. 플레이어의 단어 인벤토리와는 독립적인 공격입니다.
 

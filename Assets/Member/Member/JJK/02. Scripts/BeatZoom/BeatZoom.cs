@@ -20,6 +20,13 @@ namespace JJK.BeatZoomSystem
         private float _time;
         private float _zoom;
 
+        public void SetMusic(AudioSource source)
+        {
+            music = source;
+            _time = source != null ? source.time : 0f;
+            _zoom = 0f;
+        }
+
         private void Update()
         {
             if (music == null || !music.isPlaying)
