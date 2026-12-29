@@ -19,7 +19,7 @@ namespace PCM.UI
         public PauseMenu menuView;
         [SerializeField] private HealthModule playerHealth;
         private HealthModule boundHealth;
-        private float nextHealthSearch;
+        private DashCooldownUI dashCooldown;
         public UnityEngine.Events.UnityEvent<int> cardSelected = new UnityEngine.Events.UnityEvent<int>();
         double elapsed;
         float previousScale;
@@ -38,18 +38,22 @@ namespace PCM.UI
         }
         void Start()
         {
-            ConnectPlayerHealth();
+            BindPlayer(PlayerHudModule.Current);
             if (menuView) menuView.ApplySavedMixerVolumes();
         }
 
         void OnEnable()
         {
+            PlayerHudModule.Changed += BindPlayer;
+            dashCooldown = GetComponentInChildren<DashCooldownUI>(true);
+            BindPlayer(PlayerHudModule.Current);
             if (voice) voice.Bind(source ? source : FindAnyObjectByType<VoiceWeapon>());
         }
         void OnDisable()
         {
+            PlayerHudModule.Changed -= BindPlayer;
             BindPlayerHealth(null);
-            nextHealthSearch = 0f;
+            if (dashCooldown) dashCooldown.Bind(null);
             levelTween?.Kill();
             if (voice) voice.Unbind();
             if(pauseIcon.paused)TogglePause();
@@ -60,9 +64,6 @@ namespace PCM.UI
         }
         void Update()
         {
-            if (!boundHealth && health && Time.unscaledTime >= nextHealthSearch)
-                ConnectPlayerHealth();
-
             var keyboard = Keyboard.current;
             if(Debug.isDebugBuild && level && experience && keyboard!=null && keyboard.f8Key.wasPressedThisFrame &&
                 int.TryParse(level.text.Replace("LV.", ""),out int current))
@@ -76,21 +77,10 @@ namespace PCM.UI
             if (!pauseIcon.paused) elapsed += Time.deltaTime;
             RefreshClock();
         }
-        private void ConnectPlayerHealth()
+        private void BindPlayer(PlayerHudModule player)
         {
-            nextHealthSearch = Time.unscaledTime + 0.25f;
-            if (!health) return;
-            if (playerHealth)
-            {
-                BindPlayerHealth(playerHealth);
-                return;
-            }
-
-            var player = GameObject.FindWithTag("Player");
-            if (player && player.TryGetComponent<HealthModule>(out var sourceHealth))
-                BindPlayerHealth(sourceHealth);
-            else if (player)
-                BindPlayerHealth(player.GetComponentInChildren<HealthModule>());
+            BindPlayerHealth(player ? player.Health : playerHealth);
+            if (dashCooldown) dashCooldown.Bind(player ? player.Dash : null);
         }
 
         public void BindPlayerHealth(HealthModule sourceHealth)
@@ -138,22 +128,22 @@ namespace PCM.UI
             experience.SetProgress(fraction);
         }
 #if UNITY_EDITOR
-        [ContextMenu("HUD 테스트/체력 -10")]
+        [ContextMenu("HUD Test/Health -10")]
         void DamagePreview() => ChangeHealth(-10);
 
-        [ContextMenu("HUD 테스트/체력 +10")]
+        [ContextMenu("HUD Test/Health +10")]
         void HealPreview() => ChangeHealth(10);
 
-        [ContextMenu("HUD 테스트/레벨 -1")]
+        [ContextMenu("HUD Test/Level -1")]
         void LevelDownPreview() => ChangeProgress(-1, 0);
 
-        [ContextMenu("HUD 테스트/레벨 +1")]
+        [ContextMenu("HUD Test/Level +1")]
         void LevelUpPreview() => ChangeProgress(1, 0);
 
-        [ContextMenu("HUD 테스트/경험치 +10%")]
+        [ContextMenu("HUD Test/Experience +10%")]
         void GainExperiencePreview() => ChangeProgress(0, 10);
 
-        [ContextMenu("HUD 테스트/경험치 -10%")]
+        [ContextMenu("HUD Test/Experience -10%")]
         void LoseExperiencePreview() => ChangeProgress(0, -10);
 
         void ChangeHealth(int delta)
@@ -192,8 +182,8 @@ namespace PCM.UI
         void RecordPreview(ProgressBarUI bar)
         {
             if (Application.isPlaying) return;
-            UnityEditor.Undo.RecordObjects(bar.GetComponentsInChildren<Component>(true), "HUD 테스트");
-            if (bar == experience) UnityEditor.Undo.RecordObject(level, "HUD 테스트");
+            UnityEditor.Undo.RecordObjects(bar.GetComponentsInChildren<Component>(true), "HUD Test");
+            if (bar == experience) UnityEditor.Undo.RecordObject(level, "HUD Test");
         }
 #endif
         public void SetContacts(Vector2[] normalizedPositions)
