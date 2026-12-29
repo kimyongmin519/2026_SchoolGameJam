@@ -1,6 +1,7 @@
 using DG.Tweening;
 using GGMLib.EventSystem;
 using GGMLib.SoundSystem;
+using JJK.Progress;
 using JJK.SceneLoad;
 using PCM.UI;
 using UnityEngine;
@@ -89,6 +90,7 @@ namespace JJK.Title
         {
             // 전환되는 동안 Esc로 설정창이 열리지 않게 함
             settings.enabled = false;
+            StageProgress.ResetProgress();
             SceneLoader.Load(gameScene);
         }
 
