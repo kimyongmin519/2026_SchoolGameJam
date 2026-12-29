@@ -32,10 +32,10 @@ Material:
     - _CellSize: 5
     - _Coverage: 0.9
     - _Drift: 0.5
-    - _ShardAlpha: 1
+    - _ShardAlpha: 0.7
     - _Speed: 0.1
     - _Spin: 0.3
-    - _Squareness: 0.3
+    - _Squareness: 0.76
     - _TextureMix: 0
     m_Colors:
     - _BaseColor: {r: 0.023529412, g: 0.1254902, b: 0.16862746, a: 1}

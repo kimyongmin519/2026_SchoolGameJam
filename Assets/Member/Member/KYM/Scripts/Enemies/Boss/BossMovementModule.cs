@@ -1,5 +1,4 @@
 using GGMLib.ModuleSystems;
-using Member.Member.KYM.Scripts.Enemies.Boss;
 using UnityEngine;
 
 namespace KYM.Enemies.Bosses

@@ -44,18 +44,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a86091ba7d12f3847be52d06f6622d82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KYM.Enemies.Bosses.BossReflectMovement
-  _screenFeedbackChannel: {fileID: 11400000, guid: 37b91319be41493a820856483cb6b7f3, type: 2}
-  _speed: 7
+  _speed: 3
   _initialDirection: {x: 1, y: 0.65}
   _wallLayers:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 4
   _skin: 0.02
-  rotateSpeed: 90
-  _effectChannel: {fileID: 11400000, guid: 8cc75d5a39ac4337a7f1e81f33b0d30a, type: 2}
-  _reflectionEffect: {fileID: 11400000, guid: a663ec7c107f84149b520d2bf1f1e051, type: 2}
-  _reflectionBounce:
-    Strength: 0.25
-    Duration: 0.3
-    Vibrato: 5
-    Elasticity: 0.5

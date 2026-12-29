@@ -1,4 +1,3 @@
-using Member.Member.KYM.Scripts.Enemies.Boss;
 using UnityEngine;
 
 namespace KYM.Enemies.Bosses
@@ -34,9 +33,6 @@ namespace KYM.Enemies.Bosses
             boss.TargetDistance >= _minimumRange && boss.TargetDistance <= _maximumRange;
         protected virtual float InitialCooldown => 0f;
         protected virtual bool ShouldTickCooldown => true;
-        protected virtual float ActiveDuration => _duration;
-        protected virtual float WindupDuration => _windup;
-        protected virtual bool RequiresTargetDuringExecution => true;
 
         internal void Initialize(Boss boss)
         {
@@ -62,19 +58,14 @@ namespace KYM.Enemies.Bosses
             if (!IsRunning)
                 return;
             if (!isActiveAndEnabled || Owner == null || !Owner.isActiveAndEnabled ||
-                Owner.Health.IsDead || ((!_executed || RequiresTargetDuringExecution) && !Owner.HasTarget))
+                Owner.Health.IsDead || !Owner.HasTarget)
             {
                 Cancel();
                 return;
             }
             float previous = _elapsed;
-            float windup = Mathf.Max(0f, WindupDuration);
             _elapsed += Mathf.Max(0f, deltaTime);
-            if (!_executed)
-                OnWindupTick(Mathf.Min(_elapsed, windup));
-            if (!IsRunning)
-                return;
-            if (!_executed && _elapsed >= windup)
+            if (!_executed && _elapsed >= _windup)
             {
                 _executed = true;
                 OnExecute();
@@ -84,10 +75,10 @@ namespace KYM.Enemies.Bosses
             if (_executed)
             {
                 float activeDelta = Mathf.Max(0f,
-                    Mathf.Min(_elapsed, windup + ActiveDuration) - Mathf.Max(previous, windup));
+                    Mathf.Min(_elapsed, _windup + _duration) - Mathf.Max(previous, _windup));
                 OnActiveTick(activeDelta);
             }
-            if (IsRunning && _elapsed >= windup + ActiveDuration)
+            if (IsRunning && _elapsed >= _windup + _duration)
                 Finish(false);
         }
 
@@ -104,12 +95,6 @@ namespace KYM.Enemies.Bosses
                 Finish(true);
         }
 
-        protected void Complete()
-        {
-            if (IsRunning)
-                Finish(false);
-        }
-
         private void Finish(bool cancelled)
         {
             IsRunning = false;
@@ -117,7 +102,6 @@ namespace KYM.Enemies.Bosses
         }
 
         protected virtual void OnStarted() { }
-        protected virtual void OnWindupTick(float elapsed) { }
         protected abstract void OnExecute();
         protected virtual void OnActiveTick(float deltaTime) { }
         protected virtual void OnStopped(bool cancelled) { }

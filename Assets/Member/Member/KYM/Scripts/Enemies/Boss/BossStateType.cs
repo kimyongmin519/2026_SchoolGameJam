@@ -6,8 +6,6 @@ namespace KYM.Enemies.Bosses
         Move,
         Skill,
         Recovery,
-        Death,
-        Stun,
-        PhaseTransition
+        Death
     }
 }

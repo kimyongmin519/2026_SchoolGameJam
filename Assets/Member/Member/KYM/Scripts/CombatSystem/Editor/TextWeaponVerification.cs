@@ -96,30 +96,6 @@ namespace KYM.CombatSystem.Editor
                 visual.GetComponent<AgentTrigger>().AttackEventTrigger();
                 visual.GetComponent<AgentTrigger>().AttackEventTrigger();
                 Require(health.CurrentHealth == 15f, "The original attack event must apply one text hit.");
-                var lateTarget = new GameObject("Late swing target", typeof(BoxCollider2D), typeof(HealthModule));
-                var lateHealth = lateTarget.GetComponent<HealthModule>();
-                lateHealth.ResetHealth(30f);
-                lateTarget.transform.position = renderer.bounds.center;
-                Physics2D.SyncTransforms();
-                Invoke(weapon, "LateUpdate");
-                Invoke(weapon, "LateUpdate");
-                Require(lateHealth.CurrentHealth == 25f && health.CurrentHealth == 15f,
-                    "A target entering after the attack event must be hit, once per swing.");
-                lateHealth.ResetHealth(30f);
-                weapon.CancelAttack();
-                Invoke(weapon, "LateUpdate");
-                Require(lateHealth.CurrentHealth == 30f, "Cancelled attacks must stop continuous detection.");
-                Require(weapon.TryAttack(), "A new swing must restart detection after cancellation.");
-                AdvanceAnimator(animator, 0.05f);
-                Invoke(playerRenderer, "LateUpdate");
-                lateTarget.transform.position = renderer.bounds.center;
-                Physics2D.SyncTransforms();
-                Time.timeScale = 0f;
-                Invoke(weapon, "LateUpdate");
-                Require(lateHealth.CurrentHealth == 30f, "Paused swings must not detect hits.");
-                Time.timeScale = 1f;
-                Invoke(weapon, "LateUpdate");
-                Require(lateHealth.CurrentHealth == 25f, "Resumed swings must detect overlaps without a hit event.");
                 int finishedCount = 0;
                 playerRenderer.AnimationPlaybackFinished += _ => finishedCount++;
                 Require(!weapon.IsComboWindowOpen && !weapon.TryAttack(),
@@ -130,15 +106,6 @@ namespace KYM.CombatSystem.Editor
                     $"SwordSwing must open the window at 0.3 seconds without auto-chaining early input. " +
                     $"Time={animator.GetCurrentAnimatorStateInfo(0).normalizedTime * animator.GetCurrentAnimatorStateInfo(0).length}, " +
                     $"step={weapon.CurrentComboStep}, window={weapon.IsComboWindowOpen}.");
-                var recoveryTarget = new GameObject("Recovery target", typeof(BoxCollider2D), typeof(HealthModule));
-                var recoveryHealth = recoveryTarget.GetComponent<HealthModule>();
-                recoveryHealth.ResetHealth(30f);
-                recoveryTarget.transform.position = renderer.bounds.center;
-                Physics2D.SyncTransforms();
-                Invoke(weapon, "LateUpdate");
-                visual.GetComponent<AgentTrigger>().AttackEventTrigger();
-                Require(recoveryHealth.CurrentHealth == 30f,
-                    "Recovery must stop both continuous queries and late attack events.");
                 Quaternion recoveryPose = hand.transform.localRotation;
                 Require(weapon.TryAttack() && weapon.CurrentComboStep == 2 && !weapon.IsComboWindowOpen,
                     "Input during recovery must immediately start combo step two and close its window.");
@@ -149,12 +116,6 @@ namespace KYM.CombatSystem.Editor
                 Invoke(playerRenderer, "LateUpdate");
                 Require(animator.GetCurrentAnimatorStateInfo(0).IsName("SwordSwing2"),
                     "The second attack must play before the first attack's End time.");
-                recoveryTarget.transform.position = renderer.bounds.center;
-                Physics2D.SyncTransforms();
-                Invoke(weapon, "LateUpdate");
-                Invoke(weapon, "LateUpdate");
-                Require(recoveryHealth.CurrentHealth == 25f,
-                    "Chaining must restart continuous detection and damage each target only once.");
                 Require(!weapon.TryAttack(), "Each chained attack must reject input before its own window.");
                 Quaternion authoredRotation = root.transform.localRotation;
                 Invoke(weapon, "LateUpdate");
@@ -189,7 +150,7 @@ namespace KYM.CombatSystem.Editor
                 weapon.SetText(new string('김', 80));
                 Require(renderer.bounds.size.magnitude <= 3.1f, "Long text must fit the configured maximum length.");
                 weapon.SetText("  \n ");
-                Require(!renderer.enabled && weapon.TryAttack(), "Empty text must hide and allow fist attacks.");
+                Require(!renderer.enabled && !weapon.TryAttack(), "Empty text must hide and prevent attacks.");
                 weapon.SetText("김용민");
                 Time.timeScale = 0f;
                 Require(!weapon.TryAttack(), "Paused input must not start attacks.");
