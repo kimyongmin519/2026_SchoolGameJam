@@ -1,5 +1,4 @@
 using GGMLib.EventSystem;
-using Member.Member.KYM.Scripts.Enemies.Boss;
 
 namespace KYM.Enemies.Bosses
 {

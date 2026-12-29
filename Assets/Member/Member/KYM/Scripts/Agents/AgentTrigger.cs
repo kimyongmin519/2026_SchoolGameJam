@@ -10,9 +10,6 @@ namespace Member.Member.KYM.Scripts.Agents
         public event Action OnAnimationEndEvent;
         public event Action OnAttackEvent;
         public event Action OnComboWindowOpenEvent;
-        public event Action OnThrowEvent;
-        public event Action OnTrailStartEvent;
-        public event Action OnTrailEndEvent;
         
         public void Initialize(ModuleOwner owner)
         {
@@ -26,14 +23,5 @@ namespace Member.Member.KYM.Scripts.Agents
 
         public void ComboWindowOpenTrigger()
             => OnComboWindowOpenEvent?.Invoke();
-
-        public void ThrowEventTrigger()
-            => OnThrowEvent?.Invoke();
-
-        public void TrailStartTrigger()
-            => OnTrailStartEvent?.Invoke();
-
-        public void TrailEndTrigger()
-            => OnTrailEndEvent?.Invoke();
     }
 }

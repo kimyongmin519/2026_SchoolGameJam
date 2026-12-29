@@ -51,21 +51,6 @@ Cinemachine 상태의 Noise 단계에서 위치/회전 보정만 적용하므로
 원점 복원으로 카메라 추적을 방해하지 않습니다. 카메라 전환 시에는 채널을 공유하는
 각 CinemachineCamera에 매니저를 설정합니다.
 
-## 보스와 플레이어 사이 카메라 추적
-
-TestScene의 `FollowCam`에는 `BossPlayerCameraFollow`가 연결되어 있습니다.
-플레이어와 보스의 중간 지점 방향을 5% 반영하고 `SmoothDamp`로 부드럽게 따라갑니다.
-추적 기준은 컴포넌트 활성화 당시의 카메라 위치이며, Transform 자체에는 이동을 누적하지 않습니다.
-편집 중에는 추적을 적용하지 않습니다.
-
-- `_followStrength`: 중간 지점의 반영 비율. 기본값 `0.05`.
-- `_smoothTime`: 추적 완충 시간. 기본값 `0.35`초.
-- `_maxOffset`: 원래 구도에서 이동할 수 있는 X/Y 최대 거리. 각각 `0.25`.
-- `_player`, `_boss`: 씬에 배치된 두 캐릭터의 Transform.
-
-피격 쉐이크가 적용된 뒤 최종 위치를 제한하므로 합산 이동도 X/Y 각각 ±0.25를 넘지 않습니다.
-대상이 없거나 비활성화되면 원래 구도로 부드럽게 복귀하며, 일시 정지 중에는 추적 이동을 멈춥니다.
-
 ## 비네트 확장
 
 `ScreenFeedbackEffect`를 상속한 `VignetteFeedbackEffect`를 만들고 `PlayEffect()`에서
