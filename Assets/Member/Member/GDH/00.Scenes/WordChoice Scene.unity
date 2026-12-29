@@ -774,7 +774,7 @@ MonoBehaviour:
   coverFallGravity: 98
   shakeDuration: 0.25
   impulseFeedback: {fileID: 576925211}
-  wallColor: {r: 0, g: 0, b: 0, a: 1}
+  wallColor: {r: 0, g: 0, b: 0, a: 0}
   wallStartDelay: 1.5
   wallCloseDuration: 0.2
   wallHoldDuration: 0.5

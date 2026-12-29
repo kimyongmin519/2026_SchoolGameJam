@@ -52,27 +52,27 @@ namespace GDH
         {
             yield return new WaitForSeconds(startDelay);
 
-            float depth = camera.nearClipPlane + 1f;
-            Vector3 corner = camera.transform.InverseTransformPoint(camera.ViewportToWorldPoint(new Vector3(1f, 1f, depth)));
-            Vector3 wallSize = new(corner.x * SizeMargin, corner.y * 2f * SizeMargin, 1f);
-            float closedX = corner.x * 0.5f;
-            float openedX = corner.x + wallSize.x * 0.5f;
+            //float depth = camera.nearClipPlane + 1f;
+            //Vector3 corner = camera.transform.InverseTransformPoint(camera.ViewportToWorldPoint(new Vector3(1f, 1f, depth)));
+            //Vector3 wallSize = new(corner.x * SizeMargin, corner.y * 2f * SizeMargin, 1f);
+            //float closedX = corner.x * 0.5f;
+            //float openedX = corner.x + wallSize.x * 0.5f;
 
-            _leftWall.localScale = wallSize;
-            _rightWall.localScale = wallSize;
-            PlaceWalls(openedX, depth);
-            _leftWall.gameObject.SetActive(true);
-            _rightWall.gameObject.SetActive(true);
+            //_leftWall.localScale = wallSize;
+            //_rightWall.localScale = wallSize;
+            //PlaceWalls(openedX, depth);
+            //_leftWall.gameObject.SetActive(true);
+            //_rightWall.gameObject.SetActive(true);
 
-            soundPlayer.PlaySound("WallSlide");
-            yield return SlideWalls(openedX, closedX, depth, closeDuration);
-            onClosed?.Invoke();
-            soundPlayer.PlaySound("WallSlam");
-            yield return new WaitForSeconds(holdDuration);
-            soundPlayer.PlaySound("WallOpen");
-            yield return SlideWalls(closedX, openedX, depth, openDuration);
+            //soundPlayer.PlaySound("WallSlide");
+            //yield return SlideWalls(openedX, closedX, depth, closeDuration);
+            //onClosed?.Invoke();
+            //soundPlayer.PlaySound("WallSlam");
+            //yield return new WaitForSeconds(holdDuration);
+            //soundPlayer.PlaySound("WallOpen");
+            //yield return SlideWalls(closedX, openedX, depth, openDuration);
 
-            soundPlayer.StopSound();
+            //soundPlayer.StopSound();
             _moving = null;
             HideWalls();
             OnWallEventEnd?.Invoke();
