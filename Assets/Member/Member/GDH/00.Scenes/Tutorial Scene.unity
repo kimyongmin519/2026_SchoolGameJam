@@ -1660,7 +1660,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 614eced0b327f6c40afe4dcbfe136ccf, type: 2}
   - {fileID: 11400000, guid: e061d7926a5b23e4f9a31bd643c193ec, type: 2}
   - {fileID: 11400000, guid: 905723a220c28784c9bd1a1f860932c0, type: 2}
-  - {fileID: 11400000, guid: 22694070cde5b0648afaae5756f8d01a, type: 2}
   - {fileID: 11400000, guid: e955213721f26b8408d536787ec857b2, type: 2}
   practiceRoot: {fileID: 450838675}
   player: {fileID: 878304505}
