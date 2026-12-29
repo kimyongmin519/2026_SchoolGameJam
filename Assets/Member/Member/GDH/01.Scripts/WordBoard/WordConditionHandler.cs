@@ -13,6 +13,7 @@ public static class WordConditionHandler
     public static string ConditionString { get; private set; }
 
     private const int StrokeThreshold = 12;
+    private const float RareOperationOperand = 1.5f;
     private static Rule rule;
     private static float operand;
     private static string requiredText;
@@ -23,6 +24,15 @@ public static class WordConditionHandler
         ApplyRule(Rule.Contains, "", 1f, 1);
         ConditionString = "기본 위력";
         if (pool == null || placedWords.Count == 0) return;
+
+        int operationRoll = UnityEngine.Random.Range(0, 100);
+        Operation operation = operationRoll switch
+        {
+            < 55 => Operation.Add,
+            < 80 => Operation.Subtract,
+            < 92 => Operation.Multiply,
+            _ => Operation.Divide
+        };
 
         var lengths = new HashSet<int>();
         foreach (string word in placedWords)
@@ -73,7 +83,10 @@ public static class WordConditionHandler
                 ? 0f
                 : (float)(placedWords.Count - selected.matches) / (placedWords.Count - 1);
             int reward = Mathf.RoundToInt(Mathf.Lerp(asset.MinimumBonus, asset.MaximumBonus, rarity));
-            ApplyRule(asset.Rule, selected.text, reward, selected.length, Operation.Add);
+            float amount = operation is Operation.Multiply or Operation.Divide
+                ? RareOperationOperand
+                : reward;
+            ApplyRule(asset.Rule, selected.text, amount, selected.length, operation);
         }
 
         if (eligibleRules == 0) return;
@@ -89,7 +102,15 @@ public static class WordConditionHandler
             Rule.StrokeCountPower => $"한글 획수 합 {StrokeThreshold}획 이상",
             _ => rule.ToString()
         };
-        ConditionString = $"{condition} (+{Operand})";
+        string symbol = ActiveOperation switch
+        {
+            Operation.Add => "+",
+            Operation.Subtract => "-",
+            Operation.Multiply => "×",
+            Operation.Divide => "÷",
+            _ => ""
+        };
+        ConditionString = $"{condition} ({symbol}{Operand:0.##})";
     }
 
     public static void SetCondition(string contains, float multiplier)
@@ -122,9 +143,18 @@ public static class WordConditionHandler
     public static Cell Evaluate(Word word)
     {
         bool matches = MatchesRule(rule, word.text.Normalize(), requiredText ?? "", requiredLength);
-        float power = matches
-            ? ActiveOperation == Operation.Add ? word.basePower + Operand : word.basePower * Operand
-            : word.basePower;
+        float power = word.basePower;
+        if (matches)
+        {
+            power = ActiveOperation switch
+            {
+                Operation.Add => power + Operand,
+                Operation.Subtract => Mathf.Max(0f, power - Operand),
+                Operation.Multiply => power * Operand,
+                Operation.Divide => power / Operand,
+                _ => power
+            };
+        }
         return new Cell(word, matches ? BonusMultiplier : 1f, power);
     }
 
