@@ -4,7 +4,10 @@ using UnityEngine;
 
 namespace GDH
 {
-    /// <summary>무기 연습용 허수아비. 맞으면 흔들리기만 하고 쓰러지지 않는다.</summary>
+    /// <summary>
+    /// 무기 연습용 허수아비. 맞으면 흔들리기만 하고 쓰러지지 않는다.
+    /// 던진 단어는 Boss에게만 박히므로, 움직이지도 공격하지도 않는 Boss를 함께 달아 둔다.
+    /// </summary>
     [RequireComponent(typeof(HealthModule))]
     public class TutorialDummy : MonoBehaviour
     {
