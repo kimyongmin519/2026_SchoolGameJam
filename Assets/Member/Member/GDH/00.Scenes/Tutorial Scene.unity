@@ -589,6 +589,7 @@ GameObject:
   - component: {fileID: 427144580}
   - component: {fileID: 427144579}
   - component: {fileID: 427144578}
+  - component: {fileID: 427144581}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -678,6 +679,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &427144581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 427144577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e01be8287b649038d64c8fe4a76f780, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KYM.ScreenFeedbackSystem.CameraShakeManager
+  _screenFeedbackChannel: {fileID: 11400000, guid: 37b91319be41493a820856483cb6b7f3, type: 2}
+  _maxPositionOffset: 0.5
+  _maxRotationOffset: 5
 --- !u!1 &450838675
 GameObject:
   m_ObjectHideFlags: 0
@@ -2709,6 +2725,10 @@ GameObject:
   - component: {fileID: 2021249381}
   - component: {fileID: 2021249379}
   - component: {fileID: 2021249383}
+  - component: {fileID: 2021249387}
+  - component: {fileID: 2021249386}
+  - component: {fileID: 2021249385}
+  - component: {fileID: 2021249384}
   m_Layer: 6
   m_Name: Dummy
   m_TagString: Untagged
@@ -2828,6 +2848,77 @@ MonoBehaviour:
   interval: 2
   minDistance: 4
   maxDistance: 13
+--- !u!114 &2021249384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2021249378}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92c0426046ff4712a59cf06a818aeb7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KYM.Enemies.Bosses.BossSkillModule
+  _skills: []
+--- !u!114 &2021249385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2021249378}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7b758a1de33472e889de2579717afb7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KYM.Enemies.Bosses.BossChaseMovement
+  _speed: 0
+  _stopDistance: 1.5
+--- !u!114 &2021249386
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2021249378}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a565bb70007403b8e444b67998bfed2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Member.Member.KYM.Scripts.Enemies.Boss.Boss
+  _target: {fileID: 0}
+  _findPlayerAutomatically: 0
+  _targetSearchInterval: 0.5
+  _eventChannel: {fileID: 0}
+  _hitParticleColor: {r: 1, g: 1, b: 1, a: 1}
+--- !u!50 &2021249387
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2021249378}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!1 &2043587059
 GameObject:
   m_ObjectHideFlags: 0

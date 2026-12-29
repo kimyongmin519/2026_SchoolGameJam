@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2cfc9505a754bc98ae4116d8443f513, type: 3}
   m_Name: Damage Text Style
   m_EditorClassIdentifier: Assembly-CSharp::KYM.CombatSystem.DamageTextStyle
-  _font: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  _font: {fileID: 11400000, guid: 3cbcf118d6cf92546aa3ec5d18b67409, type: 2}
   _fontMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   _fontSize: 6
   _textColor: {r: 1, g: 1, b: 1, a: 1}

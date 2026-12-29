@@ -266,7 +266,7 @@ namespace PCM
                 if (straight && _board.SelectLine(startCell, cell, out WordBoard.Cell result))
                 {
                     UI.PauseMenu.SaveBoardSnapshot(_board, result, startCell, cell);
-                    ShowResult($"{result.Power:0.##}점");
+                    ShowResult($"{result.Power:0.##}데미지");
                 }
                 else if (resultLabel != null)
                     resultLabel.gameObject.SetActive(false);

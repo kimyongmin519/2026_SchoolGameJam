@@ -258,7 +258,12 @@ namespace GDH
 
         private void HandleDummyHit()
         {
-            if (!weapon.IsAttacking) _throwHits++;
+            if (!weapon.IsAttacking)
+            {
+                // 박힌 단어가 계속 주는 피해는 던지기로 세지 않는다.
+                var thrown = FindAnyObjectByType<ThrownWord>();
+                if (thrown != null && !thrown.IsStuck) _throwHits++;
+            }
             else if (weapon.IsUnarmed) return;
             else if (weapon.IsChargedMeleeAttack) _chargeHits++;
             else _swingHits++;
