@@ -540,7 +540,7 @@ MonoBehaviour:
   - name: Type
     clipSO: {fileID: 11400000, guid: 8a070ced0b6c1d64bb9876584717e99b, type: 2}
   - name: Tick
-    clipSO: {fileID: 11400000, guid: 8a070ced0b6c1d64bb9876584717e99b, type: 2}
+    clipSO: {fileID: 11400000, guid: 70f73ff71671c34469496af4743167c3, type: 2}
 --- !u!1001 &1412522451
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -551,11 +551,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 709458349732807320, guid: 211814db21a634b4f8a06506d87681c0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.07917
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 709458349732807320, guid: 211814db21a634b4f8a06506d87681c0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.62234
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 709458349732807320, guid: 211814db21a634b4f8a06506d87681c0, type: 3}
       propertyPath: m_LocalPosition.z

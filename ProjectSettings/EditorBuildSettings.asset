@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Member/Member/JJK/01. Scenes/Title.unity
     guid: be5ba64a8d9003349b6c60b97e0a5a05
   - enabled: 1
-    path: Assets/Member/Member/GDH/00.Scenes/GDH New Test Scene.unity
+    path: Assets/Member/Member/GDH/00.Scenes/WordChoice Scene.unity
     guid: c22eafd04ecd3a54297b5826c2169b3f
   - enabled: 1
     path: Assets/Member/Member/KYM/00.Scenes/SpikeBoss Scene.unity

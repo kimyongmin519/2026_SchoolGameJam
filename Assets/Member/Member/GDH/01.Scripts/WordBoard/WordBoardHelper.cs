@@ -48,8 +48,16 @@ namespace GDH
         }
         private IEnumerator RunTimer()
         {
+            soundPlayer.PlaySound("Tick");
+            float count = 0f;
             for (RemainingTime = timeLimit; RemainingTime > 0f; RemainingTime -= Time.deltaTime)
             {
+                count += Time.deltaTime;
+                if(count >= 1f)
+                {
+                    count = 0f;
+                    soundPlayer.PlaySound("Tick");
+                }
                 OnTimeChanged?.Invoke(RemainingTime);
                 yield return null;
             }
