@@ -1432,7 +1432,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f7c01cdee444be458790ed549a011cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JJK.Title.TitleMenu
-  gameScene: GDH New Test Scene
+  gameScene: WordChoice Scene
   menuGroup: {fileID: 57592297}
   startButton: {fileID: 1746295587}
   settingsButton: {fileID: 390685360}

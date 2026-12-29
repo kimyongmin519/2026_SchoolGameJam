@@ -32,7 +32,8 @@ namespace KYM.CombatSystem
         private readonly List<Collider2D> _reflectionResults = new List<Collider2D>(32);
         private readonly HashSet<Projectile> _reflected = new HashSet<Projectile>();
         private bool _reflectionFeedbackPlayed;
-        public float BaseDamage => _damage;
+        internal float? WordPower { private get; set; }
+        public float BaseDamage => WordPower ?? _damage;
 
         public void Initialize(ModuleOwner owner)
         {
@@ -43,6 +44,7 @@ namespace KYM.CombatSystem
         {
             _ownerRoot = source._ownerRoot;
             _damage = source._damage;
+            WordPower = source.WordPower;
             _knockback = source._knockback;
             _damageLayers = source._damageLayers;
             _hitTriggers = source._hitTriggers;
@@ -75,7 +77,7 @@ namespace KYM.CombatSystem
 
         public int Cast(Renderer textRenderer, float damageMultiplier = 1f)
         {
-            if (!_active || !isActiveAndEnabled || textRenderer == null || !textRenderer.enabled || _damage <= 0f)
+            if (!_active || !isActiveAndEnabled || textRenderer == null || !textRenderer.enabled || BaseDamage <= 0f)
                 return 0;
             Transform visual = textRenderer.transform;
             Bounds bounds = textRenderer.localBounds;
@@ -127,7 +129,7 @@ namespace KYM.CombatSystem
 
         public int Cast(Vector2 center, Vector2 size, float angle, float damageMultiplier = 1f)
         {
-            if (!_active || !isActiveAndEnabled || _damage <= 0f || Time.timeScale <= 0f)
+            if (!_active || !isActiveAndEnabled || BaseDamage <= 0f || Time.timeScale <= 0f)
                 return 0;
             int version = _version;
             var filter = new ContactFilter2D();
@@ -149,7 +151,7 @@ namespace KYM.CombatSystem
         public bool TryHit(Collider2D collider, float damageMultiplier = 1f, Vector2? hitPoint = null,
             Vector2? hitNormal = null)
         {
-            if (!_active || !isActiveAndEnabled || Time.timeScale <= 0f || _damage <= 0f ||
+            if (!_active || !isActiveAndEnabled || Time.timeScale <= 0f || BaseDamage <= 0f ||
                 damageMultiplier <= 0f || collider == null || IsOwner(collider) ||
                 (_damageLayers.value & (1 << collider.gameObject.layer)) == 0 ||
                 collider.isTrigger && !_hitTriggers)
@@ -202,7 +204,7 @@ namespace KYM.CombatSystem
                 particleEvent = new EffectCreateEvent(_bossHitParticles, data);
             }
 
-            PlayerDamageFeedback.Apply(target, _ownerRoot, _damage * damageMultiplier,
+            PlayerDamageFeedback.Apply(target, _ownerRoot, BaseDamage * damageMultiplier,
                 direction.normalized * _knockback, surfacePosition, surfaceNormal);
             if (effectEvent != null && effectChannel != null)
                 effectChannel.RaiseEvent(effectEvent);
