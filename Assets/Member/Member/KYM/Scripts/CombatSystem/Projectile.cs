@@ -110,6 +110,7 @@ namespace KYM.CombatSystem
             Collider2D closest = null;
             float distance = float.PositiveInfinity;
             Vector2 impactPoint = _body.position;
+            Vector2 impactNormal = -Direction;
             foreach (RaycastHit2D hit in _hits)
             {
                 if (hit.distance < distance && IsHitCandidate(hit.collider))
@@ -117,10 +118,11 @@ namespace KYM.CombatSystem
                     closest = hit.collider;
                     distance = hit.distance;
                     impactPoint = hit.point;
+                    impactNormal = hit.normal;
                 }
             }
             if (closest != null)
-                Hit(closest, impactPoint);
+                Hit(closest, impactPoint, impactNormal);
         }
 
         private bool IsHitCandidate(Collider2D collider)
@@ -151,11 +153,14 @@ namespace KYM.CombatSystem
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (_launched && IsHitCandidate(other))
-                Hit(other, other.ClosestPoint(_body.position));
+            if (!_launched || !IsHitCandidate(other)) return;
+
+            Vector2 point = other.ClosestPoint(_body.position);
+            Vector2 normal = _body.position - point;
+            Hit(other, point, normal.sqrMagnitude > .0001f ? normal.normalized : -Direction);
         }
 
-        private void Hit(Collider2D collider, Vector2 hitPoint)
+        private void Hit(Collider2D collider, Vector2 hitPoint, Vector2 hitNormal)
         {
             if (!_launched || _despawning)
                 return;
@@ -170,7 +175,7 @@ namespace KYM.CombatSystem
             // Mark consumed before damage callbacks, which may cause more trigger callbacks.
             _launched = false;
             _body.linearVelocity = Vector2.zero;
-            PlayerDamageFeedback.Apply(target, _owner, damage, knockback, effectPosition);
+            PlayerDamageFeedback.Apply(target, _owner, damage, knockback, effectPosition, hitNormal);
             DespawnAt(effectPosition, effectChannel, despawnEffect);
         }
 
