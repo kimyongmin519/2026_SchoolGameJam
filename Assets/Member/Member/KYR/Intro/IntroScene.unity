@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 262084029}
   - component: {fileID: 262084028}
   - component: {fileID: 262084027}
+  - component: {fileID: 262084030}
   m_Layer: 5
   m_Name: Picture
   m_TagString: Untagged
@@ -189,8 +190,30 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 155}
-  m_SizeDelta: {x: 1000, y: 550}
+  m_SizeDelta: {x: 706, y: 518}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!95 &262084030
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 262084026}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: af9f683be7b8fd64e84d720345e2eea0, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 2
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &606687424
 GameObject:
   m_ObjectHideFlags: 0
@@ -601,35 +624,35 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KYR.IntroPlayer
   cuts:
-  - picture: {fileID: 2800000, guid: 3521197f997ff354fa352367712393c3, type: 3}
+  - picture: {fileID: 2800000, guid: c5483fdc2fb05564f9adffa4f00dd5c0, type: 3}
     text: "\uB09C \uD55C\uAD6D\uC5B4\uB97C \uC2EB\uC5B4\uD55C\uB2E4."
     centerText: 1
     duration: 4
-  - picture: {fileID: 2800000, guid: 3521197f997ff354fa352367712393c3, type: 3}
+  - picture: {fileID: 2800000, guid: c5483fdc2fb05564f9adffa4f00dd5c0, type: 3}
     text: "\uC624\uB298\uB3C4 \uCEE4\uBBA4\uC5D0\uC11C \uB9E4\uAD6D\uB178\uC9D3\uC744 \uD558\uACE0 \uC787\uCC0C. "
     centerText: 1
     duration: 3
-  - picture: {fileID: 2800000, guid: f88e2cc2b3bdc3f4e83ec93d1897f56b, type: 3}
+  - picture: {fileID: 2800000, guid: f298ff7272111f543b5f0418cb42d9dd, type: 3}
     text: "\uC544\uC57C!"
     centerText: 1
     duration: 2
-  - picture: {fileID: 2800000, guid: 7ad87d682b58d534eb97770c1e84f77a, type: 3}
+  - picture: {fileID: 2800000, guid: 4848a647c54790e4c8368b40c5209ad8, type: 3}
     text: "\"\uB124 \uC774\uB188! \uAC10\uD788 \uD55C\uAD6D\uC5B4\uB97C \uBB34\uC2DC\uD558\uB2E4\uB2C8!\""
     centerText: 1
     duration: 6
-  - picture: {fileID: 2800000, guid: 7ad87d682b58d534eb97770c1e84f77a, type: 3}
+  - picture: {fileID: 2800000, guid: 4848a647c54790e4c8368b40c5209ad8, type: 3}
     text: "\"\uD55C\uAD6D\uC5B4\uB97C \uBB34\uC2DC\uD55C \uC8C4\uB97C \uC53B\uACE0 \uC2F6\uB2E4\uBA74...\""
     centerText: 1
     duration: 5
-  - picture: {fileID: 2800000, guid: 5c5a3e692320f33428a6cc8e24031241, type: 3}
+  - picture: {fileID: 2800000, guid: cfe11c6959f791741aa27065b5ab580f, type: 3}
     text: "\uB108\uC640\uAC19\uC740 5\uBA85\uC758 \uB9E4\uAD6D\uB178\uB4E4\uC744 \uC7A1\uC544\uC640\uB77C!!!"
     centerText: 1
     duration: 4
-  - picture: {fileID: 2800000, guid: 7ad87d682b58d534eb97770c1e84f77a, type: 3}
+  - picture: {fileID: 2800000, guid: 4848a647c54790e4c8368b40c5209ad8, type: 3}
     text: "\uBB3C\uB860 \uD55C\uAD6D\uC5B4\uB85C \uD328\uC11C \uB370\uB9AC\uACE0 \uC640\uB77C!"
     centerText: 1
     duration: 4
-  - picture: {fileID: 2800000, guid: 5c5a3e692320f33428a6cc8e24031241, type: 3}
+  - picture: {fileID: 2800000, guid: cfe11c6959f791741aa27065b5ab580f, type: 3}
     text: "\uADF8\uB807\uAC8C \uC774 \uC774\uC57C\uAE30\uAC00 \uC2DC\uC791\uB41C\uB2E4."
     centerText: 1
     duration: 6
