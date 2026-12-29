@@ -12,6 +12,7 @@ namespace KYM.CombatSystem
     public sealed class WordSwingMeshTrail : MonoBehaviour, IModule
     {
         [SerializeField] private Color _color = new Color(0.72f, 0.9f, 1f, 0.35f);
+        [SerializeField] private Color _chargedColor = new Color(0.05f, 0.2f, 0.85f, 0.7f);
         [SerializeField] private Material _trailMaterial;
         [SerializeField, Min(0.05f)] private float _lifetime = 0.16f;
         [SerializeField, Min(0.01f)] private float _minimumSampleDistance = 0.035f;
@@ -38,6 +39,7 @@ namespace KYM.CombatSystem
         private bool _initialized;
         private ThrownWord _flight;
         private MeshRenderer _sourceRenderer;
+        private Color _activeColor;
 
         public int SampleCount => _tips.Count;
         public bool IsEmitting => _active;
@@ -73,6 +75,7 @@ namespace KYM.CombatSystem
                 _taperSteps = settings._taperSteps;
                 _sortingOrderOffset = settings._sortingOrderOffset;
             }
+            _activeColor = _color;
             CreateMeshRenderer();
             if (_meshRenderer == null)
                 return;
@@ -152,6 +155,7 @@ namespace KYM.CombatSystem
             if (!isActiveAndEnabled || _meshRenderer == null || _weapon == null || _weapon.IsUnarmed)
                 return;
             Clear();
+            _activeColor = _weapon.IsChargedMeleeAttack ? _chargedColor : _color;
             _active = true;
             _meshRenderer.enabled = true;
             UpdateTrailSource();
@@ -257,7 +261,7 @@ namespace KYM.CombatSystem
                 vertices[vertex] = ToTrailLocal(center - side);
                 vertices[vertex + 1] = ToTrailLocal(center + side);
                 float age = Mathf.Clamp01((Time.time - _birthTimes[i]) / Mathf.Max(0.05f, _lifetime));
-                Color color = _color;
+                Color color = _activeColor;
                 color.a *= Mathf.Round(Mathf.Lerp(0.15f, 1f, 1f - age) * 4f) / 4f;
                 colors[vertex] = colors[vertex + 1] = color;
                 if (i >= count - 1)

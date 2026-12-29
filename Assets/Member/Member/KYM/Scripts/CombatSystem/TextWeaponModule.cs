@@ -14,7 +14,11 @@ namespace KYM.CombatSystem
     [RequireComponent(typeof(TextWeaponDamageModule))]
     public class TextWeaponModule : MonoBehaviour, IModule
     {
-        [SerializeField] private string _initialText = "김용민";
+        [Header("Test Weapon")]
+        [Tooltip("테스트용: 실행당 한 번, 인벤토리가 비어 있을 때 기본 단어를 지급합니다.")]
+        [SerializeField] private bool _grantTestWord;
+        [SerializeField] private string _testWord = "김용민";
+        [Header("Text Visual")]
         [SerializeField] private Font _font;
         [SerializeField] private Color _color = Color.white;
         [SerializeField] private Vector3 _textRotation = new Vector3(0f, 0f, 90f);
@@ -52,7 +56,7 @@ namespace KYM.CombatSystem
         private AgentTrigger _attackEvents;
         private bool _initialized;
         private Transform _ownerRoot;
-        private readonly WordWeaponInventory _inventory = new WordWeaponInventory();
+        private WordWeaponInventory Inventory => WordWeaponSession.Inventory;
         private readonly List<ThrownWord> _thrownWords = new List<ThrownWord>();
         private int _nextFist;
         private int _activeFist;
@@ -62,6 +66,7 @@ namespace KYM.CombatSystem
         public bool HasMeleeInput => _meleeHeld;
 
         public bool IsChargingMelee { get; private set; }
+        public bool IsChargedMeleeAttack => IsAttacking && _chargedSwing;
         public float MeleeChargeNormalized => IsChargingMelee
             ? Mathf.Clamp01((Time.time - _meleeChargeStartedAt) / _meleeChargeDuration) : 0f;
 
@@ -126,7 +131,7 @@ namespace KYM.CombatSystem
         public bool IsAttacking => _combo.IsAttacking;
         public int CurrentComboStep => _combo.CurrentStep + 1;
         public bool IsComboWindowOpen => _combo.IsComboWindowOpen;
-        public IReadOnlyList<string> Words => _inventory.Words;
+        public IReadOnlyList<string> Words => Inventory.Words;
         public bool IsUnarmed => CurrentText.Length == 0;
         public event Action<string> TextChanged;
         public event Action InventoryChanged;
@@ -146,7 +151,9 @@ namespace KYM.CombatSystem
                 _attackEvents = _renderer.GetComponent<AgentTrigger>();
             _combo.Configure(_comboAttacks.Length);
             CreateText();
-            SetText(_initialText);
+            if (_grantTestWord)
+                WordWeaponSession.GrantTestWordIfEmpty(_testWord);
+            HandleInventoryChanged();
             if (isActiveAndEnabled)
                 SubscribeAnimationEvents();
         }
@@ -159,6 +166,10 @@ namespace KYM.CombatSystem
 
         private void OnEnable()
         {
+            Inventory.Changed -= HandleInventoryChanged;
+            Inventory.Changed += HandleInventoryChanged;
+            if (_initialized)
+                HandleInventoryChanged();
             SubscribeAnimationEvents();
             if (_eventChannel != null)
                 _eventChannel.AddListener<TextWeaponRequestedEvent>(HandleRequest);
@@ -209,6 +220,7 @@ namespace KYM.CombatSystem
             visual.transform.SetParent(transform, false);
             visual.transform.localRotation = Quaternion.Euler(_textRotation);
             _textMesh = visual.GetComponent<TextMesh>();
+            _textMesh.text = string.Empty;
             _textMesh.richText = false;
             _textMesh.anchor = TextAnchor.MiddleLeft;
             _textMesh.fontSize = 64;
@@ -222,6 +234,7 @@ namespace KYM.CombatSystem
             }
             _textMesh.font = _font;
             _textRenderer = visual.GetComponent<MeshRenderer>();
+            _textRenderer.enabled = false;
             _textRenderer.sharedMaterial = _font.material;
             _textRenderer.sortingOrder = 5;
         }
@@ -231,12 +244,16 @@ namespace KYM.CombatSystem
         {
             if (!_initialized)
                 Initialize(GetComponentInParent<ModuleOwner>());
-            string value = (text ?? string.Empty).Replace('\r', ' ').Replace('\n', ' ').Trim();
-            if (value.Length == 0)
-                _inventory.Clear();
-            else
-                _inventory.Acquire(value);
-            EquipText(_inventory.Current);
+            Inventory.Acquire(text);
+            if (!isActiveAndEnabled)
+                HandleInventoryChanged();
+        }
+
+        private void HandleInventoryChanged()
+        {
+            if (!_initialized || _textMesh == null)
+                return;
+            EquipText(Inventory.Current);
             InventoryChanged?.Invoke();
         }
 
@@ -346,9 +363,7 @@ namespace KYM.CombatSystem
                 _embeddedTickInterval, _embeddedTickDamageMultiplier);
             _thrownWords.RemoveAll(word => word == null);
             _thrownWords.Add(projectile);
-            _inventory.TryRemoveCurrent(out _);
-            EquipText(_inventory.Current);
-            InventoryChanged?.Invoke();
+            Inventory.TryRemoveCurrent(out _);
             return true;
         }
 
@@ -444,6 +459,7 @@ namespace KYM.CombatSystem
 
         private void OnDisable()
         {
+            Inventory.Changed -= HandleInventoryChanged;
             CancelAttack();
             UnsubscribeAnimationEvents();
             if (_eventChannel != null)

@@ -28,6 +28,7 @@ namespace KYM.CombatSystem
         private float _tickRemaining;
         private float _tickInterval;
         private float _tickDamage;
+        private int _sessionRevision;
 
         public bool IsStuck => _stuck;
         public string Text => _text;
@@ -38,6 +39,7 @@ namespace KYM.CombatSystem
             float tickInterval = 0.5f, float tickDamageMultiplier = 0.2f)
         {
             _inventory = inventory;
+            _sessionRevision = WordWeaponSession.Revision;
             _collector = collector;
             _text = inventory.CurrentText;
             _direction = direction.normalized;
@@ -69,7 +71,7 @@ namespace KYM.CombatSystem
         {
             if (_collected || Time.timeScale <= 0f)
                 return;
-            if (_inventory == null || _collector == null)
+            if (_inventory == null || _collector == null || _sessionRevision != WordWeaponSession.Revision)
             {
                 Destroy(gameObject);
                 return;
@@ -195,6 +197,8 @@ namespace KYM.CombatSystem
 
         private void TryCollect()
         {
+            if (_sessionRevision != WordWeaponSession.Revision)
+                return;
             if (Time.time < _pickupAllowedAt || !_inventory.isActiveAndEnabled ||
                 !_collector.gameObject.activeInHierarchy)
                 return;

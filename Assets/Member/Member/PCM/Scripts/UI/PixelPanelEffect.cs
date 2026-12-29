@@ -14,6 +14,24 @@ namespace PCM.UI
         [SerializeField] private float step;
         [SerializeField] private float rim;
 
+        public void ConfigureAllCorners(float cornerStep, float borderWidth)
+        {
+            Configure(CornerEdges.Both, cornerStep, borderWidth);
+        }
+
+        public void ConfigureTopCorners(float cornerStep)
+        {
+            Configure(CornerEdges.Top, cornerStep, 0f);
+        }
+
+        private void Configure(CornerEdges edges, float cornerStep, float borderWidth)
+        {
+            cornerEdges = edges;
+            step = cornerStep;
+            rim = borderWidth;
+            graphic.SetVerticesDirty();
+        }
+
         public override void ModifyMesh(VertexHelper vertices)
         {
             if (!IsActive() || step <= 0f) return;

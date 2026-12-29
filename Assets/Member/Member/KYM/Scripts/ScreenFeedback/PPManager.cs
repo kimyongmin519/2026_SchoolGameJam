@@ -19,7 +19,7 @@ namespace KYM.ScreenFeedbackSystem
         [SerializeField, Min(0.01f)] private float _reflectionDuration = 0.28f;
         [SerializeField, Range(0f, 1f)] private float _reflectionIntensity = 0.65f;
         [Header("Pixel vignette")]
-        [SerializeField, Min(8)] private int _verticalPixels = 90;
+        [SerializeField, Min(8)] private int _verticalPixels = 48;
         [SerializeField, Range(0f, 1f)] private float _innerRadius = 0.45f;
         [SerializeField, Range(0.01f, 1f)] private float _softness = 0.5f;
         [SerializeField] private int _sortingOrder = 100;

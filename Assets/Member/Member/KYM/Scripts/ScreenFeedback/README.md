@@ -74,7 +74,7 @@ TestScene의 `FollowCam`에는 `BossPlayerCameraFollow`가 연결되어 있습�
 기존 TestScene 인스턴스에도 프리팹을 통해 적용됩니다.
 
 - 플레이어의 실제 `Health.OnDamaged` → `PlayerDamagedScreenFeedbackRequestedEvent`
-  → 빨간 픽셀 비네트(기본 0.35초, 강도 0.7).
+  → 빨간 픽셀 비네트(기본 0.35초, 강도 0.7)와 ScreenFeedbackManager의 Player Damage Shake를 함께 재생한다.
 - 차징 공격의 투사체 반사 성공 → `ProjectileReflectedScreenFeedbackRequestedEvent`
   → 초록 픽셀 비네트(기본 0.28초, 강도 0.65)와 전체 게임 히트 스톱(기본 0.08초).
 - 일반 공격 명중은 기존 쉐이크만 재생합니다. 무적 중 거부된 피해는 빨간 비네트를 재생하지 않습니다.
@@ -82,6 +82,7 @@ TestScene의 `FollowCam`에는 `BossPlayerCameraFollow`가 연결되어 있습�
 
 PPManager의 색상, 지속 시간, 강도, `Vertical Pixels`(작을수록 픽셀이 큼),
 `Inner Radius`, `Softness`로 모양을 조절합니다. 화면 비율에 맞춰 사각 픽셀 크기를 유지합니다.
+기본 Vertical Pixels는 48이며, 직선 테두리와 잘린 모서리를 픽셀 계단으로 표현합니다. 비네트 마스크의 불투명도는 5단계 간격으로 나누고 시간에 따른 소멸은 기존처럼 부드럽게 유지합니다.
 Canvas 오버레이에 전용 셰이더로 마스크를 그리므로 기존 URP Volume 프로필을 변경하지 않습니다.
 입력을 가로채지 않으며 기본 정렬 순서는 100입니다. HUD와의 앞뒤 관계는 `Sorting Order`로 조절합니다.
 셰이더를 직접 참조하므로 빌드에서 셰이더 검색/포함 설정은 필요하지 않습니다.
@@ -90,6 +91,20 @@ Canvas 오버레이에 전용 셰이더로 마스크를 그리므로 기존 URP 
 만료됩니다. HitStopManager는 정지 전 시간 배율로 복원하며 비활성화 시에도 복원합니다.
 이미 일시 정지 중이면 새로운 히트 스톱을 시작하지 않습니다.
 다른 씬에서도 Player와 두 매니저에 동일한 이벤트 채널을 연결해야 합니다.
+
+### Inspector 조절 위치
+
+`03.GameAssets/ScreenFeedback/ScreenFeedbackManager.prefab` 또는 씬의 해당 인스턴스에서:
+
+- **PPManager → Player damage**: 피격 비네트 Color / Duration / Intensity.
+- **ScreenFeedbackManager → Player Damage Shake**: 피격 카메라 흔들림. 기본 Duration 0.25초, Position Amplitude X/Y 0.2, Rotation Amplitude 1.2도, Frequency 28.
+- **PPManager → Charged projectile reflection**: 차징 투사체 반사 비네트 Color / Duration / Intensity.
+- **HitStopManager → Reflection Duration**: 반사 시 게임 정지 시간.
+- **CameraShakeFeedbackEffect → Settings**: 플레이어 공격이 적에게 명중할 때의 기존 카메라 흔들림.
+
+카메라 오브젝트의 **CameraShakeManager → Max Position Offset / Max Rotation Offset**은 합산 흔들림 상한이다. BossPlayerCameraFollow의 Max Offset도 최종 카메라 이동 폭을 제한한다.
+
+차징 공격 트레일은 `03.GameAssets/Prefabs/TextWeapon.prefab`의 **WordSwingMeshTrail → Charged Color**에서 지정한다. 기본은 진한 파랑 `(0.05, 0.2, 0.85, 0.7)`이며, Color는 일반 공격·투척 트레일 색상이다. 각 공격 시작 시 색상을 저장해 종료 후 잔상이 사라지는 동안에도 해당 색상을 유지한다.
 
 ### 공용 ScreenFeedback 효과 추가
 

@@ -17,7 +17,7 @@ namespace PCM.UI
         Button button;
         Text caption;
         Image face;
-        bool hover, focus, chosen;
+        bool hover, focus, chosen, titleBand, persistentBand;
         Tween change, press;
 
         void Awake()
@@ -34,6 +34,12 @@ namespace PCM.UI
             press?.Kill();
             hover = focus = false;
             transform.localScale = Vector3.one;
+        }
+
+        public void UseTitleBand(bool alwaysShow)
+        {
+            titleBand = true;
+            persistentBand = alwaysShow;
         }
 
         public void Choose(bool value)
@@ -55,9 +61,9 @@ namespace PCM.UI
                 else underline.localScale = new Vector3(width,1,1);
                 return;
             }
-            bool light = secondary ^ hot;
+            bool light = secondary ^ (titleBand ? false : hot);
             Color bg = !enabledInput || light ? Color.white : Ink;
-            Color fg = !enabledInput ? Disabled : light ? Ink : Color.white;
+            Color fg = !enabledInput ? Disabled : titleBand && (focus || persistentBand) ? Color.white : light ? Ink : Color.white;
             border.effectColor = enabledInput ? Ink : Disabled;
             if (!animate || !enabledInput)
             {
