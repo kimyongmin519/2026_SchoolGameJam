@@ -15,6 +15,7 @@ namespace KYM.Enemies.Bosses
 
         private float _elapsed;
         private bool _executed;
+        private float _activeElapsed;
 
         protected Boss Owner { get; private set; }
         public bool IsRunning { get; private set; }
@@ -37,6 +38,7 @@ namespace KYM.Enemies.Bosses
         protected virtual float ActiveDuration => _duration;
         protected virtual float WindupDuration => _windup;
         protected virtual bool RequiresTargetDuringExecution => true;
+        protected virtual bool IsExecutionReady => true;
 
         internal void Initialize(Boss boss)
         {
@@ -51,6 +53,7 @@ namespace KYM.Enemies.Bosses
             Owner = boss;
             _elapsed = 0f;
             _executed = false;
+            _activeElapsed = 0f;
             CooldownRemaining = _cooldown;
             IsRunning = true;
             OnStarted();
@@ -74,7 +77,7 @@ namespace KYM.Enemies.Bosses
                 OnWindupTick(Mathf.Min(_elapsed, windup));
             if (!IsRunning)
                 return;
-            if (!_executed && _elapsed >= windup)
+            if (!_executed && _elapsed >= windup && IsExecutionReady)
             {
                 _executed = true;
                 OnExecute();
@@ -83,11 +86,12 @@ namespace KYM.Enemies.Bosses
                 return;
             if (_executed)
             {
-                float activeDelta = Mathf.Max(0f,
-                    Mathf.Min(_elapsed, windup + ActiveDuration) - Mathf.Max(previous, windup));
+                float activeDelta = Mathf.Max(0f, Mathf.Min(
+                    _elapsed - Mathf.Max(previous, windup), ActiveDuration - _activeElapsed));
+                _activeElapsed += activeDelta;
                 OnActiveTick(activeDelta);
             }
-            if (IsRunning && _elapsed >= windup + ActiveDuration)
+            if (IsRunning && _executed && _activeElapsed >= ActiveDuration)
                 Finish(false);
         }
 
