@@ -9,13 +9,15 @@ namespace PCM.UI.Components
     {
         public const float PixelStep = 4f;
 
-        public enum Kind { Face, Heart, Bolt, Gauge, Pause, Radar, Capsule, Weapon, Mic, Wave, Experience, Divider, Fill, Dash }
+        public enum Kind { Face, Heart, Bolt, Gauge, Pause, Radar, Capsule, Weapon, Mic, Wave, Experience, Divider, Fill, Dash, HealthHearts }
         public Kind kind;
         [Range(0,1)] public float progress = 1;
         public string weapon = "칼";
         public bool paused;
         public Vector2[] contacts = new Vector2[0];
         public readonly float[] levels = new float[33];
+        [SerializeField, Min(0)] private int heartSlots = 3;
+        [SerializeField, Min(0)] private int filledHearts = 3;
         VertexHelper mesh;
         Color32 ink;
         float w,h;
@@ -115,6 +117,58 @@ namespace PCM.UI.Components
                 if (HeartPixels[row][column] == '#')
                     Box((column - 4f) * pixel, (3.5f - row) * pixel, pixel, pixel);
         }
+        public void SetHearts(int current, int maximum)
+        {
+            maximum = Mathf.Max(0, maximum);
+            current = Mathf.Clamp(current, 0, maximum);
+            if (filledHearts == current && heartSlots == maximum) return;
+            filledHearts = current;
+            heartSlots = maximum;
+            SetVerticesDirty();
+        }
+
+        void DrawHealthHearts()
+        {
+            if (heartSlots <= 0) return;
+            int columns = Mathf.Min(heartSlots, 10);
+            int rows = (heartSlots + columns - 1) / columns;
+            float pixel = Mathf.Min(PixelStep, w / (columns * 11f));
+            float xStart = -w / 2f + 5.5f * pixel;
+            float yStart = (rows - 1) * 5f * pixel;
+            for (int slot = 0; slot < heartSlots; slot++)
+            {
+                float x = xStart + (slot % columns) * 11f * pixel;
+                float y = yStart - (slot / columns) * 10f * pixel;
+                if (slot < filledHearts)
+                {
+                    ink = color;
+                    DrawHeartRuns(x, y, pixel, 0f);
+                    continue;
+                }
+
+                ink = new Color32(150, 150, 150, 255);
+                DrawHeartRuns(x, y, pixel, pixel * .18f);
+                ink = new Color32(15, 15, 15, 255);
+                DrawHeartRuns(x, y, pixel, 0f);
+            }
+        }
+
+        void DrawHeartRuns(float x, float y, float pixel, float padding)
+        {
+            for (int row = 0; row < HeartPixels.Length; row++)
+            {
+                string pixels = HeartPixels[row];
+                for (int column = 0; column < pixels.Length; column++)
+                {
+                    if (pixels[column] != '#') continue;
+                    int start = column;
+                    while (column + 1 < pixels.Length && pixels[column + 1] == '#') column++;
+                    float center = (start + column) * .5f - 4f;
+                    Box(x + center * pixel, y + (3.5f - row) * pixel,
+                        (column - start + 1) * pixel + padding * 2f, pixel + padding * 2f);
+                }
+            }
+        }
         void Grain(float left,float right,float height,float gap)
         {
             ink=new Color(0,0,0,.16f);
@@ -134,6 +188,8 @@ namespace PCM.UI.Components
                 case Kind.Dash:
                     PixelFrame(Mathf.Min(w, h));
                     break;
+                case Kind.HealthHearts:
+                    DrawHealthHearts();break;
                 case Kind.Heart:
                     PixelHeart();break;
                 case Kind.Bolt:

@@ -10,6 +10,7 @@ namespace KYM.Players
         private Controls _controls;
         private InputAction _pointerPositionAction;
         private InputAction _attackAction;
+        private InputAction _throwAction;
         private InputAction _dashAction;
 
         public Vector2 MoveInput { get; private set; }
@@ -18,6 +19,9 @@ namespace KYM.Players
         public event Action<Vector2> MoveChanged;
         public event Action<Vector2> PointerPositionChanged;
         public event Action AttackRequested;
+        public event Action ThrowRequested;
+        public event Action ThrowChargeStarted;
+        public event Action ThrowCanceled;
         public event Action DashRequested;
 
         private void Awake()
@@ -26,6 +30,7 @@ namespace KYM.Players
             _pointerPositionAction = new InputAction("PointerPosition", InputActionType.Value,
                 "<Mouse>/position", expectedControlType: "Vector2");
             _attackAction = new InputAction("TextAttack", InputActionType.Button, "<Mouse>/leftButton");
+            _throwAction = new InputAction("ThrowWord", InputActionType.Button, "<Mouse>/rightButton");
             _dashAction = new InputAction("Dash", InputActionType.Button, "<Keyboard>/leftShift");
             _dashAction.AddBinding("<Keyboard>/rightShift");
         }
@@ -36,8 +41,11 @@ namespace KYM.Players
             _controls.Player.Move.canceled += HandleMove;
             _pointerPositionAction.performed += HandlePointerPosition;
             _attackAction.performed += HandleAttack;
+            _throwAction.started += HandleThrowChargeStarted;
+            _throwAction.canceled += HandleThrow;
             _dashAction.performed += HandleDash;
             _attackAction.Enable();
+            _throwAction.Enable();
             _controls.Player.Enable();
             _pointerPositionAction.Enable();
             _dashAction.Enable();
@@ -45,11 +53,16 @@ namespace KYM.Players
 
         private void OnDisable()
         {
+            // Disabling an action also sends canceled; never turn that into a throw.
+            _throwAction.started -= HandleThrowChargeStarted;
+            _throwAction.canceled -= HandleThrow;
+            ThrowCanceled?.Invoke();
             _dashAction.Disable();
             _dashAction.performed -= HandleDash;
             _controls.Player.Disable();
             _pointerPositionAction.Disable();
             _attackAction.Disable();
+            _throwAction.Disable();
             _attackAction.performed -= HandleAttack;
             _controls.Player.Move.performed -= HandleMove;
             _controls.Player.Move.canceled -= HandleMove;
@@ -64,12 +77,13 @@ namespace KYM.Players
             _controls?.Dispose();
             _pointerPositionAction?.Dispose();
             _attackAction?.Dispose();
+            _throwAction?.Dispose();
             _dashAction?.Dispose();
         }
 
         private void HandleDash(InputAction.CallbackContext context)
         {
-            // Read the current action so movement and Shift pressed together use fresh input.
+            // Read fresh movement when Shift and a direction are pressed together.
             MoveInput = _controls.Player.Move.ReadValue<Vector2>();
             MoveChanged?.Invoke(MoveInput);
             DashRequested?.Invoke();
@@ -78,6 +92,25 @@ namespace KYM.Players
         private void HandleAttack(InputAction.CallbackContext context)
         {
             AttackRequested?.Invoke();
+        }
+
+        private void HandleThrow(InputAction.CallbackContext context)
+        {
+            RefreshPointerPosition();
+            ThrowRequested?.Invoke();
+        }
+
+        private void HandleThrowChargeStarted(InputAction.CallbackContext context)
+        {
+            RefreshPointerPosition();
+            ThrowChargeStarted?.Invoke();
+        }
+
+        private void RefreshPointerPosition()
+        {
+            PointerScreenPosition = _pointerPositionAction.ReadValue<Vector2>();
+            HasPointerPosition = true;
+            PointerPositionChanged?.Invoke(PointerScreenPosition);
         }
 
         private void HandleMove(InputAction.CallbackContext context)

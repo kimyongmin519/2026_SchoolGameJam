@@ -74,7 +74,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4eece6127e737e4b8333425aae8c31c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KYM.CombatSystem.Projectile
-  _speed: 8
+  _speed: 12
   _damage: 10
   _knockback: 2
   _lifetime: 5
@@ -140,6 +140,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3332633096989100731}
   - component: {fileID: 632681227485338812}
+  - component: {fileID: 6729208363761596993}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -222,3 +223,18 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &6729208363761596993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6615089347458214183}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68995d3fce2f416fbb3c55a679391e7c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KYM.Graphics.SpritePixelOutline
+  _outlineMaterial: {fileID: 2100000, guid: 8ac16c44cf8d454ea82eca4148ea59a5, type: 2}
+  _outlineColor: {r: 0, g: 0, b: 0, a: 1}
+  _outlineWidth: 1

@@ -1,3 +1,6 @@
+using Member.Member.KYM.Scripts.Enemies.Boss;
+using UnityEngine;
+
 namespace KYM.Enemies.Bosses
 {
     /// <summary>States are allocated once. State callbacks can safely cancel the current action.</summary>
@@ -6,6 +9,7 @@ namespace KYM.Enemies.Bosses
         private readonly Boss _owner;
         private readonly State[] _states;
         private State _current;
+        private float _resumeMovementAfterStun;
 
         public BossStateType CurrentState => _current?.Type ?? BossStateType.Idle;
 
@@ -15,7 +19,7 @@ namespace KYM.Enemies.Bosses
             _states = new State[]
             {
                 new IdleState(this), new MoveState(this), new SkillState(this),
-                new RecoveryState(this), new DeathState(this)
+                new RecoveryState(this), new DeathState(this), new StunState(this), new PhaseTransitionState(this)
             };
         }
 
@@ -50,6 +54,8 @@ namespace KYM.Enemies.Bosses
         {
             if (!_owner.HasTarget)
                 Change(BossStateType.Idle);
+            else if (_resumeMovementAfterStun > 0f)
+                Change(BossStateType.Move);
             else if (_owner.Skills.HasReadySkill())
                 Change(BossStateType.Skill);
             else
@@ -77,11 +83,23 @@ namespace KYM.Enemies.Bosses
 
         private sealed class MoveState : State
         {
+            private float _resumeRemaining;
             public override BossStateType Type => BossStateType.Move;
             public MoveState(BossStateMachine machine) : base(machine) { }
+            public override void Enter()
+            {
+                _resumeRemaining = Machine._resumeMovementAfterStun;
+                Machine._resumeMovementAfterStun = 0f;
+            }
             public override void Exit() => Owner.Movement.Stop();
             public override void Tick(float deltaTime)
             {
+                if (_resumeRemaining > 0f)
+                {
+                    _resumeRemaining = Mathf.Max(0f, _resumeRemaining - deltaTime);
+                    Owner.Movement.Move(deltaTime);
+                    return;
+                }
                 Machine.Decide();
                 if (Machine._current == this)
                     Owner.Movement.Move(deltaTime);
@@ -126,6 +144,49 @@ namespace KYM.Enemies.Bosses
                 _remaining -= deltaTime;
                 if (!Owner.HasTarget || _remaining <= 0f)
                     Machine.Decide();
+            }
+        }
+
+        private sealed class PhaseTransitionState : State
+        {
+            public override BossStateType Type => BossStateType.PhaseTransition;
+            public PhaseTransitionState(BossStateMachine machine) : base(machine) { }
+            public override void Enter()
+            {
+                Owner.Skills.CancelCurrent();
+                Owner.Movement.Stop();
+            }
+            public override void Tick(float deltaTime)
+            {
+                Owner.Movement.Stop();
+                if (Owner.Phases == null || !Owner.Phases.IsTransitioning)
+                    Machine.Decide();
+            }
+        }
+
+        private sealed class StunState : State
+        {
+            public override BossStateType Type => BossStateType.Stun;
+            public StunState(BossStateMachine machine) : base(machine) { }
+            public override void Enter()
+            {
+                Owner.Skills.CancelCurrent();
+                Owner.Movement.Stop();
+                Owner.GetComponentInChildren<KYM.Enemies.Bosses.BossRenderer>()?.PlayStun();
+            }
+            public override void Exit()
+            {
+                Owner.GetComponentInChildren<KYM.Enemies.Bosses.BossRenderer>()?.StopStun();
+            }
+            public override void Tick(float deltaTime)
+            {
+                Owner.Movement.Stop();
+                Owner.TickStun(deltaTime);
+                if (Owner.StunRemaining <= 0f)
+                {
+                    Machine._resumeMovementAfterStun = 0.5f;
+                    Machine.Decide();
+                }
             }
         }
 
