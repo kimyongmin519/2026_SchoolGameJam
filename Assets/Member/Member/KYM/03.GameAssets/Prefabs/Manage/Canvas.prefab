@@ -304,6 +304,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7987306112000001202, guid: 205edc46b857a1a438c890f64024965c, type: 3}
+      propertyPath: _clearSound
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f8e1f70288bc1a4b8b1ce9e04b528e5, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

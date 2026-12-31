@@ -17,5 +17,5 @@ MonoBehaviour:
   loop: 1
   randomizePitch: 0
   randomPitchModifier: 0
-  volume: 0.65
+  volume: 0.45
   pitch: 1
